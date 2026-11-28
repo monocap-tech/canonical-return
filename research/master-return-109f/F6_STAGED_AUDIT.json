@@ -1,6 +1,6 @@
 {
-  "status": "F-D1 source pins; stages A, B and C passed; stage D submitted",
-  "manifest_commit": "7f797c6fc5879b513854795a6e530f11b1e843ef",
+  "status": "F-D2 source pins; stages A, B and C passed; stage D resubmitted",
+  "manifest_commit": "b90193217baac98709e6f04043f48555aff14ae4",
   "allowed_axioms": [
     "propext",
     "Classical.choice",
@@ -193,7 +193,7 @@
         },
         {
           "module": "WeilDefect.MasterReturn.LogCarrierMollifierLift",
-          "blob": "b20f666e0a26643c13299b8b5919a869fd76b436",
+          "blob": "3753699cf693c3fec28ba84687092fc7e7b28459",
           "targets": [
             "WeilDefect.MasterReturn.LogCarrierMollifierLift.smoothWindow_smooth",
             "WeilDefect.MasterReturn.LogCarrierMollifierLift.smoothWindow_compact",
@@ -210,7 +210,7 @@
         },
         {
           "module": "WeilDefect.MasterReturn.LogCarrierInteriorDensity",
-          "blob": "74af01bda526a761f74c939dd83019d08d9265df",
+          "blob": "d8ecb4c4a8772dc43152bada3d8ac7bc5fdbb892",
           "targets": [
             "WeilDefect.MasterReturn.LogCarrierInteriorDensity.smoothLift_mem_core",
             "WeilDefect.MasterReturn.LogCarrierInteriorDensity.radius_pos",
