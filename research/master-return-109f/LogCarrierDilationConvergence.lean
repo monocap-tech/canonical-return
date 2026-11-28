@@ -85,7 +85,9 @@ theorem tail_energy_tendsto (F : ℝ → ℂ) (hE : Integrable (energy F)) :
     Tendsto (fun N : ℕ => ∫ u in tail (N : ℝ), energy F u) atTop (𝓝 0) := by
   have hanti : Antitone (fun N : ℕ => tail (N : ℝ)) := by
     intro i j hij u hu
-    exact lt_of_le_of_lt (by exact_mod_cast hij) hu
+    change (j : ℝ) < |u| at hu
+    change (i : ℝ) < |u|
+    exact lt_of_le_of_lt (Nat.cast_le.mpr hij) hu
   have h := tendsto_setIntegral_of_antitone (μ := volume) (f := energy F)
     (fun N : ℕ => tail_measurable (N : ℝ)) hanti ⟨0,hE.integrableOn⟩
   have he : (⋂ N : ℕ, tail (N : ℝ)) = ∅ := by
@@ -93,20 +95,23 @@ theorem tail_energy_tendsto (F : ℝ → ℂ) (hE : Integrable (energy F)) :
     intro u hu
     obtain ⟨N,hN⟩ := exists_nat_gt |u|
     exact (not_lt_of_ge hN.le) (Set.mem_iInter.mp hu N)
-  rw [he, integral_empty] at h
+  rw [he, setIntegral_empty] at h
   exact h
 
 theorem err_tail_budget (s R : ℝ) (hs : (1/2 : ℝ) ≤ s) (hs' : s ≤ 1)
     (hR : 0 ≤ R) (F : ℝ → ℂ) (hF : Continuous F) (hE : Integrable (energy F)) :
     (∫ u in tail R, err s F u) ≤ 6 * ∫ u in tail (R/2), energy F u := by
   have hd := dilatedEnergy_integrable s hs hs' F hF hE
-  have hh := integral_mono_ae
-    ((err_integrable s hs hs' F hF hE).integrableOn : IntegrableOn (err s F) (tail R))
-    (((hd.const_mul 2).add (hE.const_mul 2)).integrableOn :
-      IntegrableOn (fun u => 2*dilatedEnergy s F u+2*energy F u) (tail R))
-    (Filter.Eventually.of_forall (err_le s F))
-  rw [integral_add (hd.const_mul 2).integrableOn (hE.const_mul 2).integrableOn,
-    integral_const_mul, integral_const_mul] at hh
+  have hf : IntegrableOn (err s F) (tail R) volume :=
+    (err_integrable s hs hs' F hF hE).integrableOn
+  have hg : IntegrableOn (fun u => 2*dilatedEnergy s F u+2*energy F u) (tail R) volume :=
+    ((hd.const_mul 2).add (hE.const_mul 2)).integrableOn
+  have hd2 : IntegrableOn (fun u => 2*dilatedEnergy s F u) (tail R) volume :=
+    (hd.const_mul 2).integrableOn
+  have he2 : IntegrableOn (fun u => 2*energy F u) (tail R) volume :=
+    (hE.const_mul 2).integrableOn
+  have hh := integral_mono_ae hf hg (Filter.Eventually.of_forall (err_le s F))
+  rw [integral_add hd2 he2, integral_const_mul, integral_const_mul] at hh
   have hb := dilatedEnergy_tail s R hs hs' hR F hE
   have hm : (∫ u in tail R, energy F u) ≤ ∫ u in tail (R/2), energy F u := by
     apply integral_mono_measure
