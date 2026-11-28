@@ -96,10 +96,11 @@ theorem literalArch_pairing (a : ℝ) (g : V08I.logCarrier a)
     rw [← henergy]
     field_simp [hw] <;> ring
   have hF : conj F * F = ((‖F‖^2 : ℝ) : ℂ) := by
-    rw [Complex.conj_mul'] <;> push_cast
+    rw [Complex.conj_mul'] <;> push_cast <;> rfl
   have hz : conj z * z = ((‖z‖^2 : ℝ) : ℂ) := by
     rw [Complex.conj_mul']
     push_cast
+    rfl
   rw [hm, RCLike.inner_apply']
   change (G : ℂ) * (conj F * F) = conj z * ((↑(G / w) : ℂ) * z)
   calc
