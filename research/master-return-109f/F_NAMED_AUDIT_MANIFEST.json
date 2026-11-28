@@ -1,6 +1,6 @@
 {
-  "status": "F-A passed 32; F-B passed 22; F-C 10 of 27 passed; F-C2 repair pending",
-  "source_commit": "76dd74380903cbe5ce6206d4c72ca9fa7d5e8d70",
+  "status": "F-A passed 32; F-B passed 22; F-C 20 of 27 passed; F-C3 repair pending",
+  "source_commit": "35caf86ae758821ef2b8712efefc068175239cb4",
   "accepted_native_head": "109-E",
   "allowed_axioms": [
     "propext",
@@ -98,7 +98,7 @@
     },
     {
       "path": "research/master-return-109f/LogCarrierDilationConvergence.lean",
-      "blob": "b956031d46b294087ee31f9db16976478053f8b6",
+      "blob": "58fc3d99c3d734d35c128323070d6ea398116d4e",
       "imports": [
         "WeilDefect.MasterReturn.LogCarrierDilationEnergy",
         "Mathlib.MeasureTheory.Integral.DominatedConvergence"
