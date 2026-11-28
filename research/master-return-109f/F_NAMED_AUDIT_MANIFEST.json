@@ -1,6 +1,6 @@
 {
-  "status": "F-A passed 32; F-B1 notation scope repair; compiler pending",
-  "source_commit": "da7fd7c553be5f3317a43e6973ea56808bfb9427",
+  "status": "F-A passed 32; F-B2 proof-site repair; compiler pending",
+  "source_commit": "9a7369da349a84aed0ea98e9875d2b731c45b91c",
   "accepted_native_head": "109-E",
   "allowed_axioms": [
     "propext",
@@ -154,7 +154,7 @@
     },
     {
       "path": "research/master-return-109f/LogCarrierFormDensityReceivers.lean",
-      "blob": "8e13bfffe60a5a59d6794cabd990380cf6235245",
+      "blob": "6f141599721f8ab1a96d6e0563dd29a765551083",
       "imports": [
         "WeilDefect.MasterRecon.V08J",
         "Mathlib.MeasureTheory.Integral.DominatedConvergence",
@@ -238,7 +238,7 @@
     },
     {
       "path": "research/master-return-109f/LogCarrierInteriorMollifier.lean",
-      "blob": "aa6c248acc752b1e4c4a4c97f9a64efc0322cba4",
+      "blob": "7a7c6ecd2666bdc835d1621d8617e838244423d1",
       "imports": [
         "WeilDefect.MasterReturn.LogCarrierDilationFourier",
         "Mathlib.Analysis.Calculus.ContDiff.Convolution",
