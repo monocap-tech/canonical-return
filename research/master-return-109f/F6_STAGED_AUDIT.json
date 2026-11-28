@@ -1,6 +1,6 @@
 {
-  "status": "F-B3 source pins; stage A passed; stage B resubmitted",
-  "manifest_commit": "9ccea8fc5c23f1405c76d84fc967dced1fd02f04",
+  "status": "F-C1 source pins; stages A and B passed; stage C submitted",
+  "manifest_commit": "f6f90612bd50c80cdf95da25a354bbd18ab1569b",
   "allowed_axioms": [
     "propext",
     "Classical.choice",
@@ -132,7 +132,7 @@
       "modules": [
         {
           "module": "WeilDefect.MasterReturn.LogCarrierCompressionL2",
-          "blob": "6776b6a5c4ac35028fa9eb42bc379d1c59b7a8a4",
+          "blob": "1d9757e10c5c538bd1605e1b4d2f278a30b7bafe",
           "targets": [
             "WeilDefect.MasterReturn.LogCarrierCompressionL2.compress_memLp",
             "WeilDefect.MasterReturn.LogCarrierCompressionL2.window_measurable",
