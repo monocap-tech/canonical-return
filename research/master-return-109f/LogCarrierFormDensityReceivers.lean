@@ -70,11 +70,13 @@ theorem weighted_multiplier_error_integral_tendsto
     (f := fun _ => (0 : ℝ))
     (fun u => 4*(V08I.logWeight u * ‖F u‖^2))
     (fun n => V08I.logWeight_continuous.aestronglyMeasurable.mul
-      (((hm n).aestronglyMeasurable.sub aestronglyMeasurable_const).mul
-        (Lp.aestronglyMeasurable F)).norm.pow 2)
+      ((((hm n).aestronglyMeasurable.sub
+          (aestronglyMeasurable_const : AEStronglyMeasurable (fun _ : ℝ => (1 : ℂ)) volume)).mul
+        (Lp.aestronglyMeasurable F)).norm.pow 2))
     hD
     (fun n => Filter.Eventually.of_forall fun u => by
-      rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+      rw [Real.norm_eq_abs, abs_of_nonneg
+        (mul_nonneg (V08I.logWeight_pos u).le (sq_nonneg _))]
       have h := mul_le_mul_of_nonneg_left (multiplier_error_bound (F u) (m n u) (hb n u))
         (V08I.logWeight_pos u).le
       calc
@@ -83,7 +85,7 @@ theorem weighted_multiplier_error_integral_tendsto
     (by
       filter_upwards [ht] with u hu
       have h0 : Tendsto (fun n => (m n u-1)*F u) atTop (𝓝 0) := by
-        simpa using (hu.sub tendsto_const_nhds).mul
+        simpa using (hu.sub (tendsto_const_nhds (x := (1 : ℂ)))).mul
           (tendsto_const_nhds (x := F u))
       simpa using (tendsto_const_nhds (x := V08I.logWeight u)).mul
         (h0.norm.pow 2))

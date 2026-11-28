@@ -37,6 +37,7 @@ theorem bumpComplex_compact (φ : ContDiffBump (0 : ℝ)) :
 theorem bump_fourier_error (φ : ContDiffBump (0 : ℝ)) (u : ℝ) :
     ‖(𝓕 (bumpComplex φ)) u - 1‖ ≤
       2 * Real.pi * |u| * φ.rOut := by
+  have hr : 0 < φ.rOut := φ.rOut_pos
   let c : ℝ := 2 * Real.pi * |u| * φ.rOut
   let E : ℝ → ℂ := fun x => Complex.exp (Complex.I * ((-2*Real.pi*x*u : ℝ) : ℂ))
   have hE : Continuous E := by dsimp [E]; fun_prop
