@@ -1,0 +1,2 @@
+# RETURN109-F-B3 repair, pre-submission review (2026-11-28)
+Parent F_B2_TERMINAL.md. Single proof-only change: delete the trailing rfl after rw [integral_const_mul, φ.integral_normed, mul_one] in bump_fourier_error. No statement, premise, import or named target changed. Workflow unchanged apart from pins and names; diagnostic build retained. Executed: test_f6r 26/26, test_transport 8/8, test_failure_visibility 2/2, real transport, real closure assembly (16 modules, 111 names). Not compiled locally. Self-review, not independent. No positivity or RH claim.
