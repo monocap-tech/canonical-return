@@ -89,7 +89,7 @@ theorem bump_fourier_error (φ : ContDiffBump (0 : ℝ)) (u : ℝ) :
     _ ≤ ∫ x, c * φ.normed volume x :=
       integral_mono (hi.sub (bumpComplex_integrable φ)).norm
         (φ.integrable_normed.const_mul c) hbound
-    _ = _ := by rw [integral_const_mul, φ.integral_normed, mul_one]; rfl
+    _ = _ := by rw [integral_const_mul, φ.integral_normed, mul_one]
 
 def smoothCompressed (φ : ContDiffBump (0 : ℝ)) (s : ℝ) (f : ℝ → ℂ) : ℝ → ℂ :=
   bumpComplex φ ⋆[ContinuousLinearMap.mul ℂ ℂ] compress s f
