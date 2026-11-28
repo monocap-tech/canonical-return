@@ -1,6 +1,6 @@
 {
-  "status": "F-A passed 32; B modules 11 of 22 passed; F-B3 repair pending",
-  "source_commit": "f2ac5e0ae20fbb671423c2a066ee7ee48dddab7d",
+  "status": "F-A passed 32; F-B passed 22; F-C1 repair pending",
+  "source_commit": "a010eb70141071216dd504113468a273e7c6dd74",
   "accepted_native_head": "109-E",
   "allowed_axioms": [
     "propext",
@@ -62,7 +62,7 @@
     },
     {
       "path": "research/master-return-109f/LogCarrierCompressionL2.lean",
-      "blob": "6776b6a5c4ac35028fa9eb42bc379d1c59b7a8a4",
+      "blob": "1d9757e10c5c538bd1605e1b4d2f278a30b7bafe",
       "imports": [
         "WeilDefect.MasterReturn.LogCarrierInteriorMollifier",
         "WeilDefect.MasterReturn.LogCarrierFourierAttachment",
