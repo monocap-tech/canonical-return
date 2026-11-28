@@ -1,6 +1,6 @@
 {
-  "status": "F-B1 source pins; stage A passed; stage B submitted",
-  "manifest_commit": "afa6a2535504fdfb56e998cc6e075d1955f7f5ac",
+  "status": "F-B2 source pins; stage A passed; stage B resubmitted",
+  "manifest_commit": "2b3d279334859ac31ff51a5765ff1087c3ac1898",
   "allowed_axioms": [
     "propext",
     "Classical.choice",
@@ -86,7 +86,7 @@
       "modules": [
         {
           "module": "WeilDefect.MasterReturn.LogCarrierFormDensityReceivers",
-          "blob": "8e13bfffe60a5a59d6794cabd990380cf6235245",
+          "blob": "6f141599721f8ab1a96d6e0563dd29a765551083",
           "targets": [
             "WeilDefect.MasterReturn.LogCarrierFormDensityReceivers.logWeight_div_le",
             "WeilDefect.MasterReturn.LogCarrierFormDensityReceivers.logWeight_div_le_twice",
@@ -109,7 +109,7 @@
         },
         {
           "module": "WeilDefect.MasterReturn.LogCarrierInteriorMollifier",
-          "blob": "aa6c248acc752b1e4c4a4c97f9a64efc0322cba4",
+          "blob": "7a7c6ecd2666bdc835d1621d8617e838244423d1",
           "targets": [
             "WeilDefect.MasterReturn.LogCarrierInteriorMollifier.bumpComplex_smooth",
             "WeilDefect.MasterReturn.LogCarrierInteriorMollifier.bumpComplex_zero",
