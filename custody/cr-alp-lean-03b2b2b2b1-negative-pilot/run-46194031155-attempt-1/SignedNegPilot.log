@@ -1,0 +1,82 @@
+SignedNegPilot.lean:16:69: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+SignedNegPilot.lean:19:79: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+SignedNegPilot.lean:28:103: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+SignedNegPilot.lean:30:86: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+SignedNegPilot.lean:32:130: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+SignedNegPilot.lean:33:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+SignedNegPilot.lean:33:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+SignedNegPilot.lean:39:91: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+SignedNegPilot.lean:852:61: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+SignedNegPilot.lean:856:65: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+SignedNegPilot.lean:1668:38: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+SignedNegPilot.lean:1669:61: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+SignedNegPilot.lean:1673:65: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+SignedNegPilot.lean:1689:103: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+SignedNegPilot.lean:1691:86: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+SignedNegPilot.lean:1693:130: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+SignedNegPilot.lean:1694:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+SignedNegPilot.lean:1694:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+SignedNegPilot.lean:1700:91: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+SignedNegPilot.lean:2513:61: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+SignedNegPilot.lean:2517:65: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+SignedNegPilot.lean:3329:38: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+SignedNegPilot.lean:3330:61: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+SignedNegPilot.lean:3334:65: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'CRALP.SignedNegPilot.collarSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.nu0Sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.P18N8.nuSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.P18N8.argSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.P18N8.periodicSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.P18N8.reducedSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.P18N8.qSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.P18N8.reducedNegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.P18N8.Sin.tSize' does not depend on any axioms
+'CRALP.SignedNegPilot.P18N8.Sin.mSize' does not depend on any axioms
+'CRALP.SignedNegPilot.P18N8.Sin.initial' does not depend on any axioms
+'CRALP.SignedNegPilot.P18N8.Sin.allSteps' depends on axioms: [propext]
+'CRALP.SignedNegPilot.P18N8.Sin.lowerSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.P18N8.Sin.upperSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.P18N8.Sin.actualReduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.P18N8.Sin.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.P18N8.Cos.tSize' does not depend on any axioms
+'CRALP.SignedNegPilot.P18N8.Cos.mSize' does not depend on any axioms
+'CRALP.SignedNegPilot.P18N8.Cos.initial' depends on axioms: [propext]
+'CRALP.SignedNegPilot.P18N8.Cos.allSteps' depends on axioms: [propext]
+'CRALP.SignedNegPilot.P18N8.Cos.lowerSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.P18N8.Cos.upperSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.P18N8.Cos.actualReduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.P18N8.Cos.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.P73N4.nuSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.P73N4.argSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.P73N4.periodicSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.P73N4.reducedSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.P73N4.qSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.P73N4.reducedNegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.P73N4.Sin.tSize' does not depend on any axioms
+'CRALP.SignedNegPilot.P73N4.Sin.mSize' does not depend on any axioms
+'CRALP.SignedNegPilot.P73N4.Sin.initial' does not depend on any axioms
+'CRALP.SignedNegPilot.P73N4.Sin.allSteps' depends on axioms: [propext]
+'CRALP.SignedNegPilot.P73N4.Sin.lowerSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.P73N4.Sin.upperSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.P73N4.Sin.actualReduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.P73N4.Sin.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.P73N4.Cos.tSize' does not depend on any axioms
+'CRALP.SignedNegPilot.P73N4.Cos.mSize' does not depend on any axioms
+'CRALP.SignedNegPilot.P73N4.Cos.initial' depends on axioms: [propext]
+'CRALP.SignedNegPilot.P73N4.Cos.allSteps' depends on axioms: [propext]
+'CRALP.SignedNegPilot.P73N4.Cos.lowerSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.P73N4.Cos.upperSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.P73N4.Cos.actualReduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.SignedNegPilot.P73N4.Cos.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	2m30.249s
+user	3m56.161s
+sys	0m11.001s

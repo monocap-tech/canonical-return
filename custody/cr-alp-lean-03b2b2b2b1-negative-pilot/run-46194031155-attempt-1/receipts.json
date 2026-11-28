@@ -1,0 +1,252 @@
+{
+  "status": "NATIVE_SIGNED_NEG_PILOT_PASS",
+  "source_head": "92120f55fc15092f8165c8ad9b565812c9d49bcd",
+  "modules": {
+    "SignedGridSeries": {
+      "status": "PASS",
+      "expected": 8,
+      "declarations": {
+        "CRALP.SignedGridSeries.sumSound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedGridSeries.attachGrid": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedGridSeries.atanPowerTrace": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedGridSeries.atanTrace": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedGridSeries.trigTermSucc": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedGridSeries.trigPowerTrace": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedGridSeries.sinTrace": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedGridSeries.cosTrace": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "issues": []
+    },
+    "SignedNegPilot": {
+      "status": "PASS",
+      "expected": 46,
+      "declarations": {
+        "CRALP.SignedNegPilot.collarSound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.nu0Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P18N8.nuSound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P18N8.argSound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P18N8.periodicSound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P18N8.reducedSound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P18N8.qSound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P18N8.reducedNegative": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P18N8.Sin.tSize": [],
+        "CRALP.SignedNegPilot.P18N8.Sin.mSize": [],
+        "CRALP.SignedNegPilot.P18N8.Sin.initial": [],
+        "CRALP.SignedNegPilot.P18N8.Sin.allSteps": [
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P18N8.Sin.lowerSum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P18N8.Sin.upperSum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P18N8.Sin.actualReduced": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P18N8.Sin.actual": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P18N8.Cos.tSize": [],
+        "CRALP.SignedNegPilot.P18N8.Cos.mSize": [],
+        "CRALP.SignedNegPilot.P18N8.Cos.initial": [
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P18N8.Cos.allSteps": [
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P18N8.Cos.lowerSum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P18N8.Cos.upperSum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P18N8.Cos.actualReduced": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P18N8.Cos.actual": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P73N4.nuSound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P73N4.argSound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P73N4.periodicSound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P73N4.reducedSound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P73N4.qSound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P73N4.reducedNegative": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P73N4.Sin.tSize": [],
+        "CRALP.SignedNegPilot.P73N4.Sin.mSize": [],
+        "CRALP.SignedNegPilot.P73N4.Sin.initial": [],
+        "CRALP.SignedNegPilot.P73N4.Sin.allSteps": [
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P73N4.Sin.lowerSum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P73N4.Sin.upperSum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P73N4.Sin.actualReduced": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P73N4.Sin.actual": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P73N4.Cos.tSize": [],
+        "CRALP.SignedNegPilot.P73N4.Cos.mSize": [],
+        "CRALP.SignedNegPilot.P73N4.Cos.initial": [
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P73N4.Cos.allSteps": [
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P73N4.Cos.lowerSum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P73N4.Cos.upperSum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P73N4.Cos.actualReduced": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.SignedNegPilot.P73N4.Cos.actual": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "issues": []
+    }
+  },
+  "pairs": [
+    [
+      18,
+      8
+    ],
+    [
+      73,
+      4
+    ]
+  ],
+  "trace_terms": 1600,
+  "pilot_operations": 3202,
+  "redteam_mutations": 6404,
+  "scope": "Actual 046 sine/cosine for (j,n)=(18,8),(73,4) only; bulk evaluation and physical coefficients remain separate."
+}
