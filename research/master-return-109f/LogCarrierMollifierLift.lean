@@ -89,6 +89,7 @@ theorem smoothL2_log_integrable (a s : ℝ) (ha : 0 ≤ a)
       ((Lp.aestronglyMeasurable (𝓕 (smoothL2 a s ha (by linarith) φ g) :
         V08I.FullL2)).norm.pow 2))
   filter_upwards [smoothL2_fourier_ae a s ha (by linarith) φ g] with u hu
+  simp only [Pi.mul_apply, Pi.pow_apply]
   rw [Real.norm_eq_abs,
     abs_of_nonneg (mul_nonneg (V08I.logWeight_pos u).le (sq_nonneg _)), hu, norm_mul]
   have hb := bump_fourier_norm_le φ u

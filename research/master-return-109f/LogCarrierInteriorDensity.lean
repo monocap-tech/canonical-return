@@ -124,6 +124,7 @@ theorem interiorCore_dense (a : ℝ) (ha : 0 < a) :
   let φ := collarBump c hc
   have hr (n : ℕ) : t*a+(φ n).rOut < a := by
     change t*a+radius c n < a
+    have hce : c = a-t*a := rfl
     linarith [radius_lt c hc n]
   have hφ : Tendsto (fun n => (φ n).rOut) atTop (𝓝 0) := radius_tendsto c
   obtain ⟨M,hM⟩ := Metric.tendsto_atTop.mp
@@ -131,7 +132,7 @@ theorem interiorCore_dense (a : ℝ) (ha : 0 < a) :
     (ε/2) (by positivity)
   let q := smoothLift a t ha.le (hs N) (hs' N) (φ M) (hr M) g
   refine ⟨q, smoothLift_mem_core a t ha.le (hs N) (hs' N) (φ M) (hr M) g, ?_⟩
-  have h1 := hN N le_rfl
+  have h1 : dist (compression a t ha.le (hs N) (hs' N) g) g < ε/2 := hN N le_rfl
   have h2 := hM M le_rfl
   rw [dist_comm g q]
   exact (dist_triangle q (compression a t ha.le (hs N) (hs' N) g) g).trans_lt
