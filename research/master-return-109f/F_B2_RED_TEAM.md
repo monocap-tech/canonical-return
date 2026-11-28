@@ -1,0 +1,4 @@
+# RETURN109-F-B2 repair, pre-submission review (2026-11-28)
+Parent F_B1_TERMINAL.md. Proof-only changes: parenthesize the .norm.pow 2 argument and type the constant 1; give nonnegativity explicitly via logWeight_pos and sq_nonneg; name the constant 1 in tendsto_const_nhds. In InteriorMollifier add hr : 0 < φ.rOut before bump_fourier_error uses positivity (preventive; that module has not been compiled). No statement, premise, import or named target changed.
+Workflow adds a non-admitting diagnostic lake build of the ten remaining F modules before the strict stage B audit, so one run can report errors from several modules. The strict audit is unchanged and remains the only basis for a pass.
+Executed: test_f6r 26/26, test_transport 8/8, test_failure_visibility 2/2, real transport, real closure assembly on f2e8ec89 (16 modules, 111 names). Not compiled locally. Self-review, not independent. Stop if any of the three diagnosed errors recurs. No positivity or RH claim.
