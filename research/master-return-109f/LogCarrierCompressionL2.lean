@@ -27,7 +27,7 @@ def window (a : ℝ) (g : V08I.logCarrier a) : ℝ → ℂ :=
 
 theorem window_measurable (a : ℝ) (g : V08I.logCarrier a) :
     Measurable (window a g) :=
-  (V08I.physicalInclusion a g).stronglyMeasurable.measurable.indicator measurableSet_Icc
+  (Lp.stronglyMeasurable (V08I.physicalInclusion a g)).measurable.indicator measurableSet_Icc
 
 theorem window_memLp (a : ℝ) (g : V08I.logCarrier a) :
     MemLp (window a g) 2 volume :=
