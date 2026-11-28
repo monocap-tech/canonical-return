@@ -8,7 +8,7 @@ No assumption of pointwise smoothness of the original physical vector. -/
 namespace WeilDefect.MasterReturn.LogCarrierInteriorMollifier
 
 open MeasureTheory FourierTransform
-open scoped FourierTransform Convolution
+open scoped FourierTransform Convolution ContDiff
 open LogCarrierDilationFourier
 noncomputable section
 

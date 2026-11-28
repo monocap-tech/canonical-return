@@ -7,7 +7,7 @@ as an explicit family with radii in the interior collar. -/
 namespace WeilDefect.MasterReturn.LogCarrierMollifierLift
 
 open MeasureTheory Filter FourierTransform
-open scoped Topology FourierTransform Convolution
+open scoped Topology FourierTransform Convolution ContDiff
 open WeilDefect.MasterRecon
 open LogCarrierCompressionL2 LogCarrierCompressionLift
 open LogCarrierDilationFourier LogCarrierInteriorMollifier

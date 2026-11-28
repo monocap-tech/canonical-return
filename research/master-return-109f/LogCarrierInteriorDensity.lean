@@ -6,7 +6,7 @@ All preceding staged declarations require native verification. -/
 namespace WeilDefect.MasterReturn.LogCarrierInteriorDensity
 
 open MeasureTheory Filter FourierTransform
-open scoped Topology FourierTransform
+open scoped Topology FourierTransform ContDiff
 open WeilDefect.MasterRecon
 open LogCarrierCompressionLift LogCarrierMollifierLift
 open LogCarrierDilationFourier LogCarrierInteriorMollifier
