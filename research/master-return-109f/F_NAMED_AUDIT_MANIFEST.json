@@ -1,6 +1,6 @@
 {
-  "status": "F-A passed 32; F-B2 proof-site repair; compiler pending",
-  "source_commit": "9a7369da349a84aed0ea98e9875d2b731c45b91c",
+  "status": "F-A passed 32; B modules 11 of 22 passed; F-B3 repair pending",
+  "source_commit": "f2ac5e0ae20fbb671423c2a066ee7ee48dddab7d",
   "accepted_native_head": "109-E",
   "allowed_axioms": [
     "propext",
@@ -238,7 +238,7 @@
     },
     {
       "path": "research/master-return-109f/LogCarrierInteriorMollifier.lean",
-      "blob": "7a7c6ecd2666bdc835d1621d8617e838244423d1",
+      "blob": "ed8307edf5029dd6c1588b9647e5316c32220b85",
       "imports": [
         "WeilDefect.MasterReturn.LogCarrierDilationFourier",
         "Mathlib.Analysis.Calculus.ContDiff.Convolution",
