@@ -1,6 +1,6 @@
 {
-  "status": "F-C2 source pins; stages A and B passed; stage C resubmitted",
-  "manifest_commit": "319494570b80a603f87e7af655c0151ec73be59d",
+  "status": "F-C3 source pins; stages A and B passed; stage C resubmitted",
+  "manifest_commit": "d77ad4823fb55e1efa4cbc19ecc80031fa79d3be",
   "allowed_axioms": [
     "propext",
     "Classical.choice",
@@ -164,7 +164,7 @@
         },
         {
           "module": "WeilDefect.MasterReturn.LogCarrierDilationConvergence",
-          "blob": "b956031d46b294087ee31f9db16976478053f8b6",
+          "blob": "58fc3d99c3d734d35c128323070d6ea398116d4e",
           "targets": [
             "WeilDefect.MasterReturn.LogCarrierDilationConvergence.err_nonneg",
             "WeilDefect.MasterReturn.LogCarrierDilationConvergence.err_le",
