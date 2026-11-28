@@ -1,6 +1,6 @@
 {
-  "status": "F-A2 source pins; accepted E; density stages red-team pending",
-  "manifest_commit": "203adc6a5ad3ab8ba798a7cf9c7f22ddbdcd8f60",
+  "status": "F-A3 source pins; accepted E; density stages red-team pending",
+  "manifest_commit": "f4be09b26f7788818d82a9ee614b1c2d5360587f",
   "allowed_axioms": [
     "propext",
     "Classical.choice",
@@ -69,7 +69,7 @@
         },
         {
           "module": "WeilDefect.MasterReturn.LogCarrierArchContinuity",
-          "blob": "9cce705e12f0a728403b72d0fb740099d38a4acd",
+          "blob": "816b029c9a19a7b3e16130f107865cc026999d06",
           "targets": [
             "WeilDefect.MasterReturn.LogCarrierArchContinuity.gammaRatio_measurable",
             "WeilDefect.MasterReturn.LogCarrierArchContinuity.gammaRatio_bound",
