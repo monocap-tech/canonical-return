@@ -1,6 +1,6 @@
 {
-  "status": "F-A passed 32; F-B passed 22; F-C passed 27; F-D submitted",
-  "source_commit": "c9b9bd2b72276eb604cda40f876634772769d986",
+  "status": "F-A passed 32; F-B passed 22; F-C passed 27; F-D resubmitted",
+  "source_commit": "2fdeb1e5aa18df267a065d7b8d023324cd5c6b7b",
   "accepted_native_head": "109-E",
   "allowed_axioms": [
     "propext",
@@ -221,7 +221,7 @@
     },
     {
       "path": "research/master-return-109f/LogCarrierInteriorDensity.lean",
-      "blob": "74af01bda526a761f74c939dd83019d08d9265df",
+      "blob": "d8ecb4c4a8772dc43152bada3d8ac7bc5fdbb892",
       "imports": [
         "WeilDefect.MasterReturn.LogCarrierMollifierLift",
         "Mathlib.Analysis.SpecificLimits.Normed"
@@ -261,7 +261,7 @@
     },
     {
       "path": "research/master-return-109f/LogCarrierMollifierLift.lean",
-      "blob": "b20f666e0a26643c13299b8b5919a869fd76b436",
+      "blob": "3753699cf693c3fec28ba84687092fc7e7b28459",
       "imports": [
         "WeilDefect.MasterReturn.LogCarrierCompressionLift",
         "WeilDefect.MasterReturn.LogCarrierInteriorMollifier"
