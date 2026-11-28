@@ -12,6 +12,8 @@ open WeilDefect.MasterRecon
 open LogCarrierCompressionL2 LogCarrierFormDensityReceivers
 noncomputable section
 
+attribute [local fun_prop] WeilDefect.MasterRecon.V08I.logWeight_continuous
+
 def energy (F : ℝ → ℂ) (u : ℝ) : ℝ :=
   V08I.logWeight u * ‖F u‖^2
 

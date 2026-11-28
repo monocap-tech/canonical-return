@@ -12,6 +12,8 @@ open WeilDefect.MasterRecon
 open LogCarrierDilationEnergy LogCarrierCompressionL2
 noncomputable section
 
+attribute [local fun_prop] WeilDefect.MasterRecon.V08I.logWeight_continuous
+
 def err (s : ℝ) (F : ℝ → ℂ) (u : ℝ) : ℝ :=
   energy (fun v => (s : ℂ)*F (s*v)-F v) u
 
