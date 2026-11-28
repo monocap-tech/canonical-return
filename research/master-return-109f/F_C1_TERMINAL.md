@@ -1,0 +1,2 @@
+# RETURN109-F-C1 terminal: partial, failed (2026-11-28)
+Run 46194806025 completed failure at weil-lab@b34fb4fdb098d84b02036c359c23addf7cf1f29e. Strict stage C audit: MODULE PASS LogCarrierCompressionL2 10; LogCarrierDilationEnergy failed at 48:4, fun_prop lacking continuity of V08I.logWeight. The F-B3 diagnostic did not recur. 10 of 27; stage incomplete, no admission. Read from the job log; artifact not downloaded.
