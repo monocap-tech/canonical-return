@@ -43,7 +43,7 @@ theorem radius_lt (c : ℝ) (hc : 0 < c) (n : ℕ) : radius c n < c := by
 
 theorem radius_tendsto (c : ℝ) : Tendsto (radius c) atTop (𝓝 0) := by
   have h : Tendsto (fun n : ℕ => (n:ℝ)+1) atTop atTop :=
-    (tendsto_natCast_atTop_atTop (R := ℝ)).atTop_add_const_right 1
+    tendsto_atTop_add_const_right atTop (1:ℝ) (tendsto_natCast_atTop_atTop (R := ℝ))
   have h' : Tendsto (fun n : ℕ => ((n:ℝ)+1)⁻¹) atTop (𝓝 0) :=
     tendsto_inv_atTop_zero.comp h
   have he : radius c = fun n : ℕ => (c/2)*((n:ℝ)+1)⁻¹ := by
@@ -54,7 +54,7 @@ theorem radius_tendsto (c : ℝ) : Tendsto (radius c) atTop (𝓝 0) := by
   simpa using (tendsto_const_nhds (x := c/2)).mul h'
 
 def collarBump (c : ℝ) (hc : 0 < c) (n : ℕ) : ContDiffBump (0 : ℝ) :=
-  ⟨radius c n/2, radius c n, by positivity [radius_pos c hc n],
+  ⟨radius c n/2, radius c n, half_pos (radius_pos c hc n),
     by linarith [radius_pos c hc n]⟩
 
 theorem collarBump_rOut (c : ℝ) (hc : 0 < c) (n : ℕ) :

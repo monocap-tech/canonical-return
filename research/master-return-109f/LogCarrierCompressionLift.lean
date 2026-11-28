@@ -40,14 +40,15 @@ theorem compression_error (a s : ℝ) (ha : 0 ≤ a)
     (hs : (1/2 : ℝ) ≤ s) (hs' : s ≤ 1) (g : V08I.logCarrier a) :
     ‖compression a s ha hs hs' g-g‖^2 =
       ∫ u, err s (𝓕 (window a g)) u := by
-  rw [V08I.logCarrier_energy, map_sub, compression_physical, FourierTransform.fourier_sub]
+  have hFsub (x y : V08I.FullL2) : (𝓕 (x - y) : V08I.FullL2) = 𝓕 x - 𝓕 y :=
+    (Lp.fourierTransformₗᵢ ℝ ℂ).map_sub x y
+  rw [V08I.logCarrier_energy, map_sub, compression_physical, hFsub]
   apply integral_congr_ae
   filter_upwards [Lp.coeFn_sub
     (𝓕 (compressedL2 a s (by linarith) g) : V08I.FullL2)
     (𝓕 (V08I.physicalInclusion a g) : V08I.FullL2),
     compressedL2_fourier_ae a s (by linarith) g, window_fourier_ae a g] with u hsub hc hg
-  rw [hsub, hc, hg]
-  rfl
+  simp only [hsub, Pi.sub_apply, hc, hg] <;> rfl
 
 theorem compression_tendsto (a : ℝ) (ha : 0 ≤ a)
     (g : V08I.logCarrier a) (s : ℕ → ℝ)

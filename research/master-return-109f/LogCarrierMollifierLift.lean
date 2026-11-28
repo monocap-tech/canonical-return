@@ -86,10 +86,11 @@ theorem smoothL2_log_integrable (a s : ℝ) (ha : 0 ≤ a)
       ‖(𝓕 (smoothL2 a s ha (by linarith) φ g) : V08I.FullL2) u‖^2) := by
   apply (compressed_log_integrable a s hs hs' g).mono'
     (V08I.logWeight_continuous.aestronglyMeasurable.mul
-      (Lp.aestronglyMeasurable (𝓕 (smoothL2 a s ha (by linarith) φ g) :
-        V08I.FullL2)).norm.pow 2)
+      ((Lp.aestronglyMeasurable (𝓕 (smoothL2 a s ha (by linarith) φ g) :
+        V08I.FullL2)).norm.pow 2))
   filter_upwards [smoothL2_fourier_ae a s ha (by linarith) φ g] with u hu
-  rw [Real.norm_eq_abs, abs_of_nonneg (by positivity), hu, norm_mul]
+  rw [Real.norm_eq_abs,
+    abs_of_nonneg (mul_nonneg (V08I.logWeight_pos u).le (sq_nonneg _)), hu, norm_mul]
   have hb := bump_fourier_norm_le φ u
   have hn : ‖(𝓕 (bumpComplex φ)) u‖ *
       ‖(𝓕 (compressedL2 a s (by linarith) g) : V08I.FullL2) u‖ ≤
@@ -119,14 +120,15 @@ theorem smoothLift_error (a s : ℝ) (ha : 0 ≤ a) (hs : (1/2 : ℝ) ≤ s)
       ∫ u, V08I.logWeight u *
       ‖((𝓕 (bumpComplex φ)) u-1) *
         (𝓕 (compressedL2 a s (by linarith) g) : V08I.FullL2) u‖^2 := by
-  rw [V08I.logCarrier_energy, map_sub, smoothLift_physical, compression_physical,
-    FourierTransform.fourier_sub]
+  have hFsub (x y : V08I.FullL2) : (𝓕 (x - y) : V08I.FullL2) = 𝓕 x - 𝓕 y :=
+    (Lp.fourierTransformₗᵢ ℝ ℂ).map_sub x y
+  rw [V08I.logCarrier_energy, map_sub, smoothLift_physical, compression_physical, hFsub]
   apply integral_congr_ae
   filter_upwards [Lp.coeFn_sub
     (𝓕 (smoothL2 a s ha (by linarith) φ g) : V08I.FullL2)
     (𝓕 (compressedL2 a s (by linarith) g) : V08I.FullL2),
     smoothL2_fourier_ae a s ha (by linarith) φ g] with u hsub hu
-  rw [hsub, hu, sub_one_mul]
+  simp only [hsub, Pi.sub_apply, hu, sub_one_mul]
 
 end
 end WeilDefect.MasterReturn.LogCarrierMollifierLift
