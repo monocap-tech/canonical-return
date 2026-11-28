@@ -1,6 +1,6 @@
 {
-  "status": "F-A2 one proof-line repair; 8 prior clean F-A declarations; compiler pending",
-  "source_commit": "c62285f1feb38fd06aea59bdc277f2c805a83952",
+  "status": "F-A3 two proof-line repair; F-A2 module passes 27 of 32; compiler pending",
+  "source_commit": "f32ef6fc3811521a7b79d7a7645ad25872fd87ac",
   "accepted_native_head": "109-E",
   "allowed_axioms": [
     "propext",
@@ -12,7 +12,7 @@
   "modules": [
     {
       "path": "research/master-return-109f/LogCarrierArchContinuity.lean",
-      "blob": "9cce705e12f0a728403b72d0fb740099d38a4acd",
+      "blob": "816b029c9a19a7b3e16130f107865cc026999d06",
       "imports": [
         "WeilDefect.MasterReturn.LogCarrierFourierAttachment",
         "WeilDefect.MasterReturn.LogCarrierGammaGrowth",
