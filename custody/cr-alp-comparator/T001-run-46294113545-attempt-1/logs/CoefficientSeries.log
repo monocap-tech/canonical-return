@@ -1,0 +1,8 @@
+CoefficientSeries.lean:561:6: warning: exponent 1025 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'CRALP.Coefficients.R_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Coefficients.symbol_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Coefficients.R2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Coefficients.S1_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Coefficients.S2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Coefficients.S4_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Coefficients.resolvent_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
