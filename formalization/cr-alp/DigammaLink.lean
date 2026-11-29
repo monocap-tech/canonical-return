@@ -221,7 +221,7 @@ theorem widenSound {b : Grid} {x t : ℝ} (hb : Encl b x) (h : |t - x| ≤ 1/10^
       div_eq_div_iff (pow_ne_zero _ (by norm_num)) (pow_ne_zero _ (by norm_num)),
       one_mul, ← pow_add]
   have h' := abs_le.1 h
-  unfold Encl Contains val widenR at *
+  unfold Encl Contains CRALP.GridTrace.val widenR at *
   dsimp only
   rw [Int.cast_sub, Int.cast_add, sub_div, add_div, e]
   exact ⟨by linarith [hb.1, h'.1], by linarith [hb.2, h'.2]⟩
