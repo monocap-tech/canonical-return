@@ -1,0 +1,14 @@
+BulkPsiReceiver.lean:94:59: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+BulkPsiReceiver.lean:95:60: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+BulkPsiReceiver.lean:146:11: warning: Variable name `num` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _num
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'CRALP.BulkPsi.gmulSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.BulkPsi.gdivSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.BulkPsi.gsumSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.BulkPsi.halfSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.BulkPsi.recipSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.BulkPsi.psiSound' depends on axioms: [propext, Classical.choice, Quot.sound]
