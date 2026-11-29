@@ -45,12 +45,13 @@ out=[]
 for n,(s,e,D,k,mm,ll,split,tau,_) in enumerate(rows):
     taup="Or.inr rfl" if tau==Imax else "Or.inl (by norm_num)"
     tt="Imax" if tau==Imax else "(%s)"%q(tau)
+    nonneg="Imax_nonneg" if tau==Imax else "(by norm_num)"
     out.append(f"""theorem band{n} (j : ℕ) (h1 : {s} ≤ j) (h2 : j ≤ {e}) :
     ({q(D)} : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) {split} :=
   band (s := {s}) (e := {e}) (k := {k}) (m := {mm}) (l := {q(ll)}) (τ := {tt})
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) ({taup})
+    {nonneg} ({taup})
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 """)
 out.append("/-- The comparison weights of 123AQ2. -/\nnoncomputable def Dcap (j : ℕ) : ℝ :=\n")

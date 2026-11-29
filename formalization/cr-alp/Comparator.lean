@@ -125,7 +125,7 @@ theorem gamma_weight_lower {r : ℝ} (hr : 120 ≤ r) :
         = (190 + 41/2 + 1/3) / r ^ 2 := by
       have := r0.ne'
       field_simp
-      ring
+      try ring
     rw [e]
     exact div_le_div_of_nonneg_right (by norm_num) (sq_nonneg _)
   rw [gammaBracket_eq, h2]
@@ -306,798 +306,798 @@ theorem band0 (j : ℕ) (h1 : 86 ≤ j) (h2 : j ≤ 89) :
   band (s := 86) (e := 89) (k := 122) (m := 6) (l := 1200983/250000) (τ := (337879/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band1 (j : ℕ) (h1 : 90 ≤ j) (h2 : j ≤ 93) :
     (2957014033/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 128 :=
   band (s := 90) (e := 93) (k := 128) (m := 7) (l := 485203/100000) (τ := (22557/62500))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band2 (j : ℕ) (h1 : 94 ≤ j) (h2 : j ≤ 97) :
     (2977147387/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 128 :=
   band (s := 94) (e := 97) (k := 134) (m := 7) (l := 4897839/1000000) (τ := (76889/200000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band3 (j : ℕ) (h1 : 98 ≤ j) (h2 : j ≤ 101) :
     (2982872911/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 128 :=
   band (s := 98) (e := 101) (k := 139) (m := 7) (l := 4934473/1000000) (τ := (102117/250000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band4 (j : ℕ) (h1 : 102 ≤ j) (h2 : j ≤ 105) :
     (2990613177/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 128 :=
   band (s := 102) (e := 105) (k := 145) (m := 7) (l := 4976733/1000000) (τ := (432973/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band5 (j : ℕ) (h1 : 106 ≤ j) (h2 : j ≤ 109) :
     (1496967333/500000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 128 :=
   band (s := 106) (e := 109) (k := 151) (m := 7) (l := 5017279/1000000) (τ := (114487/250000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band6 (j : ℕ) (h1 : 110 ≤ j) (h2 : j ≤ 113) :
     (299413573/100000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 160 :=
   band (s := 110) (e := 113) (k := 157) (m := 7) (l := 1011249/200000) (τ := (172121/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band7 (j : ℕ) (h1 : 114 ≤ j) (h2 : j ≤ 117) :
     (119502921/40000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 160 :=
   band (s := 114) (e := 117) (k := 162) (m := 7) (l := 1271899/250000) (τ := (181341/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band8 (j : ℕ) (h1 : 118 ≤ j) (h2 : j ≤ 121) :
     (1492952639/500000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 160 :=
   band (s := 118) (e := 121) (k := 168) (m := 7) (l := 5123963/1000000) (τ := (381439/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band9 (j : ℕ) (h1 : 122 ≤ j) (h2 : j ≤ 125) :
     (2983022881/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 160 :=
   band (s := 122) (e := 125) (k := 174) (m := 7) (l := 2579527/500000) (τ := (100127/250000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band10 (j : ℕ) (h1 : 126 ≤ j) (h2 : j ≤ 129) :
     (2973559199/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 160 :=
   band (s := 126) (e := 129) (k := 179) (m := 7) (l := 648423/125000) (τ := (209943/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band11 (j : ℕ) (h1 : 130 ≤ j) (h2 : j ≤ 133) :
     (2969161069/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 160 :=
   band (s := 130) (e := 133) (k := 185) (m := 7) (l := 5220353/1000000) (τ := (219783/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band12 (j : ℕ) (h1 : 134 ≤ j) (h2 : j ≤ 137) :
     (741036083/250000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 160 :=
   band (s := 134) (e := 137) (k := 191) (m := 7) (l := 5252269/1000000) (τ := (57443/125000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band13 (j : ℕ) (h1 : 138 ≤ j) (h2 : j ≤ 141) :
     (92456767/31250000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 160 :=
   band (s := 138) (e := 141) (k := 197) (m := 7) (l := 5283197/1000000) (τ := (59977/125000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band14 (j : ℕ) (h1 : 142 ≤ j) (h2 : j ≤ 145) :
     (2947669629/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 160 :=
   band (s := 142) (e := 145) (k := 202) (m := 7) (l := 5308259/1000000) (τ := (250189/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band15 (j : ℕ) (h1 : 146 ≤ j) (h2 : j ≤ 149) :
     (1470740127/500000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 160 :=
   band (s := 146) (e := 149) (k := 208) (m := 7) (l := 213501/40000) (τ := (260613/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band16 (j : ℕ) (h1 : 150 ≤ j) (h2 : j ≤ 153) :
     (1467815763/500000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 192 :=
   band (s := 150) (e := 153) (k := 214) (m := 7) (l := 1341489/250000) (τ := (411281/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band17 (j : ℕ) (h1 : 154 ≤ j) (h2 : j ≤ 157) :
     (45748313/15625000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 192 :=
   band (s := 154) (e := 157) (k := 219) (m := 7) (l := 1077809/200000) (τ := (85503/200000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band18 (j : ℕ) (h1 : 158 ≤ j) (h2 : j ≤ 161) :
     (2924923711/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 192 :=
   band (s := 158) (e := 161) (k := 225) (m := 7) (l := 84626/15625) (τ := (443957/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band19 (j : ℕ) (h1 : 162 ≤ j) (h2 : j ≤ 165) :
     (2921995421/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 192 :=
   band (s := 162) (e := 165) (k := 231) (m := 7) (l := 85037/15625) (τ := (115151/250000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band20 (j : ℕ) (h1 : 166 ≤ j) (h2 : j ≤ 169) :
     (2919099957/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 192 :=
   band (s := 166) (e := 169) (k := 237) (m := 7) (l := 1093599/200000) (τ := (238727/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band21 (j : ℕ) (h1 : 170 ≤ j) (h2 : j ≤ 173) :
     (2912069897/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 192 :=
   band (s := 170) (e := 173) (k := 242) (m := 7) (l := 686107/125000) (τ := (98901/200000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band22 (j : ℕ) (h1 : 174 ≤ j) (h2 : j ≤ 177) :
     (58186213/20000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 192 :=
   band (s := 174) (e := 177) (k := 248) (m := 7) (l := 1378331/250000) (τ := (255877/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band23 (j : ℕ) (h1 : 178 ≤ j) (h2 : j ≤ 181) :
     (181659151/62500000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 192 :=
   band (s := 178) (e := 181) (k := 254) (m := 7) (l := 5537201/1000000) (τ := (1323/2500))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band24 (j : ℕ) (h1 : 182 ≤ j) (h2 : j ≤ 185) :
     (724970461/250000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 192 :=
   band (s := 182) (e := 185) (k := 259) (m := 8) (l := 1389207/250000) (τ := (546839/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band25 (j : ℕ) (h1 : 186 ≤ j) (h2 : j ≤ 189) :
     (1448579899/500000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 192 :=
   band (s := 186) (e := 189) (k := 265) (m := 8) (l := 5579729/1000000) (τ := (56467/100000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band26 (j : ℕ) (h1 : 190 ≤ j) (h2 : j ≤ 193) :
     (723922907/250000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 224 :=
   band (s := 190) (e := 193) (k := 271) (m := 8) (l := 2801059/500000) (τ := (461359/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band27 (j : ℕ) (h1 : 194 ≤ j) (h2 : j ≤ 197) :
     (1447993083/500000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 224 :=
   band (s := 194) (e := 197) (k := 277) (m := 8) (l := 5624017/1000000) (τ := (19031/40000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band28 (j : ℕ) (h1 : 198 ≤ j) (h2 : j ≤ 201) :
     (723197191/250000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 224 :=
   band (s := 198) (e := 201) (k := 282) (m := 8) (l := 5641907/1000000) (τ := (490339/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band29 (j : ℕ) (h1 : 202 ≤ j) (h2 : j ≤ 205) :
     (1446643487/500000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 224 :=
   band (s := 202) (e := 205) (k := 288) (m := 8) (l := 70787/12500) (τ := (505049/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band30 (j : ℕ) (h1 : 206 ≤ j) (h2 : j ≤ 209) :
     (1446911221/500000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 224 :=
   band (s := 206) (e := 209) (k := 294) (m := 8) (l := 5683579/1000000) (τ := (519903/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band31 (j : ℕ) (h1 : 210 ≤ j) (h2 : j ≤ 213) :
     (2891019517/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 224 :=
   band (s := 210) (e := 213) (k := 299) (m := 8) (l := 5700443/1000000) (τ := (534899/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band32 (j : ℕ) (h1 : 214 ≤ j) (h2 : j ≤ 217) :
     (722913411/250000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 224 :=
   band (s := 214) (e := 217) (k := 305) (m := 8) (l := 5720311/1000000) (τ := (550037/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band33 (j : ℕ) (h1 : 218 ≤ j) (h2 : j ≤ 221) :
     (289228223/100000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 224 :=
   band (s := 218) (e := 221) (k := 311) (m := 8) (l := 358737/62500) (τ := (141329/250000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band34 (j : ℕ) (h1 : 222 ≤ j) (h2 : j ≤ 225) :
     (723223503/250000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 224 :=
   band (s := 222) (e := 225) (k := 317) (m := 8) (l := 5758901/1000000) (τ := (580733/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band35 (j : ℕ) (h1 : 226 ≤ j) (h2 : j ≤ 229) :
     (289035863/100000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 224 :=
   band (s := 226) (e := 229) (k := 322) (m := 8) (l := 5774551/1000000) (τ := (9317/15625))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band36 (j : ℕ) (h1 : 230 ≤ j) (h2 : j ≤ 233) :
     (2892968537/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 256 :=
   band (s := 230) (e := 233) (k := 328) (m := 8) (l := 5793013/1000000) (τ := (125013/250000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band37 (j : ℕ) (h1 : 234 ≤ j) (h2 : j ≤ 237) :
     (2895877017/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 256 :=
   band (s := 234) (e := 237) (k := 334) (m := 8) (l := 290557/50000) (τ := (64123/125000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band38 (j : ℕ) (h1 : 238 ≤ j) (h2 : j ≤ 241) :
     (180989411/62500000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 256 :=
   band (s := 238) (e := 241) (k := 339) (m := 8) (l := 5825999/1000000) (τ := (263013/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band39 (j : ℕ) (h1 : 242 ≤ j) (h2 : j ≤ 245) :
     (2898797011/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 256 :=
   band (s := 242) (e := 245) (k := 345) (m := 8) (l := 5843543/1000000) (τ := (67397/125000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band40 (j : ℕ) (h1 : 246 ≤ j) (h2 : j ≤ 249) :
     (1450875529/500000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 256 :=
   band (s := 246) (e := 249) (k := 351) (m := 8) (l := 1172157/200000) (τ := (276217/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band41 (j : ℕ) (h1 : 250 ≤ j) (h2 : j ≤ 253) :
     (2901863891/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 256 :=
   band (s := 250) (e := 253) (k := 356) (m := 8) (l := 5874929/1000000) (τ := (565799/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band42 (j : ℕ) (h1 : 254 ≤ j) (h2 : j ≤ 257) :
     (2904816677/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 256 :=
   band (s := 254) (e := 257) (k := 362) (m := 8) (l := 2945821/500000) (τ := (57927/100000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band43 (j : ℕ) (h1 : 258 ≤ j) (h2 : j ≤ 261) :
     (2907733419/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 256 :=
   band (s := 258) (e := 261) (k := 368) (m := 8) (l := 5908081/1000000) (τ := (296423/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band44 (j : ℕ) (h1 : 262 ≤ j) (h2 : j ≤ 265) :
     (2910608049/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 256 :=
   band (s := 262) (e := 265) (k := 374) (m := 8) (l := 5924253/1000000) (τ := (606527/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band45 (j : ℕ) (h1 : 266 ≤ j) (h2 : j ≤ 269) :
     (2910786101/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 256 :=
   band (s := 266) (e := 269) (k := 379) (m := 8) (l := 5937533/1000000) (τ := (77539/125000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band46 (j : ℕ) (h1 : 270 ≤ j) (h2 : j ≤ 273) :
     (2913601841/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 256 :=
   band (s := 270) (e := 273) (k := 385) (m := 8) (l := 5953239/1000000) (τ := (634199/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band47 (j : ℕ) (h1 : 274 ≤ j) (h2 : j ≤ 277) :
     (729089757/250000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 256 :=
   band (s := 274) (e := 277) (k := 391) (m := 8) (l := 2984351/500000) (τ := (162047/250000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band48 (j : ℕ) (h1 : 278 ≤ j) (h2 : j ≤ 281) :
     (2916518763/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 256 :=
   band (s := 278) (e := 281) (k := 396) (m := 8) (l := 5981407/1000000) (τ := (662279/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band49 (j : ℕ) (h1 : 282 ≤ j) (h2 : j ≤ 285) :
     (2921395851/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 320 :=
   band (s := 282) (e := 285) (k := 402) (m := 8) (l := 1499111/250000) (τ := (241451/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band50 (j : ℕ) (h1 : 286 ≤ j) (h2 : j ≤ 289) :
     (2926925919/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 320 :=
   band (s := 286) (e := 289) (k := 408) (m := 8) (l := 6011257/1000000) (τ := (30819/62500))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band51 (j : ℕ) (h1 : 290 ≤ j) (h2 : j ≤ 293) :
     (586486269/200000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 320 :=
   band (s := 290) (e := 293) (k := 414) (m := 8) (l := 6025853/1000000) (τ := (31461/62500))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band52 (j : ℕ) (h1 : 294 ≤ j) (h2 : j ≤ 297) :
     (146775639/50000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 320 :=
   band (s := 294) (e := 297) (k := 419) (m := 8) (l := 188683/31250) (τ := (12843/25000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band53 (j : ℕ) (h1 : 298 ≤ j) (h2 : j ≤ 301) :
     (2940990631/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 320 :=
   band (s := 298) (e := 301) (k := 425) (m := 8) (l := 6052071/1000000) (τ := (524133/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band54 (j : ℕ) (h1 : 302 ≤ j) (h2 : j ≤ 305) :
     (1473215677/500000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 320 :=
   band (s := 302) (e := 305) (k := 431) (m := 8) (l := 6066087/1000000) (τ := (106923/200000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band55 (j : ℕ) (h1 : 306 ≤ j) (h2 : j ≤ 309) :
     (589906067/200000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 320 :=
   band (s := 306) (e := 309) (k := 436) (m := 8) (l := 6077617/1000000) (τ := (272583/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band56 (j : ℕ) (h1 : 310 ≤ j) (h2 : j ≤ 313) :
     (2954918933/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 320 :=
   band (s := 310) (e := 313) (k := 442) (m := 8) (l := 6091281/1000000) (τ := (277893/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band57 (j : ℕ) (h1 : 314 ≤ j) (h2 : j ≤ 317) :
     (1480130441/500000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 320 :=
   band (s := 314) (e := 317) (k := 448) (m := 8) (l := 6104759/1000000) (τ := (283237/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band58 (j : ℕ) (h1 : 318 ≤ j) (h2 : j ≤ 321) :
     (1482776913/500000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 320 :=
   band (s := 318) (e := 321) (k := 454) (m := 8) (l := 6118057/1000000) (τ := (57723/100000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band59 (j : ℕ) (h1 : 322 ≤ j) (h2 : j ≤ 325) :
     (1484304937/500000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 320 :=
   band (s := 322) (e := 325) (k := 459) (m := 8) (l := 1532251/250000) (τ := (588053/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band60 (j : ℕ) (h1 : 326 ≤ j) (h2 : j ≤ 329) :
     (743456721/250000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 320 :=
   band (s := 326) (e := 329) (k := 465) (m := 8) (l := 191937/31250) (τ := (598943/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band61 (j : ℕ) (h1 : 330 ≤ j) (h2 : j ≤ 333) :
     (2978988337/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 320 :=
   band (s := 330) (e := 333) (k := 471) (m := 8) (l := 6154797/1000000) (τ := (609899/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band62 (j : ℕ) (h1 : 334 ≤ j) (h2 : j ≤ 337) :
     (186374077/62500000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 320 :=
   band (s := 334) (e := 337) (k := 476) (m := 8) (l := 6165349/1000000) (τ := (620921/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band63 (j : ℕ) (h1 : 338 ≤ j) (h2 : j ≤ 341) :
     (2987057379/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 320 :=
   band (s := 338) (e := 341) (k := 482) (m := 8) (l := 3088933/500000) (τ := (79001/125000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band64 (j : ℕ) (h1 : 342 ≤ j) (h2 : j ≤ 345) :
     (2992069117/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 320 :=
   band (s := 342) (e := 345) (k := 488) (m := 8) (l := 3095113/500000) (τ := (643161/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band65 (j : ℕ) (h1 : 346 ≤ j) (h2 : j ≤ 349) :
     (2997019353/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 320 :=
   band (s := 346) (e := 349) (k := 494) (m := 8) (l := 1240487/200000) (τ := (654379/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band66 (j : ℕ) (h1 : 350 ≤ j) (h2 : j ≤ 353) :
     (599979419/200000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 320 :=
   band (s := 350) (e := 353) (k := 499) (m := 8) (l := 3106247/500000) (τ := (665661/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band67 (j : ℕ) (h1 : 354 ≤ j) (h2 : j ≤ 357) :
     (1502606479/500000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 384 :=
   band (s := 354) (e := 357) (k := 505) (m := 8) (l := 6224433/1000000) (τ := (514209/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band68 (j : ℕ) (h1 : 358 ≤ j) (h2 : j ≤ 361) :
     (3011563639/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 384 :=
   band (s := 358) (e := 361) (k := 511) (m := 8) (l := 6236229/1000000) (τ := (4183/8000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band69 (j : ℕ) (h1 : 362 ≤ j) (h2 : j ≤ 365) :
     (3015921927/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 384 :=
   band (s := 362) (e := 365) (k := 516) (m := 9) (l := 3123053/500000) (τ := (531589/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band70 (j : ℕ) (h1 : 366 ≤ j) (h2 : j ≤ 369) :
     (1511098271/500000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 384 :=
   band (s := 366) (e := 369) (k := 522) (m := 9) (l := 6257667/1000000) (τ := (8443/15625))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band71 (j : ℕ) (h1 : 370 ≤ j) (h2 : j ≤ 373) :
     (3028420163/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 384 :=
   band (s := 370) (e := 373) (k := 528) (m := 9) (l := 783637/125000) (τ := (274581/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band72 (j : ℕ) (h1 : 374 ≤ j) (h2 : j ≤ 377) :
     (94831003/31250000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 384 :=
   band (s := 374) (e := 377) (k := 534) (m := 9) (l := 1256079/200000) (τ := (558019/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band73 (j : ℕ) (h1 : 378 ≤ j) (h2 : j ≤ 381) :
     (3038851291/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 384 :=
   band (s := 378) (e := 381) (k := 539) (m := 9) (l := 1257943/200000) (τ := (141731/250000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band74 (j : ℕ) (h1 : 382 ≤ j) (h2 : j ≤ 385) :
     (3044938633/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 384 :=
   band (s := 382) (e := 385) (k := 545) (m := 9) (l := 1260157/200000) (τ := (4607/8000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band75 (j : ℕ) (h1 : 386 ≤ j) (h2 : j ≤ 389) :
     (1525486117/500000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 384 :=
   band (s := 386) (e := 389) (k := 551) (m := 9) (l := 3155867/500000) (τ := (584873/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band76 (j : ℕ) (h1 : 390 ≤ j) (h2 : j ≤ 393) :
     (3055148307/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 384 :=
   band (s := 390) (e := 393) (k := 556) (m := 9) (l := 98762/15625) (τ := (593917/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band77 (j : ℕ) (h1 : 394 ≤ j) (h2 : j ≤ 397) :
     (3061092643/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 384 :=
   band (s := 394) (e := 397) (k := 562) (m := 9) (l := 6331501/1000000) (τ := (9422/15625))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band78 (j : ℕ) (h1 : 398 ≤ j) (h2 : j ≤ 401) :
     (3066981859/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 384 :=
   band (s := 398) (e := 401) (k := 568) (m := 9) (l := 6342121/1000000) (τ := (38259/62500))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band79 (j : ℕ) (h1 : 402 ≤ j) (h2 : j ≤ 405) :
     (614563151/200000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 384 :=
   band (s := 402) (e := 405) (k := 574) (m := 9) (l := 6352629/1000000) (τ := (310663/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band80 (j : ℕ) (h1 : 406 ≤ j) (h2 : j ≤ 409) :
     (24037989/7812500 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 384 :=
   band (s := 406) (e := 409) (k := 579) (m := 9) (l := 3180651/500000) (τ := (315277/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band81 (j : ℕ) (h1 : 410 ≤ j) (h2 : j ≤ 413) :
     (3082603229/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 384 :=
   band (s := 410) (e := 413) (k := 585) (m := 9) (l := 6371611/1000000) (τ := (319913/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band82 (j : ℕ) (h1 : 414 ≤ j) (h2 : j ≤ 417) :
     (1544143923/500000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 384 :=
   band (s := 414) (e := 417) (k := 591) (m := 9) (l := 797727/125000) (τ := (81143/125000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band83 (j : ℕ) (h1 : 418 ≤ j) (h2 : j ≤ 421) :
     (1546117177/500000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 384 :=
   band (s := 418) (e := 421) (k := 596) (m := 9) (l := 39939/6250) (τ := (658507/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band84 (j : ℕ) (h1 : 422 ≤ j) (h2 : j ≤ 425) :
     (3097823703/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 384 :=
   band (s := 422) (e := 425) (k := 602) (m := 9) (l := 6400257/1000000) (τ := (333957/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band85 (j : ℕ) (h1 : 426 ≤ j) (h2 : j ≤ 429) :
     (3103356731/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 384 :=
   band (s := 426) (e := 429) (k := 608) (m := 9) (l := 3205087/500000) (τ := (135473/200000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band86 (j : ℕ) (h1 : 430 ≤ j) (h2 : j ≤ 433) :
     (3108833521/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 384 :=
   band (s := 430) (e := 433) (k := 614) (m := 9) (l := 3209997/500000) (τ := (686861/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band87 (j : ℕ) (h1 : 434 ≤ j) (h2 : j ≤ 437) :
     (77815869/25000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 384 :=
   band (s := 434) (e := 437) (k := 619) (m := 9) (l := 1285621/200000) (τ := (696401/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band88 (j : ℕ) (h1 : 438 ≤ j) (h2 : j ≤ 441) :
     (1559007499/500000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 384 :=
   band (s := 438) (e := 441) (k := 625) (m := 9) (l := 6437751/1000000) (τ := (11031/15625))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band89 (j : ℕ) (h1 : 442 ≤ j) (h2 : j ≤ 445) :
     (312333909/100000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 384 :=
   band (s := 442) (e := 445) (k := 631) (m := 9) (l := 1289461/200000) (τ := (715611/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band90 (j : ℕ) (h1 : 446 ≤ j) (h2 : j ≤ 449) :
     (3127031191/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 384 :=
   band (s := 446) (e := 449) (k := 636) (m := 9) (l := 3227599/500000) (τ := (725281/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band91 (j : ℕ) (h1 : 450 ≤ j) (h2 : j ≤ 453) :
     (39153229/12500000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 384 :=
   band (s := 450) (e := 453) (k := 642) (m := 9) (l := 1616147/250000) (τ := (146999/200000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band92 (j : ℕ) (h1 : 454 ≤ j) (h2 : j ≤ 457) :
     (3138361989/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 512 :=
   band (s := 454) (e := 457) (k := 648) (m := 9) (l := 647389/100000) (τ := (241391/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band93 (j : ℕ) (h1 : 458 ≤ j) (h2 : j ≤ 461) :
     (1572455813/500000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 512 :=
   band (s := 458) (e := 461) (k := 654) (m := 9) (l := 6483107/1000000) (τ := (244567/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band94 (j : ℕ) (h1 : 462 ≤ j) (h2 : j ≤ 465) :
     (3149894619/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 512 :=
   band (s := 462) (e := 465) (k := 659) (m := 9) (l := 6490723/1000000) (τ := (247757/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band95 (j : ℕ) (h1 : 466 ≤ j) (h2 : j ≤ 469) :
     (3156366653/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 512 :=
   band (s := 466) (e := 469) (k := 665) (m := 9) (l := 3249893/500000) (τ := (250961/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band96 (j : ℕ) (h1 : 470 ≤ j) (h2 : j ≤ 473) :
     (3162792981/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 512 :=
   band (s := 470) (e := 473) (k := 671) (m := 9) (l := 203399/31250) (τ := (508357/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band97 (j : ℕ) (h1 : 474 ≤ j) (h2 : j ≤ 477) :
     (3167691211/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 512 :=
   band (s := 474) (e := 477) (k := 676) (m := 9) (l := 203631/31250) (τ := (514819/1000000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band98 (j : ℕ) (h1 : 478 ≤ j) (h2 : j ≤ 481) :
     (3174039729/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 512 :=
   band (s := 478) (e := 481) (k := 682) (m := 9) (l := 6525029/1000000) (τ := (130327/250000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band99 (j : ℕ) (h1 : 482 ≤ j) (h2 : j ≤ 485) :
     (318034287/100000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 512 :=
   band (s := 482) (e := 485) (k := 688) (m := 9) (l := 1633447/250000) (τ := (32989/62500))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band100 (j : ℕ) (h1 : 486 ≤ j) (h2 : j ≤ 489) :
     (199162553/62500000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 512 :=
   band (s := 486) (e := 489) (k := 694) (m := 9) (l := 6542471/1000000) (τ := (16699/31250))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band101 (j : ℕ) (h1 : 490 ≤ j) (h2 : j ≤ 493) :
     (1595690103/500000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 512 :=
   band (s := 490) (e := 493) (k := 699) (m := 9) (l := 130993/20000) (τ := (270469/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band102 (j : ℕ) (h1 : 494 ≤ j) (h2 : j ≤ 497) :
     (3197560767/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 512 :=
   band (s := 494) (e := 497) (k := 705) (m := 9) (l := 6558197/1000000) (τ := (273767/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band103 (j : ℕ) (h1 : 498 ≤ j) (h2 : j ≤ 501) :
     (3203696657/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 512 :=
   band (s := 498) (e := 501) (k := 711) (m := 9) (l := 6566671/1000000) (τ := (277079/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band104 (j : ℕ) (h1 : 502 ≤ j) (h2 : j ≤ 505) :
     (3208388563/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 512 :=
   band (s := 502) (e := 505) (k := 716) (m := 9) (l := 6573679/1000000) (τ := (70101/125000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band105 (j : ℕ) (h1 : 506 ≤ j) (h2 : j ≤ 509) :
     (3214447539/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 512 :=
   band (s := 506) (e := 509) (k := 722) (m := 9) (l := 6582023/1000000) (τ := (141871/250000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band106 (j : ℕ) (h1 : 510 ≤ j) (h2 : j ≤ 511) :
     (1610800621/500000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 512 :=
   band (s := 510) (e := 511) (k := 728) (m := 9) (l := 6590299/1000000) (τ := (35677/62500))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band107 (j : ℕ) (h1 : 512 ≤ j) (h2 : j ≤ 600) :
     (3179922797/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 640 :=
   band (s := 512) (e := 600) (k := 731) (m := 9) (l := 6594411/1000000) (τ := (16221/31250))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band108 (j : ℕ) (h1 : 601 ≤ j) (h2 : j ≤ 700) :
     (3310767587/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 640 :=
   band (s := 601) (e := 700) (k := 858) (m := 9) (l := 844323/125000) (τ := (327053/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band109 (j : ℕ) (h1 : 701 ≤ j) (h2 : j ≤ 850) :
     (429489999/125000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 768 :=
   band (s := 701) (e := 850) (k := 1001) (m := 9) (l := 43179/6250) (τ := (6653/10000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band110 (j : ℕ) (h1 : 851 ≤ j) (h2 : j ≤ 960) :
     (723063747/200000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 1024 :=
   band (s := 851) (e := 960) (k := 1215) (m := 10) (l := 7102499/1000000) (τ := (259079/500000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band111 (j : ℕ) (h1 : 961 ≤ j) (h2 : j ≤ 1250) :
     (3716593691/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 1024 :=
   band (s := 961) (e := 1250) (k := 1372) (m := 10) (l := 903003/125000) (τ := (192469/250000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band112 (j : ℕ) (h1 : 1251 ≤ j) (h2 : j ≤ 1536) :
     (3971374247/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 1536 :=
   band (s := 1251) (e := 1536) (k := 1786) (m := 10) (l := 7487701/1000000) (τ := (57027/100000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 theorem band113 (j : ℕ) (h1 : 1537 ≤ j) (h2 : j ≤ 2048) :
     (4168612727/1000000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 2048 :=
   band (s := 1537) (e := 2048) (k := 2194) (m := 11) (l := 7693481/1000000) (τ := (71249/125000))
     (by norm_num) h1 h2 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num)
-    (by unfold Imax; norm_num) (Or.inl (by norm_num))
+    (by norm_num) (Or.inl (by norm_num))
     (by norm_num [S0, CB, LamS, KL, alpha, Imax, a])
 /-- The comparison weights of 123AQ2. -/
 noncomputable def Dcap (j : ℕ) : ℝ :=

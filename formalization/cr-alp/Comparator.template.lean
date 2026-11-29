@@ -125,7 +125,7 @@ theorem gamma_weight_lower {r : ℝ} (hr : 120 ≤ r) :
         = (190 + 41/2 + 1/3) / r ^ 2 := by
       have := r0.ne'
       field_simp
-      ring
+      try ring
     rw [e]
     exact div_le_div_of_nonneg_right (by norm_num) (sq_nonneg _)
   rw [gammaBracket_eq, h2]
