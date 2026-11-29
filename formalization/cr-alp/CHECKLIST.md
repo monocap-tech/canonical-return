@@ -133,6 +133,25 @@ axioms propext, Classical.choice, Quot.sound, weil-lab 5a9e4d57; custody/cr-alp-
 - Compile attempts T003-T006 failed (recorded under custody/cr-alp-tail-wire/).
 - Self-readback only; not gate item 5.
 
+## Tail inequalities reduced to coefficients (added 2026-11-29 PT)
+
+`CRALP.Reduce.fixed_collar_from_coeffs` (formalization/cr-alp/Reduce.lean): full-domain coercivity for real f
+conditional on `Coeffs` for each parity. Run 46316399736, NATIVE_TAIL_WIRE_PASS, 14 modules, 81 declarations,
+standard axioms; custody/cr-alp-tail-wire/T009-run-46316399736-attempt-1/. (T008 failed on a missing type
+annotation; no statement changed.)
+
+- Proved: for every r in a parity space, C r r >= sum_j (Dcap_j - 21/8) r_j^2; weighted Cauchy-Schwarz for series;
+  for j >= 2049 the weight is exactly 227867307/125000000 (the records' dc).
+- `cross` is replaced by: coefficients Z with a representation of B(Vz,r) - C(Mz,r) on the tail; a prefix bound
+  (j < 2049) by p Hm; a bound on the coefficients beyond by tau Hm; p + tau/dc <= rho.
+- `high_residual` is replaced by: coefficients e with a representation of B(f0,r) + C(qhat,r); a bound t on the
+  coefficients beyond 2048. U is now the prefix sum plus t/dc.
+- Not proved: both representations, both far-tail bounds, both prefix bounds, and Hfloor, corrected,
+  low_residual, value_pos, beta_le.
+- Local check outside Lean: recorded AP3/AQ2 values fit the new numeric conditions (p + tau/dc = 0.50289,
+  0.43372; prefix plus tail within uMax). This is arithmetic on stored fields, not a check of the representations.
+- Self-readback only; not gate item 5.
+
 ## Lean gate items
 
 | Gate item | Standing | Evidence |

@@ -12,6 +12,10 @@ Target: the two arguments `even` and `odd` of `CRALP.TailWire.fixed_collar_from_
 sector: 6 data (Q, q, d, Hm, U, beta), 2 sign facts, 8 computation-backed. The text below describes the state
 at head 3c7de11.
 
+**Update 2:** item 2 of "Unproved analysis" is done (run 46316399736, `CRALP.Reduce.fixed_collar_from_coeffs`).
+The input is now `Coeffs`; `cross` and `high_residual` are replaced by representation identities, prefix sums and
+far-tail bounds.
+
 ## Sizes
 
 | | even | odd |
