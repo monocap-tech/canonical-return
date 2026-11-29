@@ -18,7 +18,7 @@ SOURCES = [
     ("LogCarrierFirstCrossing", "c065884101964fa261e5cfbf7c481bf21f9fa6c0"),
     ("LogCarrierStrictContinuation", "3d291d16456c76e0bf91d532d1ae169bef3a1522"),
     ("LogCarrierFullKernel", "9145ed222b3d95f7da6ff102beb551d96a3e3cbd"),
-    ("LogCarrierSignedRadical", "d3d947e31c24742f41b3f04f96867b4f7c9717fb"),
+    ("LogCarrierSignedRadical", "f0fbee033dc6139e670498953f6391610e760c75"),
 ]
 
 def digest(b):
@@ -77,12 +77,12 @@ def main():
                 assert digest(target.read_bytes()) == blob, module
             else:
                 target.write_bytes(data)
-        results = audit("WeilDefect.MasterReturn.LogCarrierSignedRadical", 16, None, output)
+        results = audit("WeilDefect.MasterReturn.LogCarrierSignedRadical", 17, None, output)
         print("STAGE PASS K", len(results), flush=True)
         passed = True
     finally:
         (output / "receipt.json").write_text(json.dumps({
-            "stage": "k", "expected": 16, "audited": results, "complete": passed
+            "stage": "k", "expected": 17, "audited": results, "complete": passed
         }, indent=2, sort_keys=True) + "\n")
 
 if __name__ == "__main__":

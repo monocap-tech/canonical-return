@@ -80,6 +80,10 @@ theorem real_smul_form (A : H →L[ℂ] H) (c : ℝ) (x : H) :
     Complex.re_ofReal_mul, Complex.re_ofReal_mul]
   ring
 
+theorem re_inner_swap (u v : H) : (inner ℂ u v).re = (inner ℂ v u).re := by
+  rw [← inner_conj_symm u v]
+  exact Complex.conj_re _
+
 theorem essential_gap (K : H →L[ℂ] H) (hK : IsCompactOperator K)
     (hsym : ∀ u w : H, inner ℂ ((1 + K : H →L[ℂ] H) u) w =
       inner ℂ u ((1 + K : H →L[ℂ] H) w))
@@ -332,7 +336,7 @@ theorem actual_signed_gram (a : ℝ) (ha : 0 < a) :
     have h1 := he g
     rw [arithmeticForm_compact a N hN g] at h1
     unfold signedForm at h1
-    exact h1.symm.trans (inner_re_symm (𝕜 := ℂ) _ _)
+    exact h1.symm.trans (re_inner_swap _ _)
 
 theorem radical_iff_pairing {a : ℝ}
     (T : V08I.logCarrier a →L[ℂ] V07C.Coeff V10A.Index) (x : V08I.logCarrier a) :
@@ -392,7 +396,7 @@ theorem actual_signed_obstruction (a : ℝ) (ha : 0 < a) (hnn : ArithmeticNonneg
           ‖V10B6c.analysisChannel false T x‖ ^ 2 := by
     intro x
     rw [← V10B6c.signedGram_diagonal, hG]
-    exact inner_re_symm (𝕜 := ℂ) _ _
+    exact re_inner_swap _ _
   have hpos : ∀ x : V08I.logCarrier a,
       0 ≤ (inner ℂ x
         ((1 + compactPart a N : V08I.logCarrier a →L[ℂ] V08I.logCarrier a) x)).re := by
@@ -474,6 +478,7 @@ end WeilDefect.MasterReturn.LogCarrierSignedRadical
 #print axioms WeilDefect.MasterReturn.LogCarrierSignedRadical.radical_finite
 #print axioms WeilDefect.MasterReturn.LogCarrierSignedRadical.norm_sq_le_form
 #print axioms WeilDefect.MasterReturn.LogCarrierSignedRadical.real_smul_form
+#print axioms WeilDefect.MasterReturn.LogCarrierSignedRadical.re_inner_swap
 #print axioms WeilDefect.MasterReturn.LogCarrierSignedRadical.essential_gap
 #print axioms WeilDefect.MasterReturn.LogCarrierSignedRadical.negative_le_positive
 #print axioms WeilDefect.MasterReturn.LogCarrierSignedRadical.positive_lower
