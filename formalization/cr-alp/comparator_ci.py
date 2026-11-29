@@ -8,7 +8,7 @@ from pathlib import Path
 import bulk_trig_ci as T
 
 F=T.F
-MODS={"Receiver":6,"Assembly":11,"DigammaBound":4,"CoefficientSeries":7,"GammaSine":5,"BoundaryBound":4,"PrimeNorm":2,"Comparator":4}
+MODS={"Receiver":6,"Assembly":11,"DigammaBound":4,"CoefficientSeries":7,"GammaSine":5,"BoundaryBound":4,"PrimeNorm":3,"Comparator":4}
 project,out=Path(sys.argv[1]),Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=True);(out/"logs").mkdir(exist_ok=True)
 (project/".lake/build/lib/lean").mkdir(parents=True,exist_ok=True)
 subprocess.run([sys.executable,str(F/"generate_comparator.py"),sys.argv[3],str(F/"Comparator.template.lean"),str(project/"Comparator.generated")],check=True)
