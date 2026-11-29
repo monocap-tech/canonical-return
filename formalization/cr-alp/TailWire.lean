@@ -16,7 +16,7 @@ theorem plan {u : ℝ → ℝ} (hu : Dom u) :
       ∫ r : ℝ, ‖FT u r‖ ^ 2 = 2 * π * normSq u := by
   refine ⟨ReturnBridge.FT_sq_integrable hu, ?_⟩
   have hm := ReturnBridge.ofReal_memLp hu.1
-  let F : WeilDefect.MasterReturn.RealComplexL2 := hm.toLp (fun x => (u x : ℂ))
+  let F := hm.toLp (fun x => (u x : ℂ))
   have hFae : (F : ℝ → ℂ) =ᵐ[volume] fun x => (u x : ℂ) := hm.coeFn_toLp
   have hsupp : ∀ᵐ x ∂volume, x ∉ Set.Icc (-a) a → F x = 0 := by
     filter_upwards [hFae] with x hx
@@ -28,16 +28,16 @@ theorem plan {u : ℝ → ℝ} (hu : Dom u) :
     apply integral_congr_ae
     filter_upwards [hFae] with x hx
     rw [hx]
-  have h1 : ∫ ξ, ‖(𝓕 F : WeilDefect.MasterReturn.RealComplexL2) ξ‖ ^ 2 = normSq u := by
+  have h1 : ∫ ξ, ‖(𝓕 F : Lp ℂ 2 (volume : Measure ℝ)) ξ‖ ^ 2 = normSq u := by
     rw [← ReturnBridge.l2_norm_sq]
-    have iso : ‖(𝓕 F : WeilDefect.MasterReturn.RealComplexL2)‖ = ‖F‖ :=
+    have iso : ‖(𝓕 F : Lp ℂ 2 (volume : Measure ℝ))‖ = ‖F‖ :=
       (Lp.fourierTransformₗᵢ ℝ ℂ).norm_map F
     rw [iso, ReturnBridge.l2_norm_sq]
     unfold normSq
     apply integral_congr_ae
     filter_upwards [hFae] with x hx
     rw [hx, Complex.norm_real, Real.norm_eq_abs, sq_abs]
-  have h2 : ∫ ξ, ‖(𝓕 F : WeilDefect.MasterReturn.RealComplexL2) ξ‖ ^ 2
+  have h2 : ∫ ξ, ‖(𝓕 F : Lp ℂ 2 (volume : Measure ℝ)) ξ‖ ^ 2
       = ∫ ξ : ℝ, (fun r : ℝ => ‖FT u r‖ ^ 2) ((-2 * π) * ξ) := by
     apply integral_congr_ae
     filter_upwards [ReturnBridge.l2_fourier_paperFT _ F hsupp] with ξ hξ
