@@ -656,7 +656,7 @@ theorem plancherel (hJ : ∀ j ∈ J, 1 ≤ j) {ε : ℝ} (hε : ∀ j ∈ J, (-
     simp only [hg, lor]
     field_simp
     ring
-  have gmono : ∀ r, Monotone fun n => g n r := by
+  have gmono : ∀ r : ℝ, Monotone fun n => g n r := by
     intro r n m h
     simp only [gform]
     refine mul_le_mul_of_nonneg_right (sub_le_sub_left ?_ _) (sq_nonneg _)
@@ -666,14 +666,14 @@ theorem plancherel (hJ : ∀ j ∈ J, 1 ≤ j) {ε : ℝ} (hε : ∀ j ∈ J, (-
   have binf : Tendsto b atTop atTop :=
     tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop
   have binv : Tendsto (fun n => (b n)⁻¹) atTop (𝓝 0) := binf.inv_tendsto_atTop
-  have glim : ∀ r, Tendsto (fun n => g n r) atTop (𝓝 (‖FT (q J c) r‖ ^ 2)) := by
+  have glim : ∀ r : ℝ, Tendsto (fun n => g n r) atTop (𝓝 (‖FT (q J c) r‖ ^ 2)) := by
     intro r
     simp only [gform]
     have h0 : Tendsto (fun n => r ^ 2 / (b n ^ 2 + r ^ 2)) atTop (𝓝 0) :=
       (tendsto_atTop_add_const_right _ _
         ((tendsto_pow_atTop (two_ne_zero)).comp binf)).const_div_atTop _
     simpa using (h0.const_sub 1).mul_const (‖FT (q J c) r‖ ^ 2)
-  have gint : ∀ n, ∫ r, g n r = π * (b n * bulk J c (b n) + b n * bdry J c ε (b n)) := by
+  have gint : ∀ n, ∫ r : ℝ, g n r = π * (b n * bulk J c (b n) + b n * bdry J c ε (b n)) := by
     intro n
     simp only [hg]
     rw [integral_const_mul, lor_FT J c (bpos n), res_eq J c hJ hε hε2 (bpos n)]
@@ -717,23 +717,23 @@ theorem plancherel (hJ : ∀ j ∈ J, 1 ≤ j) {ε : ℝ} (hε : ∀ j ∈ J, (-
       exact le_self_pow₀ h1 (by norm_num)
     refine squeeze_zero_norm hbound ?_
     simpa using binv.const_mul (4 / a * M)
-  have lim : Tendsto (fun n => ∫ r, g n r) atTop (𝓝 (2 * π * S)) := by
+  have lim : Tendsto (fun n => ∫ r : ℝ, g n r) atTop (𝓝 (2 * π * S)) := by
     simp only [gint]
     have := (l1.add l2).const_mul π
     rwa [add_zero, show π * (2 * S) = 2 * π * S by ring] at this
-  have mct : Tendsto (fun n => ∫⁻ r, ENNReal.ofReal (g n r)) atTop
-      (𝓝 (∫⁻ r, ENNReal.ofReal (‖FT (q J c) r‖ ^ 2))) :=
+  have mct : Tendsto (fun n => ∫⁻ r : ℝ, ENNReal.ofReal (g n r)) atTop
+      (𝓝 (∫⁻ r : ℝ, ENNReal.ofReal (‖FT (q J c) r‖ ^ 2))) :=
     lintegral_tendsto_of_tendsto_of_monotone
       (fun n => (gi n).aestronglyMeasurable.aemeasurable.ennreal_ofReal)
       (Eventually.of_forall fun r n m h => ENNReal.ofReal_le_ofReal (gmono r h))
-      (Eventually.of_forall fun r => ENNReal.tendsto_ofReal (glim r))
-  have conv : ∀ n, ∫⁻ r, ENNReal.ofReal (g n r) = ENNReal.ofReal (∫ r, g n r) := fun n =>
+      (Eventually.of_forall fun r : ℝ => ENNReal.tendsto_ofReal (glim r))
+  have conv : ∀ n, ∫⁻ r : ℝ, ENNReal.ofReal (g n r) = ENNReal.ofReal (∫ r : ℝ, g n r) := fun n =>
     (ofReal_integral_eq_lintegral_ofReal (gi n) (Eventually.of_forall (g0 n))).symm
   simp only [conv] at mct
   have val := tendsto_nhds_unique mct (ENNReal.tendsto_ofReal lim)
   have hm := (FT_cont J c).aestronglyMeasurable (μ := volume)
   have hnn : 0 ≤ᵐ[volume] fun r : ℝ => ‖FT (q J c) r‖ ^ 2 :=
-    Eventually.of_forall fun r => sq_nonneg _
+    Eventually.of_forall fun r : ℝ => sq_nonneg _
   have fin : Integrable (fun r : ℝ => ‖FT (q J c) r‖ ^ 2) := by
     refine (lintegral_ofReal_ne_top_iff_integrable hm hnn).mp ?_
     rw [val]; exact ENNReal.ofReal_ne_top
@@ -772,7 +772,7 @@ theorem gamma_sine (hJ : ∀ j ∈ J, 1 ≤ j) {ε : ℝ} (hε : ∀ j ∈ J, (-
     rw [teq]
     exact mul_nonneg (sq_nonneg _)
       (div_nonneg (by positivity) (mul_pos (bm_pos m) (den_pos r m)).le)
-  have tsum_r : ∀ r, HasSum (fun m => t m r) (‖FT (q J c) r‖ ^ 2 * ((Complex.digamma (zv r)).re - (Complex.digamma x0).re)) := by
+  have tsum_r : ∀ r : ℝ, HasSum (fun m => t m r) (‖FT (q J c) r‖ ^ 2 * ((Complex.digamma (zv r)).re - (Complex.digamma x0).re)) := by
     intro r
     simp only [teq]
     exact (symbol_series r).mul_left (‖FT (q J c) r‖ ^ 2)
@@ -780,7 +780,7 @@ theorem gamma_sine (hJ : ∀ j ∈ J, 1 ≤ j) {ε : ℝ} (hε : ∀ j ∈ J, (-
     (P1.const_mul _).sub (lor_FT_integrable J c (bm_pos m))
   set I : ℕ → ℝ := fun m => 2 * π * ((∑ j ∈ J, c j ^ 2
       * (2 * v j ^ 2 / (bm m * (bm m ^ 2 + v j ^ 2)))) - bdry J c ε (bm m)) with hI
-  have tint : ∀ m, ∫ r, t m r = I m := by
+  have tint : ∀ m, ∫ r : ℝ, t m r = I m := by
     intro m
     simp only [ht]
     rw [integral_sub (P1.const_mul _) (lor_FT_integrable J c (bm_pos m)), integral_const_mul,
@@ -824,34 +824,34 @@ theorem gamma_sine (hJ : ∀ j ∈ J, 1 ≤ j) {ε : ℝ} (hε : ∀ j ∈ J, (-
       _ = 16 / a * M * (1 / bm m ^ 2) := by ring
   have sI : HasSum I (2 * π * ((∑ j ∈ J, c j ^ 2 * ((Complex.digamma (zv (v j))).re - (Complex.digamma x0).re)) - ∑' m, bdry J c ε (bm m))) :=
     (sdiag.sub sbd.hasSum).mul_left (2 * π)
-  have normt : ∀ m, ∫ r, ‖t m r‖ = I m := by
+  have normt : ∀ m, ∫ r : ℝ, ‖t m r‖ = I m := by
     intro m
     rw [← tint]
-    exact integral_congr_ae (Eventually.of_forall fun r => Real.norm_of_nonneg (t0 m r))
+    exact integral_congr_ae (Eventually.of_forall fun r : ℝ => Real.norm_of_nonneg (t0 m r))
   have hs := hasSum_integral_of_summable_integral_norm ti
     (by simp only [normt]; exact sI.summable)
   simp only [tint] at hs
-  have tsumfun : (fun r => ∑' m, t m r) = fun r : ℝ => ‖FT (q J c) r‖ ^ 2 * ((Complex.digamma (zv r)).re - (Complex.digamma x0).re) :=
-    funext fun r => (tsum_r r).tsum_eq
+  have tsumfun : (fun r : ℝ => ∑' m, t m r) = fun r : ℝ => ‖FT (q J c) r‖ ^ 2 * ((Complex.digamma (zv r)).re - (Complex.digamma x0).re) :=
+    funext fun r : ℝ => (tsum_r r).tsum_eq
   rw [tsumfun] at hs
   have value : ∫ r : ℝ, ‖FT (q J c) r‖ ^ 2 * ((Complex.digamma (zv r)).re - (Complex.digamma x0).re)
       = 2 * π * ((∑ j ∈ J, c j ^ 2 * ((Complex.digamma (zv (v j))).re - (Complex.digamma x0).re)) - ∑' m, bdry J c ε (bm m)) := hs.unique sI
-  have σ0 : ∀ r, 0 ≤ ‖FT (q J c) r‖ ^ 2 * ((Complex.digamma (zv r)).re - (Complex.digamma x0).re) := fun r => by
+  have σ0 : ∀ r : ℝ, 0 ≤ ‖FT (q J c) r‖ ^ 2 * ((Complex.digamma (zv r)).re - (Complex.digamma x0).re) := fun r : ℝ => by
     rw [← (tsum_r r).tsum_eq]; exact tsum_nonneg (fun m => t0 m r)
   have hm : AEStronglyMeasurable (fun r : ℝ => ‖FT (q J c) r‖ ^ 2 * ((Complex.digamma (zv r)).re - (Complex.digamma x0).re)) volume :=
     aestronglyMeasurable_of_tendsto_ae atTop
       (f := fun n r => ∑ m ∈ range n, t m r)
       (fun n => (integrable_finsetSum _ fun m _ => ti m).aestronglyMeasurable)
-      (Eventually.of_forall fun r => (tsum_r r).tendsto_sum_nat)
+      (Eventually.of_forall fun r : ℝ => (tsum_r r).tendsto_sum_nat)
   have σi : Integrable (fun r : ℝ => ‖FT (q J c) r‖ ^ 2 * ((Complex.digamma (zv r)).re - (Complex.digamma x0).re)) := by
     refine (lintegral_ofReal_ne_top_iff_integrable hm (Eventually.of_forall σ0)).mp ?_
-    have e : ∀ r, ENNReal.ofReal (‖FT (q J c) r‖ ^ 2 * ((Complex.digamma (zv r)).re - (Complex.digamma x0).re)) = ∑' m, ENNReal.ofReal (t m r) := by
+    have e : ∀ r : ℝ, ENNReal.ofReal (‖FT (q J c) r‖ ^ 2 * ((Complex.digamma (zv r)).re - (Complex.digamma x0).re)) = ∑' m, ENNReal.ofReal (t m r) := by
       intro r
       rw [← (tsum_r r).tsum_eq,
         ENNReal.ofReal_tsum_of_nonneg (fun m => t0 m r) (tsum_r r).summable]
     simp only [e]
     rw [lintegral_tsum (fun m => (ti m).aestronglyMeasurable.aemeasurable.ennreal_ofReal)]
-    have e2 : ∀ m, ∫⁻ r, ENNReal.ofReal (t m r) = ENNReal.ofReal (I m) := by
+    have e2 : ∀ m, ∫⁻ r : ℝ, ENNReal.ofReal (t m r) = ENNReal.ofReal (I m) := by
       intro m
       rw [← tint, ofReal_integral_eq_lintegral_ofReal (ti m) (Eventually.of_forall (t0 m))]
     have I0 : ∀ m, 0 ≤ I m := fun m => by
