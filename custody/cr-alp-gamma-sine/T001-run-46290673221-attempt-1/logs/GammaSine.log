@@ -1,0 +1,167 @@
+GammaSine.lean:132:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+GammaSine.lean:160:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+GammaSine.lean:164:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+GammaSine.lean:164:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+GammaSine.lean:241:35: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+GammaSine.lean:346:40: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+GammaSine.lean:726:4: error: Type mismatch
+  lintegral_tendsto_of_tendsto_of_monotone
+    (fun n => AEMeasurable.ennreal_ofReal (AEStronglyMeasurable.aemeasurable (Integrable.aestronglyMeasurable (gi n))))
+    (Eventually.of_forall fun r n m h => ENNReal.ofReal_le_ofReal (gmono r h))
+    (Eventually.of_forall fun r => ENNReal.tendsto_ofReal (glim r))
+has type
+  Tendsto (fun n => ∫⁻ (x : ℝ), ENNReal.ofReal (g n x) ∂volume) atTop
+    (𝓝 (∫⁻ (x : ℝ), ENNReal.ofReal (‖FT (q J c) ↑x‖ ^ 2) ∂@volume ℝ measureSpace))
+but is expected to have type
+  Tendsto (fun n => ∫⁻ (r : ℝ), ENNReal.ofReal (g n r)) atTop
+    (𝓝 (∫⁻ (r : ℂ), ENNReal.ofReal (‖FT (q J c) r‖ ^ 2) ∂@volume ℂ measureSpaceOfInnerProductSpace))
+GammaSine.lean:739:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫⁻ (r : ℂ), ENNReal.ofReal (‖FT (q J c) r‖ ^ 2)
+in the target expression
+  ∫⁻ (a : ℝ), ENNReal.ofReal (‖FT (q J c) ↑a‖ ^ 2) ≠ ⊤
+
+J : Finset ℕ
+c : ℕ → ℝ
+hJ : ∀ j ∈ J, 1 ≤ j
+ε : ℝ
+hε : ∀ j ∈ J, (-1) ^ j = ε
+hε2 : ε ^ 2 = 1
+S : ℝ := ∑ j ∈ J, c j ^ 2
+hS : S = ∑ j ∈ J, c j ^ 2
+b : ℕ → ℝ := fun n => ↑n + 1
+hb : b = fun n => ↑n + 1
+bpos : ∀ (n : ℕ), 0 < b n
+g : ℕ → ℝ → ℝ := fun n r => b n / 2 * (lor (b n) r * ‖FT (q J c) ↑r‖ ^ 2)
+hg : g = fun n r => b n / 2 * (lor (b n) r * ‖FT (q J c) ↑r‖ ^ 2)
+gi : ∀ (n : ℕ), Integrable (g n) volume
+g0 : ∀ (n : ℕ) (r : ℝ), 0 ≤ g n r
+gform : ∀ (n : ℕ) (r : ℝ), g n r = (1 - r ^ 2 / (b n ^ 2 + r ^ 2)) * ‖FT (q J c) ↑r‖ ^ 2
+gmono : ∀ (r : ℝ), Monotone fun n => g n r
+binf : Tendsto b atTop atTop
+binv : Tendsto (fun n => (b n)⁻¹) atTop (𝓝 0)
+glim : ∀ (r : ℝ), Tendsto (fun n => g n r) atTop (𝓝 (‖FT (q J c) ↑r‖ ^ 2))
+gint : ∀ (n : ℕ), ∫ (r : ℝ), g n r = π * (b n * bulk J c (b n) + b n * bdry J c ε (b n))
+l1 : Tendsto (fun n => b n * bulk J c (b n)) atTop (𝓝 (2 * S))
+l2 : Tendsto (fun n => b n * bdry J c ε (b n)) atTop (𝓝 0)
+lim : Tendsto (fun n => ∫ (r : ℝ), g n r) atTop (𝓝 (2 * π * S))
+conv : ∀ (n : ℕ), ∫⁻ (r : ℝ), ENNReal.ofReal (g n r) = ENNReal.ofReal (∫ (r : ℝ), g n r)
+mct : Tendsto (fun n => ENNReal.ofReal (∫ (r : ℝ), g n r)) atTop (𝓝 (∫⁻ (r : ℂ), ENNReal.ofReal (‖FT (q J c) r‖ ^ 2)))
+val : ∫⁻ (r : ℂ), ENNReal.ofReal (‖FT (q J c) r‖ ^ 2) = ENNReal.ofReal (2 * π * S)
+hm : AEStronglyMeasurable (fun r => ‖FT (q J c) ↑r‖ ^ 2) volume
+hnn : 0 ≤ᵐ[volume] fun r => ‖FT (q J c) ↑r‖ ^ 2
+⊢ ∫⁻ (a : ℝ), ENNReal.ofReal (‖FT (q J c) ↑a‖ ^ 2) ≠ ⊤
+GammaSine.lean:741:49: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫⁻ (r : ℂ), ENNReal.ofReal (‖FT (q J c) r‖ ^ 2)
+in the target expression
+  (∫⁻ (a : ℝ), ENNReal.ofReal (‖FT (q J c) ↑a‖ ^ 2)).toReal = 2 * π * S
+
+J : Finset ℕ
+c : ℕ → ℝ
+hJ : ∀ j ∈ J, 1 ≤ j
+ε : ℝ
+hε : ∀ j ∈ J, (-1) ^ j = ε
+hε2 : ε ^ 2 = 1
+S : ℝ := ∑ j ∈ J, c j ^ 2
+hS : S = ∑ j ∈ J, c j ^ 2
+b : ℕ → ℝ := fun n => ↑n + 1
+hb : b = fun n => ↑n + 1
+bpos : ∀ (n : ℕ), 0 < b n
+g : ℕ → ℝ → ℝ := fun n r => b n / 2 * (lor (b n) r * ‖FT (q J c) ↑r‖ ^ 2)
+hg : g = fun n r => b n / 2 * (lor (b n) r * ‖FT (q J c) ↑r‖ ^ 2)
+gi : ∀ (n : ℕ), Integrable (g n) volume
+g0 : ∀ (n : ℕ) (r : ℝ), 0 ≤ g n r
+gform : ∀ (n : ℕ) (r : ℝ), g n r = (1 - r ^ 2 / (b n ^ 2 + r ^ 2)) * ‖FT (q J c) ↑r‖ ^ 2
+gmono : ∀ (r : ℝ), Monotone fun n => g n r
+binf : Tendsto b atTop atTop
+binv : Tendsto (fun n => (b n)⁻¹) atTop (𝓝 0)
+glim : ∀ (r : ℝ), Tendsto (fun n => g n r) atTop (𝓝 (‖FT (q J c) ↑r‖ ^ 2))
+gint : ∀ (n : ℕ), ∫ (r : ℝ), g n r = π * (b n * bulk J c (b n) + b n * bdry J c ε (b n))
+l1 : Tendsto (fun n => b n * bulk J c (b n)) atTop (𝓝 (2 * S))
+l2 : Tendsto (fun n => b n * bdry J c ε (b n)) atTop (𝓝 0)
+lim : Tendsto (fun n => ∫ (r : ℝ), g n r) atTop (𝓝 (2 * π * S))
+conv : ∀ (n : ℕ), ∫⁻ (r : ℝ), ENNReal.ofReal (g n r) = ENNReal.ofReal (∫ (r : ℝ), g n r)
+mct : Tendsto (fun n => ENNReal.ofReal (∫ (r : ℝ), g n r)) atTop (𝓝 (∫⁻ (r : ℂ), ENNReal.ofReal (‖FT (q J c) r‖ ^ 2)))
+val : ∫⁻ (r : ℂ), ENNReal.ofReal (‖FT (q J c) r‖ ^ 2) = ENNReal.ofReal (2 * π * S)
+hm : AEStronglyMeasurable (fun r => ‖FT (q J c) ↑r‖ ^ 2) volume
+hnn : 0 ≤ᵐ[volume] fun r => ‖FT (q J c) ↑r‖ ^ 2
+fin : Integrable (fun r => ‖FT (q J c) ↑r‖ ^ 2) volume
+⊢ (∫⁻ (a : ℝ), ENNReal.ofReal (‖FT (q J c) ↑a‖ ^ 2)).toReal = 2 * π * S
+GammaSine.lean:839:64: error: Application type mismatch: The argument
+  r
+has type
+  ℂ
+but is expected to have type
+  ℝ
+in the application
+  zv r
+GammaSine.lean:840:18: error: Application type mismatch: The argument
+  r
+has type
+  ℂ
+but is expected to have type
+  ℝ
+in the application
+  tsum_r r
+GammaSine.lean:839:110: error: unsolved goals
+J : Finset ℕ
+c : ℕ → ℝ
+hJ : ∀ j ∈ J, 1 ≤ j
+ε : ℝ
+hε : ∀ j ∈ J, (-1) ^ j = ε
+hε2 : ε ^ 2 = 1
+P1 : Integrable (fun r => ‖FT (q J c) ↑r‖ ^ 2) volume
+S : ℝ := ∑ j ∈ J, c j ^ 2
+P2 : ∫ (r : ℝ), ‖FT (q J c) ↑r‖ ^ 2 = 2 * π * S
+hS : S = ∑ j ∈ J, c j ^ 2
+t : ℕ → ℝ → ℝ := fun m r => 2 / bm m * ‖FT (q J c) ↑r‖ ^ 2 - lor (bm m) r * ‖FT (q J c) ↑r‖ ^ 2
+ht : t = fun m r => 2 / bm m * ‖FT (q J c) ↑r‖ ^ 2 - lor (bm m) r * ‖FT (q J c) ↑r‖ ^ 2
+teq : ∀ (m : ℕ) (r : ℝ), t m r = ‖FT (q J c) ↑r‖ ^ 2 * (2 * r ^ 2 / (bm m * (bm m ^ 2 + r ^ 2)))
+t0 : ∀ (m : ℕ) (r : ℝ), 0 ≤ t m r
+tsum_r : ∀ (r : ℝ), HasSum (fun m => t m r) (‖FT (q J c) ↑r‖ ^ 2 * ((zv r).digamma.re - x0.digamma.re))
+ti : ∀ (m : ℕ), Integrable (t m) volume
+I : ℕ → ℝ := fun m => 2 * π * (∑ j ∈ J, c j ^ 2 * (2 * v j ^ 2 / (bm m * (bm m ^ 2 + v j ^ 2))) - bdry J c ε (bm m))
+hI : I = fun m => 2 * π * (∑ j ∈ J, c j ^ 2 * (2 * v j ^ 2 / (bm m * (bm m ^ 2 + v j ^ 2))) - bdry J c ε (bm m))
+tint : ∀ (m : ℕ), ∫ (r : ℝ), t m r = I m
+sdiag :
+  HasSum (fun m => ∑ j ∈ J, c j ^ 2 * (2 * v j ^ 2 / (bm m * (bm m ^ 2 + v j ^ 2))))
+    (∑ j ∈ J, c j ^ 2 * ((zv (v j)).digamma.re - x0.digamma.re))
+sbd : Summable fun m => bdry J c ε (bm m)
+sI : HasSum I (2 * π * (∑ j ∈ J, c j ^ 2 * ((zv (v j)).digamma.re - x0.digamma.re) - ∑' (m : ℕ), bdry J c ε (bm m)))
+normt : ∀ (m : ℕ), ∫ (r : ℝ), ‖t m r‖ = I m
+hs : HasSum (fun x => I x) (∫ (r : ℝ), ‖FT (q J c) ↑r‖ ^ 2 * ((zv r).digamma.re - x0.digamma.re) ∂volume)
+tsumfun : (fun r => ∑' (m : ℕ), t m r) = fun r => ‖FT (q J c) ↑r‖ ^ 2 * ((zv r).digamma.re - x0.digamma.re)
+value :
+  ∫ (r : ℝ), ‖FT (q J c) ↑r‖ ^ 2 * ((zv r).digamma.re - x0.digamma.re) =
+    2 * π * (∑ j ∈ J, c j ^ 2 * ((zv (v j)).digamma.re - x0.digamma.re) - ∑' (m : ℕ), bdry J c ε (bm m))
+r : ℂ
+⊢ 0 ≤ ‖FT (q J c) r‖ ^ 2 * ((zv sorry).digamma.re - x0.digamma.re)
+GammaSine.lean:848:77: error: Application type mismatch: The argument
+  r
+has type
+  ℂ
+but is expected to have type
+  ℝ
+in the application
+  zv r
+GammaSine.lean:848:140: error: Application type mismatch: The argument
+  r
+has type
+  ℂ
+but is expected to have type
+  ℝ
+in the application
+  t m r
+GammaSine.lean:850:20: error: Application type mismatch: The argument
+  r
+has type
+  ℂ
+but is expected to have type
+  ℝ
+in the application
+  tsum_r r
+GammaSine.lean:852:4: error: `simp` made no progress
+'CRALP.GammaSine.normSq_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.GammaSine.res_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.GammaSine.lor_FT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.GammaSine.plancherel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.GammaSine.gamma_sine' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
