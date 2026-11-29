@@ -21,6 +21,16 @@ The 123AW candidate rests on 123AP3 and 123AQ2. Their matrices (the 43/42 witnes
 - Not covered in Lean: any per-frequency value for j=86..2048, and the 123AP3/AQ2 interval assembly.
 - Rough cost of j=86..2048 by the present method: about 15 runner-minutes per frequency, about 30,000 runner-minutes. Not started; needs an owner decision.
 
+## Conditional assembly theorem (added 2026-11-29 PT)
+
+`CRALP.Assembly.fixed_collar_conditional` (formalization/cr-alp/Assembly.lean): coercivity of the literal form on the log domain, REAL functions, assuming every field of `CRALP.Assembly.Unproven`. It is not gate item 5 and admits nothing.
+
+- NATIVE_CONDITIONAL_ASSEMBLY_PASS; Actions run 46263348693, attempt 1; 11 audited declarations, axioms propext, Classical.choice, Quot.sound. Custody: custody/cr-alp-assembly/. Read back by the producing session only.
+- Proved without analytic input: the programs' loss expression follows from four inequalities per sector and matches `Receiver.lean`; sector coercivity and the two-pole completion need no completeness, Riesz representer or operator inverse.
+- Still hypotheses: the analytic facts (see bulk/T001_REDTEAM.md, split into routine and substantive). They sit one level above entry identities and enclosures.
+- Gaps: complex functions; the Garding bound on the full domain (records state it on the pole-null domain); no Lean proof that `Wlit` equals weil-lab `literatureRHS`.
+- Reviewer brief: research/CR-ALP_REVIEW_BRIEF.md.
+
 ## Lean gate items
 
 | Gate item | Standing | Evidence |
