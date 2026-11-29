@@ -9,6 +9,8 @@ Mathematical obligations are tracked in research/CR-ALP-122_FIXED_COLLAR_TRANSFE
 - 123AU and 123AV: that review was carried out by the same investigation. 123AV disposition: local classical proof assembly complete, ready for terminal admission review.
 - 123AW (custody/regroup-001-cr-alp/W02_TERMINAL_ADMISSION_HANDOFF.md): fixed-collar theorem candidate handed off, a=11/10, full logarithmic form domain.
 - Independent terminal admission: NOT granted. No decision was found on this branch, main or governance/regroup-001.
+- Receiving-side review (added 2026-11-28 PT): weil-lab branch governance/regroup-002-cr-alp-review, verification/regroup_002/CR_ALP_123AU_AW_INDEPENDENT_REVIEW.md (listed there at commit 87c735c910a495dd3c1c1be747d0db3abd168796). Disposition: conditional acceptance of the reviewed analytic architecture, no new obstruction in the reviewed portions, NO terminal admission, no global transfer. It is bounded, not exhaustive.
+- That review could not read the AP3 and AQ2 result.json files. They are present and intact at the reviewed pin b2bf47751c886026f0a07b77f0c8c5046998f2de (AP3 blob 87af65fd9bb57ef6ecc2ad2276635a6ab4ad9508, 3389420 bytes; AQ2 blob beb5ae38d812634ca4deab6cbb5210719e3bde53, 27400689 bytes; both match their SHA256SUMS). GitHub's contents API returns empty content above 1 MB; use git or the git/blobs API.
 - No native Lean positivity theorem. No arbitrary-support, global Weil or RH claim.
 
 ## Lean gate items
@@ -21,6 +23,7 @@ Mathematical obligations are tracked in research/CR-ALP-122_FIXED_COLLAR_TRANSFE
 | 3 Original 046 sine/cosine table, j=1..85, n in {2,3,4,5,7,8,9} | PASS, 595/595 pairs (below) | custody/cr-alp-bulk-trig |
 | 3 One aggregate table theorem, joined to item 2 | OPEN | none |
 | 3 Shifted arctangent, j=1..85 | PASS, 85/85 (below) | custody/cr-alp-bulk-atan |
+| 3 Shifted logarithm lr, j=1..85 | PASS, 85/85 (below) | custody/cr-alp-bulk-log |
 | 3 Gamma enclosures and coefficient identities | OPEN in Lean | classical: 123AR, 123AV section 2 |
 | 3 Prime norm and infinite tail bounds | OPEN in Lean | classical: 123AS, 123AU |
 | 4 Infinite-dimensional Schur, two-pole completion, explicit-formula attachment | No Lean source found for positivity; the IV103 source identity is native in weil-lab (not rechecked here) | classical: 122A, 123AU, 123AV |
@@ -71,3 +74,18 @@ This is the arctangent taken in psi_pair(1/4, nu_j/2) of the original 046 progra
 - BulkAtanReceiver.lean blob 98fef84859cd745c08f3060bee93805d2945b2d4; generate_bulk_atan.py blob 0b029fdca9bca4f09d34afb5e4e910ecc6b2ae3d; other pins in the custody A001.inputs.
 - Axioms: propext, Classical.choice, Quot.sound. Compact custody; read back by the producing session only.
 - Not covered: the logarithm, Euler-Maclaurin terms and shift sums of psi_pair, its remainder bound, or any aggregate theorem.
+
+## 85 shifted logarithm record (added 2026-11-28 PT)
+
+Theorems `CRALP.BulkLog.J<J>.logActual`: `Encl out (Real.log ((2049/4)^2+((j*(Real.pi/(11/5)))/2)^2)/2)`, j=1..85, on the 10^340 grid.
+This is lr in psi_pair(1/4, nu_j/2) of the original 046 program. Equality of each box with the program's value is checked outside Lean.
+
+- NATIVE_BULK_LOG_PASS 85/85, 5 shards; Actions run 46220141099, attempt 1.
+- Source commit 2fd482f898e7ff8ce00f728334680a387ec7b64a; evidence commit 006f14a735d215fa61abbdd7655d7779e64d80c7.
+- Custody: custody/cr-alp-bulk-log/L001-run-46220141099-attempt-1 (119 files verified against SHA256SUMS).
+- receipts.json SHA256 ba6179630b05e8750fe41e381d5e817b03c93d0abd2d239d36b36593c3ebe97c
+- SHA256SUMS SHA256 ab06b1c664cb5aef151b188f471c48e1c1534e025fc3b4377504740453119c6b
+- generated.sha256 SHA256 20d99cceb50ff8fccc4aabdd1ae2a76f77076eb8447c02541d577061a9026464
+- BulkLogReceiver.lean blob 7e6c326817f50bd27541bd7fd92781f099950581; generate_bulk_log.py blob aeab9aed53e2501ac3ff3c0c0ab6506396fd4ed4; other pins in the custody L001.inputs.
+- Axioms: propext, Classical.choice, Quot.sound. Compact custody; read back by the producing session only.
+- Not covered: Bernoulli correction terms, 512-term shift sums, remainder bound of psi_pair, or any aggregate theorem.
