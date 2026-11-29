@@ -22,7 +22,7 @@ SOURCES = [
     ("LogCarrierStrictContinuation", "3d291d16456c76e0bf91d532d1ae169bef3a1522"),
     ("LogCarrierFullKernel", "9145ed222b3d95f7da6ff102beb551d96a3e3cbd"),
     ("LogCarrierSignedRadical", "f0fbee033dc6139e670498953f6391610e760c75"),
-    ("LogCarrierTerminalImplication", "86fb753b7cbe1840c941b1b9b5c27e44d7d020c1"),
+    ("LogCarrierTerminalImplication", "4f182f0b397a83d24e3a6106458eea1a39ea59e6"),
 ]
 
 def digest(b):

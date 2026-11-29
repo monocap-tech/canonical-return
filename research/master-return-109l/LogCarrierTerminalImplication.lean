@@ -251,7 +251,7 @@ theorem exponential_series_coefficient {ι : Type*} (z c : ι → ℂ)
     rw [Complex.sub_im] at h6
     linarith
   have hfard : DifferentiableOn ℂ (fun l => ∑' k, far k l) U := by
-    refine differentiableOn_tsum_of_summable_norm hc (fun k => ?_) hUo (fun k l hl => ?_)
+    refine Complex.differentiableOn_tsum_of_summable_norm hc (fun k => ?_) hUo (fun k l hl => ?_)
     · by_cases hk : k ∈ K
       · have e : far k = fun _ => 0 := funext fun l => if_pos hk
         rw [e]
@@ -711,7 +711,7 @@ theorem coefficient_zero_of_nonneg (hnn : ∀ a : ℝ, ArithmeticNonneg a)
       ∀ x : V08I.logCarrier t, Summable fun i => ‖T x i‖ ^ 2 := by
     intro t _ T x
     have h := (lp.memℓp (T x)).summable (by norm_num : 0 < (2 : ℝ≥0∞).toReal)
-    simpa only [ENNReal.toReal_ofNat, Real.rpow_natCast] using h
+    simpa only [ENNReal.toReal_ofNat, Real.rpow_two] using h
   have hcs : Summable fun p : V10A.Index × Bool => ‖coefficient f p‖ := by
     obtain ⟨T, hT, _, _⟩ := actual_signed_gram 1 one_pos
     have h1 : Summable fun i => ‖V10A.normalizedPair f i‖ ^ 2 :=
@@ -776,20 +776,50 @@ theorem coefficient_zero_of_nonneg (hnn : ∀ a : ℝ, ArithmeticNonneg a)
       refine (le_abs_self _).trans ?_
       rw [abs_mul]
       exact mul_le_mul_of_nonneg_right (exponent_re_bound p) (abs_nonneg _)
-    rw [hFs.tsum_prod' (fun i => Summable.of_finite), ← hG, V10B6c.signedGram_pairing,
-      lp.inner_eq_tsum, lp.inner_eq_tsum,
-      ← (lp.summable_inner _ _).tsum_sub (lp.summable_inner _ _)]
+    have hsP : Summable fun i => inner ℂ (V10B6c.analysisChannel true T g' i)
+        (V10B6c.analysisChannel true T gs i) :=
+      lp.summable_inner (V10B6c.analysisChannel true T g')
+        (V10B6c.analysisChannel true T gs)
+    have hsN : Summable fun i => inner ℂ (V10B6c.analysisChannel false T g' i)
+        (V10B6c.analysisChannel false T gs i) :=
+      lp.summable_inner (V10B6c.analysisChannel false T g')
+        (V10B6c.analysisChannel false T gs)
+    have hP : inner ℂ (V10B6c.analysisChannel true T g')
+        (V10B6c.analysisChannel true T gs) =
+        ∑' i, inner ℂ (V10B6c.analysisChannel true T g' i)
+          (V10B6c.analysisChannel true T gs i) :=
+      lp.inner_eq_tsum _ _
+    have hN' : inner ℂ (V10B6c.analysisChannel false T g')
+        (V10B6c.analysisChannel false T gs) =
+        ∑' i, inner ℂ (V10B6c.analysisChannel false T g' i)
+          (V10B6c.analysisChannel false T gs i) :=
+      lp.inner_eq_tsum _ _
+    have hB : inner ℂ (G g') gs =
+        ∑' i, (inner ℂ (V10B6c.analysisChannel true T g' i)
+            (V10B6c.analysisChannel true T gs i) -
+          inner ℂ (V10B6c.analysisChannel false T g' i)
+            (V10B6c.analysisChannel false T gs i)) := by
+      rw [← hG]
+      refine (V10B6c.signedGram_pairing T g' gs).trans ?_
+      rw [hP, hN']
+      exact (hsP.tsum_sub hsN).symm
+    rw [hFs.tsum_prod' (fun i => Summable.of_finite), hB]
     refine tsum_congr fun i => ?_
     rw [tsum_fintype, Fintype.sum_bool]
     have hshift : ∀ w : ℂ,
         V07A.mellin (V08I.physicalInclusion b gs : ℝ → ℂ) w =
           Complex.exp (w * (s:ℂ)) * V07A.mellin f w := fun w =>
       shiftCarrier_mellin 1 b s hab g w
-    have e1 : T g' i = V10A.normalizedPair f i := hT g' i
+    have hp : V08I.physicalInclusion b g' = V08I.physicalInclusion 1 g := rfl
+    have e1 : T g' i = V10A.normalizedPair f i := by
+      rw [hT g' i, hp]
     have e2 : T gs i =
         V10A.normalizedPair (V08I.physicalInclusion b gs : ℝ → ℂ) i := hT gs i
     have h := pair_term f (V08I.physicalInclusion b gs : ℝ → ℂ) (s:ℂ) hshift i
     rw [← e1, ← e2] at h
+    have hxr : exponent (i, true) = rightExp i := rfl
+    have hxl : exponent (i, false) = leftExp i := rfl
+    rw [hxr, hxl]
     rw [RCLike.inner_apply', RCLike.inner_apply', V10B6c.analysisChannel_apply,
       V10B6c.analysisChannel_apply, V10B6c.analysisChannel_apply,
       V10B6c.analysisChannel_apply]
