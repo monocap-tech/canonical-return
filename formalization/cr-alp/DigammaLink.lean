@@ -27,6 +27,11 @@ theorem zs_add (Y : ℝ) (m : ℕ) : zs Y 0 + (m:ℂ) = zs Y m := by
   push_cast
   ring
 
+theorem zs_zero (Y : ℝ) : zs Y 0 = (1/4 : ℂ) + (Y:ℂ) * Complex.I := by
+  unfold zs eX
+  push_cast
+  ring
+
 theorem inv_zs_re (Y : ℝ) (m : ℕ) : ((zs Y m)⁻¹).re = w0 Y m := by
   rw [Complex.inv_re, Complex.normSq_apply, zs_re, zs_im]
   rfl

@@ -1,0 +1,12 @@
+14fbb43c79eb775d018487f306f56ff96fe00e14  formalization/cr-alp/DigammaBound.lean
+d6ce807b5b435abe14e8ab6431dbf41c31224d94  formalization/cr-alp/DigammaLink.lean
+6a407c4c461365b792e9191b686645b089335748  formalization/cr-alp/generate_digamma.py
+69739366fe8b14ad9bcac5f8410279d13548392f  formalization/cr-alp/bulk_digamma_ci.py
+ecfe315105e7f095772171424d3a482b8e22cb7a  formalization/cr-alp/bulk/F001.inputs
+66c8e5c207705c8e559686fcc2fc68165b909421  formalization/cr-alp/bulk/F001.sha256
+56e10c6e4fd6388f935b57f04b415e314b34d219  formalization/cr-alp/bulk/R001.inputs
+739d573b6d0e9abee0ec1862fc3e393340f09417  formalization/cr-alp/bulk/R001.sha256
+6c0c32ffa9bfba48cd504ffec1a97445c93f044b  custody/cr-alp-bulk-psi/F001-run-46225228390-attempt-1/psi-results.json
+1189162e8dfbd9fc4ae5599ac70e9233cc990676  custody/cr-alp-bulk-psi/F001-run-46225228390-attempt-1/receipts.json
+a2928ead0b54619a43e9f9ac7c37cf7e6a39f561  custody/cr-alp-psi-real/R001-run-46230481017-attempt-1/psi-real-results.json
+6319d902a00aecab1b67af5604ad6fd11fb47ee9  custody/cr-alp-psi-real/R001-run-46230481017-attempt-1/receipts.json
