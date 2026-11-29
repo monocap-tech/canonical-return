@@ -56,7 +56,6 @@ lemma conv_sine {β w L t : ℝ} (hβ : 0 < β) (ht0 : 0 ≤ t) (htL : t ≤ L)
     rw [← intervalIntegral.integral_const_mul]
     refine intervalIntegral.integral_congr fun s hs' => ?_
     rw [Set.uIcc_of_le ht0] at hs'
-    simp only
     rw [abs_of_nonneg (by linarith [hs'.2] : 0 ≤ t - s),
       show -β * (t - s) = -β * t + β * s by ring, Real.exp_add]
     ring
@@ -65,7 +64,6 @@ lemma conv_sine {β w L t : ℝ} (hβ : 0 < β) (ht0 : 0 ≤ t) (htL : t ≤ L)
     rw [← intervalIntegral.integral_const_mul]
     refine intervalIntegral.integral_congr fun s hs' => ?_
     rw [Set.uIcc_of_le htL] at hs'
-    simp only
     rw [abs_of_nonpos (by linarith [hs'.1] : t - s ≤ 0),
       show -β * -(t - s) = β * t + -β * s by ring, Real.exp_add]
     ring
@@ -101,7 +99,6 @@ lemma pair_right {β w L : ℝ} (hβ : 0 < β) (hs : Real.sin (w * L) = 0) :
       = Real.exp (-β * L) * ∫ t in (0:ℝ)..L, Real.exp (β * t) * Real.sin (w * t) := by
     rw [← intervalIntegral.integral_const_mul]
     refine intervalIntegral.integral_congr fun t _ => ?_
-    simp only
     rw [show -β * (L - t) = -β * L + β * t by ring, Real.exp_add]
     ring
   have x : Real.exp (-β * L) * Real.exp (β * L) = 1 := by
@@ -252,7 +249,6 @@ theorem normSq_q (hJ : ∀ j ∈ J, 1 ≤ j) : normSq (q J c) = ∑ j ∈ J, c j
       = ∫ x in (-a)..a, phi J c (x + a) * phi J c (x + a) / a := by
     refine intervalIntegral.integral_congr fun x hx => ?_
     rw [Set.uIcc_of_le (by linarith [a_pos])] at hx
-    simp only
     rw [q_eq, Set.indicator_of_mem hx, smooth_phi, div_mul_div_comm, sqrt_a_sq]
   have hc : Continuous (phi J c) := by unfold phi; fun_prop
   rw [e2, shift (fun t => phi J c t * phi J c t / a), intervalIntegral.integral_div,
@@ -287,7 +283,6 @@ theorem res_eq (hJ : ∀ j ∈ J, 1 ≤ j) {ε : ℝ} (hε : ∀ j ∈ J, (-1 : 
         = ∫ y in (-a)..a,
             phi J c (y + a) * Real.exp (-β * |x + a - (y + a)|) / Real.sqrt a := by
       refine intervalIntegral.integral_congr fun y _ => ?_
-      simp only
       rw [smooth_phi, show x + a - (y + a) = x - y by ring]
       ring
     have hc : Continuous fun s => Real.exp (-β * |x + a - s|) := by fun_prop
@@ -304,7 +299,6 @@ theorem res_eq (hJ : ∀ j ∈ J, 1 ≤ j) {ε : ℝ} (hε : ∀ j ∈ J, (-1 : 
       = ∫ x in (-a)..a, phi J c (x + a) * U (x + a) / a := by
     refine intervalIntegral.integral_congr fun x hx => ?_
     rw [Set.uIcc_of_le (by linarith [a_pos])] at hx
-    simp only
     rw [inner x hx, smooth_phi, div_mul_div_comm, sqrt_a_sq]
     try rfl
   have hUc : Continuous U := by rw [hU]; fun_prop
@@ -443,7 +437,7 @@ lemma exp_fourier {β : ℝ} (hβ : 0 < β) (s : ℝ) :
   unfold lor
   push_cast
   rw [div_add_div _ _ h1 h2, div_eq_div_iff (mul_ne_zero h1 h2) h3]
-  linear_combination (2 * (β : ℂ) * (s : ℂ) ^ 2) * Complex.I_sq
+  linear_combination (-2 * (β : ℂ) * (s : ℂ) ^ 2) * Complex.I_sq
 
 lemma lor_fourier {β : ℝ} (hβ : 0 < β) (t : ℝ) :
     ∫ r : ℝ, Complex.exp (Complex.I * r * t) * (lor β r : ℂ)
@@ -487,7 +481,6 @@ lemma lor_fourier {β : ℝ} (hβ : 0 < β) (t : ℝ) :
     abs_of_pos (by positivity : (0:ℝ) < (2 * π)⁻¹), Complex.real_smul] at inv
   have h2 : ((2 * π : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (by positivity : (2 * π) ≠ 0)
   have := congrArg (fun z => ((2 * π : ℝ) : ℂ) * z) inv
-  simp only at this
   rw [← mul_assoc, ← Complex.ofReal_mul, mul_inv_cancel₀ (by positivity : (2 * π) ≠ 0),
     Complex.ofReal_one, one_mul] at this
   rw [this, hh]
@@ -640,7 +633,7 @@ lemma bdry_bound {ε β : ℝ} (hε2 : ε ^ 2 = 1) (hβ : 0 < β) :
   have h1 : |1 - ε * Real.exp (-β * (2 * a))| ≤ 2 := by
     rw [abs_le]; constructor <;> nlinarith [hε.1, hε.2]
   unfold bdry
-  rw [abs_mul, abs_mul, abs_of_pos (div_pos two_pos a_pos), abs_of_nonneg (sq_nonneg _)]
+  rw [abs_mul, abs_mul, abs_of_pos (div_pos two_pos a_pos), abs_of_nonneg (sq_nonneg (rowSum J c β))]
   have := mul_le_mul (mul_le_mul_of_nonneg_left h1 (div_pos two_pos a_pos).le)
     (rowSum_bound J c hβ) (sq_nonneg _) (mul_nonneg (div_pos two_pos a_pos).le two_pos.le)
   refine this.trans (le_of_eq ?_)
@@ -648,8 +641,8 @@ lemma bdry_bound {ε β : ℝ} (hε2 : ε ^ 2 = 1) (hβ : 0 < β) :
 
 theorem plancherel (hJ : ∀ j ∈ J, 1 ≤ j) {ε : ℝ} (hε : ∀ j ∈ J, (-1 : ℝ) ^ j = ε)
     (hε2 : ε ^ 2 = 1) :
-    Integrable (fun r => ‖FT (q J c) r‖ ^ 2) ∧
-      ∫ r, ‖FT (q J c) r‖ ^ 2 = 2 * π * ∑ j ∈ J, c j ^ 2 := by
+    Integrable (fun r : ℝ => ‖FT (q J c) r‖ ^ 2) ∧
+      ∫ r : ℝ, ‖FT (q J c) r‖ ^ 2 = 2 * π * ∑ j ∈ J, c j ^ 2 := by
   set S := ∑ j ∈ J, c j ^ 2 with hS
   set b : ℕ → ℝ := fun n => (n : ℝ) + 1 with hb
   have bpos : ∀ n, 0 < b n := fun n => by positivity
@@ -739,9 +732,9 @@ theorem plancherel (hJ : ∀ j ∈ J, 1 ≤ j) {ε : ℝ} (hε : ∀ j ∈ J, (-
   simp only [conv] at mct
   have val := tendsto_nhds_unique mct (ENNReal.tendsto_ofReal lim)
   have hm := (FT_cont J c).aestronglyMeasurable (μ := volume)
-  have hnn : 0 ≤ᵐ[volume] fun r => ‖FT (q J c) r‖ ^ 2 :=
+  have hnn : 0 ≤ᵐ[volume] fun r : ℝ => ‖FT (q J c) r‖ ^ 2 :=
     Eventually.of_forall fun r => sq_nonneg _
-  have fin : Integrable (fun r => ‖FT (q J c) r‖ ^ 2) := by
+  have fin : Integrable (fun r : ℝ => ‖FT (q J c) r‖ ^ 2) := by
     refine (lintegral_ofReal_ne_top_iff_integrable hm hnn).mp ?_
     rw [val]; exact ENNReal.ofReal_ne_top
   refine ⟨fin, ?_⟩
@@ -760,9 +753,9 @@ lemma gammaBracket_eq (r : ℝ) :
 /-- **Gamma term on finite sine combinations of one parity.** -/
 theorem gamma_sine (hJ : ∀ j ∈ J, 1 ≤ j) {ε : ℝ} (hε : ∀ j ∈ J, (-1 : ℝ) ^ j = ε)
     (hε2 : ε ^ 2 = 1) :
-    Integrable (fun r => ‖FT (q J c) r‖ ^ 2 * gammaBracket r) ∧
+    Integrable (fun r : ℝ => ‖FT (q J c) r‖ ^ 2 * gammaBracket r) ∧
     Summable (fun m => bdry J c ε (bm m)) ∧
-    (1 / (2 * π)) * ∫ r, ‖FT (q J c) r‖ ^ 2 * gammaBracket r
+    (1 / (2 * π)) * ∫ r : ℝ, ‖FT (q J c) r‖ ^ 2 * gammaBracket r
       = (∑ j ∈ J, c j ^ 2 * gammaBracket (v j)) - ∑' m, bdry J c ε (bm m) := by
   obtain ⟨P1, P2⟩ := plancherel J c hJ hε hε2
   set S := ∑ j ∈ J, c j ^ 2 with hS
@@ -838,19 +831,19 @@ theorem gamma_sine (hJ : ∀ j ∈ J, 1 ≤ j) {ε : ℝ} (hε : ∀ j ∈ J, (-
   have hs := hasSum_integral_of_summable_integral_norm ti
     (by simp only [normt]; exact sI.summable)
   simp only [tint] at hs
-  have tsumfun : (fun r => ∑' m, t m r) = fun r => ‖FT (q J c) r‖ ^ 2 * ((Complex.digamma (zv r)).re - (Complex.digamma x0).re) :=
+  have tsumfun : (fun r => ∑' m, t m r) = fun r : ℝ => ‖FT (q J c) r‖ ^ 2 * ((Complex.digamma (zv r)).re - (Complex.digamma x0).re) :=
     funext fun r => (tsum_r r).tsum_eq
   rw [tsumfun] at hs
-  have value : ∫ r, ‖FT (q J c) r‖ ^ 2 * ((Complex.digamma (zv r)).re - (Complex.digamma x0).re)
+  have value : ∫ r : ℝ, ‖FT (q J c) r‖ ^ 2 * ((Complex.digamma (zv r)).re - (Complex.digamma x0).re)
       = 2 * π * ((∑ j ∈ J, c j ^ 2 * ((Complex.digamma (zv (v j))).re - (Complex.digamma x0).re)) - ∑' m, bdry J c ε (bm m)) := hs.unique sI
   have σ0 : ∀ r, 0 ≤ ‖FT (q J c) r‖ ^ 2 * ((Complex.digamma (zv r)).re - (Complex.digamma x0).re) := fun r => by
     rw [← (tsum_r r).tsum_eq]; exact tsum_nonneg (fun m => t0 m r)
-  have hm : AEStronglyMeasurable (fun r => ‖FT (q J c) r‖ ^ 2 * ((Complex.digamma (zv r)).re - (Complex.digamma x0).re)) volume :=
+  have hm : AEStronglyMeasurable (fun r : ℝ => ‖FT (q J c) r‖ ^ 2 * ((Complex.digamma (zv r)).re - (Complex.digamma x0).re)) volume :=
     aestronglyMeasurable_of_tendsto_ae atTop
       (f := fun n r => ∑ m ∈ range n, t m r)
       (fun n => (integrable_finsetSum _ fun m _ => ti m).aestronglyMeasurable)
       (Eventually.of_forall fun r => (tsum_r r).tendsto_sum_nat)
-  have σi : Integrable (fun r => ‖FT (q J c) r‖ ^ 2 * ((Complex.digamma (zv r)).re - (Complex.digamma x0).re)) := by
+  have σi : Integrable (fun r : ℝ => ‖FT (q J c) r‖ ^ 2 * ((Complex.digamma (zv r)).re - (Complex.digamma x0).re)) := by
     refine (lintegral_ofReal_ne_top_iff_integrable hm (Eventually.of_forall σ0)).mp ?_
     have e : ∀ r, ENNReal.ofReal (‖FT (q J c) r‖ ^ 2 * ((Complex.digamma (zv r)).re - (Complex.digamma x0).re)) = ∑' m, ENNReal.ofReal (t m r) := by
       intro r
@@ -866,12 +859,12 @@ theorem gamma_sine (hJ : ∀ j ∈ J, 1 ≤ j) {ε : ℝ} (hε : ∀ j ∈ J, (-
     simp only [e2]
     rw [← ENNReal.ofReal_tsum_of_nonneg I0 sI.summable]
     exact ENNReal.ofReal_ne_top
-  have hsp : (fun r => ‖FT (q J c) r‖ ^ 2 * gammaBracket r)
-      = fun r => ‖FT (q J c) r‖ ^ 2 * ((Complex.digamma (zv r)).re - (Complex.digamma x0).re) + ((Complex.digamma x0).re - Real.log π) * ‖FT (q J c) r‖ ^ 2 := by
+  have hsp : (fun r : ℝ => ‖FT (q J c) r‖ ^ 2 * gammaBracket r)
+      = fun r : ℝ => ‖FT (q J c) r‖ ^ 2 * ((Complex.digamma (zv r)).re - (Complex.digamma x0).re) + ((Complex.digamma x0).re - Real.log π) * ‖FT (q J c) r‖ ^ 2 := by
     funext r
     rw [gammaBracket_eq]
-        ring
-  have full : Integrable (fun r => ‖FT (q J c) r‖ ^ 2 * gammaBracket r) := by
+    ring
+  have full : Integrable (fun r : ℝ => ‖FT (q J c) r‖ ^ 2 * gammaBracket r) := by
     rw [hsp]; exact σi.add (P1.const_mul _)
   refine ⟨full, sbd, ?_⟩
   rw [hsp, integral_add σi (P1.const_mul _), integral_const_mul, value, P2]
@@ -880,7 +873,7 @@ theorem gamma_sine (hJ : ∀ j ∈ J, 1 ≤ j) {ε : ℝ} (hε : ∀ j ∈ J, (-
     rw [hS, mul_sum, ← sum_add_distrib]
     refine sum_congr rfl fun j _ => ?_
     rw [gammaBracket_eq]
-        ring
+    ring
   rw [e]
   have := Real.pi_ne_zero
   field_simp
