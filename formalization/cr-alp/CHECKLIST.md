@@ -170,6 +170,21 @@ annotation; no statement changed.)
 - Compile repairs, no statement or number changed: T010, T011 failed on proof steps; T012 passed;
   T013 added the four assembled theorems.
 
+## Sine-sine entries including the Gamma term (added 2026-11-29 PT)
+
+`GammaEntries.lean`, run 46322789874 (T014) PASS on the first run;
+custody/cr-alp-tail-wire/T014-run-46322789874-attempt-1. 16 modules, 100 declarations, standard
+axioms only.
+
+- `gamma_ne`: Gamma term between two distinct modes of one parity, by polarising `gamma_sine`.
+- `gamma_diag`: Gamma term of one mode.
+- `form_ne`, `form_diag`: `Wb (mode i) (mode j)` in closed form, pole term included. The part without
+  the pole term `2 s c_i c_j` has the shape of `Hss` in `src/audits/cr_alp_046_full_finite.py`,
+  with R, R2 as digamma expressions and E, E2 as the exponentially weighted series.
+- Gamma formulas also compared with direct numerical integration outside Lean (8 index pairs,
+  differences at most 3e-9, the size of the quadrature cutoff).
+- Not covered: Gamma term against the pole function (sine-pole, pole-pole); enclosures of E, E2.
+
 ## Lean gate items
 
 | Gate item | Standing | Evidence |

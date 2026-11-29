@@ -125,3 +125,9 @@ Entry identities still lack the Gamma integral:
 
 No field of `Coeffs` is discharged by this step alone: each entry identity also needs its Gamma part.
 
+## Update 4 (2026-11-29): sine-sine entries complete
+
+`GammaEntries.lean` (run 46322789874) proves every sine-sine entry of the form in closed form,
+including the Gamma term; the off-diagonal item of Update 3 is done. Still lacking among entry
+identities: the Gamma term of the pole function against a mode and against itself (122G section 2).
+
