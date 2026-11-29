@@ -1,0 +1,34 @@
+name: CR-ALP digamma bound compile check
+on:
+  push:
+    branches: ['research/cr-alp-122-fixed-collar-transfer-staged']
+    paths: ['.github/workflows/cr-alp-digamma-check.yml']
+permissions:
+  contents: read
+concurrency:
+  group: cr-alp-digamma-check
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/project"; mkdir -p "$P"
+          for x in lean-toolchain lakefile.toml lake-manifest.json; do cp "custody/cr-alp-lean-02ar2-matrix-soundness/$x" "$P/"; done
+          cp formalization/cr-alp/DigammaBound.lean "$P/"
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$P"
+          lean --version; lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5ed2965256430c3649e86755f9576b54eca72435
+      - name: Compile
+        run: |
+          cd "$RUNNER_TEMP/project"
+          mkdir -p .lake/build/lib/lean
+          lake env lean -o .lake/build/lib/lean/DigammaBound.olean DigammaBound.lean 2>&1 | tee compile.log
+          exit "${PIPESTATUS[0]}"
