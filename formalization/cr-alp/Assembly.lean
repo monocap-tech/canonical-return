@@ -361,7 +361,7 @@ theorem even_coercive {S : Sector X} (F : Facts S (51/100))
       rw [Real.sq_sqrt hy, div_le_iff₀ hd]
       have h2 : (51/100) * S.U ≤ (51/100) * (43/100 * S.E) :=
         mul_le_mul_of_nonneg_left hU F.rho_nonneg
-      have h3 : (51/100) * (43/100) ≤ (67/100) ^ 2 * (1 - 51/100) := by norm_num
+      have h3 : (51/100 : ℝ) * (43/100) ≤ (67/100) ^ 2 * (1 - 51/100) := by norm_num
       have h4 := mul_le_mul_of_nonneg_right h3 hE.le
       linarith)
     (by norm_num)
@@ -395,7 +395,7 @@ theorem odd_coercive {S : Sector X} (F : Facts S (45/100))
       rw [Real.sq_sqrt hy, div_le_iff₀ hd]
       have h2 : (45/100) * S.U ≤ (45/100) * (39/100 * S.E) :=
         mul_le_mul_of_nonneg_left hU F.rho_nonneg
-      have h3 : (45/100) * (39/100) ≤ (565/1000) ^ 2 * (1 - 45/100) := by norm_num
+      have h3 : (45/100 : ℝ) * (39/100) ≤ (565/1000) ^ 2 * (1 - 45/100) := by norm_num
       have h4 := mul_le_mul_of_nonneg_right h3 hE.le
       linarith)
     (by norm_num)
