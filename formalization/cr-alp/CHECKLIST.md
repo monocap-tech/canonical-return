@@ -185,6 +185,26 @@ axioms only.
   differences at most 3e-9, the size of the quadrature cutoff).
 - Not covered: Gamma term against the pole function (sine-pole, pole-pole); enclosures of E, E2.
 
+## Gamma term against the pole function; all entries (added 2026-11-29 PT)
+
+`PoleGamma.lean`, run 46325123655 (T017) PASS; custody/cr-alp-tail-wire/T017-run-46325123655-attempt-1.
+17 modules, 107 declarations, standard axioms only.
+
+- `gamma_general`: Gamma term of any integrable function from its resolvent forms.
+- `gamma_mode_pole`, `gamma_pole_pole`: shapes of `Hb` and `Hbb` in the 046 program, with
+  beta = 1/2 treated separately (`resP_half`).
+- `form_mode_pole`, `form_pole_pole`: the form against the pole function, pole and prime terms included.
+- With `GammaEntries` and `Entries`, every entry of `Wb` on modes of one parity and the pole function
+  is proved in closed form. The pole term `2 s (moment)(moment)` is carried explicitly. The rest was
+  compared with the program by reading (sine-sine, sine-pole, `jtail`, `kk`, constants S1, S2, S4).
+  The pole-pole prime sum is stated through sinh and cosh; its equality with the program's `Pbb`
+  was not checked.
+- Gamma formulas also compared with direct numerical integration outside Lean (largest difference 3e-8,
+  at the size of the quadrature error).
+- Not covered: enclosures of the E, E2, EC and gpp series (only the tail bound `resolvent_tail`
+  exists); assembly of the projected matrix H from these entries.
+- Compile repairs, no statement or number changed: T015, T016 failed on proof steps.
+
 ## Lean gate items
 
 | Gate item | Standing | Evidence |
@@ -200,10 +220,10 @@ axioms only.
 | 3 Finite expression of psi_pair at the real arguments 1/4, 1, 5/4, 3/2; B_2..B_180 = Mathlib bernoulli | PASS (below) | custody/cr-alp-psi-real |
 | 3 The 10^-290 remainder bound; the program's psi_pair values used by 046 enclose digamma and trigamma | PASS (below) | custody/cr-alp-digamma |
 | 3 Series identities for R, R2, Gamma symbol, S1, S2, S4, 256-row tail | PASS (below) | custody/cr-alp-coefficient |
-| 3 Gamma band enclosures; matrix-entry formulas equal to the Weil form | OPEN in Lean | classical: 122G, 123AR, 123AV section 2 |
-| 3 Prime norm and infinite tail bounds | OPEN in Lean | classical: 123AS, 123AU |
-| 4 Infinite-dimensional Schur, two-pole completion, explicit-formula attachment | No Lean source found for positivity; the IV103 source identity is native in weil-lab (not rechecked here) | classical: 122A, 123AU, 123AV |
-| 5 Final named theorem, axiom audit, pins | OPEN | none |
+| 3 Matrix-entry formulas equal to the Weil form | PASS (Entries, GammaEntries, PoleGamma, 2026-11-29); projected-matrix assembly not written | custody/cr-alp-tail-wire |
+| 3 Gamma lower bound, band values, prime norm, infinite-tail comparator | PASS (2026-11-29) | custody/cr-alp-tail-wire |
+| 4 Infinite-dimensional Schur, two-pole completion, form attachment | Assembled in Lean, conditional on `Reduce.Coeffs`: representation identities, far-tail bounds and computation fields open | Short, Reduce |
+| 5 Final named theorem, axiom audit, pins | OPEN; conditional form only (`Reduce.fixed_collar_from_coeffs`) | none |
 | Independent terminal admission | OPEN | 123AW awaits review |
 
 ## 595-pair record

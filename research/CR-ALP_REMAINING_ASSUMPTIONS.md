@@ -131,3 +131,11 @@ No field of `Coeffs` is discharged by this step alone: each entry identity also 
 including the Gamma term; the off-diagonal item of Update 3 is done. Still lacking among entry
 identities: the Gamma term of the pole function against a mode and against itself (122G section 2).
 
+## Update 5 (2026-11-29): every entry formula proved
+
+`PoleGamma.lean` (run 46325123655) proves the Gamma term against the pole function. All entry identities
+listed above are now in Lean. Not yet written: assembly of the projected matrix H from the entries, and
+its identification with `Wb` on the pole-projected modes used by `Coeffs`.
+Open analysis: that assembly; the representation identities `cross_rep`, `high_rep`; far-tail bounds
+beyond 2048.
+
