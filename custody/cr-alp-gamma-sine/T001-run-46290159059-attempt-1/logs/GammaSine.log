@@ -1,0 +1,134 @@
+GammaSine.lean:59:4: error: `simp` made no progress
+GammaSine.lean:68:4: error: `simp` made no progress
+GammaSine.lean:104:4: error: `simp` made no progress
+GammaSine.lean:135:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+GammaSine.lean:163:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+GammaSine.lean:167:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+GammaSine.lean:167:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+GammaSine.lean:244:35: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+GammaSine.lean:255:4: error: `simp` made no progress
+GammaSine.lean:290:6: error: `simp` made no progress
+GammaSine.lean:307:4: error: `simp` made no progress
+GammaSine.lean:352:40: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+GammaSine.lean:446:2: error: ring failed, ring expressions not equal
+β : ℝ
+hβ : 0 < β
+s : ℝ
+hp : 0 < (↑β + Complex.I * ↑s).re
+hn : (-↑β + Complex.I * ↑s).re < 0
+l :
+  Set.EqOn (fun x => Complex.exp ((↑β + Complex.I * ↑s) * ↑x))
+    (fun x => Complex.exp (Complex.I * ↑s * ↑x) * ↑(rexp (-β * |x|))) (Set.Iic 0)
+r :
+  Set.EqOn (fun x => Complex.exp ((-↑β + Complex.I * ↑s) * ↑x))
+    (fun x => Complex.exp (Complex.I * ↑s * ↑x) * ↑(rexp (-β * |x|))) (Set.Ioi 0)
+il : IntegrableOn (fun x => Complex.exp (Complex.I * ↑s * ↑x) * ↑(rexp (-β * |x|))) (Set.Iic 0) volume
+ir : IntegrableOn (fun x => Complex.exp (Complex.I * ↑s * ↑x) * ↑(rexp (-β * |x|))) (Set.Ioi 0) volume
+h1 : ↑β + Complex.I * ↑s ≠ 0
+h2 : -↑β + Complex.I * ↑s ≠ 0
+h3 : ↑β ^ 2 + ↑s ^ 2 ≠ 0
+⊢ -(↑β * Complex.I ^ 2 * ↑s ^ 2 * 4) - ↑β * ↑s ^ 2 * 4 = 0
+GammaSine.lean:490:2: error: `simp` made no progress
+GammaSine.lean:643:74: error: Application type mismatch: The argument
+  sq_nonneg ?m.277
+has type
+  0 ≤ ?m.277 ^ 2
+but is expected to have type
+  0 ≤ 1 - ε * rexp (-β * (2 * a))
+in the application
+  abs_of_nonneg (sq_nonneg ?m.277)
+GammaSine.lean:733:4: error: Type mismatch
+  lintegral_tendsto_of_tendsto_of_monotone
+    (fun n => AEMeasurable.ennreal_ofReal (AEStronglyMeasurable.aemeasurable (Integrable.aestronglyMeasurable (gi n))))
+    (Eventually.of_forall fun r n m h => ENNReal.ofReal_le_ofReal (gmono r h))
+    (Eventually.of_forall fun r => ENNReal.tendsto_ofReal (glim r))
+has type
+  Tendsto (fun n => ∫⁻ (x : ℝ), ENNReal.ofReal (g n x) ∂volume) atTop
+    (𝓝 (∫⁻ (x : ℝ), ENNReal.ofReal (‖FT (q J c) ↑x‖ ^ 2) ∂@volume ℝ measureSpace))
+but is expected to have type
+  Tendsto (fun n => ∫⁻ (r : ℝ), ENNReal.ofReal (g n r)) atTop
+    (𝓝 (∫⁻ (r : ℂ), ENNReal.ofReal (‖FT (q J c) r‖ ^ 2) ∂@volume ℂ measureSpaceOfInnerProductSpace))
+GammaSine.lean:745:54: error: Application type mismatch: The argument
+  hnn
+has type
+  0 ≤ᵐ[@volume ℂ measureSpaceOfInnerProductSpace] fun r => ‖FT (q J c) r‖ ^ 2
+but is expected to have type
+  0 ≤ᵐ[@volume ℝ measureSpace] fun r => ‖FT (q J c) ↑r‖ ^ 2
+in the application
+  lintegral_ofReal_ne_top_iff_integrable hm hnn
+GammaSine.lean:748:45: error: Application type mismatch: The argument
+  hm
+has type
+  AEStronglyMeasurable (fun (r : ℝ) => ‖FT (q J c) ↑r‖ ^ 2) volume
+but is expected to have type
+  AEStronglyMeasurable (fun (r : ℂ) => ‖FT (q J c) r‖ ^ 2) volume
+in the application
+  integral_eq_lintegral_of_nonneg_ae hnn hm
+GammaSine.lean:652:60: error: unsolved goals
+J : Finset ℕ
+c : ℕ → ℝ
+hJ : ∀ j ∈ J, 1 ≤ j
+ε : ℝ
+hε : ∀ j ∈ J, (-1) ^ j = ε
+hε2 : ε ^ 2 = 1
+S : ℝ := ∑ j ∈ J, c j ^ 2
+hS : S = ∑ j ∈ J, c j ^ 2
+b : ℕ → ℝ := fun n => ↑n + 1
+hb : b = fun n => ↑n + 1
+bpos : ∀ (n : ℕ), 0 < b n
+g : ℕ → ℝ → ℝ := fun n r => b n / 2 * (lor (b n) r * ‖FT (q J c) ↑r‖ ^ 2)
+hg : g = fun n r => b n / 2 * (lor (b n) r * ‖FT (q J c) ↑r‖ ^ 2)
+gi : ∀ (n : ℕ), Integrable (g n) volume
+g0 : ∀ (n : ℕ) (r : ℝ), 0 ≤ g n r
+gform : ∀ (n : ℕ) (r : ℝ), g n r = (1 - r ^ 2 / (b n ^ 2 + r ^ 2)) * ‖FT (q J c) ↑r‖ ^ 2
+gmono : ∀ (r : ℝ), Monotone fun n => g n r
+binf : Tendsto b atTop atTop
+binv : Tendsto (fun n => (b n)⁻¹) atTop (𝓝 0)
+glim : ∀ (r : ℝ), Tendsto (fun n => g n r) atTop (𝓝 (‖FT (q J c) ↑r‖ ^ 2))
+gint : ∀ (n : ℕ), ∫ (r : ℝ), g n r = π * (b n * bulk J c (b n) + b n * bdry J c ε (b n))
+l1 : Tendsto (fun n => b n * bulk J c (b n)) atTop (𝓝 (2 * S))
+l2 : Tendsto (fun n => b n * bdry J c ε (b n)) atTop (𝓝 0)
+lim : Tendsto (fun n => ∫ (r : ℝ), g n r) atTop (𝓝 (2 * π * S))
+conv : ∀ (n : ℕ), ∫⁻ (r : ℝ), ENNReal.ofReal (g n r) = ENNReal.ofReal (∫ (r : ℝ), g n r)
+mct : Tendsto (fun n => ENNReal.ofReal (∫ (r : ℝ), g n r)) atTop (𝓝 (∫⁻ (r : ℂ), ENNReal.ofReal (‖FT (q J c) r‖ ^ 2)))
+val : ∫⁻ (r : ℂ), ENNReal.ofReal (‖FT (q J c) r‖ ^ 2) = ENNReal.ofReal (2 * π * S)
+hm : AEStronglyMeasurable (fun r => ‖FT (q J c) ↑r‖ ^ 2) volume
+hnn : 0 ≤ᵐ[volume] fun r => ‖FT (q J c) r‖ ^ 2
+fin : Integrable (fun r => ‖FT (q J c) r‖ ^ 2) volume
+⊢ ∫ (r : ℂ), ‖FT (q J c) r‖ ^ 2 = 2 * π * S
+GammaSine.lean:763:59: error: Application type mismatch: The argument
+  r
+has type
+  ℂ
+but is expected to have type
+  ℝ
+in the application
+  gammaBracket r
+GammaSine.lean:765:59: error: Application type mismatch: The argument
+  r
+has type
+  ℂ
+but is expected to have type
+  ℝ
+in the application
+  gammaBracket r
+GammaSine.lean:787:4: error: Type mismatch
+  Integrable.sub (Integrable.const_mul P1 ?m.567) ?m.576
+has type
+  Integrable ((fun x => ?m.567 * ‖FT (q J c) x‖ ^ 2) - ?m.574) volume
+but is expected to have type
+  Integrable (t m) volume
+GammaSine.lean:787:25: error: Application type mismatch: The argument
+  lor_FT_integrable J c (bm_pos m)
+has type
+  Integrable (fun r => lor (bm m) r * ‖FT (q J c) ↑r‖ ^ 2) volume
+but is expected to have type
+  Integrable ?m.574 volume
+in the application
+  Integrable.sub (Integrable.const_mul P1 ?m.567) (lor_FT_integrable J c (bm_pos m))
+GammaSine.lean:873:8: error: unexpected identifier; expected command
+'CRALP.GammaSine.normSq_q' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.GammaSine.res_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.GammaSine.lor_FT' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.GammaSine.plancherel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.GammaSine.gamma_sine' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
