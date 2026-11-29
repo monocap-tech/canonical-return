@@ -1,0 +1,80 @@
+{
+ "status": "NATIVE_COEFFICIENT_SERIES_PASS",
+ "batch": "S001",
+ "modules": {
+  "DigammaBound": {
+   "status": "PASS",
+   "expected": 4,
+   "declarations": {
+    "CRALP.Digamma.digamma_512": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Digamma.trigamma_512": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Digamma.digamma_shift": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Digamma.trigamma_shift": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 8.7,
+   "source_sha256": "3880f76c2548df099dba10a514f7d764bfe5fefe24e09bc8f05d38d6416b55b7"
+  },
+  "CoefficientSeries": {
+   "status": "PASS",
+   "expected": 7,
+   "declarations": {
+    "CRALP.Coefficients.R_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Coefficients.symbol_series": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Coefficients.R2_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Coefficients.S1_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Coefficients.S2_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Coefficients.S4_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Coefficients.resolvent_tail": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 6.6,
+   "source_sha256": "60a6904e9e99704d9ea67bba8610345adf34ea07418c3a05deb23daad3f7dcff"
+  }
+ },
+ "scope": "Series identities for R, R2, the Gamma symbol, S1, S2, S4 and the 256-row exponential tail bound for coefficients bounded by 100. Not proved: that the program's entry formulas equal the Weil form, that its coefficients obey the bound 100, interval assembly of the matrices, other tails or positivity."
+}
