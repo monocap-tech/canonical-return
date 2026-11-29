@@ -16,7 +16,7 @@ SOURCES = [
     ("LogCarrierGammaRemainderBound", "ea0d7f49921f7f14602d60e5b978bcfbc8695f2c"),
     ("LogCarrierCompactFactor", "3b983aaa1507b552309e8dd28e2970d101e59ef7"),
     ("LogCarrierFirstCrossing", "c065884101964fa261e5cfbf7c481bf21f9fa6c0"),
-    ("LogCarrierStrictContinuation", "1044a27526b5e7157080aba4c7d61c8bbe656cd7"),
+    ("LogCarrierStrictContinuation", "3d291d16456c76e0bf91d532d1ae169bef3a1522"),
 ]
 
 def digest(b):

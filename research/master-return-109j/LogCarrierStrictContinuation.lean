@@ -174,8 +174,16 @@ theorem level_apply (b : ℝ) (N : ℕ) (l : ℝ) (x : V08I.logCarrier b) :
 
 theorem level_symmetric (b : ℝ) (N : ℕ) (l : ℝ) (u w : V08I.logCarrier b) :
     inner ℂ (levelOp b N l u) w = inner ℂ u (levelOp b N l w) := by
+  have s1 : ∀ x y : V08I.logCarrier b,
+      inner ℂ ((l : ℂ) • x) y = (l : ℂ) * inner ℂ x y := fun x y => by
+    have h := inner_smul_left (𝕜 := ℂ) x y (l : ℂ)
+    rw [Complex.conj_ofReal] at h
+    exact h
+  have s2 : ∀ x y : V08I.logCarrier b,
+      inner ℂ x ((l : ℂ) • y) = (l : ℂ) * inner ℂ x y := fun x y =>
+    inner_smul_right (𝕜 := ℂ) x y (l : ℂ)
   rw [level_apply, level_apply, inner_sub_left, inner_sub_right,
-    compactPart_symmetric, inner_smul_left, inner_smul_right, Complex.conj_ofReal,
+    compactPart_symmetric, s1, s2,
     ContinuousLinearMap.adjoint_inner_left, ContinuousLinearMap.adjoint_inner_right]
 
 theorem level_quadratic (b A : ℝ) (hbA : b ≤ A) (N : ℕ)
@@ -196,7 +204,10 @@ theorem level_quadratic (b A : ℝ) (hbA : b ≤ A) (N : ℕ)
     rw [ContinuousLinearMap.adjoint_inner_right]
     have h := inner_self_eq_norm_sq (𝕜 := ℂ) (V08I.physicalInclusion b x)
     exact h
-  rw [level_apply, inner_sub_right, inner_smul_right, Complex.sub_re,
+  have s2 : ∀ x y : V08I.logCarrier b,
+      inner ℂ x ((l : ℂ) • y) = (l : ℂ) * inner ℂ x y := fun x y =>
+    inner_smul_right (𝕜 := ℂ) x y (l : ℂ)
+  rw [level_apply, inner_sub_right, s2, Complex.sub_re,
     Complex.re_ofReal_mul, h1, h2]
 
 /-- A smaller aperture vector at or below a level of the larger aperture vanishes. -/
@@ -521,7 +532,8 @@ theorem neutral_full_support {c : ℝ} (hc : ArithmeticNonneg c)
       rw [hphi, zero_mul])
   have hτ0 : τ = 0 := by
     apply Subtype.ext
-    exact congrArg Subtype.val h0
+    have h3 := congrArg Subtype.val h0
+    exact h3
   have hn : ‖τ‖ = ‖y‖ := shiftCarrier_norm c A (-s) hs y
   rw [hτ0, norm_zero] at hn
   exact norm_eq_zero.mp hn.symm
