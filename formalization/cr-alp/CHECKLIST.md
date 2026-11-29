@@ -25,7 +25,8 @@ Mathematical obligations are tracked in research/CR-ALP-122_FIXED_COLLAR_TRANSFE
 | 3 Shifted arctangent, j=1..85 | PASS, 85/85 (below) | custody/cr-alp-bulk-atan |
 | 3 Shifted logarithm lr, j=1..85 | PASS, 85/85 (below) | custody/cr-alp-bulk-log |
 | 3 Finite Euler-Maclaurin expression in psi_pair(1/4, nu_j/2), j=1..85 | PASS, 85/85 (below); finite expression only | custody/cr-alp-bulk-psi |
-| 3 psi_pair at the real arguments 1/4, 1, 5/4, 3/2; the 10^-290 remainder bound; B_2..B_180 = Mathlib bernoulli; link to digamma and trigamma | OPEN in Lean | none |
+| 3 Finite expression of psi_pair at the real arguments 1/4, 1, 5/4, 3/2; B_2..B_180 = Mathlib bernoulli | PASS (below) | custody/cr-alp-psi-real |
+| 3 The 10^-290 remainder bound and the link to digamma and trigamma | OPEN in Lean | classical only |
 | 3 Gamma enclosures and coefficient identities | OPEN in Lean | classical: 123AR, 123AV section 2 |
 | 3 Prime norm and infinite tail bounds | OPEN in Lean | classical: 123AS, 123AU |
 | 4 Infinite-dimensional Schur, two-pole completion, explicit-formula attachment | No Lean source found for positivity; the IV103 source identity is native in weil-lab (not rechecked here) | classical: 122A, 123AU, 123AV |
@@ -112,3 +113,17 @@ That each box widened by 10^50 equals the program's output is checked outside Le
 - Module compile seconds, three in parallel: 91 to 185 (63 to 64 when run alone in the pilot).
 - Compact custody; read back by the producing session only.
 - Not covered: that the finite expression approximates digamma or trigamma; the remainder bound; identification of the listed numbers with Mathlib `bernoulli`; the recursion `pR` as complex powers; psi_pair at real arguments; coefficient formulas; any aggregate theorem, tail bound or positivity.
+
+## Real arguments and Bernoulli identification (added 2026-11-28 PT)
+
+- `CRALP.PsiReal.A<a>.psiRealActual`, a in {1,4,5,6} (x = a/4): the box `re` encloses log X - 1/(2X) - sum_{i<90} B_{2(i+1)}/(2(i+1)) X^{-2(i+1)} - sum_{m<512} 1/(x+m), X = x+512, with B = Mathlib `bernoulli`.
+- `CRALP.PsiBerLink.bernoulliLink`: the numbers in PsiBer.lean equal `bernoulli (2(i+1))`, i<90. `reR_eq`, `imR_eq`, `trR_eq` restate the 85-frequency sums through `bernoulli`.
+- That each box widened by 10^50 equals the program value is checked outside Lean.
+- NATIVE_PSI_REAL_PASS, first attempt; Actions run 46230481017; source commit 5ea4b381f2d194d21a4bdc8e0cbc2ad22a87d8e4; evidence commit cf799910ffb9dec6cd6ce37ec95ba3d74d936d6a.
+- Custody: custody/cr-alp-psi-real/R001-run-46230481017-attempt-1 (SHA256SUMS verified).
+- receipts.json SHA256 ea2a37290439809646a97e6c9bfc7d10d11e13a0a8be9f288cbc159c85c16abf
+- SHA256SUMS SHA256 e068703376c30869ba3ba0c9e4f86c1d611951059fe5de320dd936c00cbafb7e
+- generated.sha256 SHA256 2a6d6bc7828a785820f101a5cbce325605c566e6fb2cca4c9df635f0a7d85138
+- BulkPsiRealReceiver.lean blob aab6eba73c3706b010d82a9233347c811d25e81f; generate_psi_real.py blob aef83afc6d7798394a7393c893a5782278c72272; other pins in the custody R001.inputs.
+- Axioms: propext, Classical.choice, Quot.sound. Compact custody; read back by the producing session only.
+- Not covered: that any finite expression approximates digamma or trigamma; the remainder bound; coefficient formulas; any aggregate theorem, tail bound or positivity. Mathlib at the pinned commit defines `Complex.digamma`; its file lists no asymptotic expansion or error bound.
