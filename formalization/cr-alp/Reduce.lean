@@ -151,8 +151,8 @@ structure Coeffs (F : Frame) (ρ uMax xMax : ℝ) where
     B (V F z : D) (r : D) - TailWire.C F.s (M F Q z) r
       = ∑' j, (∑ i, Z j i * z i) * coef ((r : D) : ℝ → ℝ) j
   cross_prefix : ∀ z, ∑ j ∈ range 2049, (∑ i, Z j i * z i) ^ 2 / wt j ≤ p * Hm z
-  cross_summable : ∀ z, Summable (fun j => (∑ i, Z (j + 2049) i * z i) ^ 2)
-  cross_tail : ∀ z, ∑' j, (∑ i, Z (j + 2049) i * z i) ^ 2 ≤ τ * Hm z
+  cross_summable : ∀ z : Fin F.n → ℝ, Summable (fun j => (∑ i, Z (j + 2049) i * z i) ^ 2)
+  cross_tail : ∀ z : Fin F.n → ℝ, ∑' j, (∑ i, Z (j + 2049) i * z i) ^ 2 ≤ τ * Hm z
   cross_ratio : p + τ / dc ≤ ρ
   e : ℕ → ℝ
   t : ℝ
