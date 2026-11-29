@@ -13,6 +13,14 @@ Mathematical obligations are tracked in research/CR-ALP-122_FIXED_COLLAR_TRANSFE
 - That review could not read the AP3 and AQ2 result.json files. They are present and intact at the reviewed pin b2bf47751c886026f0a07b77f0c8c5046998f2de (AP3 blob 87af65fd9bb57ef6ecc2ad2276635a6ab4ad9508, 3389420 bytes; AQ2 blob beb5ae38d812634ca4deab6cbb5210719e3bde53, 27400689 bytes; both match their SHA256SUMS). GitHub's contents API returns empty content above 1 MB; use git or the git/blobs API.
 - No native Lean positivity theorem. No arbitrary-support, global Weil or RH claim.
 
+## IMPORTANT: which computation feeds the terminal candidate (found 2026-11-29 PT)
+
+The 595 trigonometric pairs, 85 arctangents, 85 logarithms, 85 finite Euler-Maclaurin expressions and 259 digamma/trigamma enclosures recorded below follow the ORIGINAL 046 program: shift 512, frequencies j=1..85.
+The 123AW candidate rests on 123AP3 and 123AQ2. Their matrices (the 43/42 witness matrices of gate item 2) are built by `namespace()` in src/audits/cr_alp_123ap3_high_precision_replay.py, which reruns the 046 formulas with shift 768 and frequencies j=1..2048. 046 enters there as a source of formulas, the low index list and overlap checks.
+- Reusable: the remainder bound (any argument with positive real part), the series identities (any frequency), and the enclosures for j<=85, which are enclosures of the same real numbers.
+- Not covered in Lean: any per-frequency value for j=86..2048, and the 123AP3/AQ2 interval assembly.
+- Rough cost of j=86..2048 by the present method: about 15 runner-minutes per frequency, about 30,000 runner-minutes. Not started; needs an owner decision.
+
 ## Lean gate items
 
 | Gate item | Standing | Evidence |
@@ -27,7 +35,8 @@ Mathematical obligations are tracked in research/CR-ALP-122_FIXED_COLLAR_TRANSFE
 | 3 Finite Euler-Maclaurin expression in psi_pair(1/4, nu_j/2), j=1..85 | PASS, 85/85 (below); finite expression only | custody/cr-alp-bulk-psi |
 | 3 Finite expression of psi_pair at the real arguments 1/4, 1, 5/4, 3/2; B_2..B_180 = Mathlib bernoulli | PASS (below) | custody/cr-alp-psi-real |
 | 3 The 10^-290 remainder bound; the program's psi_pair values used by 046 enclose digamma and trigamma | PASS (below) | custody/cr-alp-digamma |
-| 3 Gamma enclosures and coefficient identities | OPEN in Lean | classical: 123AR, 123AV section 2 |
+| 3 Series identities for R, R2, Gamma symbol, S1, S2, S4, 256-row tail | PASS (below) | custody/cr-alp-coefficient |
+| 3 Gamma band enclosures; matrix-entry formulas equal to the Weil form | OPEN in Lean | classical: 122G, 123AR, 123AV section 2 |
 | 3 Prime norm and infinite tail bounds | OPEN in Lean | classical: 123AS, 123AU |
 | 4 Infinite-dimensional Schur, two-pole completion, explicit-formula attachment | No Lean source found for positivity; the IV103 source identity is native in weil-lab (not rechecked here) | classical: 122A, 123AU, 123AV |
 | 5 Final named theorem, axiom audit, pins | OPEN | none |
@@ -146,3 +155,20 @@ The three sections above each say the finite expression was not linked to digamm
 - Axioms: propext, Classical.choice, Quot.sound. Compact custody; read back by the producing session only. No independent review of the statements or the proof.
 - Compile checks before qualification (no custody): 46232620546 failed (one unused simp step), 46232835851 failed (ambiguous name `val`), 46233481532 passed, 46234208611 failed (shell error in the check script, no Lean failure), 46234774811 passed (composition for j=1 and the real arguments).
 - Not covered: Gamma-factor coefficient formulas built from these values, prime norm and tail bounds, any aggregate theorem, positivity, admission.
+
+## Coefficient series identities (added 2026-11-29 PT)
+
+With beta_m = 2m+1/2 and psi = Mathlib `Complex.digamma` (CoefficientSeries.lean, namespace CRALP.Coefficients):
+- `R_eq` (v != 0): sum 1/(beta^2+v^2) = Im psi(1/4+iv/2)/(2v).
+- `R2_eq` (v != 0): sum 1/(beta^2+v^2)^2 = Im psi/(4v^3) - Re psi'/(8v^2).
+- `symbol_series`: sum 2v^2/(beta(beta^2+v^2)) = Re psi(1/4+iv/2) - Re psi(1/4).
+- `S1_eq`, `S2_eq`, `S4_eq`: the sums over m>=1 equal 1-log 2, 2psi(5/4)-psi(1)-psi(3/2), pi^2/6-1-2(1-log 2).
+- `resolvent_tail`: for |c_m|<=100, the rows from m=256 of sum q^(4m+1) c_m, q=exp(-11/10), have size at most 10^-340. That the program's coefficients obey |c_m|<=100 is not proved.
+- NATIVE_COEFFICIENT_SERIES_PASS; Actions run 46243953390; source commit b27d9ffc8454cd2661175b495311df90bbd0e51f; evidence commit 313f26ffec7b15d4e8b07ef60e64001b21ae5ca6.
+- Custody: custody/cr-alp-coefficient/S001-run-46243953390-attempt-1 (SHA256SUMS verified).
+- receipts.json SHA256 ada4ad656d591bbf6989b66924c3eaa94fc881efffd829dfabe2936ca90b761a
+- SHA256SUMS SHA256 db63c52fbe14d33c703367c210874a5085932c9e49a3637a67e09352c9c20a7a
+- CoefficientSeries.lean blob 9e155b5277b413ef884dd366c9b40f4593714241.
+- Axioms: propext, Classical.choice, Quot.sound. Read back by the producing session only; no independent review.
+- Compile checks before qualification: 46243344040 failed (three tactic steps), 46243644701 passed.
+- Not covered: that the entry formulas Hss, Hb, Hbb equal the Weil form on the sine basis; the interval assembly of any matrix; other tails; positivity.
