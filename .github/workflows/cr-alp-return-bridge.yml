@@ -77,8 +77,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir cralp
-          cp ../cr/formalization/cr-alp/{Receiver,Assembly,ReturnBridge}.lean cralp/
-          for M in Receiver Assembly ReturnBridge; do
+          cp ../cr/formalization/cr-alp/{Receiver,Assembly,ReturnBridge,Attachment}.lean cralp/
+          for M in Receiver Assembly ReturnBridge Attachment; do
             echo "== $M"
             lake env bash -c "LEAN_PATH=\"$PWD/cralp:\$LEAN_PATH\" lean -R cralp -o cralp/$M.olean cralp/$M.lean" 2>&1 | tee cralp/$M.log
           done
@@ -89,21 +89,22 @@ jobs:
           set -euo pipefail
           python3 -I - <<'PY'
           import hashlib, pathlib, re
-          src = pathlib.Path("cralp/ReturnBridge.lean").read_text()
-          assert not re.search(r"\b(sorry|admit|sorryAx|axiom|native_decide)\b", src)
-          names = re.findall(r"^#print axioms (\S+)$", src, re.M)
-          assert len(names) == len(set(names)) == 7
-          log = pathlib.Path("cralp/ReturnBridge.log").read_text()
-          for n in names:
-              found = re.findall(r"'" + re.escape(n) + r"' depends on axioms: \[([^\]]*)\]", log)
-              assert len(found) == 1, n
-              ax = {x.strip() for x in found[0].split(",")}
-              assert ax <= {"propext", "Classical.choice", "Quot.sound"}, (n, ax)
-              print("NAMED", n, sorted(ax))
-          for m in ("Receiver", "Assembly", "ReturnBridge"):
+          for module, count in (("ReturnBridge", 7), ("Attachment", 10)):
+              src = pathlib.Path("cralp/%s.lean" % module).read_text()
+              assert not re.search(r"\b(sorry|admit|sorryAx|axiom|native_decide)\b", src)
+              names = re.findall(r"^#print axioms (\S+)$", src, re.M)
+              assert len(names) == len(set(names)) == count, module
+              log = pathlib.Path("cralp/%s.log" % module).read_text()
+              for n in names:
+                  found = re.findall(r"'" + re.escape(n) + r"' depends on axioms: \[([^\]]*)\]", log)
+                  assert len(found) == 1, n
+                  ax = {x.strip() for x in found[0].split(",")}
+                  assert ax <= {"propext", "Classical.choice", "Quot.sound"}, (n, ax)
+                  print("NAMED", n, sorted(ax))
+          for m in ("Receiver", "Assembly", "ReturnBridge", "Attachment"):
               b = pathlib.Path("cralp/%s.lean" % m).read_bytes()
               print("SOURCE", m, hashlib.sha256(b).hexdigest())
-          print("AUDIT PASS", len(names))
+          print("AUDIT PASS", 17)
           PY
       - uses: actions/upload-artifact@v4
         if: always()
