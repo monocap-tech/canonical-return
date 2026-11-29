@@ -115,6 +115,24 @@ Self-readback only. No admission.
 Run history: TailCore T001 had four local errors in sine_parseval, T002 passed. TailWire T001
 had one type-name error, T002 passed.
 
+## Rounded ceilings and short sector fields (added 2026-11-29 PT)
+
+`CRALP.Short.fixed_collar_from_core` (formalization/cr-alp/Short.lean): full-domain coercivity for real f
+conditional on `Core` for each parity. Run 46310239871, NATIVE_TAIL_WIRE_PASS, 13 modules, 76 declarations,
+axioms propext, Classical.choice, Quot.sound, weil-lab 5a9e4d57; custody/cr-alp-tail-wire/T007-run-46310239871-attempt-1/.
+
+- Ceilings are now rho 51/100 (even), 45/100 (odd); uMax 43/100, 39/100; xMax 10^-20. `Assembly`, `Attachment`
+  and `TailWire` changed in place; `Receiver` unchanged (it keeps the records' finer arithmetic). Runs above that
+  quote the finer ceilings refer to the earlier sources.
+- Proved: the response lies in the tail, the trial lies in the tail, the pole trial has moment one, the splitting,
+  the frame bound; sine modes are orthonormal; the pole function is not a combination of the low modes.
+- `Core` (16 fields per sector): coefficients Q, q, d, matrix Hm, ceilings U and beta; two sign facts; Hfloor,
+  corrected, cross, high_residual, low_residual, value_pos, U_le, beta_le. None of the eight is proved.
+- Q and Hm are in Lean's coordinates (pole-projected modes). The change of coordinates from the records' frame
+  is not written.
+- Compile attempts T003-T006 failed (recorded under custody/cr-alp-tail-wire/).
+- Self-readback only; not gate item 5.
+
 ## Lean gate items
 
 | Gate item | Standing | Evidence |

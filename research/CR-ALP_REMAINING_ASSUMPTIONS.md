@@ -7,6 +7,11 @@ The effort ratings are judgments. Sizes are counted from the stored results unle
 Target: the two arguments `even` and `odd` of `CRALP.TailWire.fixed_collar_from_rest`, each a
 `Rest` structure with 30 fields.
 
+**Update (same day):** the finding and categories B (rho facts), D and the loosening below are done.
+`CRALP.Short.fixed_collar_from_core` (run 46310239871) uses the round ceilings and takes `Core`, 16 fields per
+sector: 6 data (Q, q, d, Hm, U, beta), 2 sign facts, 8 computation-backed. The text below describes the state
+at head 3c7de11.
+
 ## Sizes
 
 | | even | odd |
