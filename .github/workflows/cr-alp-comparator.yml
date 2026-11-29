@@ -1,5 +1,5 @@
 name: CR-ALP comparator (compact custody)
-# T002
+# T003
 on:
   push:
     branches: ['research/cr-alp-122-fixed-collar-transfer-staged']
@@ -29,7 +29,7 @@ jobs:
       - name: Compile, audit, preserve compact custody, enforce
         run: |
           set -euo pipefail
-          ROOT="custody/cr-alp-comparator/T002-run-$GITHUB_RUN_ID-attempt-$GITHUB_RUN_ATTEMPT"
+          ROOT="custody/cr-alp-comparator/T003-run-$GITHUB_RUN_ID-attempt-$GITHUB_RUN_ATTEMPT"
           test ! -e "$ROOT"
           python3 formalization/cr-alp/comparator_ci.py "$RUNNER_TEMP/project" "$ROOT" src/audits/CR-ALP-068_pole_centered_gamma_result.json
           printf '%s\n' "$GITHUB_SHA" > "$ROOT/source-head.txt"
@@ -39,7 +39,7 @@ jobs:
           git fetch origin "refs/heads/$GITHUB_REF_NAME"
           test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
           git add -f "$ROOT"
-          git commit -qm "CR-ALP comparator T002: preserve compact evidence [skip ci]"
+          git commit -qm "CR-ALP comparator T003: preserve compact evidence [skip ci]"
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
           git fetch origin "refs/heads/$GITHUB_REF_NAME"
           test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
