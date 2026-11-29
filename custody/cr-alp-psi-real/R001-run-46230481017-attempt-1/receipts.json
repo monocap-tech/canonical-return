@@ -1,0 +1,312 @@
+{
+ "status": "NATIVE_PSI_REAL_PASS",
+ "batch": "R001",
+ "issues": [],
+ "modules": {
+  "SignedGridSeries": {
+   "status": "PASS",
+   "expected": 8,
+   "declarations": {
+    "CRALP.SignedGridSeries.sumSound": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.SignedGridSeries.attachGrid": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.SignedGridSeries.atanPowerTrace": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.SignedGridSeries.atanTrace": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.SignedGridSeries.trigTermSucc": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.SignedGridSeries.trigPowerTrace": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.SignedGridSeries.sinTrace": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.SignedGridSeries.cosTrace": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 4.2,
+   "source_sha256": "76f846b1254d9adaf360c65be9c0dffd9e875762ed9df08845b9512bf7aaf638"
+  },
+  "BulkTrigReceiver": {
+   "status": "PASS",
+   "expected": 7,
+   "declarations": {
+    "CRALP.BulkTrig.collarSound": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.BulkTrig.nu0Sound": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.BulkTrig.reducedSound": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.BulkTrig.squareBox": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.BulkTrig.smallBox": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.BulkTrig.pairSin": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.BulkTrig.pairCos": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 3.9,
+   "source_sha256": "915e798d90675e4cb5c02c87ae198f21eeb09d04c33463a8793384fb6baea739"
+  },
+  "BulkAtanReceiver": {
+   "status": "PASS",
+   "expected": 3,
+   "declarations": {
+    "CRALP.BulkAtan.shiftSound": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.BulkAtan.argSound": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.BulkAtan.atanPair": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 4.0,
+   "source_sha256": "2615f88f712ffbda9989b324c8ec01b8c3948808b9cf532c84341c4b5b47042a"
+  },
+  "BulkLogReceiver": {
+   "status": "PASS",
+   "expected": 3,
+   "declarations": {
+    "CRALP.BulkLog.shiftSqSound": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.BulkLog.logFromSum": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.BulkLog.logPair": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 4.1,
+   "source_sha256": "1a43bfc34eeaaffbb1d94a8486742d28df7dc4fb1c55d233ed16c8774eeb5037"
+  },
+  "BulkPsiReceiver": {
+   "status": "PASS",
+   "expected": 6,
+   "declarations": {
+    "CRALP.BulkPsi.gmulSound": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.BulkPsi.gdivSound": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.BulkPsi.gsumSound": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.BulkPsi.halfSound": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.BulkPsi.recipSound": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.BulkPsi.psiSound": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 4.2,
+   "source_sha256": "c702b250fa64395ccb66984695817d8e03c999c3d2c42c3320fc69ef660eedeb"
+  },
+  "PsiBerLink": {
+   "status": "PASS",
+   "expected": 7,
+   "declarations": {
+    "CRALP.PsiBerLink.link": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.PsiBerLink.bernoulliLink": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.PsiBerLink.bR_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.PsiBerLink.bgR_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.PsiBerLink.reR_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.PsiBerLink.imR_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.PsiBerLink.trR_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 8.1,
+   "source_sha256": "bc057383748ec72c072652ab983e3c19b96bbe1aab8f0a1b6307452c21dca1f9"
+  },
+  "BulkPsiRealReceiver": {
+   "status": "PASS",
+   "expected": 3,
+   "declarations": {
+    "CRALP.BulkPsiReal.sxASound": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.BulkPsiReal.hASound": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.BulkPsiReal.realSound": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 4.0,
+   "source_sha256": "2f3a24cb56325b04413e7602b64e528b5902ee0b83e930fc473778a49ff4fa3a"
+  },
+  "PsiRealA1": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.PsiReal.A1.psiRealActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 120.4,
+   "source_sha256": "a79a2c89630dc94cde61e3d52bd4d8989d74b58e4b35642953aa43a85d1965f7"
+  },
+  "PsiRealA4": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.PsiReal.A4.psiRealActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 116.7,
+   "source_sha256": "b0e028a5b2f094a33484cc730146ca46ddc41086f4a1ef2d0c0235ae159b82bc"
+  },
+  "PsiRealA5": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.PsiReal.A5.psiRealActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 116.8,
+   "source_sha256": "bd08d26465a4709e55f87290ad3449f1e78e75547f7aac46aaebebd632ec7482"
+  },
+  "PsiRealA6": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.PsiReal.A6.psiRealActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 73.2,
+   "source_sha256": "76b54f8a9ca60fb61c03a9d5a3284d7f5280b6f9a81fd5a4d19695095465ec23"
+  }
+ },
+ "scope": "Finite expression of psi_pair(x)[0] at x=1/4,1,5/4,3/2, and equality of the listed B_2..B_180 with Mathlib bernoulli. Not proved: that any finite expression approximates digamma or trigamma, the remainder bound, coefficient formulas, tails or positivity."
+}

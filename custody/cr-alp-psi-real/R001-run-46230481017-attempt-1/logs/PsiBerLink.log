@@ -1,0 +1,12 @@
+PsiBerLink.lean:61:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+PsiBerLink.lean:61:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+PsiBerLink.lean:100:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'CRALP.PsiBerLink.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.PsiBerLink.bernoulliLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.PsiBerLink.bR_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.PsiBerLink.bgR_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.PsiBerLink.reR_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.PsiBerLink.imR_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.PsiBerLink.trR_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

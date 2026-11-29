@@ -1,0 +1,3 @@
+PsiRealA6.lean:918:58: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+PsiRealA6.lean:936:10: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'CRALP.PsiReal.A6.psiRealActual' depends on axioms: [propext, Classical.choice, Quot.sound]
