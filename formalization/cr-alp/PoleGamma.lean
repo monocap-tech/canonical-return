@@ -522,7 +522,6 @@ lemma resP (e : Bool) (β : ℝ) (hq : β ^ 2 - 1/4 ≠ 0) :
     rw [pole_ind, kern_window]
     refine intervalIntegral.integral_congr fun x hx => ?_
     rw [Set.uIcc_of_le (by linarith [a_pos'])] at hx
-    simp only
     rw [kernel_pole e β hq x hx]
     ring
   have c1 : Continuous fun x => 2 * β * (P e x * P e x) :=
@@ -587,7 +586,6 @@ lemma crossP (e : Bool) (j : ℕ) (hej : -((-1 : ℝ) ^ j) = sg e) (β : ℝ) (h
     rw [pole_ind, win]
     refine intervalIntegral.integral_congr fun x hx => ?_
     rw [Set.uIcc_of_le (by linarith [a_pos'])] at hx
-    simp only
     rw [kernel_mode j β hβ x hx, ← hej]
     ring
   have c1 : Continuous fun x => 2 * β / (β ^ 2 + v j ^ 2)
