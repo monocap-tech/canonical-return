@@ -8,10 +8,10 @@ Rebase deliberately if E6 is superseded; never silently consume a later repair.
 import hashlib, json, pathlib, re, subprocess, sys
 
 BASE_BLOB = "b25ed55d1ab8511a784cf3863aa630db9bb84a55"
-CANONICAL = "2ec72a84f357765f3c345cf738ce02ee4758adbc"
+CANONICAL = "2308e573b5e627a91d479ebec4ea5603dd190766"
 E_BLOB = "67fc9656ae64efc72b084634e5ecee10b54aa2c8"
 DIR = pathlib.Path("research/master-return-109f")
-MANIFEST_BLOB = "f8d4fcf8e9bcea3a6757ab2843f965c307378cbb"
+MANIFEST_BLOB = "7d6842b37d8abadf2c9bc85b5d2f53860b9e47c1"
 ROOTS_BLOB = "9ae4efda9bad8a024ef2db5ddff4e2299035d564"
 DISCOVERY_BLOB = "e3c3cf6237eb7cb2e9a23193efc80376ab04fc8e"
 
