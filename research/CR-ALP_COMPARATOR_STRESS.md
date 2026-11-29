@@ -22,8 +22,8 @@ proved in Lean (formalization/cr-alp/PrimeNorm.lean).
 
 ## Not proved in Lean (Gamma half)
 
-1. The resolvent sine identity for the Gamma term on finite sine combinations, with its
-   boundary form.
+1. DONE 2026-11-29 (formalization/cr-alp/GammaSine.lean, run 46291059800): the resolvent
+   sine identity for the Gamma term on finite sine combinations, with its boundary form.
 2. The pole-centred weighted Cauchy-Schwarz bound for that boundary form.
 3. The symbol lower bounds that give the Dcap bands (digamma real part), including the large-r
    estimate.

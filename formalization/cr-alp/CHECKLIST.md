@@ -54,6 +54,16 @@ This is the prime half of the comparator and tail floor. The Gamma half (Dcap ba
 boundary penalty) is not proved in Lean. Numerical stress test of the full comparison:
 research/CR-ALP_COMPARATOR_STRESS.md (numerics, not proof). Self-readback only.
 
+## Gamma term on sine modes (added 2026-11-29 PT)
+
+`CRALP.GammaSine.gamma_sine` (run 46291059800, custody/cr-alp-gamma-sine/): for q a finite
+combination of sine modes j >= 1 of one parity (epsilon = (-1)^j), with v_j = j pi/(2a):
+(1/2pi) int |FT q|^2 gammaBracket = sum c_j^2 gammaBracket(v_j)
+- sum_m (2/a)(1 - epsilon exp(-2a beta_m)) (sum_j c_j v_j/(beta_m^2+v_j^2))^2, beta_m = 2m+1/2.
+The integrand is integrable and the boundary series is summable. Also proved: Parseval for q
+(`normSq_q`, `plancherel`). Stated for `CRALP.GammaSine.q`, built from Assembly's `mode`.
+Not proved: lower bounds for the right side, passage to infinite combinations. Self-readback only.
+
 ## Lean gate items
 
 | Gate item | Standing | Evidence |
