@@ -1,0 +1,15 @@
+cralp/TailWire.lean:19:10: error(lean.unknownIdentifier): Unknown identifier `WeilDefect.MasterReturn.RealComplexL2`
+cralp/TailWire.lean:31:25: error(lean.unknownIdentifier): Unknown identifier `WeilDefect.MasterReturn.RealComplexL2`
+cralp/TailWire.lean:16:50: error: unsolved goals
+u : ℝ → ℝ
+hu : Dom u
+hm : MemLp (fun x => ↑(u x)) 2 volume
+F : sorry := sorry
+hFae : sorry =ᵐ[volume] fun x => ↑(u x)
+hsupp : ∀ᵐ (x : ℝ), x ∉ Set.Icc (-a) a → sorry = 0
+e : ∀ (r : ℝ), Zeta23.paperFT sorry ↑r = FT u ↑r
+⊢ ∫ (r : ℝ), ‖FT u ↑r‖ ^ 2 = 2 * π * normSq u
+'CRALP.TailWire.plan' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.TailWire.tailFn' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.TailWire.C_bounds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.TailWire.fixed_collar_from_rest' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
