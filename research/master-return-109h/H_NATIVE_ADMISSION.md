@@ -1,0 +1,5 @@
+# RETURN109-H native admission
+
+LogCarrierFullKernel 6/6 strict named audit PASS (blob 9145ed222b3d95f7da6ff102beb551d96a3e3cbd), first compile. Suppliers replayed from RECON pin d3067677, no new credit: KernelCompleteness 5, MellinKernelCore 11. weil-lab run 46217496924, job 141204796292, activation acd267b0aab954d42aaf1197f22465769eaadd19, conclusion success on first attempt. Job log preserved at research/master-return-109h/run-46217496924-job-141204796292.log. Artifact metadata [{"digest": "sha256:31c3d2ed488b9209ed2c0b3f98a43128541e2e61ddf51d887432f998ded4ea62", "id": 15292323397, "size": 306492}]; the ZIP was not downloaded. Names: H_named_audit.json. Only propext, Classical.choice, Quot.sound.
+
+Scope: for every a>0 the literal coordinate map on the logarithmic carrier is injective, bounded below (non-explicit constant) and has closed range, and signedGram = 1 + compact self-adjoint. Injectivity means full-divisor injectivity; it does not exclude a nonzero vector on which the signed form vanishes. No positivity, no neutral exclusion, no global Weil or RH statement.

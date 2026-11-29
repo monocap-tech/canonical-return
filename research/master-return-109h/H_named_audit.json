@@ -1,0 +1,183 @@
+{
+ "run": 46217496924,
+ "job": 141204796292,
+ "activation": "acd267b0aab954d42aaf1197f22465769eaadd19",
+ "names": [
+  {
+   "name": "WeilDefect.MasterReturn.KernelCompleteness.finiteDimensional_of_compact_fixed",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.KernelCompleteness.fullKernel_finite_of_compactSigned",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.KernelCompleteness.independent_of_vandermonde_observations",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.KernelCompleteness.zero_of_arbitrarily_large_kernel_banks",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.KernelCompleteness.fullSample_zero_of_enlarged_compact",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.MellinKernelCore.observation_eq",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.MellinKernelCore.nonzero_mellin_neighborhood",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.MellinKernelCore.finite_meshes",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.MellinKernelCore.weighted_shift",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.MellinKernelCore.normalizedPair_shift_zero",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.MellinKernelCore.shift_mem_fullKernel",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.MellinKernelCore.actual_kernel_banks",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.MellinKernelCore.actual_fullKernel_zero_of_factor",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.MellinKernelCore.carrier_integrand_integrable",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.MellinKernelCore.carrierMellin_add",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.MellinKernelCore.carrierMellin_smul",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierFullKernel.receiver_comp",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierFullKernel.literal_kernel_zero",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierFullKernel.literal_injective",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierFullKernel.bounded_below_of_compact_factor",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierFullKernel.closed_range_of_bounded_below",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierFullKernel.actual_closed_range",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  }
+ ]
+}

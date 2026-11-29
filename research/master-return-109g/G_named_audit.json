@@ -1,0 +1,271 @@
+{
+ "run": 46217496924,
+ "job": 141204796292,
+ "activation": "acd267b0aab954d42aaf1197f22465769eaadd19",
+ "names": [
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierGammaRemainderBound.line_re",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierGammaRemainderBound.line_im",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierGammaRemainderBound.line_not_integer",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierGammaRemainderBound.gamma_eq",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierGammaRemainderBound.gamma_continuous",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierGammaRemainderBound.tail_bound",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierGammaRemainderBound.gamma_log_bounded",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierGammaRemainderBound.gammaRemainder_bounded",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierGammaRemainderBound.gammaRemainder_measurable",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierCompactFactor.spectral_compact",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierCompactFactor.remainder_le",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierCompactFactor.remainder_ae",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierCompactFactor.remainder_selfAdjoint",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierCompactFactor.archK_compact",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierCompactFactor.archK_selfAdjoint",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierCompactFactor.literalArch_split",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierCompactFactor.moment_eq",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierCompactFactor.moment_compact",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierCompactFactor.poleK_compact",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierCompactFactor.poleK_selfAdjoint",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierCompactFactor.poleK_pairing",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierCompactFactor.shiftCLM_apply",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierCompactFactor.shift_inverse",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierCompactFactor.shift_swap",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierCompactFactor.primeB_selfAdjoint",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierCompactFactor.primeK_compact",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierCompactFactor.primeK_selfAdjoint",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierCompactFactor.primeK_pairing",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierCompactFactor.compactPart_compact",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierCompactFactor.compactPart_selfAdjoint",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierCompactFactor.arithmeticForm_compact",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierCompactFactor.selfAdjoint_eq_of_re",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "WeilDefect.MasterReturn.LogCarrierCompactFactor.actual_compact_signed_factor",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  }
+ ]
+}
