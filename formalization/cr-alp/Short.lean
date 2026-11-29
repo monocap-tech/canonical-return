@@ -60,6 +60,7 @@ lemma mode_ortho (i j : ℕ) (hi : 1 ≤ i) (hj : 1 ≤ j) :
         = Real.pi * i / (2*a) * (x + a) + Real.pi * j / (2*a) * (x + a) := by
       push_cast
       ring
+    dsimp only
     rw [e1, e2, Real.cos_sub, Real.cos_add, div_mul_div_comm, hsq]
     field_simp
     ring
@@ -180,6 +181,9 @@ noncomputable def f0 (d : Fin F.n → ℝ) : paritySub D F.s :=
 
 /-! ## Pairings -/
 
+lemma lsub (l : paritySub D F.s →ₗ[ℝ] ℝ) (x y : paritySub D F.s) :
+    l (x - y) = l x - l y := LinearMap.map_sub l x y
+
 lemma Bp_pos : 0 < Bp F := pole_sq_pos F.even
 
 lemma m_mode (j : ℕ) (h : -((-1 : ℝ) ^ j) = F.s) : m F (modeEl F j h) = c F j := rfl
@@ -211,14 +215,14 @@ lemma m_low (i : Fin F.n) : m F (lowEl F i) = c F (F.idx i) := rfl
 
 lemma m_h : m F (hEl F) = st F := by
   unfold hEl st
-  erw [map_sub, map_sum, m_pole]
+  rw [lsub, map_sum, m_pole]
   congr 1
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [map_smul, m_low, smul_eq_mul, sq]
 
 lemma low_h (i : Fin F.n) : low F i (hEl F) = 0 := by
   unfold hEl
-  erw [map_sub, map_sum, low_pole]
+  rw [lsub, map_sum, low_pole]
   have e : ∑ k, low F i (c F (F.idx k) • lowEl F k) = c F (F.idx i) := by
     simp only [map_smul, low_low, smul_eq_mul, mul_ite, mul_one, mul_zero,
       Finset.sum_ite_eq', Finset.mem_univ, if_true]
@@ -259,7 +263,7 @@ lemma normSq_h : normSq ((hEl F : D) : ℝ → ℝ) = st F := by
   have e3 : pair F _ hm (hEl F)
       = pair F _ hm (poleEl F) - ∑ i, c F (F.idx i) * pair F _ hm (lowEl F i) := by
     conv_lhs => arg 2; unfold hEl
-    erw [map_sub, map_sum]
+    rw [lsub, map_sum]
     simp only [map_smul, smul_eq_mul]
   rw [e0, e3, e1]
   simp only [e2, mul_zero, Finset.sum_const_zero, sub_zero]
@@ -313,7 +317,7 @@ lemma st_pos : 0 < st F := by
 
 lemma m_proj (i : Fin F.n) : m F (projEl F i) = 0 := by
   unfold projEl
-  erw [map_sub, map_smul, m_low, m_pole, smul_eq_mul, div_mul_cancel₀ _ (Bp_pos F).ne',
+  rw [lsub, map_smul, m_low, m_pole, smul_eq_mul, div_mul_cancel₀ _ (Bp_pos F).ne',
     sub_self]
 
 lemma Vker (z : Fin F.n → ℝ) : m F (V F z) = 0 := by
@@ -325,11 +329,11 @@ lemma r_mem (j : Fin F.N) : rEl F j ∈ T F := by
   rw [mem_T]
   constructor
   · unfold rEl
-    erw [map_sub, map_smul, m_mode, m_h, smul_eq_mul, div_mul_cancel₀ _ (st_pos F).ne',
+    rw [lsub, map_smul, m_mode, m_h, smul_eq_mul, div_mul_cancel₀ _ (st_pos F).ne',
       sub_self]
   · intro i
     unfold rEl
-    erw [map_sub, map_smul, low_mode F i _ (F.bank_par j) (F.bank_pos j), low_h,
+    rw [lsub, map_smul, low_mode F i _ (F.bank_par j) (F.bank_pos j), low_h,
       if_neg (F.bank_new j i), smul_zero, sub_zero]
 
 lemma M_mem (Q : Matrix (Fin F.N) (Fin F.n) ℝ) (z : Fin F.n → ℝ) : M F Q z ∈ T F := by
@@ -350,7 +354,7 @@ lemma moment_f0 (d : Fin F.n → ℝ) : m F (f0 F d) = 1 := by
 lemma low_proj (i k : Fin F.n) : low F i (projEl F k)
     = (if k = i then 1 else 0) - c F (F.idx k) / Bp F * c F (F.idx i) := by
   unfold projEl
-  erw [map_sub, map_smul, low_low, low_pole, smul_eq_mul]
+  rw [lsub, map_smul, low_low, low_pole, smul_eq_mul]
 
 lemma split (g : paritySub D F.s) (hg : m F g = 0) :
     ∃ z, ∃ q ∈ T F, g = V F z + q := by
@@ -393,9 +397,9 @@ lemma split (g : paritySub D F.s) (hg : m F g = 0) :
   refine ⟨z, g - V F z, ?_, by abel⟩
   rw [mem_T]
   constructor
-  · erw [map_sub, hg, Vker, sub_zero]
+  · rw [lsub, hg, Vker, sub_zero]
   · intro i
-    erw [map_sub, hlow, hgi, sub_self]
+    rw [lsub, hlow, hgi, sub_self]
 
 lemma frame (Q : Matrix (Fin F.N) (Fin F.n) ℝ) : ∃ K : ℝ, ∀ z,
     normSq (((V F z - M F Q z : paritySub D F.s) : D) : ℝ → ℝ) ≤ K * ∑ i, z i ^ 2 := by
@@ -414,8 +418,10 @@ lemma frame (Q : Matrix (Fin F.N) (Fin F.n) ℝ) : ∃ K : ℝ, ∀ z,
     rw [eM]
     unfold V
     rw [Fintype.linearCombination_apply]
-    erw [← Finset.sum_sub_distrib]
-    exact Finset.sum_congr rfl fun i _ => by erw [hw, smul_sub]
+    have e : ∀ i, z i • w i = z i • projEl F i - z i • ∑ j, Q j i • rEl F j :=
+      fun i => by rw [hw]; exact smul_sub _ _ _
+    exact ((Finset.sum_congr rfl fun i _ => e i).trans
+      (Finset.sum_sub_distrib _ _)).symm
   refine ⟨∑ i, normSq ((w i : D) : ℝ → ℝ), fun z => ?_⟩
   have hpt : ∀ x, (((V F z - M F Q z : paritySub D F.s) : D) : ℝ → ℝ) x
       = ∑ i, z i * ((w i : D) : ℝ → ℝ) x := by
