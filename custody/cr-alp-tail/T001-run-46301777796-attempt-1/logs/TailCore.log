@@ -1,0 +1,24 @@
+TailCore.lean:64:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+TailCore.lean:67:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+TailCore.lean:70:32: error(lean.unknownIdentifier): Unknown identifier `«GL».ofReal`
+TailCore.lean:74:38: error(lean.invalidField): Invalid field `intervalIntegrable`: The environment does not contain `Function.intervalIntegrable`, so it is not possible to project the field `intervalIntegrable` from an expression
+  MemLp.locallyIntegrable FL one_le_two
+of type
+  ∀ (x : ℝ), IntegrableAtFilter F (𝓝 x) volume
+TailCore.lean:79:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+TailCore.lean:80:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+TailCore.lean:154:4: error: `simp` made no progress
+TailCore.lean:172:12: error(lean.unknownIdentifier): Unknown identifier `«GL».integrable_sq.intervalIntegrable`
+TailCore.lean:512:39: warning: `if_false` has been deprecated: Use `ite_false` instead
+TailCore.lean:514:19: warning: `if_true` has been deprecated: Use `ite_true` instead
+TailCore.lean:535:24: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+TailCore.lean:582:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+TailCore.lean:583:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+TailCore.lean:600:24: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+TailCore.lean:799:9: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+TailCore.lean:800:9: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+TailCore.lean:903:42: warning: `if_true` has been deprecated: Use `ite_true` instead
+TailCore.lean:903:71: warning: `if_false` has been deprecated: Use `ite_false` instead
+'CRALP.Tail.sine_parseval' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Tail.gamma_tail' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Tail.tail_comparison' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
