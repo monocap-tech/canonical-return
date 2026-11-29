@@ -405,30 +405,44 @@ lemma frame (Q : Matrix (Fin F.N) (Fin F.n) ℝ) : ∃ K : ℝ, ∀ z,
     normSq (((V F z - M F Q z : paritySub D F.s) : D) : ℝ → ℝ) ≤ K * ∑ i, z i ^ 2 := by
   obtain ⟨w, hw⟩ : ∃ w : Fin F.n → paritySub D F.s,
       ∀ i, w i = projEl F i - ∑ j, Q j i • rEl F j := ⟨_, fun _ => rfl⟩
-  have hdiff : ∀ z, V F z - M F Q z = ∑ i, z i • w i := by
-    intro z
-    have eM : M F Q z = ∑ i, z i • ∑ j, Q j i • rEl F j := by
-      unfold M
-      rw [LinearMap.comp_apply, Fintype.linearCombination_apply]
-      simp only [Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct, Finset.sum_smul,
-        Finset.smul_sum, smul_smul]
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-      rw [mul_comm]
-    rw [eM]
-    unfold V
-    rw [Fintype.linearCombination_apply]
-    have e : ∀ i, z i • w i = z i • projEl F i - z i • ∑ j, Q j i • rEl F j :=
-      fun i => by rw [hw]; exact smul_sub _ _ _
-    exact ((Finset.sum_congr rfl fun i _ => e i).trans
-      (Finset.sum_sub_distrib _ _)).symm
   refine ⟨∑ i, normSq ((w i : D) : ℝ → ℝ), fun z => ?_⟩
+  -- the identity is checked on real values, not in the nested function space
   have hpt : ∀ x, (((V F z - M F Q z : paritySub D F.s) : D) : ℝ → ℝ) x
       = ∑ i, z i * ((w i : D) : ℝ → ℝ) x := by
     intro x
-    rw [hdiff]
-    simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, Pi.smul_apply,
-      smul_eq_mul]
+    have eM : M F Q z = ∑ j, (∑ i, Q j i * z i) • rEl F j := by
+      unfold M
+      rw [LinearMap.comp_apply, Fintype.linearCombination_apply]
+      rfl
+    have eV : V F z = ∑ i, z i • projEl F i := by
+      unfold V
+      rw [Fintype.linearCombination_apply]
+    have hV : ((V F z : D) : ℝ → ℝ) x
+        = ∑ i, z i * ((projEl F i : D) : ℝ → ℝ) x := by
+      rw [eV]
+      simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, Pi.smul_apply,
+        smul_eq_mul]
+    have hM : ((M F Q z : D) : ℝ → ℝ) x
+        = ∑ i, z i * ∑ j, Q j i * ((rEl F j : D) : ℝ → ℝ) x := by
+      rw [eM]
+      simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, Pi.smul_apply,
+        smul_eq_mul, Finset.sum_mul, Finset.mul_sum]
+      rw [Finset.sum_comm]
+      exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+    have hwx : ∀ i, ((w i : D) : ℝ → ℝ) x = ((projEl F i : D) : ℝ → ℝ) x
+        - ∑ j, Q j i * ((rEl F j : D) : ℝ → ℝ) x := by
+      intro i
+      have e1 : ((w i : D) : ℝ → ℝ) x = ((projEl F i : D) : ℝ → ℝ) x
+          - (((∑ j, Q j i • rEl F j : paritySub D F.s) : D) : ℝ → ℝ) x := by
+        rw [hw]
+        rfl
+      rw [e1]
+      simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, Pi.smul_apply,
+        smul_eq_mul]
+    have e0 : (((V F z - M F Q z : paritySub D F.s) : D) : ℝ → ℝ) x
+        = ((V F z : D) : ℝ → ℝ) x - ((M F Q z : D) : ℝ → ℝ) x := rfl
+    rw [e0, hV, hM, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun i _ => by rw [hwx, mul_sub]
   have hi : ∀ i, Integrable (fun x => ((w i : D) : ℝ → ℝ) x ^ 2) :=
     fun i => ((w i : D).2.1).integrable_sq
   have hl : Integrable
