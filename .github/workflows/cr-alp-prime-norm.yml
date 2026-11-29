@@ -1,5 +1,5 @@
 name: CR-ALP prime-term bound (compact custody)
-# T001
+# T002
 on:
   push:
     branches: ['research/cr-alp-122-fixed-collar-transfer-staged']
