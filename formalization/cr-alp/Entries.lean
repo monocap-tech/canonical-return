@@ -323,10 +323,14 @@ lemma corr2_pole_mode (e : Bool) (j : ℕ) (hj : -((-1 : ℝ) ^ j) = sg e)
     rw [hF]
     have sh : HasDerivAt (fun t : ℝ => t + h - a) 1 x :=
       ((hasDerivAt_id x).add_const h).sub_const a
-    have d1 : HasDerivAt (fun t => P' e (t + h - a)) (P e (x + h - a) / 4) x :=
-      ((P'_deriv e (x + h - a)).comp x sh).congr_deriv (mul_one _)
-    have d0 : HasDerivAt (fun t => P e (t + h - a)) (P' e (x + h - a)) x :=
-      ((P_deriv e (x + h - a)).comp x sh).congr_deriv (mul_one _)
+    have d1 : HasDerivAt (fun t => P' e (t + h - a)) (P e (x + h - a) / 4) x := by
+      have c := HasDerivAt.comp x (P'_deriv e (x + h - a)) sh
+      rw [mul_one] at c
+      exact c
+    have d0 : HasDerivAt (fun t => P e (t + h - a)) (P' e (x + h - a)) x := by
+      have c := HasDerivAt.comp x (P_deriv e (x + h - a)) sh
+      rw [mul_one] at c
+      exact c
     have lin : HasDerivAt (fun t : ℝ => v j * t) (v j) x := by
       simpa using (hasDerivAt_id x).const_mul (v j)
     have d := ((d1.mul lin.sin).sub ((d0.mul lin.cos).const_mul (v j))).div_const
