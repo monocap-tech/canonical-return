@@ -1,0 +1,142 @@
+cralp/PoleGamma.lean:503:2: error: `simp` made no progress
+cralp/PoleGamma.lean:525:8: error: Ambiguous term
+  uIcc_of_le
+Possible interpretations:
+  Finset.uIcc_of_le ?m.299 : Finset.uIcc ?m.297 ?m.298 = Finset.Icc ?m.297 ?m.298
+  
+  Set.uIcc_of_le ?m.298 : Set.uIcc ?m.296 ?m.297 = Set.Icc ?m.296 ?m.297
+cralp/PoleGamma.lean:590:8: error: Ambiguous term
+  uIcc_of_le
+Possible interpretations:
+  Finset.uIcc_of_le ?m.510 : Finset.uIcc ?m.508 ?m.509 = Finset.Icc ?m.508 ?m.509
+  
+  Set.uIcc_of_le ?m.509 : Set.uIcc ?m.507 ?m.508 = Set.Icc ?m.507 ?m.508
+cralp/PoleGamma.lean:611:2: error: ring failed, ring expressions not equal
+e : Bool
+j : ℕ
+hej : -(-1) ^ j = sg e
+β : ℝ
+hβ : 0 < β
+mom : ∫ (x : ℝ) in -a..a, P e x * (Real.sin (v j * (x + a)) / √a) = cm e j
+step :
+  ∫ (x : ℝ), poleFn e x * ∫ (y : ℝ), mode j y * rexp (-β * |x - y|) =
+    ∫ (x : ℝ) in -a..a,
+      2 * β / (β ^ 2 + v j ^ 2) * (P e x * (Real.sin (v j * (x + a)) / √a)) +
+        v j / (β ^ 2 + v j ^ 2) / √a * (P e x * rexp (-β * (x + a)) + sg e * (P e x * rexp (-β * (a - x))))
+c1 : Continuous fun x => 2 * β / (β ^ 2 + v j ^ 2) * (P e x * (Real.sin (v j * (x + a)) / √a))
+c2 : Continuous fun x => P e x * rexp (-β * (x + a))
+c3 : Continuous fun x => sg e * (P e x * rexp (-β * (a - x)))
+i2 :
+  IntervalIntegrable
+    (fun x => v j / (β ^ 2 + v j ^ 2) / √a * (P e x * rexp (-β * (x + a)) + sg e * (P e x * rexp (-β * (a - x)))))
+    volume (-a) a
+s : sg e ^ 2 = 1
+⊢ (v j * (β ^ 2 + v j ^ 2)⁻¹ * (√a)⁻¹ * ∫ (x : ℝ) in -a..a, P e x * rexp (-β * (x + a))) * 2 -
+      (v j * ∫ (x : ℝ) in -a..a, P e x * rexp (-β * (x + a))) * (β ^ 2 * √a + v j ^ 2 * √a)⁻¹ * 2 =
+    0
+cralp/PoleGamma.lean:714:4: error: No goals to be solved
+cralp/PoleGamma.lean:731:92: error: unsolved goals
+j : ℕ
+hj : 1 ≤ j
+l2 : Tendsto (fun n => (↑n + 1) * bdry {j} (fun x => 1) ((-1) ^ j) (↑n + 1)) atTop (𝓝 0)
+l :
+  Tendsto
+    (fun x =>
+      (↑x + 1) * (2 * (↑x + 1) / ((↑x + 1) ^ 2 + v j ^ 2)) + (↑x + 1) * bdry {j} (fun x => 1) ((-1) ^ j) (↑x + 1))
+    atTop (𝓝 2)
+n : ℕ
+⊢ (↑n + 1) * ((2 * ↑n + 2 * 1) / ((↑n + 1) ^ 2 + v j ^ 2)) + (↑n + 1) * bdry {j} (fun x => 1) ((-1) ^ j) (↑n + 1) =
+    (↑n + 1) * ((2 * ↑n + 2 * 1) / ((↑n + 1) ^ 2 + v j ^ 2) + bdry {j} (fun x => 1) ((-1) ^ j) (↑n + 1))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+cralp/PoleGamma.lean:879:75: error: unsolved goals
+e : Bool
+n : ℕ
+β : ℝ
+β0 : β ≠ 0
+q0 : β ^ 2 - 1 / 4 ≠ 0
+x y z : ℝ
+⊢ Real.sinh a * 4 - Real.sinh a * β ^ 2 * (-1 + β ^ 2 * 4)⁻¹ * 16 + sg e * a * 4 -
+                sg e * a * β ^ 2 * (-1 + β ^ 2 * 4)⁻¹ * 16 -
+              sg e * β * z ^ 2 * x * (-1 + β ^ 2 * 4)⁻¹ ^ 2 * 64 +
+            sg e * β ^ 2 * y * z * x * (-1 + β ^ 2 * 4)⁻¹ ^ 2 * 128 -
+          sg e * β ^ 3 * y ^ 2 * x * (-1 + β ^ 2 * 4)⁻¹ ^ 2 * 64 -
+        β * z ^ 2 * (-1 + β ^ 2 * 4)⁻¹ ^ 2 * 64 +
+      β ^ 3 * y ^ 2 * (-1 + β ^ 2 * 4)⁻¹ ^ 2 * 64 =
+    -(Real.sinh a * β ^ 2 * (1 - β ^ 2 * 8 + β ^ 4 * 16)⁻¹ * 16) + Real.sinh a * (1 - β ^ 2 * 8 + β ^ 4 * 16)⁻¹ * 4 -
+                  sg e * a * β ^ 2 * (1 - β ^ 2 * 8 + β ^ 4 * 16)⁻¹ * 16 +
+                sg e * a * (1 - β ^ 2 * 8 + β ^ 4 * 16)⁻¹ * 4 -
+              sg e * β * z ^ 2 * x * (1 - β ^ 2 * 8 + β ^ 4 * 16)⁻¹ * 64 +
+            sg e * β ^ 2 * y * z * x * (1 - β ^ 2 * 8 + β ^ 4 * 16)⁻¹ * 128 -
+          sg e * β ^ 3 * y ^ 2 * x * (1 - β ^ 2 * 8 + β ^ 4 * 16)⁻¹ * 64 -
+        β * z ^ 2 * (1 - β ^ 2 * 8 + β ^ 4 * 16)⁻¹ * 64 +
+      β ^ 3 * y ^ 2 * (1 - β ^ 2 * 8 + β ^ 4 * 16)⁻¹ * 64
+cralp/PoleGamma.lean:921:42: warning: `if_false` has been deprecated: Use `ite_false` instead
+cralp/PoleGamma.lean:924:22: warning: `if_true` has been deprecated: Use `ite_true` instead
+cralp/PoleGamma.lean:1005:8: error: Ambiguous term
+  uIcc_of_le
+Possible interpretations:
+  Finset.uIcc_of_le ?m.1846 : Finset.uIcc ?m.1844 ?m.1845 = Finset.Icc ?m.1844 ?m.1845
+  
+  Set.uIcc_of_le ?m.1845 : Set.uIcc ?m.1843 ?m.1844 = Set.Icc ?m.1843 ?m.1844
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+cralp/PoleGamma.lean:1094:54: error: unsolved goals
+e : Bool
+j : ℕ
+u0 : v j ≠ 0
+hR : HasSum (fun n => 1 / (bm (n + 1) ^ 2 + v j ^ 2)) (Rs (v j) - 1 / (v j ^ 2 + 1 / 4))
+hall : HasSum (fun m => 1 / (bm m * (bm m ^ 2 + v j ^ 2))) (Lam j / (2 * v j ^ 2))
+hS3 : HasSum (fun n => 1 / (bm (n + 1) * (bm (n + 1) ^ 2 + v j ^ 2))) (Lam j / (2 * v j ^ 2) - 2 / (v j ^ 2 + 1 / 4))
+h1 : HasSum f1 S1c
+h2 : HasSum f2 S2c
+h :
+  HasSum
+    (fun b =>
+      b0 e * (1 / (bm (b + 1) * (bm (b + 1) ^ 2 + v j ^ 2))) +
+          (b1 e * (f1 b - 1 / (bm (b + 1) ^ 2 + v j ^ 2)) +
+              b0 e / 4 * (f2 b - 1 / (bm (b + 1) * (bm (b + 1) ^ 2 + v j ^ 2)))) /
+            (v j ^ 2 + 1 / 4) -
+        ec e b / (bm (b + 1) ^ 2 + v j ^ 2))
+    (b0 e * (Lam j / (2 * v j ^ 2) - 2 / (v j ^ 2 + 1 / 4)) +
+        (b1 e * (S1c - (Rs (v j) - 1 / (v j ^ 2 + 1 / 4))) +
+            b0 e / 4 * (S2c - (Lam j / (2 * v j ^ 2) - 2 / (v j ^ 2 + 1 / 4)))) /
+          (v j ^ 2 + 1 / 4) -
+      ∑' (b : ℕ), ec e b / (bm (b + 1) ^ 2 + v j ^ 2))
+n : ℕ
+β : ℝ
+β0 : β ≠ 0
+q0 : β ^ 2 - 1 / 4 ≠ 0
+x y z w : ℝ
+den : w ^ 2 + 1 / 4 ≠ 0
+d : β ^ 2 + w ^ 2 ≠ 0
+⊢ β * z * sg e * x * w ^ 2 * (-1 + β ^ 2 * 4)⁻¹ * 16 + β * z * sg e * x * (-1 + β ^ 2 * 4)⁻¹ * 4 +
+                β * z * w ^ 2 * (-1 + β ^ 2 * 4)⁻¹ * 16 +
+              β * z * (-1 + β ^ 2 * 4)⁻¹ * 4 -
+            β ^ 2 * y * sg e * x * w ^ 2 * (-1 + β ^ 2 * 4)⁻¹ * 16 -
+          β ^ 2 * y * sg e * x * (-1 + β ^ 2 * 4)⁻¹ * 4 +
+        β ^ 2 * y * w ^ 2 * (-1 + β ^ 2 * 4)⁻¹ * 16 +
+      β ^ 2 * y * (-1 + β ^ 2 * 4)⁻¹ * 4 =
+    -(β * z * 4) + β * z * sg e * x * w ^ 2 * (-1 + β ^ 2 * 4)⁻¹ * 16 + β * z * sg e * x * (-1 + β ^ 2 * 4)⁻¹ * 4 +
+                  β * z * w ^ 2 * (-1 + β ^ 2 * 4)⁻¹ * 16 -
+                β ^ 2 * y * sg e * x * w ^ 2 * (-1 + β ^ 2 * 4)⁻¹ * 16 -
+              β ^ 2 * y * sg e * x * (-1 + β ^ 2 * 4)⁻¹ * 4 +
+            β ^ 2 * y * (-1 + β ^ 2 * 4)⁻¹ * 4 +
+          β ^ 3 * z * (-1 + β ^ 2 * 4)⁻¹ * 16 +
+        y * w ^ 2 * 4 +
+      y * w ^ 2 * (-1 + β ^ 2 * 4)⁻¹ * 4
+'CRALP.PoleGamma.gamma_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.PoleGamma.resP' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.PoleGamma.resP_half' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.PoleGamma.gamma_pole_pole' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.PoleGamma.gamma_mode_pole' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.PoleGamma.form_mode_pole' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.PoleGamma.form_pole_pole' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
