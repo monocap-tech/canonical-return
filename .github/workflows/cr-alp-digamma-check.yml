@@ -36,3 +36,4 @@ jobs:
           ORDER=$(cd "$GITHUB_WORKSPACE/formalization/cr-alp" && python3 -c 'import bulk_psireal_ci as C;print(*C.ORDER)')
           for m in $ORDER; do one "$m"; done
           one DigammaLink
+# rerun after one naming repair
