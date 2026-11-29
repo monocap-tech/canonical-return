@@ -309,7 +309,11 @@ theorem actual_compact_signed_factor (a : ℝ) (ha : 0 < a) :
     rw [arithmeticForm_compact a N hN g] at h1
     unfold signedForm at h1
     rw [← h1]
-    exact inner_re_symm (𝕜 := ℂ) _ _
+    have hs := inner_conj_symm (𝕜 := ℂ) (carrierContinuousEquiv a g)
+      ((1 + compactPart a N : V08I.logCarrier a →L[ℂ] V08I.logCarrier a)
+        (carrierContinuousEquiv a g))
+    rw [← hs]
+    exact Complex.conj_re _
 
 end
 end WeilDefect.MasterReturn.LogCarrierCompactFactor
