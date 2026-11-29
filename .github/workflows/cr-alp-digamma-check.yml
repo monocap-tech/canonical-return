@@ -1,4 +1,5 @@
 name: CR-ALP digamma bound compile check
+# pilot of the composition: j = 1 and the four real arguments
 on:
   push:
     branches: ['research/cr-alp-122-fixed-collar-transfer-staged']
@@ -18,8 +19,7 @@ jobs:
         run: |
           set -euo pipefail
           P="$RUNNER_TEMP/project"
-          python3 formalization/cr-alp/bulk_psireal_ci.py prepare "$P" "$RUNNER_TEMP/prepared"
-          cp formalization/cr-alp/DigammaBound.lean formalization/cr-alp/DigammaLink.lean "$P/"
+          python3 formalization/cr-alp/bulk_digamma_ci.py prepare "$P" "$RUNNER_TEMP/prepared"
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           export PATH="$HOME/.elan/bin:$PATH"
@@ -31,9 +31,6 @@ jobs:
           set -euo pipefail
           cd "$RUNNER_TEMP/project"
           mkdir -p .lake/build/lib/lean
-          one() { echo "== $1"; lake env lean -o ".lake/build/lib/lean/$1.olean" "$1.lean" 2>&1 | tee "$1.log"; }
-          one DigammaBound
-          ORDER=$(cd "$GITHUB_WORKSPACE/formalization/cr-alp" && python3 -c 'import bulk_psireal_ci as C;print(*C.ORDER)')
-          for m in $ORDER; do one "$m"; done
-          one DigammaLink
-# rerun after one naming repair
+          one() { echo "== $1"; lake env lean -o ".lake/build/lib/lean/$1.olean" "$1.lean" 2>&1 | tee "$1.log" | grep -v "exceeds the threshold"; }
+          ORDER=$(cd "$GITHUB_WORKSPACE/formalization/cr-alp" && python3 -c 'import bulk_digamma_ci as C;print(*C.ORDER)')
+          for m in $ORDER AtanJ001 LogJ001 PsiJ001 DigJ001 PsiRealA1 PsiRealA4 PsiRealA5 PsiRealA6 DigReal; do one "$m"; done
