@@ -9,7 +9,7 @@ ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 SOURCES = [
     ("LogCarrierGammaRemainderBound", "ea0d7f49921f7f14602d60e5b978bcfbc8695f2c"),
     ("LogCarrierCompactFactor", "3b983aaa1507b552309e8dd28e2970d101e59ef7"),
-    ("LogCarrierFirstCrossing", "4dd7af0b1c03aa174d424ef2d1a4b5e075959d00"),
+    ("LogCarrierFirstCrossing", "c065884101964fa261e5cfbf7c481bf21f9fa6c0"),
 ]
 
 def digest(b):

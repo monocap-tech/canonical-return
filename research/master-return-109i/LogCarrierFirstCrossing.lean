@@ -124,7 +124,7 @@ theorem limit_realization (w : ℕ → V08I.FullL2) (hw : ∀ n, ‖w n‖ ≤ 1
     refine liminf_le_of_frequently_le' (Frequently.of_forall fun k => ?_)
     rw [← ENNReal.ofReal_toReal (Lp.eLpNorm_ne_top (w (ns k))), ← Lp.norm_def]
     exact ENNReal.ofReal_le_one.mpr (hw _)
-  have hg : MemLp g 2 volume := ⟨hgm, lt_of_le_of_lt hle ENNReal.one_lt_top⟩
+  have hg : MemLp g 2 volume := memLp_iff.mpr (lt_of_le_of_lt hle ENNReal.one_lt_top)
   refine ⟨hg.toLp g, ?_, ?_⟩
   · rw [Lp.norm_def, eLpNorm_congr_ae hg.coeFn_toLp]
     exact ENNReal.toReal_le_of_le_ofReal zero_le_one (by simpa using hle)
