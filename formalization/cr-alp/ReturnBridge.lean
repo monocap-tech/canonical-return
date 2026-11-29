@@ -865,11 +865,12 @@ theorem norms_le (f : ℝ → ℝ) (hf : Assembly.Dom f)
       (crWeight_le ξ _ (abs_neg_two_pi_mul ξ)) (sq_nonneg _)
   linarith
 
-/-- Strict positivity on the nonzero real functions of the domain is enough. -/
-theorem coercive_of_real_positivity
+/-- The complex form of the statement, on the whole carrier: strict positivity on the nonzero
+REAL functions gives coercivity for every complex vector. -/
+theorem carrier_coercive_of_real_positivity
     (hpos : ∀ f, Assembly.Dom f → ¬ f =ᵐ[volume] 0 → 0 < Assembly.Wlit f) :
-    ∃ ε : ℝ, 0 < ε ∧ ∀ f, Assembly.Dom f →
-      ε * (Assembly.normSq f + Assembly.elog f) ≤ Assembly.Wlit f := by
+    ∃ δ : ℝ, 0 < δ ∧ ∀ g : NeutralLogHilbertCarrier Assembly.a,
+      δ * ‖g‖ ^ 2 ≤ arithmeticForm Assembly.a g := by
   have ha : (0 : ℝ) < Assembly.a := by
     unfold Assembly.a
     norm_num
@@ -897,7 +898,14 @@ theorem coercive_of_real_positivity
     · have := hpos u hu h1
       have := hnn v hv
       linarith
-  obtain ⟨δ, hδ, hgap⟩ := coercive_of_strict Assembly.a ha hcar
+  exact coercive_of_strict Assembly.a ha hcar
+
+/-- Strict positivity on the nonzero real functions of the domain is enough. -/
+theorem coercive_of_real_positivity
+    (hpos : ∀ f, Assembly.Dom f → ¬ f =ᵐ[volume] 0 → 0 < Assembly.Wlit f) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ f, Assembly.Dom f →
+      ε * (Assembly.normSq f + Assembly.elog f) ≤ Assembly.Wlit f := by
+  obtain ⟨δ, hδ, hgap⟩ := carrier_coercive_of_real_positivity hpos
   have hC : (0 : ℝ) < 2 + Real.log (2 * Real.pi) := by
     have := log_two_pi_nonneg
     linarith
@@ -948,5 +956,6 @@ end CRALP.ReturnBridge
 #print axioms CRALP.ReturnBridge.real_embed
 #print axioms CRALP.ReturnBridge.decompose
 #print axioms CRALP.ReturnBridge.formula
+#print axioms CRALP.ReturnBridge.carrier_coercive_of_real_positivity
 #print axioms CRALP.ReturnBridge.coercive_of_real_positivity
 #print axioms CRALP.ReturnBridge.coercive_of_l2_bound
