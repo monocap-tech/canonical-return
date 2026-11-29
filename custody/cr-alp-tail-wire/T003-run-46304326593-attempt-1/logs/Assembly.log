@@ -1,0 +1,51 @@
+cralp/Assembly.lean:365:47: error: Application type mismatch: The argument
+  LT.lt.le hE
+has type
+  (0 : ℝ) ≤ S.E
+but is expected to have type
+  (0 : ℕ) ≤ ?m.656
+in the application
+  mul_le_mul_of_nonneg_right h3 (LT.lt.le hE)
+cralp/Assembly.lean:399:47: error: Application type mismatch: The argument
+  LT.lt.le hE
+has type
+  (0 : ℝ) ≤ S.E
+but is expected to have type
+  (0 : ℕ) ≤ ?m.656
+in the application
+  mul_le_mul_of_nonneg_right h3 (LT.lt.le hE)
+cralp/Assembly.lean:695:8: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+cralp/Assembly.lean:695:10: warning: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+cralp/Assembly.lean:697:10: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+cralp/Assembly.lean:699:10: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'CRALP.Assembly.two_var_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Assembly.Facts.tail_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Assembly.Facts.pole_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Assembly.Facts.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Assembly.Facts.coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Assembly.even_coercive' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Assembly.odd_coercive' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Assembly.toy_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Assembly.toy_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Assembly.normSq_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Assembly.fixed_collar_conditional' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

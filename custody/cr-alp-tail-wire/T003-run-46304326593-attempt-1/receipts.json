@@ -1,0 +1,100 @@
+{
+ "status": "FAILED",
+ "modules": {
+  "Receiver": {
+   "status": "PASS",
+   "expected": 6,
+   "declarations": {
+    "CRALP.directSchurLower": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.squareCeiling": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.poleBudget": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.coshTerminal": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.sinhTerminal": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.bothMarginsPositive": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 2.6,
+   "source_sha256": "61cd4ccca4b55a19c447f1a3e74f63e55a68f16b3ed94d22076f21bd5151a8ab"
+  },
+  "Assembly": {
+   "status": "FAIL",
+   "expected": 11,
+   "declarations": {
+    "CRALP.Assembly.two_var_min": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.Facts.tail_lower": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.Facts.pole_lower": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.Facts.physical": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.Facts.coercive": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.toy_facts": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.toy_value": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.normSq_add": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [
+    "compiler exit 1",
+    "compiler error",
+    "CRALP.Assembly.even_coercive: forbidden axiom ['sorryAx']",
+    "CRALP.Assembly.odd_coercive: forbidden axiom ['sorryAx']",
+    "CRALP.Assembly.fixed_collar_conditional: forbidden axiom ['sorryAx']"
+   ],
+   "seconds": 11.9,
+   "source_sha256": "69ad91c50ec2b7c8549a1adc3ba6672b0315c03f85e8d5827c214e5113f8ee1c"
+  }
+ },
+ "scope": "Comparison form on the log domain with floor 51/200 and comparator property on both parity tails; five short sector fields proved; rounded ceilings; final theorem conditional on the Core inputs only. No admission."
+}
