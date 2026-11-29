@@ -75,6 +75,25 @@ sector even j). `gamma_lower`: Gamma term >= sum c_j^2 (gammaBracket(v_j) - tf^2
 Not proved: lower bound for gammaBracket(v_j), band values, infinite combinations.
 Self-readback only.
 
+## Comparison inequality on finite combinations (added 2026-11-29 PT)
+
+Run 46300814769 (T005), custody/cr-alp-comparator/. Standard axioms only. Comparator.lean is
+written by generate_comparator.py from Comparator.template.lean and the CR-ALP-068 band file;
+the CI regenerates it and requires an identical file.
+`gamma_weight_lower`: gammaBracket r >= log r - 369/200 - 2/r for r >= 120 (1/200 stronger
+than the 37/20 the records use).
+`dcap_le`: for every j >= 86, Dcap j <= gammaBracket(v_j) - tf(v_j)^2 pen(v_j, B) for a split
+B >= 64. Dcap is the 123AQ2 weight: min(cap, floor at 1e-9 of the 068 gamma_lower), cap =
+555992307/125000000 from band 2049 on. 114 bands below 2049 plus one check for all larger j.
+`dcap_floor`: Dcap j >= 72/25.
+`comparison`: for finite one-parity sine combinations q with all j >= 86 and vanishing pole
+moment, sum c_j^2 Dcap j - (prime term of q) <= Wlit(q), and (51/200) normSq q <= that same
+comparison value.
+Not proved: the same for infinite combinations (the whole tail in the log domain), hence the
+SectorInput fields C, Cfloor, comparator. Self-readback only.
+Run history: T001, T002 stopped on a wrong audit count for PrimeNorm in the new CI script
+(stopped and asked the owner after the repeat); T003, T004 Lean errors; T005 pass.
+
 ## Lean gate items
 
 | Gate item | Standing | Evidence |

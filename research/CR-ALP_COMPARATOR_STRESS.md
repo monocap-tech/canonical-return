@@ -29,6 +29,7 @@ proved in Lean (formalization/cr-alp/PrimeNorm.lean).
    modes 86..4085 per parity: on pole-null vectors the boundary form is at most 0.30 times the
    penalty; without the pole condition it reaches 6.1 times the penalty, so the condition is
    needed.
-3. The symbol lower bounds that give the Dcap bands (digamma real part), including the large-r
+3. DONE 2026-11-29 (formalization/cr-alp/Comparator.lean, run 46300814769; finite
+   combinations only): the symbol lower bounds that give the Dcap bands (digamma real part), including the large-r
    estimate.
 4. Passage from finite combinations to the whole tail in the log domain.
