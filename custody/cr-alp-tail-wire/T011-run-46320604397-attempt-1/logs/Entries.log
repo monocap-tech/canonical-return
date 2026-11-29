@@ -1,0 +1,24 @@
+cralp/Entries.lean:327:6: error: Type mismatch
+  HasDerivAt.congr_deriv (HasDerivAt.comp x ?m.525 sh) (mul_one ?m.537)
+has type
+  HasDerivAt (?m.522 ∘ fun t => t + h - a) ?m.537 x
+but is expected to have type
+  HasDerivAt (fun t => P' e (t + h - a)) (P e (x + h - a) / 4) x
+cralp/Entries.lean:329:6: error: Type mismatch
+  HasDerivAt.congr_deriv (HasDerivAt.comp x ?m.581 sh) (mul_one ?m.593)
+has type
+  HasDerivAt (?m.578 ∘ fun t => t + h - a) ?m.593 x
+but is expected to have type
+  HasDerivAt (fun t => P e (t + h - a)) (P' e (x + h - a)) x
+cralp/Entries.lean:404:44: warning: `if_false` has been deprecated: Use `ite_false` instead
+cralp/Entries.lean:407:24: warning: `if_true` has been deprecated: Use `ite_true` instead
+'CRALP.Entries.overlap_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Entries.overlap_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Entries.overlap_pole' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Entries.pole_moment' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Entries.overlap_pole_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Entries.pole_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Entries.prime_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Entries.log_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Entries.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Entries.pole_term' depends on axioms: [propext, Classical.choice, Quot.sound]
