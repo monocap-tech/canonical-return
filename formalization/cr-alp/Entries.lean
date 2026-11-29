@@ -503,6 +503,50 @@ theorem weights :
       ArithmeticFunction.vonMangoldt_apply_pow (by norm_num)]
     simpa using p3
 
+/-! ## The prime term of each kind of entry -/
+
+/-- The weight `Λ n / √n` of one prime-power term. -/
+noncomputable def W (n : ℕ) : ℝ := ArithmeticFunction.vonMangoldt n / Real.sqrt n
+
+theorem prime_modes_ne (i j : ℕ) (hi : 1 ≤ i) (hj : 1 ≤ j) (hij : i ≠ j)
+    (hp : (-1 : ℝ) ^ i = (-1) ^ j) :
+    ∑' n : ℕ, primeTerm (mode i) (mode j) n
+      = ∑ n ∈ PrimeNorm.S, W n * (2 / a * (v j * Real.sin (v i * Real.log n)
+          - v i * Real.sin (v j * Real.log n)) / (v j ^ 2 - v i ^ 2)) := by
+  rw [prime_sum (mode_dom i) (mode_dom j)]
+  refine Finset.sum_congr rfl fun n hn => ?_
+  unfold primeTerm W
+  rw [overlap_ne i j hi hj hij hp _ (log_mem n hn).1 (log_mem n hn).2]
+
+theorem prime_modes_diag (j : ℕ) (hj : 1 ≤ j) :
+    ∑' n : ℕ, primeTerm (mode j) (mode j) n
+      = ∑ n ∈ PrimeNorm.S, W n * (((2*a - Real.log n) * Real.cos (v j * Real.log n)
+          + Real.sin (v j * Real.log n) / v j) / a) := by
+  rw [prime_sum (mode_dom j) (mode_dom j)]
+  refine Finset.sum_congr rfl fun n hn => ?_
+  unfold primeTerm W
+  rw [overlap_diag j hj _ (log_mem n hn).1 (log_mem n hn).2]
+
+theorem prime_mode_pole (e : Bool) (j : ℕ) (hj : -((-1 : ℝ) ^ j) = sg e) :
+    ∑' n : ℕ, primeTerm (mode j) (poleFn e) n
+      = ∑ n ∈ PrimeNorm.S, W n * (2 * (v j * (P e (Real.log n - a)
+          + P e (-a) * Real.cos (v j * Real.log n))
+          - P' e (-a) * Real.sin (v j * Real.log n))
+            / (Real.sqrt a * (v j ^ 2 + 1/4))) := by
+  rw [prime_sum (mode_dom j) (pole_dom e)]
+  refine Finset.sum_congr rfl fun n hn => ?_
+  unfold primeTerm W
+  rw [overlap_pole e j hj _ (log_mem n hn).1 (log_mem n hn).2]
+
+theorem prime_pole_pole (e : Bool) :
+    ∑' n : ℕ, primeTerm (poleFn e) (poleFn e) n
+      = ∑ n ∈ PrimeNorm.S, W n * (2 * Real.sinh (a - Real.log n / 2)
+          + sg e * ((2*a - Real.log n) * Real.cosh (Real.log n / 2))) := by
+  rw [prime_sum (pole_dom e) (pole_dom e)]
+  refine Finset.sum_congr rfl fun n hn => ?_
+  unfold primeTerm W
+  rw [overlap_pole_pole e _ (log_mem n hn).1 (log_mem n hn).2]
+
 /-! ## The pole term of the form -/
 
 lemma FT_pole_point {f : ℝ → ℝ} (hf : Dom f) (e : Bool)
@@ -611,3 +655,7 @@ end CRALP.Entries
 #print axioms CRALP.Entries.log_mem
 #print axioms CRALP.Entries.weights
 #print axioms CRALP.Entries.pole_term
+#print axioms CRALP.Entries.prime_modes_ne
+#print axioms CRALP.Entries.prime_modes_diag
+#print axioms CRALP.Entries.prime_mode_pole
+#print axioms CRALP.Entries.prime_pole_pole
