@@ -616,7 +616,6 @@ theorem E_hasDerivAt (M : ℕ) {w : ℂ} (hw : 0 < w.re) : HasDerivAt (E M) (E' 
     have e : β i * (2*((i:ℂ)+1)) = ((bernoulli (2*(i+1)) : ℚ) : ℂ) := by
       unfold β
       exact div_mul_cancel₀ _ hi
-    simp only [Pi.pow_apply]
     rw [show 2*(i+1)-1 = 2*i+1 by omega, show 2*(i+1)+1 = (2*i+1)+2 by ring, pow_add,
       ← inv_pow, ← e]
     push_cast
