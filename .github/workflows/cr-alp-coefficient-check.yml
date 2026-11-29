@@ -34,3 +34,4 @@ jobs:
           lake env lean -o .lake/build/lib/lean/DigammaBound.olean DigammaBound.lean > bound.log 2>&1 || { cat bound.log; exit 1; }
           if lake env lean -o .lake/build/lib/lean/CoefficientSeries.olean CoefficientSeries.lean > compile.log 2>&1; then rc=0; else rc=1; fi
           cat compile.log; exit $rc
+# rerun after three tactic repairs
