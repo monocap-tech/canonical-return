@@ -1,0 +1,200 @@
+Comparator.lean:128:6: error: No goals to be solved
+Comparator.lean:309:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 337879 / 1000000
+Comparator.lean:316:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 22557 / 62500
+Comparator.lean:323:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 76889 / 200000
+Comparator.lean:330:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 102117 / 250000
+Comparator.lean:337:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 432973 / 1000000
+Comparator.lean:344:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 114487 / 250000
+Comparator.lean:351:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 172121 / 500000
+Comparator.lean:358:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 181341 / 500000
+Comparator.lean:365:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 381439 / 1000000
+Comparator.lean:372:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 100127 / 250000
+Comparator.lean:379:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 209943 / 500000
+Comparator.lean:386:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 219783 / 500000
+Comparator.lean:393:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 57443 / 125000
+Comparator.lean:400:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 59977 / 125000
+Comparator.lean:407:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 250189 / 500000
+Comparator.lean:414:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 260613 / 500000
+Comparator.lean:421:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 411281 / 1000000
+Comparator.lean:428:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 85503 / 200000
+Comparator.lean:435:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 443957 / 1000000
+Comparator.lean:442:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 115151 / 250000
+Comparator.lean:449:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 238727 / 500000
+Comparator.lean:456:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 98901 / 200000
+Comparator.lean:463:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 255877 / 500000
+Comparator.lean:470:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 1323 / 2500
+Comparator.lean:477:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 546839 / 1000000
+Comparator.lean:484:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 56467 / 100000
+Comparator.lean:491:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 461359 / 1000000
+Comparator.lean:498:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 19031 / 40000
+Comparator.lean:505:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 490339 / 1000000
+Comparator.lean:512:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 505049 / 1000000
+Comparator.lean:519:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 519903 / 1000000
+Comparator.lean:526:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 534899 / 1000000
+Comparator.lean:533:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 550037 / 1000000
+Comparator.lean:540:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 141329 / 250000
+Comparator.lean:547:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 580733 / 1000000
+Comparator.lean:554:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 9317 / 15625
+Comparator.lean:561:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 125013 / 250000
+Comparator.lean:568:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 64123 / 125000
+Comparator.lean:575:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 263013 / 500000
+Comparator.lean:582:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 67397 / 125000
+Comparator.lean:589:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 276217 / 500000
+Comparator.lean:596:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 565799 / 1000000
+Comparator.lean:603:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 57927 / 100000
+Comparator.lean:610:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 296423 / 500000
+Comparator.lean:617:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 606527 / 1000000
+Comparator.lean:624:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 77539 / 125000
+Comparator.lean:631:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 634199 / 1000000
+Comparator.lean:638:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 162047 / 250000
+Comparator.lean:645:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 662279 / 1000000
+Comparator.lean:652:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 241451 / 500000
+Comparator.lean:659:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 30819 / 62500
+Comparator.lean:666:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 31461 / 62500
+Comparator.lean:673:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 12843 / 25000
+Comparator.lean:680:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 524133 / 1000000
+Comparator.lean:687:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 106923 / 200000
+Comparator.lean:694:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 272583 / 500000
+Comparator.lean:701:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 277893 / 500000
+Comparator.lean:708:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 283237 / 500000
+Comparator.lean:715:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 57723 / 100000
+Comparator.lean:722:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 588053 / 1000000
+Comparator.lean:729:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 598943 / 1000000
+Comparator.lean:736:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 609899 / 1000000
+Comparator.lean:743:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 620921 / 1000000
+Comparator.lean:750:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 79001 / 125000
+Comparator.lean:757:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 643161 / 1000000
+Comparator.lean:764:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 654379 / 1000000
+Comparator.lean:771:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 665661 / 1000000
+Comparator.lean:778:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 514209 / 1000000
+Comparator.lean:785:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 4183 / 8000
+Comparator.lean:792:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 531589 / 1000000
+Comparator.lean:799:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 8443 / 15625
+Comparator.lean:806:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 274581 / 500000
+Comparator.lean:813:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 558019 / 1000000
+Comparator.lean:820:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 141731 / 250000
+Comparator.lean:827:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 4607 / 8000
+Comparator.lean:834:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 584873 / 1000000
+Comparator.lean:841:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 593917 / 1000000
+Comparator.lean:848:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 9422 / 15625
+Comparator.lean:855:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 38259 / 62500
+Comparator.lean:862:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 310663 / 500000
+Comparator.lean:869:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 315277 / 500000
+Comparator.lean:876:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 319913 / 500000
+Comparator.lean:883:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 81143 / 125000
+Comparator.lean:890:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 658507 / 1000000
+Comparator.lean:897:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 333957 / 500000
+Comparator.lean:904:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 135473 / 200000
+Comparator.lean:911:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 686861 / 1000000
+Comparator.lean:918:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 696401 / 1000000
+Comparator.lean:925:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 11031 / 15625
+Comparator.lean:932:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 715611 / 1000000
+Comparator.lean:939:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 725281 / 1000000
+Comparator.lean:946:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 146999 / 200000
+Comparator.lean:953:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 241391 / 500000
+Comparator.lean:960:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 244567 / 500000
+Comparator.lean:967:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 247757 / 500000
+Comparator.lean:974:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 250961 / 500000
+Comparator.lean:981:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 508357 / 1000000
+Comparator.lean:988:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 514819 / 1000000
+Comparator.lean:995:15: error: Tactic `unfold` failed to unfold `Imax` in
+  0 ≤ 130327 / 250000
+Comparator.lean:1002:15: error: maximum number of errors (100; from option `maxErrors`) reached, exiting

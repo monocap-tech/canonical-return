@@ -1,0 +1,15 @@
+BoundaryBound.lean:316:15: warning: This simp argument is unused:
+  sq_sqrt hβ.le
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sq_sqrt hy.le]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+BoundaryBound.lean:1015:35: warning: `if_false` has been deprecated: Use `ite_false` instead
+BoundaryBound.lean:1024:15: warning: `if_true` has been deprecated: Use `ite_true` instead
+BoundaryBound.lean:1074:37: warning: `if_false` has been deprecated: Use `ite_false` instead
+BoundaryBound.lean:1076:17: warning: `if_true` has been deprecated: Use `ite_true` instead
+'CRALP.Boundary.sum_unimodal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Boundary.boundary_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Boundary.pole_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Boundary.gamma_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
