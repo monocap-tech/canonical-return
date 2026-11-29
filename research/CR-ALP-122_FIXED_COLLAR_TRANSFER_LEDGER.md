@@ -28,3 +28,10 @@ where B=r_C^* C^-1 r_C. If the reconstructed K<=K_C and every received compressi
 - If the preceding checks close, state precisely fixed-radius pole-null positivity, then address non-pole-null directions if required by the intended criterion and arbitrary support extension or a valid globalization theorem. Nothing here proves either.
 
 Do not promote the global Weil/RH ledger. No new numerical integration or solver needed for this generic algebraic transfer. CR-ALP-121 completion remains pending at staging.
+
+## Addendum 2026-11-28 (PT): later records (text above is kept as written)
+
+- "CR-ALP-121 completion remains pending" is superseded: the 121 frozen audit ran (run 45904940416; see custody/regroup-001-cr-alp/FINAL_HEAD.md).
+- The section 4 checks were taken up in 123AT, 123AU and 123AV. 123AV reports the local classical assembly complete; 123AW (custody/regroup-001-cr-alp/W02_TERMINAL_ADMISSION_HANDOFF.md) requests terminal review. This is same-investigation review, not independent admission.
+- Lean formalization status, including the 595 sine/cosine pairs: formalization/cr-alp/CHECKLIST.md.
+- Arbitrary-support extension, global Weil positivity and RH remain open.
