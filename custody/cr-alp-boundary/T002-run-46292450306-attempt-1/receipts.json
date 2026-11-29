@@ -1,0 +1,245 @@
+{
+ "status": "NATIVE_BOUNDARY_BOUND_PASS",
+ "modules": {
+  "Receiver": {
+   "status": "PASS",
+   "expected": 6,
+   "declarations": {
+    "CRALP.directSchurLower": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.squareCeiling": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.poleBudget": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.coshTerminal": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.sinhTerminal": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.bothMarginsPositive": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 2.1,
+   "source_sha256": "61cd4ccca4b55a19c447f1a3e74f63e55a68f16b3ed94d22076f21bd5151a8ab"
+  },
+  "Assembly": {
+   "status": "PASS",
+   "expected": 11,
+   "declarations": {
+    "CRALP.Assembly.two_var_min": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.Facts.tail_lower": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.Facts.pole_lower": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.Facts.physical": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.Facts.coercive": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.even_coercive": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.odd_coercive": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.toy_facts": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.toy_value": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.normSq_add": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.fixed_collar_conditional": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 9.4,
+   "source_sha256": "51bde568ac649f41717d3ec61ed29304ded220e4413cd0665d474f55b263da5e"
+  },
+  "DigammaBound": {
+   "status": "PASS",
+   "expected": 4,
+   "declarations": {
+    "CRALP.Digamma.digamma_512": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Digamma.trigamma_512": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Digamma.digamma_shift": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Digamma.trigamma_shift": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 7.1,
+   "source_sha256": "3880f76c2548df099dba10a514f7d764bfe5fefe24e09bc8f05d38d6416b55b7"
+  },
+  "CoefficientSeries": {
+   "status": "PASS",
+   "expected": 7,
+   "declarations": {
+    "CRALP.Coefficients.R_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Coefficients.symbol_series": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Coefficients.R2_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Coefficients.S1_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Coefficients.S2_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Coefficients.S4_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Coefficients.resolvent_tail": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 6.0,
+   "source_sha256": "60a6904e9e99704d9ea67bba8610345adf34ea07418c3a05deb23daad3f7dcff"
+  },
+  "GammaSine": {
+   "status": "PASS",
+   "expected": 5,
+   "declarations": {
+    "CRALP.GammaSine.normSq_q": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.GammaSine.res_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.GammaSine.lor_FT": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.GammaSine.plancherel": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.GammaSine.gamma_sine": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 7.8,
+   "source_sha256": "49569f26956590d9ae8f3da40421cfc5c3c89ed0bd93c2d4c53a4d97d2304f51"
+  },
+  "BoundaryBound": {
+   "status": "PASS",
+   "expected": 4,
+   "declarations": {
+    "CRALP.Boundary.sum_unimodal": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Boundary.boundary_bound": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Boundary.pole_null": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Boundary.gamma_lower": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 9.8,
+   "source_sha256": "fd44a224462e3365a94c8a0cae4047810598a7b32025f124b5ed225ba72a9fc9"
+  }
+ },
+ "scope": "Upper bound for the boundary series on pole-null one-parity finite sine combinations with j >= 86, and the resulting lower bound for the Gamma term in terms of gammaBracket at the mode frequencies. No digamma lower bound, no band values, no passage to infinite combinations, no positivity of the form, no admission."
+}
