@@ -109,7 +109,8 @@ theorem tail_lower (F : Facts S ρ) (z) {r} (hr : r ∈ S.T) :
   have hexp : S.B (S.V z + (r - S.M z)) (S.V z + (r - S.M z))
       = S.B (S.V z) (S.V z) + 2 * S.B (S.V z) (r - S.M z)
         + S.B (r - S.M z) (r - S.M z) := by
-    rw [map_add, LinearMap.add_apply, map_add, map_add, F.Bsymm (r - S.M z) (S.V z)]
+    simp only [map_add, LinearMap.add_apply]
+    rw [F.Bsymm (r - S.M z) (S.V z)]
     ring
   have hid : S.B (S.V z) (S.V z) + 2 * S.B (S.V z) (r - S.M z)
         + S.C (r - S.M z) (r - S.M z)
@@ -212,7 +213,7 @@ theorem coercive (F : Facts S ρ) {σ : ℝ} (hσ : 0 < σ)
   have hk1 : 0 < 1 - Real.sqrt ρ := by linarith [F.sqrt_rho_lt_one]
   have hsmul : ∀ (c : ℝ) (x : X), S.B (c • x) (c • x) = c^2 * S.B x x := by
     intro c x
-    rw [map_smul, LinearMap.smul_apply, map_smul, smul_eq_mul, smul_eq_mul]
+    simp only [map_smul, LinearMap.smul_apply, smul_eq_mul]
     ring
   have hnull : ∀ g, S.m g = 0 → 0 ≤ S.B g g := by
     intro g hg
@@ -302,12 +303,14 @@ theorem coercive (F : Facts S ρ) {σ : ℝ} (hσ : 0 < σ)
     have e1 : S.B (f + S.m f • S.f0) (f + S.m f • S.f0)
         = S.B f f + 2 * S.B f (S.m f • S.f0) + S.B (S.m f • S.f0) (S.m f • S.f0) := by
       generalize S.m f • S.f0 = p
-      rw [map_add, LinearMap.add_apply, map_add, map_add, F.Bsymm p f]
+      simp only [map_add, LinearMap.add_apply]
+      rw [F.Bsymm p f]
       ring
     have e2 : S.B (f - S.m f • S.f0) (f - S.m f • S.f0)
         = S.B f f - 2 * S.B f (S.m f • S.f0) + S.B (S.m f • S.f0) (S.m f • S.f0) := by
       generalize S.m f • S.f0 = p
-      rw [map_sub, LinearMap.sub_apply, map_sub, map_sub, F.Bsymm p f]
+      simp only [map_sub, LinearMap.sub_apply]
+      rw [F.Bsymm p f]
       ring
     have e3 := hsmul (S.m f) S.f0
     linarith
@@ -422,12 +425,12 @@ noncomputable def toy : Sector Toy where
   m := LinearMap.fst ℝ ℝ (ℝ × ℝ)
   n := 1
   V :=
-    { toFun := fun z => (0, z 0, 0)
+    { toFun := fun z => (0, z (0 : Fin 1), 0)
       map_add' := fun a b => by simp
       map_smul' := fun c a => by simp }
   M := 0
   T := toyT
-  Hm z := (z 0)^2
+  Hm z := (z (0 : Fin 1))^2
   f0 := (1, 0, 0)
   qhat := 0
   U := 0
@@ -456,18 +459,18 @@ theorem toy_facts : Facts toy (251443/500000) where
     nlinarith [sq_nonneg q.1, sq_nonneg q.2.1, sq_nonneg q.2.2]
   comparator q _ := le_refl _
   Hfloor := ⟨1, one_pos, fun z => by
-    show 1 * ∑ i : Fin 1, z i ^ 2 ≤ (z 0)^2
+    show 1 * ∑ i : Fin 1, z i ^ 2 ≤ (z (0 : Fin 1))^2
     simp⟩
   frame := ⟨1, fun z => by
-    show (0 - (0:ℝ))^2 + (z 0 - 0)^2 + (0 - (0:ℝ))^2 ≤ 1 * ∑ i : Fin 1, z i ^ 2
+    show (0 - (0:ℝ))^2 + (z (0 : Fin 1) - 0)^2 + (0 - (0:ℝ))^2 ≤ 1 * ∑ i : Fin 1, z i ^ 2
     simp⟩
   corrected z := by
-    show (z 0)^2 ≤ (0 * 0 + z 0 * z 0 + 0 * 0)
-      - 2 * (0 * 0 + z 0 * 0 + 0 * 0) + (0 * 0 + 0 * 0 + (0:ℝ) * 0)
+    show (z (0 : Fin 1))^2 ≤ (0 * 0 + z (0 : Fin 1) * z (0 : Fin 1) + 0 * 0)
+      - 2 * (0 * 0 + z (0 : Fin 1) * 0 + 0 * 0) + (0 * 0 + 0 * 0 + (0:ℝ) * 0)
     exact le_of_eq (by ring)
   cross z r hr := by
     have h : toy.B (toy.V z) r - toy.C (toy.M z) r = 0 := by
-      show (0 * r.1 + z 0 * r.2.1 + 0 * r.2.2) - (0 * r.1 + 0 * r.2.1 + 0 * r.2.2) = 0
+      show (0 * r.1 + z (0 : Fin 1) * r.2.1 + 0 * r.2.2) - (0 * r.1 + 0 * r.2.1 + 0 * r.2.2) = 0
       rw [hr.2]
       ring
     have hC : 0 ≤ toy.C r r := by
@@ -475,7 +478,7 @@ theorem toy_facts : Facts toy (251443/500000) where
       nlinarith [sq_nonneg r.1, sq_nonneg r.2.1, sq_nonneg r.2.2]
     rw [h]
     have : 0 ≤ (251443/500000 : ℝ) * toy.Hm z :=
-      mul_nonneg (by norm_num) (sq_nonneg (z 0))
+      mul_nonneg (by norm_num) (sq_nonneg (z (0 : Fin 1)))
     simpa using mul_nonneg this hC
   moment_f0 := rfl
   qhat_mem := toyT.zero_mem
@@ -492,8 +495,8 @@ theorem toy_facts : Facts toy (251443/500000) where
   low_residual z := by
     have h : toy.B toy.f0 (toy.V z) - toy.B toy.f0 (toy.M z) + toy.B (toy.V z) toy.qhat
         - toy.C toy.qhat (toy.M z) = 0 := by
-      show (1 * 0 + 0 * z 0 + 0 * 0) - (1 * 0 + 0 * 0 + 0 * 0)
-        + (0 * 0 + z 0 * 0 + 0 * 0) - (0 * 0 + 0 * 0 + (0:ℝ) * 0) = 0
+      show (1 * 0 + 0 * z (0 : Fin 1) + 0 * 0) - (1 * 0 + 0 * 0 + 0 * 0)
+        + (0 * 0 + z (0 : Fin 1) * 0 + 0 * 0) - (0 * 0 + 0 * 0 + (0:ℝ) * 0) = 0
       ring
     rw [h]
     show (0:ℝ)^2 ≤ 0 * _
