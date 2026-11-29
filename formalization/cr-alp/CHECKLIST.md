@@ -152,6 +152,24 @@ annotation; no statement changed.)
   0.43372; prefix plus tail within uMax). This is arithmetic on stored fields, not a check of the representations.
 - Self-readback only; not gate item 5.
 
+## Entry formulas apart from the Gamma integral (added 2026-11-29 PT)
+
+`Entries.lean`, run 46321670664 (T013) PASS; custody/cr-alp-tail-wire/T013-run-46321670664-attempt-1.
+15 modules, 95 declarations, standard axioms only.
+
+- Prime overlaps in closed form: two modes of one parity (`overlap_ne`, `overlap_diag`), mode with
+  pole function (`overlap_pole`), pole function with itself (`overlap_pole_pole`).
+- Prime sum reduces to n in {2,3,4,5,7,8,9} for any two functions of D (`prime_sum`), with weights
+  log p (`weights`); the four assembled prime terms (`prime_modes_ne`, `prime_modes_diag`,
+  `prime_mode_pole`, `prime_pole_pole`).
+- Pole moments c_j (`pole_moment`), pole norm (`pole_mass`), pole term of the form on one parity
+  (`pole_term`: 2 s (moment f)(moment g)).
+- Compared by reading with `src/audits/cr_alp_046_full_finite.py`: c_j, mode-mode and mode-pole
+  prime terms agree. The pole-pole terms were not compared with the program.
+- Not covered: every Gamma-integral entry.
+- Compile repairs, no statement or number changed: T010, T011 failed on proof steps; T012 passed;
+  T013 added the four assembled theorems.
+
 ## Lean gate items
 
 | Gate item | Standing | Evidence |

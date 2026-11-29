@@ -113,3 +113,15 @@ The budget does not need this. With round ceilings the loss stays below 1:
 (Floating-point check of u + (sqrt x + sqrt(rho u / (1 - rho)))^2; not yet in Lean.)
 Loosening changes `Receiver`, `Assembly`, `Attachment` and `TailWire`. It should be done before any
 computation is sized or run.
+
+## Update 3 (2026-11-29): entries apart from the Gamma integral
+
+`Entries.lean` (run 46321670664) proves the prime and pole parts of every entry type, replacing the
+"not proved: prime sine-sine overlaps, and every entry involving the pole" line above for those parts.
+Entry identities still lack the Gamma integral:
+
+- sine-sine off the diagonal: polarize `GammaSine.gamma_sine` (which gives the quadratic form);
+- sine-pole and pole-pole: the pole function against the Gamma weight (122G section 2). Not started.
+
+No field of `Coeffs` is discharged by this step alone: each entry identity also needs its Gamma part.
+
