@@ -35,6 +35,16 @@ The 123AW candidate rests on 123AP3 and 123AQ2. Their matrices (the 43/42 witnes
 
 `formalization/cr-alp/ReturnBridge.lean`, run 46286067338, 7 audited declarations, standard axioms; pinned to weil-lab 5a9e4d57. Strict positivity of `Wlit` on nonzero real functions of `Dom` implies the full-domain coercivity. It proves no positivity, no parity split, and does not construct `Unproven.D` or `B`. Record: research/CR-ALP_RETURN_COVERAGE.md. Self-readback only; not gate item 5.
 
+## Attachment complete, sector inputs remain (added 2026-11-29 PT)
+
+`formalization/cr-alp/Attachment.lean`, run 46287035661, 10 audited declarations (17 with the bridge), standard axioms; custody/cr-alp-return-bridge/T002-run-46287035661-attempt-1/.
+
+- `CRALP.Attachment.fixed_collar_from_sectors`: full-domain coercivity for real f from the two `SectorInput`s alone (`CRALP.Attachment.Sectors`). No D, B, parity or Garding hypothesis. Complex f follows from it through `ReturnBridge.carrier_coercive_of_real_positivity`; that composite is not stated as one theorem.
+- Proved: D is a submodule; B is the polarized form, symmetric, B f f = `Wlit f`; even/odd split with `Wlit` additive; sine modes and pole functions lie in D.
+- `frame_exists`, `both_frames`: the moment, frame, tail and kernel fields of `SectorInput` can be supplied. `Assembly.lean` is unchanged and still lists them.
+- Still unproven inside each sector: M, C, Hm, f0, qhat, U, beta and their properties (comparator, split, floors, corrected, cross, residuals, value and ceilings).
+- Self-readback only; not gate item 5. Supersedes the "not covered" items on the split, D and B in research/CR-ALP_RETURN_COVERAGE.md.
+
 ## Lean gate items
 
 | Gate item | Standing | Evidence |

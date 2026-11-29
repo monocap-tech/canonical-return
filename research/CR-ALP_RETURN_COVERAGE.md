@@ -47,3 +47,8 @@ bridge supplies the translation between the two sets of definitions.
 ## Dependence
 The result holds relative to the pinned weil-lab commit. If CR-ALP is cited with it, cite
 that commit. Nothing here uses or concerns GRH, and nothing here is progress on RH.
+
+## Update: the split, D, B and the join are now proved
+`formalization/cr-alp/Attachment.lean`, run 46287035661. The "Not covered" items on the
+even/odd split, D, B and the join to `Assembly.lean` are closed there. None of these needed
+RETURN beyond facts already used. Positivity and the sector inequalities remain open.

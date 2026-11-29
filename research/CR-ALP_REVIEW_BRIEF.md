@@ -69,6 +69,9 @@ The native source identity is in github.com/monocap-tech/weil-lab at
    derives the full-domain and complex statements from strict positivity on real f, so the
    Garding bound is not needed on that route. Check that its statements say this, and check
    the parity split, which it does not cover.
+   Further update: formalization/cr-alp/Attachment.lean proves the parity split and states
+   `fixed_collar_from_sectors`, conditional on `CRALP.Attachment.Sectors` only. Check that
+   each unproven field of `SectorInput` is true of the objects the programs compute.
 7. Arithmetic: outward rounding, range reductions, series remainders, the Euler-Maclaurin
    bound, the positive-definiteness test, and the NumPy object-array use.
 8. Recompute the final margins from the result files yourself.
