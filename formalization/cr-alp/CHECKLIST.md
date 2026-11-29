@@ -94,6 +94,27 @@ SectorInput fields C, Cfloor, comparator. Self-readback only.
 Run history: T001, T002 stopped on a wrong audit count for PrimeNorm in the new CI script
 (stopped and asked the owner after the repeat); T003, T004 Lean errors; T005 pass.
 
+## Comparison inequality on the whole tail (added 2026-11-29 PT)
+
+TailCore.lean: run 46302067579, custody/cr-alp-tail/. TailWire.lean: run 46303017385,
+custody/cr-alp-tail-wire/ (12 modules, 68 named declarations, standard axioms only, weil-lab
+5a9e4d57).
+`sine_parseval`: the squared sine coefficients of a window function sum to its squared norm.
+`gamma_tail` / `tail_comparison`: for every tail element of either parity, sum_j Dcap_j f_j^2
+minus the prime term is at most Wlit and at least (51/200) normSq. Method: each truncation of
+the Gamma symbol series is a bounded weight, so it passes from pole-null finite sine sums to
+the limit in L2; then the truncation goes to infinity. No density in the log norm is used.
+`plan`, `tailFn`: Plancherel and Gamma integrability on the log domain discharge the core
+hypotheses.
+`C_bounds`: the comparison form C(f,g) = sum_j Dcap_j f_j g_j - (prime form) has the floor and
+the comparator property on both parity tails.
+`fixed_collar_from_rest`: the final statement, conditional on `Rest` for each parity: the
+`SectorInput` fields without C, Csymm, Cfloor, comparator (30 of 34 fields remain).
+Not proved: anything in `Rest` beyond what `frame_exists` already supplies for m, V, T.
+Self-readback only. No admission.
+Run history: TailCore T001 had four local errors in sine_parseval, T002 passed. TailWire T001
+had one type-name error, T002 passed.
+
 ## Lean gate items
 
 | Gate item | Standing | Evidence |

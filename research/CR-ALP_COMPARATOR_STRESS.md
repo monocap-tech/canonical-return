@@ -32,4 +32,5 @@ proved in Lean (formalization/cr-alp/PrimeNorm.lean).
 3. DONE 2026-11-29 (formalization/cr-alp/Comparator.lean, run 46300814769; finite
    combinations only): the symbol lower bounds that give the Dcap bands (digamma real part), including the large-r
    estimate.
-4. Passage from finite combinations to the whole tail in the log domain.
+4. DONE 2026-11-29 (TailCore.lean, run 46302067579; TailWire.lean, run 46303017385):
+   passage from finite combinations to the whole tail in the log domain.
