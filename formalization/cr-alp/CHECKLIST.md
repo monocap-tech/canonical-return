@@ -26,7 +26,7 @@ Mathematical obligations are tracked in research/CR-ALP-122_FIXED_COLLAR_TRANSFE
 | 3 Shifted logarithm lr, j=1..85 | PASS, 85/85 (below) | custody/cr-alp-bulk-log |
 | 3 Finite Euler-Maclaurin expression in psi_pair(1/4, nu_j/2), j=1..85 | PASS, 85/85 (below); finite expression only | custody/cr-alp-bulk-psi |
 | 3 Finite expression of psi_pair at the real arguments 1/4, 1, 5/4, 3/2; B_2..B_180 = Mathlib bernoulli | PASS (below) | custody/cr-alp-psi-real |
-| 3 The 10^-290 remainder bound and the link to digamma and trigamma | OPEN in Lean | classical only |
+| 3 The 10^-290 remainder bound; the program's psi_pair values used by 046 enclose digamma and trigamma | PASS (below) | custody/cr-alp-digamma |
 | 3 Gamma enclosures and coefficient identities | OPEN in Lean | classical: 123AR, 123AV section 2 |
 | 3 Prime norm and infinite tail bounds | OPEN in Lean | classical: 123AS, 123AU |
 | 4 Infinite-dimensional Schur, two-pole completion, explicit-formula attachment | No Lean source found for positivity; the IV103 source identity is native in weil-lab (not rechecked here) | classical: 122A, 123AU, 123AV |
@@ -127,3 +127,22 @@ That each box widened by 10^50 equals the program's output is checked outside Le
 - BulkPsiRealReceiver.lean blob aab6eba73c3706b010d82a9233347c811d25e81f; generate_psi_real.py blob aef83afc6d7798394a7393c893a5782278c72272; other pins in the custody R001.inputs.
 - Axioms: propext, Classical.choice, Quot.sound. Compact custody; read back by the producing session only.
 - Not covered: that any finite expression approximates digamma or trigamma; the remainder bound; coefficient formulas; any aggregate theorem, tail bound or positivity. Mathlib at the pinned commit defines `Complex.digamma`; its file lists no asymptotic expansion or error bound.
+
+## Remainder bound and digamma link (added 2026-11-29 PT)
+
+The three sections above each say the finite expression was not linked to digamma. This section supplies that link.
+
+- `CRALP.Digamma.digamma_shift`, `trigamma_shift` (DigammaBound.lean): for every z with Re z > 0, Mathlib `Complex.digamma z` and its `deriv` are within 10^-290 of the shift-512, 90-term expressions.
+- `CRALP.DigammaLink.psiFreq`, `psiRealLink`: those expressions are `reR`, `imR`, `trR` at z = 1/4 + iY, and the real-argument expression at a/4 (a > 0).
+- `CRALP.DigammaFinal.J<J>.digammaActual`, j=1..85: the endpoints returned by the original 046 psi_pair(1/4, nu_j/2) enclose Re and Im of digamma(1/4 + i nu_j/2) and Re of its derivative there, with nu_j = j*pi/(11/5).
+- `CRALP.DigammaFinal.RealArgs.digammaA1`, `A4`, `A5`, `A6`: the same for the real part at 1/4, 1, 5/4, 3/2. In all, 259 enclosures.
+- Lean checks that each written endpoint pair equals the accepted box widened by 10^50 raw units. That these endpoints are the program's output is checked outside Lean (generator assertions in F001 and R001, regenerated and compared in this run).
+- Method: repeated integration by parts gives the remainder as a sum of integrals of one Bernoulli polynomial; its size from the Fourier series; the value at infinity from log-convexity of Gamma on the positive reals; the identity theorem carries it to Re w > 1.
+- NATIVE_DIGAMMA_PASS, 85/85 and the four real arguments, 5 shards, first attempt; Actions run 46236187656; source commit d4c6014ab6a4b6ab67774f34f7ef925e4e0081d0; evidence commit 192f77e (full: 192f77e9536b064c4a5766964734ee7497d5708e).
+- Custody: custody/cr-alp-digamma/D001-run-46236187656-attempt-1 (SHA256SUMS verified).
+- receipts.json SHA256 5a48e464ae44f6bbd888dbd1940120ccd40ffb1921a73558b0a71469aab2bddc
+- SHA256SUMS SHA256 8f0928781ca7fe39621c62487f24c091d30287dc6848ba5537fdce068a2fff95
+- DigammaBound.lean blob 14fbb43c79eb775d018487f306f56ff96fe00e14; DigammaLink.lean blob d6ce807b5b435abe14e8ab6431dbf41c31224d94; generate_digamma.py blob 6a407c4c461365b792e9191b686645b089335748; other pins in the custody D001.inputs.
+- Axioms: propext, Classical.choice, Quot.sound. Compact custody; read back by the producing session only. No independent review of the statements or the proof.
+- Compile checks before qualification (no custody): 46232620546 failed (one unused simp step), 46232835851 failed (ambiguous name `val`), 46233481532 passed, 46234208611 failed (shell error in the check script, no Lean failure), 46234774811 passed (composition for j=1 and the real arguments).
+- Not covered: Gamma-factor coefficient formulas built from these values, prime norm and tail bounds, any aggregate theorem, positivity, admission.
