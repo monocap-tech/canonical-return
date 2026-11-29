@@ -301,6 +301,12 @@ lemma band_tail {s k m j : ℕ} {l D : ℝ} (hs : 86 ≤ s) (h1 : s ≤ j) (k0 :
   have w := weight_at hs h1 k0 hk hm hl
   linarith
 
+lemma le_ite_of {P : Prop} [Decidable P] {x y z : ℝ} (h1 : z ≤ x) (h2 : z ≤ y) :
+    z ≤ if P then x else y := by
+  by_cases h : P
+  · rwa [if_pos h]
+  · rwa [if_neg h]
+
 -- BANDS
 
 /-! ## The comparison for finite combinations -/
@@ -324,7 +330,7 @@ lemma pole_value (J : Finset ℕ) (c : ℕ → ℝ) (even : Bool) {ε : ℝ}
       unfold poleFn
       rw [Set.indicator_of_mem hx]
       simp only [hg, add_sub_cancel_right]
-    simp only
+    try simp only
     rw [p, smooth_phi]
     ring
   rw [e1, GammaSine.shift (fun t => phi J c t * g t / √a), intervalIntegral.integral_div,

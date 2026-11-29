@@ -301,6 +301,12 @@ lemma band_tail {s k m j : ℕ} {l D : ℝ} (hs : 86 ≤ s) (h1 : s ≤ j) (k0 :
   have w := weight_at hs h1 k0 hk hm hl
   linarith
 
+lemma le_ite_of {P : Prop} [Decidable P] {x y z : ℝ} (h1 : z ≤ x) (h2 : z ≤ y) :
+    z ≤ if P then x else y := by
+  by_cases h : P
+  · rwa [if_pos h]
+  · rwa [if_neg h]
+
 theorem band0 (j : ℕ) (h1 : 86 ≤ j) (h2 : j ≤ 89) :
     (292759081/100000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 128 :=
   band (s := 86) (e := 89) (k := 122) (m := 6) (l := 1200983/250000) (τ := (337879/1000000))
@@ -1220,7 +1226,7 @@ noncomputable def Dcap (j : ℕ) : ℝ :=
 theorem tail_band (j : ℕ) (h : 2049 ≤ j) :
     (555992307/125000000 : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 64 :=
   band_tail (s := 2049) (k := 2925) (m := 11) (l := 997631/125000) (by norm_num) h (by norm_num)
-    (by norm_num) (by norm_num) (by norm_num [Finset.sum_range_succ]) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num [Finset.sum_range_succ])
     (by norm_num [S0, CB, LamS, KL, Imax, a])
 
 theorem dcap_le (j : ℕ) (hj : 86 ≤ j) :
@@ -1573,7 +1579,7 @@ theorem dcap_le (j : ℕ) (hj : 86 ≤ j) :
 set_option maxRecDepth 100000 in
 theorem dcap_floor (j : ℕ) : (72/25 : ℝ) ≤ Dcap j := by
   unfold Dcap
-  repeat' split
+  repeat' refine le_ite_of ?_ ?_
   all_goals norm_num
 
 /-! ## The comparison for finite combinations -/
@@ -1597,7 +1603,7 @@ lemma pole_value (J : Finset ℕ) (c : ℕ → ℝ) (even : Bool) {ε : ℝ}
       unfold poleFn
       rw [Set.indicator_of_mem hx]
       simp only [hg, add_sub_cancel_right]
-    simp only
+    try simp only
     rw [p, smooth_phi]
     ring
   rw [e1, GammaSine.shift (fun t => phi J c t * g t / √a), intervalIntegral.integral_div,

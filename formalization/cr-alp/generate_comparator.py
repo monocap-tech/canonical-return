@@ -60,7 +60,7 @@ out.append(f"  {q(cap)}\n\n")
 out.append(f"""theorem tail_band (j : ℕ) (h : 2049 ≤ j) :
     ({q(cap)} : ℝ) ≤ gammaBracket (v j) - tf (v j) ^ 2 * pen (v j) 64 :=
   band_tail (s := 2049) (k := 2925) (m := {m}) (l := {q(l)}) (by norm_num) h (by norm_num)
-    (by norm_num) (by norm_num) (by norm_num [Finset.sum_range_succ]) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num [Finset.sum_range_succ])
     (by norm_num [S0, CB, LamS, KL, Imax, a])
 
 theorem dcap_le (j : ℕ) (hj : 86 ≤ j) :
@@ -77,7 +77,7 @@ out.append("""  exact ⟨64, le_rfl, tail_band j (by omega)⟩
 set_option maxRecDepth 100000 in
 theorem dcap_floor (j : ℕ) : (72/25 : ℝ) ≤ Dcap j := by
   unfold Dcap
-  repeat' split
+  repeat' refine le_ite_of ?_ ?_
   all_goals norm_num
 """)
 t=open(TEMPLATE).read();assert t.count("-- BANDS\n")==1
