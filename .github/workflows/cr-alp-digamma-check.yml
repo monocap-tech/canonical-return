@@ -31,6 +31,6 @@ jobs:
           set -euo pipefail
           cd "$RUNNER_TEMP/project"
           mkdir -p .lake/build/lib/lean
-          one() { echo "== $1"; lake env lean -o ".lake/build/lib/lean/$1.olean" "$1.lean" 2>&1 | tee "$1.log" | grep -v "exceeds the threshold"; }
+          one() { echo "== $1"; if lake env lean -o ".lake/build/lib/lean/$1.olean" "$1.lean" > "$1.log" 2>&1; then rc=0; else rc=1; fi; grep -v "exceeds the threshold" "$1.log" || true; return $rc; }
           ORDER=$(cd "$GITHUB_WORKSPACE/formalization/cr-alp" && python3 -c 'import bulk_digamma_ci as C;print(*C.ORDER)')
           for m in $ORDER AtanJ001 LogJ001 PsiJ001 DigJ001 PsiRealA1 PsiRealA4 PsiRealA5 PsiRealA6 DigReal; do one "$m"; done
