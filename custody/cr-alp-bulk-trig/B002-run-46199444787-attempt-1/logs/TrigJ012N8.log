@@ -1,0 +1,8 @@
+TrigJ012N8.lean:17:8: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+TrigJ012N8.lean:824:61: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+TrigJ012N8.lean:1633:38: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+TrigJ012N8.lean:1634:61: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+TrigJ012N8.lean:1639:52: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+TrigJ012N8.lean:1642:52: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'CRALP.BulkTrig.J012N8.sinActual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.BulkTrig.J012N8.cosActual' depends on axioms: [propext, Classical.choice, Quot.sound]

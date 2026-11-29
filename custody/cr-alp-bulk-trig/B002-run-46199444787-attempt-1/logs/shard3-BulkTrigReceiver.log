@@ -1,0 +1,9 @@
+BulkTrigReceiver.lean:19:69: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+BulkTrigReceiver.lean:23:79: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'CRALP.BulkTrig.collarSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.BulkTrig.nu0Sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.BulkTrig.reducedSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.BulkTrig.squareBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.BulkTrig.smallBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.BulkTrig.pairSin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.BulkTrig.pairCos' depends on axioms: [propext, Classical.choice, Quot.sound]
