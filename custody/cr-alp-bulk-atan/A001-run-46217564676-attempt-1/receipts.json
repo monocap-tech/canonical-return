@@ -1,0 +1,1817 @@
+{
+ "status": "NATIVE_BULK_ATAN_PASS",
+ "batch": "A001",
+ "frequencies_expected": 85,
+ "frequencies_passed": 85,
+ "issues": [],
+ "shards": [
+  {
+   "shard": 0,
+   "max_child_rss_kb": 10165556,
+   "dependencies": {
+    "SignedGridSeries": {
+     "status": "PASS",
+     "expected": 8,
+     "declarations": {
+      "CRALP.SignedGridSeries.sumSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.attachGrid": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.atanPowerTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.atanTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.trigTermSucc": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.trigPowerTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.sinTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.cosTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 5.3,
+     "source_sha256": "76f846b1254d9adaf360c65be9c0dffd9e875762ed9df08845b9512bf7aaf638"
+    },
+    "BulkTrigReceiver": {
+     "status": "PASS",
+     "expected": 7,
+     "declarations": {
+      "CRALP.BulkTrig.collarSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.nu0Sound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.reducedSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.squareBox": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.smallBox": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.pairSin": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.pairCos": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 5.0,
+     "source_sha256": "915e798d90675e4cb5c02c87ae198f21eeb09d04c33463a8793384fb6baea739"
+    },
+    "BulkAtanReceiver": {
+     "status": "PASS",
+     "expected": 3,
+     "declarations": {
+      "CRALP.BulkAtan.shiftSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkAtan.argSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkAtan.atanPair": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 4.8,
+     "source_sha256": "2615f88f712ffbda9989b324c8ec01b8c3948808b9cf532c84341c4b5b47042a"
+    }
+   }
+  },
+  {
+   "shard": 1,
+   "max_child_rss_kb": 10360512,
+   "dependencies": {
+    "SignedGridSeries": {
+     "status": "PASS",
+     "expected": 8,
+     "declarations": {
+      "CRALP.SignedGridSeries.sumSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.attachGrid": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.atanPowerTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.atanTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.trigTermSucc": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.trigPowerTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.sinTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.cosTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 3.9,
+     "source_sha256": "76f846b1254d9adaf360c65be9c0dffd9e875762ed9df08845b9512bf7aaf638"
+    },
+    "BulkTrigReceiver": {
+     "status": "PASS",
+     "expected": 7,
+     "declarations": {
+      "CRALP.BulkTrig.collarSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.nu0Sound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.reducedSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.squareBox": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.smallBox": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.pairSin": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.pairCos": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 3.6,
+     "source_sha256": "915e798d90675e4cb5c02c87ae198f21eeb09d04c33463a8793384fb6baea739"
+    },
+    "BulkAtanReceiver": {
+     "status": "PASS",
+     "expected": 3,
+     "declarations": {
+      "CRALP.BulkAtan.shiftSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkAtan.argSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkAtan.atanPair": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 3.4,
+     "source_sha256": "2615f88f712ffbda9989b324c8ec01b8c3948808b9cf532c84341c4b5b47042a"
+    }
+   }
+  },
+  {
+   "shard": 2,
+   "max_child_rss_kb": 10156324,
+   "dependencies": {
+    "SignedGridSeries": {
+     "status": "PASS",
+     "expected": 8,
+     "declarations": {
+      "CRALP.SignedGridSeries.sumSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.attachGrid": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.atanPowerTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.atanTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.trigTermSucc": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.trigPowerTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.sinTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.cosTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 5.1,
+     "source_sha256": "76f846b1254d9adaf360c65be9c0dffd9e875762ed9df08845b9512bf7aaf638"
+    },
+    "BulkTrigReceiver": {
+     "status": "PASS",
+     "expected": 7,
+     "declarations": {
+      "CRALP.BulkTrig.collarSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.nu0Sound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.reducedSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.squareBox": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.smallBox": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.pairSin": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.pairCos": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 4.7,
+     "source_sha256": "915e798d90675e4cb5c02c87ae198f21eeb09d04c33463a8793384fb6baea739"
+    },
+    "BulkAtanReceiver": {
+     "status": "PASS",
+     "expected": 3,
+     "declarations": {
+      "CRALP.BulkAtan.shiftSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkAtan.argSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkAtan.atanPair": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 4.7,
+     "source_sha256": "2615f88f712ffbda9989b324c8ec01b8c3948808b9cf532c84341c4b5b47042a"
+    }
+   }
+  },
+  {
+   "shard": 3,
+   "max_child_rss_kb": 10596972,
+   "dependencies": {
+    "SignedGridSeries": {
+     "status": "PASS",
+     "expected": 8,
+     "declarations": {
+      "CRALP.SignedGridSeries.sumSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.attachGrid": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.atanPowerTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.atanTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.trigTermSucc": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.trigPowerTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.sinTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.cosTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 3.9,
+     "source_sha256": "76f846b1254d9adaf360c65be9c0dffd9e875762ed9df08845b9512bf7aaf638"
+    },
+    "BulkTrigReceiver": {
+     "status": "PASS",
+     "expected": 7,
+     "declarations": {
+      "CRALP.BulkTrig.collarSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.nu0Sound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.reducedSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.squareBox": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.smallBox": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.pairSin": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.pairCos": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 3.2,
+     "source_sha256": "915e798d90675e4cb5c02c87ae198f21eeb09d04c33463a8793384fb6baea739"
+    },
+    "BulkAtanReceiver": {
+     "status": "PASS",
+     "expected": 3,
+     "declarations": {
+      "CRALP.BulkAtan.shiftSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkAtan.argSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkAtan.atanPair": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 3.2,
+     "source_sha256": "2615f88f712ffbda9989b324c8ec01b8c3948808b9cf532c84341c4b5b47042a"
+    }
+   }
+  },
+  {
+   "shard": 4,
+   "max_child_rss_kb": 10058152,
+   "dependencies": {
+    "SignedGridSeries": {
+     "status": "PASS",
+     "expected": 8,
+     "declarations": {
+      "CRALP.SignedGridSeries.sumSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.attachGrid": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.atanPowerTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.atanTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.trigTermSucc": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.trigPowerTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.sinTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.cosTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 4.7,
+     "source_sha256": "76f846b1254d9adaf360c65be9c0dffd9e875762ed9df08845b9512bf7aaf638"
+    },
+    "BulkTrigReceiver": {
+     "status": "PASS",
+     "expected": 7,
+     "declarations": {
+      "CRALP.BulkTrig.collarSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.nu0Sound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.reducedSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.squareBox": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.smallBox": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.pairSin": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.pairCos": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 4.4,
+     "source_sha256": "915e798d90675e4cb5c02c87ae198f21eeb09d04c33463a8793384fb6baea739"
+    },
+    "BulkAtanReceiver": {
+     "status": "PASS",
+     "expected": 3,
+     "declarations": {
+      "CRALP.BulkAtan.shiftSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkAtan.argSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkAtan.atanPair": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 4.2,
+     "source_sha256": "2615f88f712ffbda9989b324c8ec01b8c3948808b9cf532c84341c4b5b47042a"
+    }
+   }
+  }
+ ],
+ "frequencies": {
+  "AtanJ001": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J001.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 112.9,
+   "source_sha256": "4fb26f4f5711b54de0f7fa7502e3582c23b5d8e44058dfcbbec8ee8a51e45e65"
+  },
+  "AtanJ006": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J006.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 112.9,
+   "source_sha256": "bb567a382769aa0b965f01144758a49af7ed6cf2765e8b923ae6efca8964106c"
+  },
+  "AtanJ011": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J011.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 112.9,
+   "source_sha256": "63ac298eb3ec1b358b2ca049fc4b88ef7960ac6866f665ab9de14fb7b6e9851e"
+  },
+  "AtanJ016": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J016.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 120.1,
+   "source_sha256": "0f06b5f03f747762744cdc416f6e124b4ce69919cd595faba0034a21ecf64b8b"
+  },
+  "AtanJ021": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J021.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 119.8,
+   "source_sha256": "bd8d4ae5c14a2e43e3ff2de849f0047383602c77bfeab5ac719deb4165864c50"
+  },
+  "AtanJ026": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J026.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 116.5,
+   "source_sha256": "781eb81be561765a70baa98cd9b3e36a9ad62029f576e5d4cb81f59dabfa67f2"
+  },
+  "AtanJ031": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J031.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 151.3,
+   "source_sha256": "d302657d1dccd9059b6be6f98fbd737934bd3980bc4f947c9d8910d79226f407"
+  },
+  "AtanJ036": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J036.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 148.7,
+   "source_sha256": "98ac39a89c95fb175594e30890555b216ffabcd3783e33c3507c16b71ce5eced"
+  },
+  "AtanJ041": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J041.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 147.8,
+   "source_sha256": "b1b5748f066e4cabd63308541a4b549c455cd1a8447f4a7e93ab8c84d31100d5"
+  },
+  "AtanJ046": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J046.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 147.8,
+   "source_sha256": "450248004e7994703667da4b3cf58db1641f6aac82671764e1f3871c77c6ab98"
+  },
+  "AtanJ051": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J051.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 136.2,
+   "source_sha256": "0933d68de18f3f7584da609b72469adfb0e0b9a925ee3a444289b6ce48548c50"
+  },
+  "AtanJ056": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J056.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 127.1,
+   "source_sha256": "402e7ee5132f017c7a7a5e0e6f08417a0212ecec06d52c02d4e6f828be42ccd9"
+  },
+  "AtanJ061": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J061.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 143.3,
+   "source_sha256": "c7ec7a3a7088ad38b4df7ece571cd85eda7b840a12a0dd7ddaf94816c7486af7"
+  },
+  "AtanJ066": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J066.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 134.9,
+   "source_sha256": "7a30e29ca1ccab6f1952e2015828eacc41d70cca23a9b5a8fc0e0a0d38c2e958"
+  },
+  "AtanJ071": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J071.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 123.1,
+   "source_sha256": "08a4226e3d28016888918f865487a8ee6ddf46d983a0b5f117c3229df6e76f6f"
+  },
+  "AtanJ076": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J076.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 104.4,
+   "source_sha256": "475af66beffa7ab721bf88c15b6df568a9ea2681f7b47cfd8b27e4ce399f9126"
+  },
+  "AtanJ081": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J081.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 119.5,
+   "source_sha256": "ef552200e65a3fca36b4d642279f015a26754f301d5a6f1ecc3b664ed2ec4e0b"
+  },
+  "AtanJ002": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J002.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 90.7,
+   "source_sha256": "066bbb746b2832d7ab696756444fd0123c5473007e166a282d0d20ff987a5edf"
+  },
+  "AtanJ007": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J007.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 96.0,
+   "source_sha256": "5e2523b75ee95c0d4fa62745b1766a08eb5eeffaf8993be1e02c96e4708a8cba"
+  },
+  "AtanJ012": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J012.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 84.8,
+   "source_sha256": "31eb38edd555d92e2c26fc6ddd89e7b91fa5d758be26fca73aead5211e5646ea"
+  },
+  "AtanJ017": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J017.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 113.5,
+   "source_sha256": "938e04644fc5e981b6c39e095fb799fa7fb316925ccc4f89bdd753c3539f249f"
+  },
+  "AtanJ022": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J022.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 107.6,
+   "source_sha256": "7cd20ec3ae4e2dc8a1f9905204c66e4ef5c4e99a5612b91bd2d33d124744ba92"
+  },
+  "AtanJ027": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J027.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 102.3,
+   "source_sha256": "eb6a5ff39c2a57f79406cc2b69cb4667ac70072b52ac7a2edb13cfc4c9e6e581"
+  },
+  "AtanJ032": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J032.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 130.7,
+   "source_sha256": "fa6632259a8d89de7d8c35303b062c48756bd6050ee6fca001bc94db55001fd4"
+  },
+  "AtanJ037": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J037.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 134.1,
+   "source_sha256": "e1d44a7736be7bd0f0b34f2c4973d29650426d9b6b44fe83c6ee76e61553c5c8"
+  },
+  "AtanJ042": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J042.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 135.1,
+   "source_sha256": "32366bd5f9462ee4f5736825a6916a11f1f9306143c26434a73325cb6241fb89"
+  },
+  "AtanJ047": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J047.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 108.8,
+   "source_sha256": "2ce99688dc293caba60dfc6432ebf953be2f62db25e712a96a4b4be1c4b18ca2"
+  },
+  "AtanJ052": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J052.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 104.3,
+   "source_sha256": "86b3059985c3871279013e60706b9120fb5ca21548e61e11661a133a2b8e2bc1"
+  },
+  "AtanJ057": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J057.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 105.8,
+   "source_sha256": "d47494e4b21a830e3d3849904bad09280b37d4da30e57cf5979434a1251d9c8e"
+  },
+  "AtanJ062": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J062.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 114.3,
+   "source_sha256": "094f28fc5484dccebb6395fb3a3a6e60310e44c33ef0d09b7143074c4090f8bf"
+  },
+  "AtanJ067": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J067.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 152.7,
+   "source_sha256": "00e4794a5757834840e75f1adad81071e3b1fa3b4a2f3b4a3163b0ad0f82c698"
+  },
+  "AtanJ072": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J072.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 102.2,
+   "source_sha256": "535c6dfb12915ef44ee3a2f0cd85502e6ed585870d7064f795c6fe4ccf385d3f"
+  },
+  "AtanJ077": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J077.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 71.3,
+   "source_sha256": "25e18ff152bd119ddabb0ce4ba9c5dc0f5e06ac67567379c9177b358dbb1a95f"
+  },
+  "AtanJ082": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J082.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 62.7,
+   "source_sha256": "ecd94f96b1857ae9c5e688f6c13ddc21f40a0afd810a920ae924f3f01023c35b"
+  },
+  "AtanJ003": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J003.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 104.7,
+   "source_sha256": "74f0ed9f1f58bc2c5eb50beed6fe58339317db4d24f11805ba8c8d02c6bd820a"
+  },
+  "AtanJ008": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J008.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 107.4,
+   "source_sha256": "521568673e339507df2b009e95f37747a66dfeb5cd83490900124c24ead7fc2c"
+  },
+  "AtanJ013": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J013.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 104.7,
+   "source_sha256": "e5bc412a4259dd94a9a5ccf1a1905c4bf6c92727b4610883478270cb3594e88b"
+  },
+  "AtanJ018": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J018.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 130.3,
+   "source_sha256": "37e4e4d279bfdda2f7a43cdd5e8352c8a919cc594f9c8dc1db248e6797a689c0"
+  },
+  "AtanJ023": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J023.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 139.4,
+   "source_sha256": "7e3b64d0f8379d259eb24db7116d603f6ad56212bc51d30f1144374297ef9e95"
+  },
+  "AtanJ028": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J028.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 126.0,
+   "source_sha256": "363d4b9bec40775d83db0f95016c6ebbd76fa21daf20a27055a2943b4fee4b21"
+  },
+  "AtanJ033": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J033.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 120.1,
+   "source_sha256": "b5ea35b22472c987ea3e466be9c5e970a37802b9e600d830dac60176fe34d7a7"
+  },
+  "AtanJ038": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J038.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 148.7,
+   "source_sha256": "a8c2055f6ee2c224bbb7704696c7650bc4293e7afda07ebb8e12878f800b9190"
+  },
+  "AtanJ043": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J043.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 102.7,
+   "source_sha256": "906628a4c25c12bd41a505c6413143b08802d976b9a4a82f1e23ffff8f1e8789"
+  },
+  "AtanJ048": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J048.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 108.7,
+   "source_sha256": "9a0a92f9bfe5cb184b337eca1f20debc7a9a6cc86f6193dcb6c46fae7e5ea5bb"
+  },
+  "AtanJ053": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J053.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 99.9,
+   "source_sha256": "26e3e11abc237d70d160a0c1b1c76f871dd0464cb879cc894eda37d4d5c514c4"
+  },
+  "AtanJ058": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J058.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 73.8,
+   "source_sha256": "cabc6091d88eb883de0006bb6c7db3652b9498a2529e94a9d08ace504f62363b"
+  },
+  "AtanJ063": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J063.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 140.9,
+   "source_sha256": "8cc51291eedda04adcee0272a62137b99cce8fc61b1eddfd960e32d9b6d607ac"
+  },
+  "AtanJ068": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J068.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 138.7,
+   "source_sha256": "9b4c805f54fc835f92979baf07bf8f1532811d774e46837a8f377060068c6d3c"
+  },
+  "AtanJ073": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J073.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 136.8,
+   "source_sha256": "74c6f3fa85b81c0ed4d4b4f9e8aa0370f03a2badeeff51ac17320f5d52030228"
+  },
+  "AtanJ078": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J078.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 88.2,
+   "source_sha256": "608a70aa0b48d81bbd837653a6d780f157fc8d0f2a50ed402b8e15a0b82badfb"
+  },
+  "AtanJ083": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J083.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 83.8,
+   "source_sha256": "8b3390e2502dc46847afb2909333e83d4887181850ed2cea27717b0dbb0dd212"
+  },
+  "AtanJ004": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J004.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 94.0,
+   "source_sha256": "838260a194b0b2a8c90a9c9c6f98967c73d2b193f944fbebe6136823dcf70417"
+  },
+  "AtanJ009": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J009.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 99.3,
+   "source_sha256": "89fd7ce69c4fc07673b79671087b62e995e3d136962f9784dcd77f9f31d4049c"
+  },
+  "AtanJ014": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J014.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 104.1,
+   "source_sha256": "6de63217ea8647cc9d78b0733d7fa574a8ae42af115f215fe9c1d2ea7548546e"
+  },
+  "AtanJ019": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J019.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 123.4,
+   "source_sha256": "2cb15e2b347d77caa2e465f916732403302ded466682707f18a78d14be199abb"
+  },
+  "AtanJ024": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J024.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 135.5,
+   "source_sha256": "6304279eb1be6ccb8b8707c3c7800640bb7f548dfe1a7da1353053fde5808aaa"
+  },
+  "AtanJ029": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J029.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 113.5,
+   "source_sha256": "1c220c89980574875b73a0262c4f7162e9f22d88ed45768b93514085924eac86"
+  },
+  "AtanJ034": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J034.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 114.9,
+   "source_sha256": "ca3480bf2a9fe85ddc75a3e19e035040a357b92d0d7b788ea523197de8cd75b0"
+  },
+  "AtanJ039": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J039.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 160.7,
+   "source_sha256": "929a21009441f964a613dbcb9101176f84441073c34f59f2994463157ac1c7f9"
+  },
+  "AtanJ044": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J044.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 101.2,
+   "source_sha256": "a183261ef5d9bd7c1c86e7a1468b9794f1c7a2b36e5d1514f5a01f34e90d7376"
+  },
+  "AtanJ049": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J049.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 128.1,
+   "source_sha256": "3b50358c7fb007c8fd43a2f00d40de714e87e77e3fdfd884c6215c7bf0256d41"
+  },
+  "AtanJ054": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J054.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 126.3,
+   "source_sha256": "8d426cb5d6ff393fb362c45ebb89f91cd5cad05007f2726c8b2c703dcfceedce"
+  },
+  "AtanJ059": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J059.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 70.9,
+   "source_sha256": "fd78b63d70497059cd51ea73ded89174280891ad66f1e0c2d589f86507e0812b"
+  },
+  "AtanJ064": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J064.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 119.3,
+   "source_sha256": "26073047de33191379a6cc88960a449b0d1596233289dbd8e186cbd1bad34b08"
+  },
+  "AtanJ069": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J069.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 108.0,
+   "source_sha256": "079db6325470af0dc33453ccafced23e27362da3e09bd01947d03bb3410bd46c"
+  },
+  "AtanJ074": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J074.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 107.7,
+   "source_sha256": "54d6b321c14675351ff955763918c35693a74f1d14693b408b216e379e451b10"
+  },
+  "AtanJ079": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J079.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 78.2,
+   "source_sha256": "332505888f04a51b907628c036caed8d906ebb2d6708cd201dcf5dee4068d4ee"
+  },
+  "AtanJ084": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J084.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 99.3,
+   "source_sha256": "b44cfbc20fc6b01ecc9ebe924e76d719d0623ea2eb084c691919dedbbcdfd22b"
+  },
+  "AtanJ005": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J005.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 96.6,
+   "source_sha256": "99b4786b59e9dd2849d01a6116692060855dbf74ea67f03fefce2b55ab8ff1e1"
+  },
+  "AtanJ010": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J010.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 96.6,
+   "source_sha256": "1a59ad32e4d9080905a5689bdd86ec6330c6a892048536a983fed9f1d68eaacb"
+  },
+  "AtanJ015": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J015.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 96.7,
+   "source_sha256": "1faccc7c7b2a879cffcbfbf169b0287d4fe2a8c5e18eab742303783e929b555d"
+  },
+  "AtanJ020": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J020.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 118.0,
+   "source_sha256": "0ae5dbb37382a80b7024244bf81a1ea5ada19a4fedc719b230e9b0e4dccf684c"
+  },
+  "AtanJ025": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J025.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 118.0,
+   "source_sha256": "33cbbf5c849aab0124551c479e9b7557bb7251e4fe9ff38be263380643f02324"
+  },
+  "AtanJ030": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J030.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 119.3,
+   "source_sha256": "ae7986d3d6eebcf7b7b7fb8d78a291d84bbf3d316706ef40e76c9f9632699ee6"
+  },
+  "AtanJ035": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J035.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 137.3,
+   "source_sha256": "267e475efc88ce468400a8652d8f537a68bb815ef3ef9a1e8676f23ed7405822"
+  },
+  "AtanJ040": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J040.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 139.2,
+   "source_sha256": "eaaf30e28f1a2af64139b266a578b55e11e0a4ae06db5a0e6c5c5c5985782fe7"
+  },
+  "AtanJ045": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J045.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 137.2,
+   "source_sha256": "64c790815c46e7310e5de807f68c7687ce619f6d3e41c4c0a8a2adf7c992c3d6"
+  },
+  "AtanJ050": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J050.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 158.8,
+   "source_sha256": "fa8c77a7a13ebbfc71424f3a60b1bbd644c3a0089eef130808b2f459b63760d7"
+  },
+  "AtanJ055": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J055.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 126.2,
+   "source_sha256": "50476d5c121802809acde143157b5e7d31338103d86dbd602815b010892b1fab"
+  },
+  "AtanJ060": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J060.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 116.4,
+   "source_sha256": "30fcb147db15b8ebed5e318ed01a612bbf411c77cd9c18c0c867aa6254aaa397"
+  },
+  "AtanJ065": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J065.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 122.3,
+   "source_sha256": "a32e366aeffa99e005efb17f3ef16949ad09b3919455cfc5b226bca7d9f39dd1"
+  },
+  "AtanJ070": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J070.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 121.1,
+   "source_sha256": "70c880bb31aa938b66cc62f8607bdee612f09b514a670df8ea37b4890997f547"
+  },
+  "AtanJ075": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J075.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 80.6,
+   "source_sha256": "47959739c08e7881fbc1333f4d259675ceaaa2a16ea0a7042bd9285a0bf4a4e3"
+  },
+  "AtanJ080": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J080.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 89.4,
+   "source_sha256": "b4c445c9fca3ed591ba69e8615a2befb60d408f59b4bb8f70c53066f5555237f"
+  },
+  "AtanJ085": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkAtan.J085.atanActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 106.1,
+   "source_sha256": "3ea46e3f3bd462ece09a6bc8f98d11f3ce80d0cb9a009ddd5917eadee89025ae"
+  }
+ },
+ "scope": "Original 046 shifted arctangent arctan((j*pi/2.2/2)/(2049/4)), j=1..85, only; no aggregate theorem, Gamma enclosure, coefficient formula or tail claim."
+}
