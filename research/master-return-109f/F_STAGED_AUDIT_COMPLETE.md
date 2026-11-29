@@ -9,7 +9,7 @@
 
 Total 111 = the full staged plan. The five job logs are preserved beside this record. Each shows its STAGE PASS line from the fail-closed audit script (every named target audited exactly once, only propext, Classical.choice, Quot.sound). The F-B log has one sorryAx line, inside its non-admitting diagnostic build of a later module, before the strict audit step; that module passed later in stage C.
 
-Stages were run at different source pins; later repairs changed proof bodies in modules of later stages only, as recorded in the per-submission reviews. A single run building all 111 at one pin has not been made, although the stage E build compiles the imports of the final module at the final pin.
+Stages were run at different canonical pins, but all 16 module sources in the final stage plan have the same blob as in the plan at the pin where their stage passed (checked 2026-11-28 by comparing stage plans). A single run auditing all 111 together has not been made.
 
 NOT YET DONE for admission: per-name axiom receipts are in the run artifacts, which have not been downloaded, so they have not been independently parsed as was done for stage E of RETURN109.
 
