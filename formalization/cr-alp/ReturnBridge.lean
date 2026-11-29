@@ -712,8 +712,12 @@ theorem formula (g : NeutralLogHilbertCarrier Assembly.a) (u v : ℝ → ℝ)
     rw [nu, nv]
     linear_combination (-(conj (Assembly.FT v (r : ℂ)) * Assembly.FT v (r : ℂ)
       * (Zeta23.EF.gammaBracket r : ℂ))) * Complex.I_sq
-  have gu := (gamma_FT_integrable hu).ofReal (𝕜 := ℂ)
-  have gv := (gamma_FT_integrable hv).ofReal (𝕜 := ℂ)
+  have gu : Integrable (fun r : ℝ =>
+      ((‖Assembly.FT u (r : ℂ)‖ ^ 2 * Zeta23.EF.gammaBracket r : ℝ) : ℂ)) :=
+    (gamma_FT_integrable hu).ofReal
+  have gv : Integrable (fun r : ℝ =>
+      ((‖Assembly.FT v (r : ℂ)‖ ^ 2 * Zeta23.EF.gammaBracket r : ℝ) : ℂ)) :=
+    (gamma_FT_integrable hv).ofReal
   have hcm : Continuous (fun r : ℝ => c r * (Zeta23.EF.gammaBracket r : ℂ)) := by
     have cu := FT_continuous hu
     have cv := FT_continuous hv
@@ -854,7 +858,8 @@ theorem norms_le (f : ℝ → ℝ) (hf : Assembly.Dom f)
     have hR : (-2 * Real.pi) ≠ 0 := mul_ne_zero (by norm_num) Real.pi_ne_zero
     apply integral_mono_ae (hf.2.2.comp_mul_left' hR) (hE.const_mul _)
     filter_upwards [l2_fourier_paperFT _ P hsupp] with ξ hξ
-    simp only [G]
+    show Real.log (1 + |-2 * Real.pi * ξ|)
+        * ‖Assembly.FT f ((-2 * Real.pi * ξ : ℝ) : ℂ)‖ ^ 2 ≤ _
     rw [← hpt, ← hξ, ← mul_assoc]
     exact mul_le_mul_of_nonneg_right
       (crWeight_le ξ _ (abs_neg_two_pi_mul ξ)) (sq_nonneg _)
