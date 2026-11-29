@@ -1,0 +1,110 @@
+{
+ "status": "NATIVE_CONDITIONAL_ASSEMBLY_PASS",
+ "batch": "T001",
+ "modules": {
+  "Receiver": {
+   "status": "PASS",
+   "expected": 6,
+   "declarations": {
+    "CRALP.directSchurLower": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.squareCeiling": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.poleBudget": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.coshTerminal": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.sinhTerminal": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.bothMarginsPositive": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 2.2,
+   "source_sha256": "61cd4ccca4b55a19c447f1a3e74f63e55a68f16b3ed94d22076f21bd5151a8ab"
+  },
+  "Assembly": {
+   "status": "PASS",
+   "expected": 11,
+   "declarations": {
+    "CRALP.Assembly.two_var_min": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.Facts.tail_lower": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.Facts.pole_lower": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.Facts.physical": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.Facts.coercive": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.even_coercive": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.odd_coercive": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.toy_facts": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.toy_value": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.normSq_add": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.fixed_collar_conditional": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 10.5,
+   "source_sha256": "51bde568ac649f41717d3ec61ed29304ded220e4413cd0665d474f55b263da5e"
+  }
+ },
+ "scope": "CONDITIONAL theorem: fixed-collar coercivity for real functions of the log domain, assuming every field of CRALP.Assembly.Unproven. No hypothesis about the actual Weil objects is discharged. Not the final gate item, no admission, no complex functions, no global or RH statement."
+}
