@@ -11,3 +11,5 @@ New: BulkPsiReceiver.lean, generator, replay, CI driver, workflow. Accepted trig
 Executed before activation, outside Lean: generator boxes widened by 10^50 raw units equal the original psi_pair output for both j; JavaScript BigInt replay with Bernoulli numbers from a different algorithm matches all boxes; double-precision sanity check passes. No local Lean: the receiver is first compiled in the run.
 
 Limits: self-review, not independent. A pass encloses the finite expression only. Not proved: that it approximates digamma/trigamma, the 10^-290 remainder bound (the program's 10^50 widening), equality of the listed B_{2m} with Mathlib `bernoulli`, any coefficient formula, tail bound or positivity.
+
+Repair 1 (after run 46223612447): the receiver did not compile. halfSound needed `unfold halfG` before `simpa`; that was the one error reported. No frequency module ran. The only source change is that line.

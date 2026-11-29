@@ -33,7 +33,7 @@ fcaefaeb68996a0064b19a88d08eeb9b9efa5b21  formalization/cr-alp/bulk/A001.sha256
 976d53b498cc827aebdc91e218a7a9785c41e248  custody/cr-alp-lean-03b2b2b2a-signed-pilot/run-46106226926-attempt-1/signed-pilot.json
 5f7dae4512f9d4dd2881c76e823134061e557045  custody/cr-alp-bulk-atan/A001-run-46217564676-attempt-1/receipts.json
 ad3e6dbc4afc0ef25e24ea317be28b1bb13149f7  custody/cr-alp-bulk-log/L001-run-46220141099-attempt-1/receipts.json
-24a473535b0c9792e35d86ea02d6b57b190929ca  formalization/cr-alp/BulkPsiReceiver.lean
+fd9562930d8db33d6309be5c778264a0bb0a2e60  formalization/cr-alp/BulkPsiReceiver.lean
 84517865970c29301ee112595e908e0ac30ca035  formalization/cr-alp/generate_bulk_psi.py
 9ac31c835e8ae7d11f417b2d7f04b24ea934c0af  formalization/cr-alp/redteam_bulk_psi.js
 1839443082e9df95daed881bf2a93da39608399a  formalization/cr-alp/bulk_psi_ci.py

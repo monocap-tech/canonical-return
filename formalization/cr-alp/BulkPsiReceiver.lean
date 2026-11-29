@@ -96,6 +96,7 @@ theorem fourPos : 0 < (point 4).lo ∧ 0 < (point 4).hi := by decide
 
 theorem halfSound (j : ℤ) : Encl (halfG j) (((j:ℝ)*(Real.pi/(11/5)))/2) := by
   have h := gdivSound (gmulSound (pointSound j) CRALP.BulkTrig.nu0Sound) (pointSound 2) twoPos
+  unfold halfG
   simpa only [Int.cast_ofNat] using h
 
 /-- 1/4 + m, and the reciprocal of 1/4 + m + iY, as grid boxes. -/
