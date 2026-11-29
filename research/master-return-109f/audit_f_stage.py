@@ -5,7 +5,7 @@ Requires the admitted E6 attachment and pinned 314-supplier closure.
 """
 import hashlib, json, pathlib, re, subprocess, sys
 
-PLAN_BLOB = "9740396a30307ff10af43894ba49e6ded9bba5f0"
+PLAN_BLOB = "50c89f19afe96b178ad531bd2f2ab3f46592a006"
 
 E_BLOB = "67fc9656ae64efc72b084634e5ecee10b54aa2c8"
 BASE_BLOB = "b25ed55d1ab8511a784cf3863aa630db9bb84a55"
