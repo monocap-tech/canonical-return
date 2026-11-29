@@ -24,7 +24,11 @@ proved in Lean (formalization/cr-alp/PrimeNorm.lean).
 
 1. DONE 2026-11-29 (formalization/cr-alp/GammaSine.lean, run 46291059800): the resolvent
    sine identity for the Gamma term on finite sine combinations, with its boundary form.
-2. The pole-centred weighted Cauchy-Schwarz bound for that boundary form.
+2. DONE 2026-11-29 (formalization/cr-alp/BoundaryBound.lean, run 46292450306): the
+   pole-centred weighted Cauchy-Schwarz bound for that boundary form. Numerics (not proof),
+   modes 86..4085 per parity: on pole-null vectors the boundary form is at most 0.30 times the
+   penalty; without the pole condition it reaches 6.1 times the penalty, so the condition is
+   needed.
 3. The symbol lower bounds that give the Dcap bands (digamma real part), including the large-r
    estimate.
 4. Passage from finite combinations to the whole tail in the log domain.

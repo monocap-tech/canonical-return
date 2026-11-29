@@ -64,6 +64,17 @@ The integrand is integrable and the boundary series is summable. Also proved: Pa
 (`normSq_q`, `plancherel`). Stated for `CRALP.GammaSine.q`, built from Assembly's `mode`.
 Not proved: lower bounds for the right side, passage to infinite combinations. Self-readback only.
 
+## Boundary bound (added 2026-11-29 PT)
+
+`CRALP.Boundary.boundary_bound` (run 46292450306, custody/cr-alp-boundary/): for a one-parity
+sine combination with all j >= 86 and vanishing pole moment, and any split points B_j >= 64,
+the boundary series is at most sum_j c_j^2 tf(v_j)^2 pen(v_j, B_j). pen and tf are the
+expressions of CR-ALP-066/068, with the same constants (S0, C, Imax, alpha, tail term).
+`pole_null`: Assembly's pole moment zero gives the centred condition (even sector odd j, odd
+sector even j). `gamma_lower`: Gamma term >= sum c_j^2 (gammaBracket(v_j) - tf^2 pen).
+Not proved: lower bound for gammaBracket(v_j), band values, infinite combinations.
+Self-readback only.
+
 ## Lean gate items
 
 | Gate item | Standing | Evidence |
