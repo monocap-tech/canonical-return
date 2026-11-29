@@ -1,0 +1,11 @@
+GammaSine.lean:132:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+GammaSine.lean:160:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+GammaSine.lean:164:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+GammaSine.lean:164:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+GammaSine.lean:241:35: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+GammaSine.lean:346:40: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+'CRALP.GammaSine.normSq_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.GammaSine.res_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.GammaSine.lor_FT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.GammaSine.plancherel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.GammaSine.gamma_sine' depends on axioms: [propext, Classical.choice, Quot.sound]

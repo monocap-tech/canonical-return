@@ -1,0 +1,85 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+BoundaryBound.lean:45:77: error: unsolved goals
+u : ℝ
+h1 : HasDerivAt (fun u => √2 * u + 1) (√2) u
+h2 : HasDerivAt (fun u => √2 * u - 1) (√2) u
+h :
+  HasDerivAt ((fun x => arctan (√2 * x + 1)) + fun x => arctan (√2 * x - 1))
+    (1 / (1 + (√2 * u + 1) ^ 2) * √2 + 1 / (1 + (√2 * u - 1) ^ 2) * √2) u
+e1 : 1 + (√2 * u + 1) ^ 2 = 2 * (u ^ 2 + √2 * u + 1)
+e2 : 1 + (√2 * u - 1) ^ 2 = 2 * (u ^ 2 - √2 * u + 1)
+a : u ^ 2 + √2 * u + 1 ≠ 0
+b : u ^ 2 - √2 * u + 1 ≠ 0
+⊢ u ^ 2 * (1 + u ^ 2 * 2 - u ^ 2 * √2 ^ 2 + u ^ 4)⁻¹ * 2 + (1 + u ^ 2 * 2 - u ^ 2 * √2 ^ 2 + u ^ 4)⁻¹ * 2 =
+    (1 + u * √2 + u ^ 2)⁻¹ + (1 - u * √2 + u ^ 2)⁻¹
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+BoundaryBound.lean:61:85: error: unsolved goals
+u : ℝ
+h1 : HasDerivAt (fun u => u ^ 2 + √2 * u + 1) (2 * u + √2) u
+h2 : HasDerivAt (fun u => u ^ 2 - √2 * u + 1) (2 * u - √2) u
+h :
+  HasDerivAt ((fun y => log (y ^ 2 + √2 * y + 1)) - fun y => log (y ^ 2 - √2 * y + 1))
+    ((2 * u + √2) / (u ^ 2 + √2 * u + 1) - (2 * u - √2) / (u ^ 2 - √2 * u + 1)) u
+a : u ^ 2 + √2 * u + 1 ≠ 0
+b : u ^ 2 - √2 * u + 1 ≠ 0
+⊢ -(√2 * u ^ 2 * (1 - √2 ^ 2 * u ^ 2 + u ^ 2 * 2 + u ^ 4)⁻¹ * 2) + √2 * (1 - √2 ^ 2 * u ^ 2 + u ^ 2 * 2 + u ^ 4)⁻¹ * 2 =
+    √2 * (1 + √2 * u + u ^ 2)⁻¹ + √2 * (1 - √2 * u + u ^ 2)⁻¹ + u * (1 + √2 * u + u ^ 2)⁻¹ * 2 -
+      u * (1 - √2 * u + u ^ 2)⁻¹ * 2
+BoundaryBound.lean:315:15: warning: This simp argument is unused:
+  sq_sqrt hβ.le
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sq_sqrt hy.le]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+BoundaryBound.lean:409:2: error: No goals to be solved
+BoundaryBound.lean:650:90: error: unsolved goals
+case a
+y B : ℝ
+hy : 0 < y
+hB : 64 ≤ B
+N : ℕ
+ex : ∃ m, B < bm m
+k : ℕ := Nat.find ex
+hk : k = Nat.find ex
+hk1 : B < bm k
+k1 : 1 ≤ k
+m0 : ℕ := k - 1
+hm0 : m0 = k - 1
+km : m0 + 1 = k
+low : B - 2 ≤ bm m0
+sub : {m ∈ Ico 16 N | B < bm m} ⊆ Ico (m0 + 1) N
+Q : ℝ → ℝ := fun x => -(2 / 3) * (y * √y) / (x * √x)
+hQ : Q = fun x => -(2 / 3) * (y * √y) / (x * √x)
+f : ℝ → ℝ := fun x => y * √y / (x ^ 2 * √x)
+hf : f = fun x => y * √y / (x ^ 2 * √x)
+x : ℝ
+hx : 0 < x
+sx : √x ≠ 0
+h1 : HasDerivAt (fun x => x * √x) (1 * √x + x * (1 / (2 * √x))) x
+h2 :
+  HasDerivAt (fun y_1 => -(2 / 3) * (y * √y) * (fun x => x * √x)⁻¹ y_1)
+    (-(2 / 3) * (y * √y) * (-(1 * √x + x * (1 / (2 * √x))) / (x * √x) ^ 2)) x
+ss : √x * √x = x
+half : 1 * √x + x * (1 / (2 * √x)) = 3 / 2 * √x
+this : x ≠ 0
+⊢ x - √x ^ 2 = 0
+BoundaryBound.lean:1013:35: warning: `if_false` has been deprecated: Use `ite_false` instead
+BoundaryBound.lean:1022:15: warning: `if_true` has been deprecated: Use `ite_true` instead
+BoundaryBound.lean:1048:6: error: `simp` made no progress
+BoundaryBound.lean:1073:37: warning: `if_false` has been deprecated: Use `ite_false` instead
+BoundaryBound.lean:1075:17: warning: `if_true` has been deprecated: Use `ite_true` instead
+'CRALP.Boundary.sum_unimodal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Boundary.boundary_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Boundary.pole_null' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Boundary.gamma_lower' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
