@@ -1,0 +1,83 @@
+PrimeNorm.lean:152:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+PrimeNorm.lean:328:21: error: unsolved goals
+b2 : Real.log 2 < 0.6931471808
+b3 : Real.log 3 < 1.0986122888
+u2 : Real.log ↑2 ≤ 0.694
+u3 : Real.log ↑3 ≤ 1.099
+u5 : Real.log ↑5 ≤ 1.610
+u7 : Real.log ↑7 ≤ 1.946
+v2 : ArithmeticFunction.vonMangoldt 2 = Real.log ↑2
+v3 : ArithmeticFunction.vonMangoldt 3 = Real.log ↑3
+v4 : ArithmeticFunction.vonMangoldt 4 = Real.log ↑2
+v5 : ArithmeticFunction.vonMangoldt 5 = Real.log ↑5
+v7 : ArithmeticFunction.vonMangoldt 7 = Real.log ↑7
+v8 : ArithmeticFunction.vonMangoldt 8 = Real.log ↑2
+v9 : ArithmeticFunction.vonMangoldt 9 = Real.log ↑3
+hn : 2 ∈ S
+⊢ False
+PrimeNorm.lean:330:21: error: unsolved goals
+b2 : Real.log 2 < 0.6931471808
+b3 : Real.log 3 < 1.0986122888
+u2 : Real.log ↑2 ≤ 0.694
+u3 : Real.log ↑3 ≤ 1.099
+u5 : Real.log ↑5 ≤ 1.610
+u7 : Real.log ↑7 ≤ 1.946
+v2 : ArithmeticFunction.vonMangoldt 2 = Real.log ↑2
+v3 : ArithmeticFunction.vonMangoldt 3 = Real.log ↑3
+v4 : ArithmeticFunction.vonMangoldt 4 = Real.log ↑2
+v5 : ArithmeticFunction.vonMangoldt 5 = Real.log ↑5
+v7 : ArithmeticFunction.vonMangoldt 7 = Real.log ↑7
+v8 : ArithmeticFunction.vonMangoldt 8 = Real.log ↑2
+v9 : ArithmeticFunction.vonMangoldt 9 = Real.log ↑3
+hn : 3 ∈ S
+⊢ False
+PrimeNorm.lean:334:21: error: unsolved goals
+b2 : Real.log 2 < 0.6931471808
+b3 : Real.log 3 < 1.0986122888
+u2 : Real.log ↑2 ≤ 0.694
+u3 : Real.log ↑3 ≤ 1.099
+u5 : Real.log ↑5 ≤ 1.610
+u7 : Real.log ↑7 ≤ 1.946
+v2 : ArithmeticFunction.vonMangoldt 2 = Real.log ↑2
+v3 : ArithmeticFunction.vonMangoldt 3 = Real.log ↑3
+v4 : ArithmeticFunction.vonMangoldt 4 = Real.log ↑2
+v5 : ArithmeticFunction.vonMangoldt 5 = Real.log ↑5
+v7 : ArithmeticFunction.vonMangoldt 7 = Real.log ↑7
+v8 : ArithmeticFunction.vonMangoldt 8 = Real.log ↑2
+v9 : ArithmeticFunction.vonMangoldt 9 = Real.log ↑3
+hn : 5 ∈ S
+⊢ False
+PrimeNorm.lean:336:21: error: unsolved goals
+b2 : Real.log 2 < 0.6931471808
+b3 : Real.log 3 < 1.0986122888
+u2 : Real.log ↑2 ≤ 0.694
+u3 : Real.log ↑3 ≤ 1.099
+u5 : Real.log ↑5 ≤ 1.610
+u7 : Real.log ↑7 ≤ 1.946
+v2 : ArithmeticFunction.vonMangoldt 2 = Real.log ↑2
+v3 : ArithmeticFunction.vonMangoldt 3 = Real.log ↑3
+v4 : ArithmeticFunction.vonMangoldt 4 = Real.log ↑2
+v5 : ArithmeticFunction.vonMangoldt 5 = Real.log ↑5
+v7 : ArithmeticFunction.vonMangoldt 7 = Real.log ↑7
+v8 : ArithmeticFunction.vonMangoldt 8 = Real.log ↑2
+v9 : ArithmeticFunction.vonMangoldt 9 = Real.log ↑3
+hn : 7 ∈ S
+⊢ False
+PrimeNorm.lean:382:28: error: unsolved goals
+case pos
+f : ℝ → ℝ
+hsupp : ∀ x ∉ Set.Icc (-a) a, f x = 0
+x : ℝ
+hx : x ∈ Set.Icc (-a) a
+hb :
+  ∀ n ∈ S,
+    ↑(wt n) / 1000000 * (G f (-Real.log ↑n) x + G f (Real.log ↑n) x) ≤ f x ^ 2 / H x / 1000000 * ↑(term (cell x) n)
+hsum : ∑ n ∈ S, ↑(term (cell x) n) ≤ 21000000 / 8 * H x
+hc : 0 ≤ f x ^ 2 / H x / 1000000
+this : H x ≠ 0
+⊢ f x ^ 2 * 21000000 = f x ^ 2 * 1000000 * 21
+PrimeNorm.lean:466:8: warning: `MeasureTheory.integral_finset_sum` has been deprecated: Use `MeasureTheory.integral_finsetSum` instead
+PrimeNorm.lean:469:23: warning: `MeasureTheory.integrable_finset_sum` has been deprecated: Use `MeasureTheory.integrable_finsetSum` instead
+'CRALP.PrimeNorm.row_certificate' depends on axioms: [propext]
+'CRALP.PrimeNorm.two_corr_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.PrimeNorm.prime_term_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
