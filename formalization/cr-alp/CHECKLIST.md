@@ -28,8 +28,12 @@ The 123AW candidate rests on 123AP3 and 123AQ2. Their matrices (the 43/42 witnes
 - NATIVE_CONDITIONAL_ASSEMBLY_PASS; Actions run 46263348693, attempt 1; 11 audited declarations, axioms propext, Classical.choice, Quot.sound. Custody: custody/cr-alp-assembly/. Read back by the producing session only.
 - Proved without analytic input: the programs' loss expression follows from four inequalities per sector and matches `Receiver.lean`; sector coercivity and the two-pole completion need no completeness, Riesz representer or operator inverse.
 - Still hypotheses: the analytic facts (see bulk/T001_REDTEAM.md, split into routine and substantive). They sit one level above entry identities and enclosures.
-- Gaps: complex functions; the Garding bound on the full domain (records state it on the pole-null domain); no Lean proof that `Wlit` equals weil-lab `literatureRHS`.
+- Gaps at T001: complex functions; the Garding bound on the full domain; no Lean proof that `Wlit` equals weil-lab `literatureRHS`. All three are addressed by the RETURN coverage bridge below.
 - Reviewer brief: research/CR-ALP_REVIEW_BRIEF.md.
+
+## RETURN coverage bridge (added 2026-11-29 PT)
+
+`formalization/cr-alp/ReturnBridge.lean`, run 46286067338, 7 audited declarations, standard axioms; pinned to weil-lab 5a9e4d57. Strict positivity of `Wlit` on nonzero real functions of `Dom` implies the full-domain coercivity. It proves no positivity, no parity split, and does not construct `Unproven.D` or `B`. Record: research/CR-ALP_RETURN_COVERAGE.md. Self-readback only; not gate item 5.
 
 ## Lean gate items
 

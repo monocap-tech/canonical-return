@@ -65,6 +65,10 @@ The native source identity is in github.com/monocap-tech/weil-lab at
    actually compute, including which basis each matrix and vector lives in?
 6. Domain: density, continuity of the form on D, the bound W >= Elog - 16 ||f||^2 on the
    FULL domain including the pole term, parity splitting, and complex-valued f.
+   Update: formalization/cr-alp/ReturnBridge.lean (see research/CR-ALP_RETURN_COVERAGE.md)
+   derives the full-domain and complex statements from strict positivity on real f, so the
+   Garding bound is not needed on that route. Check that its statements say this, and check
+   the parity split, which it does not cover.
 7. Arithmetic: outward rounding, range reductions, series remainders, the Euler-Maclaurin
    bound, the positive-definiteness test, and the NumPy object-array use.
 8. Recompute the final margins from the result files yourself.

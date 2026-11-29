@@ -1,0 +1,13 @@
+MODULE PASS WeilDefect.MasterReturn.LogCarrierTerminalImplication 23 blob 4f182f0b397a83d24e3a6106458eea1a39ea59e6
+STAGE PASS L 23
+NAMED CRALP.ReturnBridge.coercive_of_strict ['Classical.choice', 'Quot.sound', 'propext']
+NAMED CRALP.ReturnBridge.real_embed ['Classical.choice', 'Quot.sound', 'propext']
+NAMED CRALP.ReturnBridge.decompose ['Classical.choice', 'Quot.sound', 'propext']
+NAMED CRALP.ReturnBridge.formula ['Classical.choice', 'Quot.sound', 'propext']
+NAMED CRALP.ReturnBridge.carrier_coercive_of_real_positivity ['Classical.choice', 'Quot.sound', 'propext']
+NAMED CRALP.ReturnBridge.coercive_of_real_positivity ['Classical.choice', 'Quot.sound', 'propext']
+NAMED CRALP.ReturnBridge.coercive_of_l2_bound ['Classical.choice', 'Quot.sound', 'propext']
+SOURCE Receiver 61cd4ccca4b55a19c447f1a3e74f63e55a68f16b3ed94d22076f21bd5151a8ab
+SOURCE Assembly 51bde568ac649f41717d3ec61ed29304ded220e4413cd0665d474f55b263da5e
+SOURCE ReturnBridge c923ae8c30da4296620a4e4cbdce5b842392d2c038574da14869c0d39a506459
+AUDIT PASS 7
