@@ -54,7 +54,8 @@ The native source identity is in github.com/monocap-tech/weil-lab at
 1. Source: is W, with its signs, normalisation and the weights for n = 2,3,4,5,7,8,9, the
    intended Weil form on this support?
 2. Comparator: is W >= Dcap + P on the whole tail (every high frequency), with the stated
-   Gamma bands, prime norm bound 2622/1000 and floor 51/200? Check the form-order argument,
+   Gamma bands, prime norm bound 21/8 (the value the response audit uses; this part is now proved
+   in Lean, formalization/cr-alp/PrimeNorm.lean) and floor 51/200? Check the form-order argument,
    not only the band arithmetic.
 3. Entry formulas: do the 046 formulas (and the code) equal W on the sine and pole functions?
    Include the resonant term and the reflected exponential sums.

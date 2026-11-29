@@ -45,6 +45,15 @@ The 123AW candidate rests on 123AP3 and 123AQ2. Their matrices (the 43/42 witnes
 - Still unproven inside each sector: M, C, Hm, f0, qhat, U, beta and their properties (comparator, split, floors, corrected, cross, residuals, value and ceilings).
 - Self-readback only; not gate item 5. Supersedes the "not covered" items on the split, D and B in research/CR-ALP_RETURN_COVERAGE.md.
 
+## Prime-term bound (added 2026-11-29 PT)
+
+`CRALP.PrimeNorm.prime_term_bound` (run 46288734188, custody/cr-alp-prime-norm/): for f in L2
+vanishing outside [-11/10, 11/10], the prime term of the literal form is at most 21/8 times the
+squared norm. 44-cell weighted Schur test; the finite check is `row_certificate` (kernel).
+This is the prime half of the comparator and tail floor. The Gamma half (Dcap bands, pole
+boundary penalty) is not proved in Lean. Numerical stress test of the full comparison:
+research/CR-ALP_COMPARATOR_STRESS.md (numerics, not proof). Self-readback only.
+
 ## Lean gate items
 
 | Gate item | Standing | Evidence |
