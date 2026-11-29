@@ -43,11 +43,14 @@ lemma A_deriv (u : ℝ) : HasDerivAt A (√2 * (u ^ 2 + 1) / (1 + u ^ 4)) u := b
     linear_combination (u ^ 2) * s2sq
   have e : √2 * (u ^ 2 + 1) / (1 + u ^ 4)
       = 1 / (1 + (√2 * u + 1) ^ 2) * √2 + 1 / (1 + (√2 * u - 1) ^ 2) * √2 := by
-    have a := (qp_pos u).ne'
-    have b := (qm_pos u).ne'
-    rw [e1, e2, ← quartic u]
-    field_simp
-    ring
+    have key : ∀ P Q : ℝ, P ≠ 0 → Q ≠ 0 →
+        √2 * ((P + Q) / 2) / (P * Q) = 1 / (2 * P) * √2 + 1 / (2 * Q) * √2 := by
+      intro P Q hP hQ
+      field_simp
+      try ring
+    rw [e1, e2, ← quartic u, show u ^ 2 + 1
+      = ((u ^ 2 + √2 * u + 1) + (u ^ 2 - √2 * u + 1)) / 2 by ring]
+    exact key _ _ (qp_pos u).ne' (qm_pos u).ne'
   rw [e]
   exact h
 
@@ -59,11 +62,9 @@ lemma Lg_deriv (u : ℝ) : HasDerivAt Lg (2 * √2 * (1 - u ^ 2) / (1 + u ^ 4)) 
   have h := (h1.log (qp_pos u).ne').sub (h2.log (qm_pos u).ne')
   have e : 2 * √2 * (1 - u ^ 2) / (1 + u ^ 4)
       = (2 * u + √2) / (u ^ 2 + √2 * u + 1) - (2 * u - √2) / (u ^ 2 - √2 * u + 1) := by
-    have a := (qp_pos u).ne'
-    have b := (qm_pos u).ne'
-    rw [← quartic u]
-    field_simp
-    ring
+    have hn : (2 * u + √2) * (u ^ 2 - √2 * u + 1) - (u ^ 2 + √2 * u + 1) * (2 * u - √2)
+        = 2 * √2 * (1 - u ^ 2) := by ring
+    rw [div_sub_div _ _ (qp_pos u).ne' (qm_pos u).ne', hn, quartic u]
   rw [e]
   exact h
 
@@ -406,7 +407,7 @@ lemma v_step (j0 n : ℕ) : v (j0 + 2 * n) = v j0 + n * (π / a) := by
   unfold v
   push_cast
   field_simp
-  ring
+  try ring
 
 lemma spacing : (285:ℝ) / 100 ≤ π / a := by
   unfold a
@@ -659,7 +660,8 @@ lemma sum_u_tail {y B : ℝ} (hy : 0 < y) (hB : 64 ≤ B) (N : ℕ) :
       have := hx.ne'
       rw [mul_pow, sq_sqrt hx.le]
       field_simp
-      linear_combination (norm := ring_nf) 0 * ss
+      try rw [sq_sqrt hx.le]
+      try ring
     rw [e]
     exact h2
   have fanti : ∀ p r, 0 < p → p ≤ r → f r ≤ f p := by
@@ -1045,7 +1047,6 @@ theorem pole_null (J : Finset ℕ) (c : ℕ → ℝ) (even : Bool) {ε : ℝ}
         = ∫ x in (-a)..a, phi J c (x + a) * g (x + a) / Real.sqrt a := by
       refine intervalIntegral.integral_congr fun x hx => ?_
       rw [Set.uIcc_of_le (by linarith [a_pos])] at hx
-      simp only
       have p : poleFn even x = g (x + a) := by
         unfold poleFn
         rw [Set.indicator_of_mem hx]
