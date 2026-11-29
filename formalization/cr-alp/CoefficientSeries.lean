@@ -60,7 +60,8 @@ theorem psi_shift (a : ℂ) :
         * (((a + (N:ℂ)).re)⁻¹)^(2*0+1+1)) atTop (𝓝 0) := by
       have h := ((inv_re_shift a).pow (2*0+1+1)).const_mul
         (Bm (2*(0+1)) / (((2*0+1 : ℕ) : ℝ)+1))
-      rwa [zero_pow (by omega : 2*0+1+1 ≠ 0), mul_zero] at h
+      have e : Bm (2*(0+1)) / (((2*0+1 : ℕ) : ℝ)+1) * (0:ℝ)^(2*0+1+1) = 0 := by norm_num
+      rwa [e] at h
     refine squeeze_zero_norm' ?_ hb
     filter_upwards [eventually_U a] with N hN
     exact digamma_bound 0 hN
@@ -228,7 +229,7 @@ theorem inv_im (v : ℝ) (n : ℕ) : ((zv v + (n:ℂ))⁻¹).im = -(2*v/((bm n)^
     intro h0
     apply h
     linear_combination 4*h0
-  rw [← neg_div, div_eq_div_iff h' h]
+  rw [← neg_div (bm n^2+v^2) (2*v), div_eq_div_iff h' h]
   ring
 
 theorem inv_x0 (n : ℕ) : (x0 + (n:ℂ))⁻¹ = (((2/bm n : ℝ)) : ℂ) := by
@@ -534,9 +535,16 @@ theorem tail_number : 100*((2/5:ℝ))^1025 / (1-(2/5)^4) ≤ 1/10^340 := by
   have key : 100 * 2^1025 * 10^340 * 625 ≤ 609 * 5^1025 := by decide +kernel
   have h : (100:ℝ) * 2^1025 * 10^340 * 625 ≤ 609 * 5^1025 := by exact_mod_cast key
   have e : (1:ℝ)-(2/5)^4 = 609/625 := by norm_num
-  rw [e, div_pow, div_le_div_iff₀ (by norm_num) (pow_pos (by norm_num) _),
-    mul_div_assoc', div_mul_eq_mul_div, div_le_iff₀ (pow_pos (by norm_num) _)]
-  linarith
+  have gen : ∀ X Y Z : ℝ, 0 < Y → 0 < Z → 100*X*Y*625 ≤ 609*Z →
+      100*(X/Z)/(609/625) ≤ 1/Y := by
+    intro X Y Z hY hZ hXY
+    have e2 : 100*(X/Z)/(609/625) = (100*X*625)/(609*Z) := by
+      have := hZ.ne'
+      field_simp
+    rw [e2, div_le_div_iff₀ (mul_pos (by norm_num) hZ) hY]
+    linarith
+  rw [e, div_pow]
+  exact gen _ _ _ (pow_pos (by norm_num) _) (pow_pos (by norm_num) _) h
 
 theorem resolvent_tail (c : ℕ → ℝ) (hc : ∀ m, |c m| ≤ 100) :
     Summable (fun m => q^(4*(m+256)+1) * c m) ∧
@@ -558,7 +566,7 @@ theorem resolvent_tail (c : ℕ → ℝ) (hc : ∀ m, |c m| ≤ 100) :
   have h := tsum_of_norm_bounded hg hb
   rw [Real.norm_eq_abs] at h
   refine h.trans (le_trans (le_of_eq ?_) tail_number)
-  rw [div_eq_mul_inv]
+  exact (div_eq_mul_inv _ _).symm
 
 end CRALP.Coefficients
 #print axioms CRALP.Coefficients.R_eq
