@@ -24,6 +24,8 @@ Mathematical obligations are tracked in research/CR-ALP-122_FIXED_COLLAR_TRANSFE
 | 3 One aggregate table theorem, joined to item 2 | OPEN | none |
 | 3 Shifted arctangent, j=1..85 | PASS, 85/85 (below) | custody/cr-alp-bulk-atan |
 | 3 Shifted logarithm lr, j=1..85 | PASS, 85/85 (below) | custody/cr-alp-bulk-log |
+| 3 Finite Euler-Maclaurin expression in psi_pair(1/4, nu_j/2), j=1..85 | PASS, 85/85 (below); finite expression only | custody/cr-alp-bulk-psi |
+| 3 psi_pair at the real arguments 1/4, 1, 5/4, 3/2; the 10^-290 remainder bound; B_2..B_180 = Mathlib bernoulli; link to digamma and trigamma | OPEN in Lean | none |
 | 3 Gamma enclosures and coefficient identities | OPEN in Lean | classical: 123AR, 123AV section 2 |
 | 3 Prime norm and infinite tail bounds | OPEN in Lean | classical: 123AS, 123AU |
 | 4 Infinite-dimensional Schur, two-pole completion, explicit-formula attachment | No Lean source found for positivity; the IV103 source identity is native in weil-lab (not rechecked here) | classical: 122A, 123AU, 123AV |
@@ -89,3 +91,24 @@ This is lr in psi_pair(1/4, nu_j/2) of the original 046 program. Equality of eac
 - BulkLogReceiver.lean blob 7e6c326817f50bd27541bd7fd92781f099950581; generate_bulk_log.py blob aeab9aed53e2501ac3ff3c0c0ab6506396fd4ed4; other pins in the custody L001.inputs.
 - Axioms: propext, Classical.choice, Quot.sound. Compact custody; read back by the producing session only.
 - Not covered: Bernoulli correction terms, 512-term shift sums, remainder bound of psi_pair, or any aggregate theorem.
+
+## 85 finite Euler-Maclaurin record (added 2026-11-28 PT)
+
+Theorems `CRALP.BulkPsi.J<J>.psiActual`, j=1..85: boxes `re`, `im`, `tr` on the 10^340 grid enclose
+`reR`, `imR`, `trR` (defined in BulkPsiReceiver.lean) at Y = j*(pi/(11/5))/2, with the logarithm and arctangent terms supplied by the accepted theorems for the same j.
+These are the shift-512, 90-term expressions of psi_pair(1/4, nu_j/2) in the original 046 program, before its 10^50 raw-unit widening.
+That each box widened by 10^50 equals the program's output is checked outside Lean (generator assertions and a JavaScript replay).
+
+- NATIVE_BULK_PSI_PASS 85/85, 5 shards; Actions run 46225228390, attempt 1.
+- Source commit cd1e02375d335c14bb20f11cc5ead483df854416; evidence commit 90af084e78b7e0c5c0d41bdf8b3ae050a687e618.
+- Custody: custody/cr-alp-bulk-psi/F001-run-46225228390-attempt-1 (SHA256SUMS verified).
+- receipts.json SHA256 eb6cc87439172df904ded480577a71829a061c1159e367f80a67264e8d87dfcc
+- SHA256SUMS SHA256 09d294792c43dae65afe91a4dfab67afefa28a74cddd6e234537a8706b5514e5
+- generated.sha256 SHA256 3a188122c5e2d73aa7824b45e3922e2c250d499cd2354b1a136771c1eaf91011
+- BulkPsiReceiver.lean blob fd9562930d8db33d6309be5c778264a0bb0a2e60; generate_bulk_psi.py blob 84517865970c29301ee112595e908e0ac30ca035; other pins in the custody F001.inputs.
+- Axioms: propext, Classical.choice, Quot.sound.
+- Method differs from earlier batches: Lean computes the outward-rounded operations (proved sound in the receiver) and checks final boxes by `decide +kernel`, so no per-operation witness is generated.
+- Pilot P001: run 46223612447 failed (receiver did not compile: halfSound needed `unfold halfG`; evidence c5ef279); run 46224251908 passed after that one-line repair (j=1, 85).
+- Module compile seconds, three in parallel: 91 to 185 (63 to 64 when run alone in the pilot).
+- Compact custody; read back by the producing session only.
+- Not covered: that the finite expression approximates digamma or trigamma; the remainder bound; identification of the listed numbers with Mathlib `bernoulli`; the recursion `pR` as complex powers; psi_pair at real arguments; coefficient formulas; any aggregate theorem, tail bound or positivity.
