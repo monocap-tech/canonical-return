@@ -1,0 +1,248 @@
+{
+ "status": "PARTIAL_OR_FAILED",
+ "batch": {
+  "batch": "P001",
+  "js": [
+   1,
+   85
+  ],
+  "shards": 1
+ },
+ "frequencies_expected": 2,
+ "frequencies_passed": 0,
+ "issues": [
+  "shard 0: BulkPsiReceiver not passed",
+  "AtanJ001: not passed",
+  "LogJ001: not passed",
+  "PsiJ001: not passed",
+  "AtanJ085: not passed",
+  "LogJ085: not passed",
+  "PsiJ085: not passed"
+ ],
+ "shards": [
+  {
+   "shard": 0,
+   "max_child_rss_kb": 10006964,
+   "dependencies": {
+    "SignedGridSeries": {
+     "status": "PASS",
+     "expected": 8,
+     "declarations": {
+      "CRALP.SignedGridSeries.sumSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.attachGrid": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.atanPowerTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.atanTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.trigTermSucc": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.trigPowerTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.sinTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.cosTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 4.9,
+     "source_sha256": "76f846b1254d9adaf360c65be9c0dffd9e875762ed9df08845b9512bf7aaf638"
+    },
+    "BulkTrigReceiver": {
+     "status": "PASS",
+     "expected": 7,
+     "declarations": {
+      "CRALP.BulkTrig.collarSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.nu0Sound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.reducedSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.squareBox": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.smallBox": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.pairSin": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.pairCos": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 4.4,
+     "source_sha256": "915e798d90675e4cb5c02c87ae198f21eeb09d04c33463a8793384fb6baea739"
+    },
+    "BulkAtanReceiver": {
+     "status": "PASS",
+     "expected": 3,
+     "declarations": {
+      "CRALP.BulkAtan.shiftSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkAtan.argSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkAtan.atanPair": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 4.4,
+     "source_sha256": "2615f88f712ffbda9989b324c8ec01b8c3948808b9cf532c84341c4b5b47042a"
+    },
+    "BulkLogReceiver": {
+     "status": "PASS",
+     "expected": 3,
+     "declarations": {
+      "CRALP.BulkLog.shiftSqSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkLog.logFromSum": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkLog.logPair": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 4.5,
+     "source_sha256": "1a43bfc34eeaaffbb1d94a8486742d28df7dc4fb1c55d233ed16c8774eeb5037"
+    },
+    "BulkPsiReceiver": {
+     "status": "FAIL",
+     "expected": 6,
+     "declarations": {
+      "CRALP.BulkPsi.gmulSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkPsi.gdivSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkPsi.gsumSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkPsi.recipSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkPsi.psiSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [
+      "compiler exit 1",
+      "compiler error",
+      "CRALP.BulkPsi.halfSound: forbidden axiom ['sorryAx']"
+     ],
+     "seconds": 4.6,
+     "source_sha256": "9eca78cd9a3a7adc3ec6b6cb140047266f2f0dd872504246e173d0cbb3113942"
+    }
+   }
+  }
+ ],
+ "modules": {
+  "AtanJ001": {
+   "status": "BLOCKED",
+   "issues": [
+    "dependency failed"
+   ]
+  },
+  "LogJ001": {
+   "status": "BLOCKED",
+   "issues": [
+    "dependency failed"
+   ]
+  },
+  "PsiJ001": {
+   "status": "BLOCKED",
+   "issues": [
+    "input module failed"
+   ]
+  },
+  "AtanJ085": {
+   "status": "BLOCKED",
+   "issues": [
+    "dependency failed"
+   ]
+  },
+  "LogJ085": {
+   "status": "BLOCKED",
+   "issues": [
+    "dependency failed"
+   ]
+  },
+  "PsiJ085": {
+   "status": "BLOCKED",
+   "issues": [
+    "input module failed"
+   ]
+  }
+ },
+ "scope": "Finite Euler-Maclaurin expression (shift 512, 90 terms) of psi_pair(1/4, nu_j/2) for the listed j only. Not proved: that the expression approximates digamma/trigamma, the 10^-290 remainder bound, equality of the listed B_{2m} with Mathlib bernoulli, coefficient formulas, tails or positivity."
+}
