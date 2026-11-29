@@ -1,0 +1,106 @@
+# CR-ALP: remaining assumptions, their sources and their cost (2026-11-29 PT)
+
+Status: **map only**. Nothing here is a proof, an admission or a new computation of record.
+Read by the producing session from the records, audit programs and result files at branch head 3c7de11.
+The effort ratings are judgments. Sizes are counted from the stored results unless marked as estimates.
+
+Target: the two arguments `even` and `odd` of `CRALP.TailWire.fixed_collar_from_rest`, each a
+`Rest` structure with 30 fields.
+
+## Sizes
+
+| | even | odd |
+|---|---:|---:|
+| low modes n | 43 | 42 |
+| response bank (same parity, j <= 850) | 382 (87..849) | 383 (86..850) |
+| prefix rows (86 <= j <= 2048) | 981 | 982 |
+| response matrix Q, integers of up to 41 digits, grid 10^40 | 382 x 43 | 383 x 42 |
+| comparator entries (prefix x bank) | 374,742 | 376,106 |
+| prefix product, multiply-adds (midpoint; radius is a second pass) | 16.1M | 15.8M |
+| Q^T C_B Q, multiply-adds | 7.0M | 6.8M |
+
+## The 30 fields
+
+**A. Supplied now by `Attachment.frame_exists` (7):** m, m_eq, V, V_eq, T, T_eq, Vker.
+
+**B. Immediate once the numbers are written down (4):** rho_nonneg, rho_lt_one, U_nonneg, beta_nonneg.
+
+**C. Data, to be defined from frozen records (6).**
+
+| field | source |
+|---|---|
+| M | 123AC response matrix Q, through the frame change below |
+| Hm | 123AQ2 `corrected_energy_lower` (H_-), through the frame change |
+| f0 | 123AP3 `low_trial_coordinates` plus pole |
+| qhat | 123AP3 `corrected_tail_coordinates` |
+| U | prefix sum + tail^2/dc |
+| beta | (Frobenius norm of the whitening matrix)^2 x bf (123AO, 123AQ2) |
+
+**D. Short analysis, no bulk numbers (5):** Mmem, qhat_mem, moment_f0, split, frame.
+These need one positivity fact, st = |pole|^2 - sum over low modes of c_j^2 > 0, and c_k != 0.
+`frame` is boundedness of a map on a finite-dimensional space.
+
+**E. Need computation (8).**
+
+| field | analysis still to prove | computation |
+|---|---|---|
+| Hfloor | none beyond linear algebra | one positive-definiteness check, n x n |
+| corrected | entry identities for H, R_B, C_B | Hhat = H - R^T Q - Q^T R + Q^T C Q, compared with H_- |
+| cross | residual representation; tail bound | prefix Gram <= p H_-; moments; nine-function Gram; whitening |
+| high_residual | residual representation; tail bound | e_j for all prefix j; tail of the pole trial |
+| low_residual | entry identities; representation | low and pole residual; bank defect; check B H_- B^T >= I |
+| value_pos | entry identities | energy E from low and bank entries |
+| U_le | none | compare U with E |
+| beta_le | none | compare beta with E |
+
+Frame change: Lean's V uses pole-projected modes. The records use e_i - (c_i/c_k) e_k and
+e_k - (c_k/B) pole, then the 049 matrix, the 123AC triangular factor and the 123AK roots.
+Both span the same space when c_k != 0. The map between them must be written and applied to Hm and M.
+
+## Unproved analysis, cheapest first
+
+1. Fields in D.
+2. Reduction of `cross` and `high_residual` to statements about coefficients e_j and a tail norm:
+   C r r >= sum (Dcap_j - 21/8) r_j^2 follows from the prime-norm bound and Parseval, both in Lean;
+   then Cauchy-Schwarz. Dcap_j - 21/8 >= 0.255. No numerics.
+3. Collapse of the infinite capped sum to cap x st plus a finite sum (Dcap = cap for j >= 2049).
+4. Entry identities. Gamma sine-sine is essentially available (`GammaSine`, `CoefficientSeries`).
+   Not proved: prime sine-sine overlaps, and every entry involving the pole (122G section 2).
+5. Residual representation on all of T (122G section 4). Substantial.
+6. Tail bound for j > 2048 (123H, 123Y: 32-order moments, nine-function Gram, remainders). Largest item.
+
+## Computation
+
+- Per-frequency constants (sines and cosines at seven logarithms, digamma, trigamma): Lean holds
+  j <= 85 only. j = 86..2048 is 1963 frequencies. Rough figure in CHECKLIST.md: about 15
+  runner-minutes each, about 30,000 runner-minutes (about 500 hours). An extrapolation, not a measurement.
+- The matrix work in the size table is **not** in that figure and has not been timed in Lean.
+- Screening (local, not Lean): 80 digits, 24 Bernoulli terms, shift 128 reproduce the recorded
+  ceilings to their printed places. No Lean timing at these settings.
+- J = 2048 is forced by the present tail estimate (interpolated minimum about 1990). A sharper tail
+  estimate is the analytic route to a smaller run.
+
+## Finding: the final theorem's ceilings have almost no slack
+
+`fixed_collar_from_rest` fixes uMax and xMax as the records' values rounded very finely.
+
+| sector | uMax - (recorded U/E) |
+|---|---:|
+| even | 6.1e-20 |
+| odd | 6.9e-19 |
+
+xMax likewise sits just above the recorded charge. All recorded values satisfy the ceilings (checked
+exactly against both result files). But an independent enclosure, at lower precision or with different
+rounding, must reproduce U/E to about 19 digits to satisfy `U_le`. The screening compared only 9
+places, and at 70 digits the energy interval's relative width was 1.1e-9.
+
+The budget does not need this. With round ceilings the loss stays below 1:
+
+| sector | rho | uMax | xMax | loss/E |
+|---|---:|---:|---:|---:|
+| even | 0.51 | 0.43 | 1e-20 | 0.878 |
+| odd | 0.45 | 0.39 | 1e-20 | 0.710 |
+
+(Floating-point check of u + (sqrt x + sqrt(rho u / (1 - rho)))^2; not yet in Lean.)
+Loosening changes `Receiver`, `Assembly`, `Attachment` and `TailWire`. It should be done before any
+computation is sized or run.
