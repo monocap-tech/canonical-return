@@ -20,7 +20,7 @@ Mathematical obligations are tracked in research/CR-ALP-122_FIXED_COLLAR_TRANSFE
 | 3 Analysis bridge: guards, elementary series, log 2, pi, prime logs, log pi | Scoped component PASS | custody/cr-alp-lean-03a-*, 03b1-*, 03b2a-*, 03b2b1-*, 03b2b2a-*, 03b2b2b1-* |
 | 3 Original 046 sine/cosine table, j=1..85, n in {2,3,4,5,7,8,9} | PASS, 595/595 pairs (below) | custody/cr-alp-bulk-trig |
 | 3 One aggregate table theorem, joined to item 2 | OPEN | none |
-| 3 Shifted arctangent for all j | OPEN; j=85 pilot only | custody/cr-alp-lean-03b2b2b2a-signed-pilot/run-46106226926-attempt-1 |
+| 3 Shifted arctangent, j=1..85 | PASS, 85/85 (below) | custody/cr-alp-bulk-atan |
 | 3 Gamma enclosures and coefficient identities | OPEN in Lean | classical: 123AR, 123AV section 2 |
 | 3 Prime norm and infinite tail bounds | OPEN in Lean | classical: 123AS, 123AU |
 | 4 Infinite-dimensional Schur, two-pole completion, explicit-formula attachment | No Lean source found for positivity; the IV103 source identity is native in weil-lab (not rechecked here) | classical: 122A, 123AU, 123AV |
@@ -56,3 +56,18 @@ Axioms reported for the pair theorems: propext, Classical.choice, Quot.sound.
 Custody is compact: generated Lean sources and series traces are not in git. They are reproduced from the pinned generator and inputs and compared with generated.sha256.
 
 Review level: the saved evidence was read back by the session that produced it. No independent party has replayed or reviewed it.
+
+## 85 shifted arctangent record (added 2026-11-28 PT)
+
+Theorems `CRALP.BulkAtan.J<J>.atanActual`: `Encl out (Real.arctan ((j*(Real.pi/(11/5))/2)/(2049/4)))`, j=1..85, on the 10^340 grid.
+This is the arctangent taken in psi_pair(1/4, nu_j/2) of the original 046 program. Equality of each box with the program's value is checked outside Lean.
+
+- NATIVE_BULK_ATAN_PASS 85/85, 5 shards; Actions run 46217564676, attempt 1.
+- Source commit a922a1720f6ba5ef55d8da7c1c7ccdb22dae5ed6; evidence commit 9abe1712edaed34608fb40653b95de3326f75a92.
+- Custody: custody/cr-alp-bulk-atan/A001-run-46217564676-attempt-1 (114 files verified against SHA256SUMS).
+- receipts.json SHA256 20ea53877356c8a53ac877c59ea824312c2e74c5c32bacd684b6fb085fe104a3
+- SHA256SUMS SHA256 34f9a3f9aae2943db1bbbb2c32de0023d49679fe1f45480010c7d7957b53a4cf
+- generated.sha256 SHA256 1d52556c53d60c700a409ec6fc23dda6ac52cf49db6d5c83ed32111f01b1c480
+- BulkAtanReceiver.lean blob 98fef84859cd745c08f3060bee93805d2945b2d4; generate_bulk_atan.py blob 0b029fdca9bca4f09d34afb5e4e910ecc6b2ae3d; other pins in the custody A001.inputs.
+- Axioms: propext, Classical.choice, Quot.sound. Compact custody; read back by the producing session only.
+- Not covered: the logarithm, Euler-Maclaurin terms and shift sums of psi_pair, its remainder bound, or any aggregate theorem.
