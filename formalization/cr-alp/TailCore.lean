@@ -53,7 +53,7 @@ theorem sine_parseval {f : ℝ → ℝ} (hf : MemLp f 2 volume)
     hf.comp_measurePreserving (measurePreserving_sub_right volume a)
   have h2 : MemLp (fun t => f (-t - a)) 2 volume :=
     h1.comp_measurePreserving (Measure.measurePreserving_neg volume)
-  have GL : MemLp G 2 volume := by
+  have hGm : MemLp G 2 volume := by
     have e : G = (Set.Ici (0:ℝ)).indicator (fun t => f (t - a))
         + (Set.Iio (0:ℝ)).indicator (fun t => -f (-t - a)) := by
       funext t
@@ -67,11 +67,11 @@ theorem sine_parseval {f : ℝ → ℝ} (hf : MemLp f 2 volume)
         simp only [hG, if_neg h]
     rw [e]
     exact (h1.indicator measurableSet_Ici).add (h2.neg.indicator measurableSet_Iio)
-  have FL : MemLp F 2 volume := GL.ofReal
+  have FL : MemLp F 2 volume := Complex.ofRealCLM.comp_memLp' hGm
   have P := hasSum_sq_fourierCoeffOn hab (f := F) (FL.restrict _)
   set I : ℤ → ℝ := fun n => ∫ y in (-a)..a, sin (π * n * (y + a) / (2*a)) * f y with hI
   have Fi : ∀ p r : ℝ, IntervalIntegrable F volume p r := fun p r =>
-    (FL.locallyIntegrable one_le_two).intervalIntegrable
+    ((FL.locallyIntegrable one_le_two).integrableOn_isCompact isCompact_uIcc).intervalIntegrable
   have Gpos : ∀ x : ℝ, 0 < x → F x = ((f (x - a) : ℝ) : ℂ)
       ∧ F (-x) = -((f (x - a) : ℝ) : ℂ) := by
     intro x hx
@@ -151,7 +151,7 @@ theorem sine_parseval {f : ℝ → ℝ} (hf : MemLp f 2 volume)
     refine intervalIntegral.integral_congr fun y _ => ?_
     have ang : π * ((-n : ℤ):ℝ) * (y + a) / (2*a) = -(π * n * (y + a) / (2*a)) := by
       push_cast; ring
-    simp only
+    try simp only
     rw [ang, sin_neg, neg_mul]
   have Isq : ∀ n : ℤ, (I n) ^ 2 = a * coef f n.natAbs ^ 2 := by
     intro n
@@ -169,7 +169,7 @@ theorem sine_parseval {f : ℝ → ℝ} (hf : MemLp f 2 volume)
         simp only [hF]
         rw [Complex.norm_real, Real.norm_eq_abs, sq_abs]
       rw [e]
-      exact GL.integrable_sq.intervalIntegrable
+      exact hGm.integrable_sq.intervalIntegrable
     have nn : IntervalIntegrable (fun x => ‖F (-x)‖ ^ 2) volume 0 (2*a) := by
       have := (ni 0 (-(2*a))).comp_sub_left 0
       simpa using this
