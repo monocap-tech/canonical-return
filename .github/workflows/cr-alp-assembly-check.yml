@@ -1,5 +1,5 @@
 name: CR-ALP assembly compile check (temporary)
-# try 1
+# try 2
 on:
   push:
     branches: ['research/cr-alp-122-fixed-collar-transfer-staged']
