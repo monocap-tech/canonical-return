@@ -1,10 +1,9 @@
-name: CR-ALP return bridge check (temporary)
-# attempt 2
+name: CR-ALP RETURN coverage bridge
 on:
   push:
     branches: [research/cr-alp-122-fixed-collar-transfer-staged]
     paths:
-      - ".github/workflows/cr-alp-return-bridge-check.yml"
+      - ".github/workflows/cr-alp-return-bridge.yml"
 permissions:
   contents: read
 jobs:
@@ -83,3 +82,31 @@ jobs:
             echo "== $M"
             lake env bash -c "LEAN_PATH=\"$PWD/cralp:\$LEAN_PATH\" lean -R cralp -o cralp/$M.olean cralp/$M.lean" 2>&1 | tee cralp/$M.log
           done
+      - name: Audit sources and axioms
+        shell: bash
+        working-directory: wl
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import hashlib, pathlib, re
+          src = pathlib.Path("cralp/ReturnBridge.lean").read_text()
+          assert not re.search(r"\b(sorry|admit|sorryAx|axiom|native_decide)\b", src)
+          names = re.findall(r"^#print axioms (\S+)$", src, re.M)
+          assert len(names) == len(set(names)) == 6
+          log = pathlib.Path("cralp/ReturnBridge.log").read_text()
+          for n in names:
+              found = re.findall(r"'" + re.escape(n) + r"' depends on axioms: \[([^\]]*)\]", log)
+              assert len(found) == 1, n
+              ax = {x.strip() for x in found[0].split(",")}
+              assert ax <= {"propext", "Classical.choice", "Quot.sound"}, (n, ax)
+              print("NAMED", n, sorted(ax))
+          for m in ("Receiver", "Assembly", "ReturnBridge"):
+              b = pathlib.Path("cralp/%s.lean" % m).read_bytes()
+              print("SOURCE", m, hashlib.sha256(b).hexdigest())
+          print("AUDIT PASS", len(names))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cr-alp-return-bridge
+          path: wl/cralp/*.log
