@@ -500,7 +500,6 @@ lemma kern_window (F G : ℝ → ℝ) (β : ℝ) :
       = ∫ x in (-a)..a, F x * ∫ y in (-a)..a, G y * Real.exp (-β * |x - y|) := by
   rw [win]
   refine intervalIntegral.integral_congr fun x _ => ?_
-  simp only
   rw [win]
 
 /-- `<b, K b>` away from the resonance. -/
@@ -522,7 +521,7 @@ lemma resP (e : Bool) (β : ℝ) (hq : β ^ 2 - 1/4 ≠ 0) :
     unfold resG
     rw [pole_ind, kern_window]
     refine intervalIntegral.integral_congr fun x hx => ?_
-    rw [uIcc_of_le (by linarith [a_pos'])] at hx
+    rw [Set.uIcc_of_le (by linarith [a_pos'])] at hx
     simp only
     rw [kernel_pole e β hq x hx]
     ring
@@ -587,7 +586,7 @@ lemma crossP (e : Bool) (j : ℕ) (hej : -((-1 : ℝ) ^ j) = sg e) (β : ℝ) (h
             + sg e * (P e x * Real.exp (-β * (a - x))))) := by
     rw [pole_ind, win]
     refine intervalIntegral.integral_congr fun x hx => ?_
-    rw [uIcc_of_le (by linarith [a_pos'])] at hx
+    rw [Set.uIcc_of_le (by linarith [a_pos'])] at hx
     simp only
     rw [kernel_mode j β hβ x hx, ← hej]
     ring
@@ -608,8 +607,10 @@ lemma crossP (e : Bool) (j : ℕ) (hej : -((-1 : ℝ) ^ j) = sg e) (β : ℝ) (h
     intervalIntegral.integral_const_mul, Ib_reflect, mom]
   have s := sg_sq e
   unfold Ib
-  linear_combination (v j / (β ^ 2 + v j ^ 2) / Real.sqrt a
-    * ∫ x in (-a)..a, P e x * Real.exp (-β * (x + a))) * s
+  generalize (∫ x in (-a)..a, P e x * Real.exp (-β * (x + a))) = J
+  generalize β ^ 2 + v j ^ 2 = D
+  generalize Real.sqrt a = ρ
+  linear_combination (v j / D / ρ * J) * s
 
 lemma resM (j : ℕ) (hj : 1 ≤ j) (β : ℝ) (hβ : 0 < β) :
     resG (mode j) β = 2 * β / (β ^ 2 + v j ^ 2)
@@ -711,7 +712,7 @@ lemma lim_pole (e : Bool) :
     rw [resP e _ q0, q1]
     unfold Bm
     field_simp
-    ring
+    try ring
   have l : Tendsto (fun n : ℕ =>
       (2 * Bm e - 2 * (b0 e - b1 e * (((n : ℝ) + 1))⁻¹) * Ib e ((n : ℝ) + 1))
         / (1 - 1/4 * ((((n : ℝ) + 1))⁻¹) ^ 2)) atTop
@@ -757,7 +758,8 @@ lemma lim_mode (j : ℕ) (hj : 1 ≤ j) :
   rw [add_zero] at l
   rw [mul_one]
   refine l.congr fun n => ?_
-  rw [resM j hj _ (by positivity : (0:ℝ) < (n : ℝ) + 1), mul_add]
+  rw [resM j hj _ (by positivity : (0:ℝ) < (n : ℝ) + 1)]
+  ring
 
 lemma lim_cross (e : Bool) (j : ℕ) (hej : -((-1 : ℝ) ^ j) = sg e) :
     Tendsto (fun n : ℕ => ((n : ℝ) + 1)
@@ -873,6 +875,14 @@ noncomputable def jtail (e : Bool) : ℝ :=
   -(Bm e) / 2 * S2c + 2 * b0 e ^ 2 * S1c + 2 * (b0 e ^ 2 / 4 - b1 e ^ 2) * S4c
     - 2 * sg e * ∑' n, gpp e n
 
+lemma alg_pp (B s x y z β Q : ℝ) (β0 : β ≠ 0) (q0 : Q ≠ 0) (hQ : Q = β ^ 2 - 1/4) :
+    2 * B / β - (2 * β * B - 2 * (β * y - z) * ((β * y + z - s * x * (β * y - z)) / Q)) / Q
+      = -B / 2 * (1 / (β * Q)) + 2 * y ^ 2 * (1 / Q)
+        + 2 * (y ^ 2 / 4 - z ^ 2) * (1 / Q) ^ 2 - 2 * s * (x * (β * y - z) ^ 2 / Q ^ 2) := by
+  field_simp
+  subst hQ
+  ring
+
 lemma pole_term_m (e : Bool) (n : ℕ) :
     2 * Bm e / bm (n+1) - resG (poleFn e) (bm (n+1))
       = -(Bm e) / 2 * f2 n + 2 * b0 e ^ 2 * f1 n
@@ -883,12 +893,8 @@ lemma pole_term_m (e : Bool) (n : ℕ) :
     exact this.ne'
   rw [resP e _ q0, Ib_closed e _ q0]
   unfold Bm f1 f2 gpp
-  generalize bm (n+1) = β at β0 q0 ⊢
-  generalize ex β = x
-  generalize b0 e = y
-  generalize b1 e = z
-  field_simp
-  ring
+  exact alg_pp (Real.sinh a + sg e * a) (sg e) (ex (bm (n+1))) (b0 e) (b1 e) (bm (n+1)) _
+    β0 q0 rfl
 
 lemma pole_tail (e : Bool) :
     HasSum (fun n => 2 * Bm e / bm (n+1) - resG (poleFn e) (bm (n+1))) (jtail e) := by
@@ -1002,7 +1008,7 @@ lemma resP_half (e : Bool) : resG (poleFn e) (1/2) = Kh e := by
     unfold resG
     rw [pole_ind, kern_window, hL, ← shift (fun t => b t * G t)]
     refine intervalIntegral.integral_congr fun x hx => ?_
-    rw [uIcc_of_le (by linarith [a_pos'])] at hx
+    rw [Set.uIcc_of_le (by linarith [a_pos'])] at hx
     show P e x * _ = b (x + a) * G (x + a)
     rw [inner x hx, Pb]
   obtain ⟨F, hF⟩ : ∃ F : ℝ → ℝ, F = fun t =>
@@ -1085,6 +1091,15 @@ lemma Lam_eq (j : ℕ) : Lam j = (Complex.digamma (zv (v j))).re - (Complex.diga
   rw [gammaBracket_eq, gammaBracket_eq, zv_zero]
   ring
 
+lemma alg_mp (s x y z β w Q D E : ℝ) (β0 : β ≠ 0) (q0 : Q ≠ 0) (d : D ≠ 0) (den : E ≠ 0)
+    (hQ : Q = β ^ 2 - 1/4) (hD : D = β ^ 2 + w ^ 2) (hE : E = w ^ 2 + 1/4) :
+    (β * y + z - s * x * (β * y - z)) / Q / D
+      = y * (1 / (β * D)) + (z * (1 / Q - 1 / D) + y / 4 * (1 / (β * Q) - 1 / (β * D))) / E
+        - s * x * (β * y - z) / Q / D := by
+  field_simp
+  subst hQ hD hE
+  ring
+
 lemma Ib_tail (e : Bool) (j : ℕ) (u0 : v j ≠ 0) :
     HasSum (fun n => Ib e (bm (n+1)) / (bm (n+1) ^ 2 + v j ^ 2))
       (b0 e * (Lam j / (2 * v j ^ 2) - 2 / (v j ^ 2 + 1/4))
@@ -1129,13 +1144,8 @@ lemma Ib_tail (e : Bool) (j : ℕ) (u0 : v j ≠ 0) :
   have d := (den_pos (v j) (n+1)).ne'
   rw [Ib_closed e _ q0]
   unfold f1 f2 ec
-  generalize bm (n+1) = β at β0 q0 d ⊢
-  generalize ex β = x
-  generalize b0 e = y
-  generalize b1 e = z
-  generalize v j = w at den d ⊢
-  field_simp
-  ring
+  exact alg_mp (sg e) (ex (bm (n+1))) (b0 e) (b1 e) (bm (n+1)) (v j) _ _ _
+    β0 q0 d den rfl rfl rfl
 
 /-- The term `m` of the sine-pole series. -/
 noncomputable def xm (e : Bool) (j : ℕ) (m : ℕ) : ℝ :=
