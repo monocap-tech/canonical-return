@@ -1,0 +1,1937 @@
+{
+ "status": "NATIVE_BULK_LOG_PASS",
+ "batch": "L001",
+ "frequencies_expected": 85,
+ "frequencies_passed": 85,
+ "issues": [],
+ "shards": [
+  {
+   "shard": 0,
+   "max_child_rss_kb": 10248916,
+   "dependencies": {
+    "SignedGridSeries": {
+     "status": "PASS",
+     "expected": 8,
+     "declarations": {
+      "CRALP.SignedGridSeries.sumSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.attachGrid": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.atanPowerTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.atanTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.trigTermSucc": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.trigPowerTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.sinTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.cosTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 5.4,
+     "source_sha256": "76f846b1254d9adaf360c65be9c0dffd9e875762ed9df08845b9512bf7aaf638"
+    },
+    "BulkTrigReceiver": {
+     "status": "PASS",
+     "expected": 7,
+     "declarations": {
+      "CRALP.BulkTrig.collarSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.nu0Sound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.reducedSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.squareBox": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.smallBox": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.pairSin": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.pairCos": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 4.8,
+     "source_sha256": "915e798d90675e4cb5c02c87ae198f21eeb09d04c33463a8793384fb6baea739"
+    },
+    "BulkAtanReceiver": {
+     "status": "PASS",
+     "expected": 3,
+     "declarations": {
+      "CRALP.BulkAtan.shiftSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkAtan.argSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkAtan.atanPair": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 4.8,
+     "source_sha256": "2615f88f712ffbda9989b324c8ec01b8c3948808b9cf532c84341c4b5b47042a"
+    },
+    "BulkLogReceiver": {
+     "status": "PASS",
+     "expected": 3,
+     "declarations": {
+      "CRALP.BulkLog.shiftSqSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkLog.logFromSum": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkLog.logPair": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 4.9,
+     "source_sha256": "1a43bfc34eeaaffbb1d94a8486742d28df7dc4fb1c55d233ed16c8774eeb5037"
+    }
+   }
+  },
+  {
+   "shard": 1,
+   "max_child_rss_kb": 10136540,
+   "dependencies": {
+    "SignedGridSeries": {
+     "status": "PASS",
+     "expected": 8,
+     "declarations": {
+      "CRALP.SignedGridSeries.sumSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.attachGrid": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.atanPowerTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.atanTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.trigTermSucc": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.trigPowerTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.sinTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.cosTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 5.2,
+     "source_sha256": "76f846b1254d9adaf360c65be9c0dffd9e875762ed9df08845b9512bf7aaf638"
+    },
+    "BulkTrigReceiver": {
+     "status": "PASS",
+     "expected": 7,
+     "declarations": {
+      "CRALP.BulkTrig.collarSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.nu0Sound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.reducedSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.squareBox": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.smallBox": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.pairSin": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.pairCos": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 4.7,
+     "source_sha256": "915e798d90675e4cb5c02c87ae198f21eeb09d04c33463a8793384fb6baea739"
+    },
+    "BulkAtanReceiver": {
+     "status": "PASS",
+     "expected": 3,
+     "declarations": {
+      "CRALP.BulkAtan.shiftSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkAtan.argSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkAtan.atanPair": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 4.8,
+     "source_sha256": "2615f88f712ffbda9989b324c8ec01b8c3948808b9cf532c84341c4b5b47042a"
+    },
+    "BulkLogReceiver": {
+     "status": "PASS",
+     "expected": 3,
+     "declarations": {
+      "CRALP.BulkLog.shiftSqSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkLog.logFromSum": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkLog.logPair": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 4.8,
+     "source_sha256": "1a43bfc34eeaaffbb1d94a8486742d28df7dc4fb1c55d233ed16c8774eeb5037"
+    }
+   }
+  },
+  {
+   "shard": 2,
+   "max_child_rss_kb": 10234708,
+   "dependencies": {
+    "SignedGridSeries": {
+     "status": "PASS",
+     "expected": 8,
+     "declarations": {
+      "CRALP.SignedGridSeries.sumSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.attachGrid": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.atanPowerTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.atanTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.trigTermSucc": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.trigPowerTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.sinTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.cosTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 5.1,
+     "source_sha256": "76f846b1254d9adaf360c65be9c0dffd9e875762ed9df08845b9512bf7aaf638"
+    },
+    "BulkTrigReceiver": {
+     "status": "PASS",
+     "expected": 7,
+     "declarations": {
+      "CRALP.BulkTrig.collarSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.nu0Sound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.reducedSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.squareBox": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.smallBox": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.pairSin": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.pairCos": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 4.6,
+     "source_sha256": "915e798d90675e4cb5c02c87ae198f21eeb09d04c33463a8793384fb6baea739"
+    },
+    "BulkAtanReceiver": {
+     "status": "PASS",
+     "expected": 3,
+     "declarations": {
+      "CRALP.BulkAtan.shiftSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkAtan.argSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkAtan.atanPair": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 4.5,
+     "source_sha256": "2615f88f712ffbda9989b324c8ec01b8c3948808b9cf532c84341c4b5b47042a"
+    },
+    "BulkLogReceiver": {
+     "status": "PASS",
+     "expected": 3,
+     "declarations": {
+      "CRALP.BulkLog.shiftSqSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkLog.logFromSum": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkLog.logPair": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 4.6,
+     "source_sha256": "1a43bfc34eeaaffbb1d94a8486742d28df7dc4fb1c55d233ed16c8774eeb5037"
+    }
+   }
+  },
+  {
+   "shard": 3,
+   "max_child_rss_kb": 10180512,
+   "dependencies": {
+    "SignedGridSeries": {
+     "status": "PASS",
+     "expected": 8,
+     "declarations": {
+      "CRALP.SignedGridSeries.sumSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.attachGrid": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.atanPowerTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.atanTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.trigTermSucc": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.trigPowerTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.sinTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.cosTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 4.8,
+     "source_sha256": "76f846b1254d9adaf360c65be9c0dffd9e875762ed9df08845b9512bf7aaf638"
+    },
+    "BulkTrigReceiver": {
+     "status": "PASS",
+     "expected": 7,
+     "declarations": {
+      "CRALP.BulkTrig.collarSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.nu0Sound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.reducedSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.squareBox": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.smallBox": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.pairSin": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.pairCos": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 4.4,
+     "source_sha256": "915e798d90675e4cb5c02c87ae198f21eeb09d04c33463a8793384fb6baea739"
+    },
+    "BulkAtanReceiver": {
+     "status": "PASS",
+     "expected": 3,
+     "declarations": {
+      "CRALP.BulkAtan.shiftSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkAtan.argSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkAtan.atanPair": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 4.4,
+     "source_sha256": "2615f88f712ffbda9989b324c8ec01b8c3948808b9cf532c84341c4b5b47042a"
+    },
+    "BulkLogReceiver": {
+     "status": "PASS",
+     "expected": 3,
+     "declarations": {
+      "CRALP.BulkLog.shiftSqSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkLog.logFromSum": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkLog.logPair": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 4.5,
+     "source_sha256": "1a43bfc34eeaaffbb1d94a8486742d28df7dc4fb1c55d233ed16c8774eeb5037"
+    }
+   }
+  },
+  {
+   "shard": 4,
+   "max_child_rss_kb": 10206920,
+   "dependencies": {
+    "SignedGridSeries": {
+     "status": "PASS",
+     "expected": 8,
+     "declarations": {
+      "CRALP.SignedGridSeries.sumSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.attachGrid": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.atanPowerTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.atanTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.trigTermSucc": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.trigPowerTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.sinTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.SignedGridSeries.cosTrace": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 3.7,
+     "source_sha256": "76f846b1254d9adaf360c65be9c0dffd9e875762ed9df08845b9512bf7aaf638"
+    },
+    "BulkTrigReceiver": {
+     "status": "PASS",
+     "expected": 7,
+     "declarations": {
+      "CRALP.BulkTrig.collarSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.nu0Sound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.reducedSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.squareBox": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.smallBox": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.pairSin": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkTrig.pairCos": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 3.3,
+     "source_sha256": "915e798d90675e4cb5c02c87ae198f21eeb09d04c33463a8793384fb6baea739"
+    },
+    "BulkAtanReceiver": {
+     "status": "PASS",
+     "expected": 3,
+     "declarations": {
+      "CRALP.BulkAtan.shiftSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkAtan.argSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkAtan.atanPair": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 3.3,
+     "source_sha256": "2615f88f712ffbda9989b324c8ec01b8c3948808b9cf532c84341c4b5b47042a"
+    },
+    "BulkLogReceiver": {
+     "status": "PASS",
+     "expected": 3,
+     "declarations": {
+      "CRALP.BulkLog.shiftSqSound": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkLog.logFromSum": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ],
+      "CRALP.BulkLog.logPair": [
+       "Classical.choice",
+       "Quot.sound",
+       "propext"
+      ]
+     },
+     "issues": [],
+     "seconds": 3.4,
+     "source_sha256": "1a43bfc34eeaaffbb1d94a8486742d28df7dc4fb1c55d233ed16c8774eeb5037"
+    }
+   }
+  }
+ ],
+ "frequencies": {
+  "LogJ001": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J001.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 117.9,
+   "source_sha256": "00ab6cd58362fb702cd269004e38f508051a1f81111a99fecefc4ff70831aaee"
+  },
+  "LogJ006": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J006.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 120.8,
+   "source_sha256": "ed7db49e13a62063e694456c20a23073318181c423616431307fcc9b2facd1a8"
+  },
+  "LogJ011": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J011.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 121.0,
+   "source_sha256": "307aa00e032a109d0ae0bd3319711e3af5d63257ca60c7fb3f429938892b0d66"
+  },
+  "LogJ016": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J016.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 137.3,
+   "source_sha256": "c247a2dfabae1559a78360aab144d30051e74711dcafa2c5ea21e074431e6de9"
+  },
+  "LogJ021": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J021.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 133.6,
+   "source_sha256": "caac0eebbd4c68fa5ab5e939926633f5d02661097154281594648b622befd7d5"
+  },
+  "LogJ026": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J026.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 123.7,
+   "source_sha256": "996706f3dacf58e5f040811ce75374624b331bd4d3238f5dbf22f4a39ff5ea53"
+  },
+  "LogJ031": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J031.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 125.0,
+   "source_sha256": "be5337b126815946d2bcfdcecddd4da9845b05c96168cd15d8480bf78c63bd44"
+  },
+  "LogJ036": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J036.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 124.0,
+   "source_sha256": "7a1d8dfa8895f73a99b888583dcdc0e13d03550e8c75c599f78dcabea1fe4c6a"
+  },
+  "LogJ041": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J041.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 127.9,
+   "source_sha256": "6d8782d61856b317b42fbce508208aaba2a87ad7b49af27fdc986d09c710e8e3"
+  },
+  "LogJ046": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J046.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 141.0,
+   "source_sha256": "d7dddcd194f1300b5aa5d7bee30dc2cce7c6a42a348f29fa67c9acd40cc4231b"
+  },
+  "LogJ051": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J051.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 133.6,
+   "source_sha256": "92f4fb5039aec82da288653944fa1d5ae90a623f4a8449c53b86cbbdb6acf500"
+  },
+  "LogJ056": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J056.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 127.4,
+   "source_sha256": "baf6e5929546b160aafb94a074701399308b32ae9d0011bd28bdc79d7ebe8e9b"
+  },
+  "LogJ061": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J061.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 158.0,
+   "source_sha256": "d80c44e54c2dbe852b82a3d76785dcc43b48b011c1694ee01dd2c000387e6093"
+  },
+  "LogJ066": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J066.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 151.0,
+   "source_sha256": "7472a82127a2b91e6c9ad8d0e5ce2727d4ed7088a79711f5a62085d18154de4b"
+  },
+  "LogJ071": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J071.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 160.3,
+   "source_sha256": "37eeb64daaf7f5f8ffa1bc83d98eeb07900c206544d608dc4d34d197001d2e2a"
+  },
+  "LogJ076": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J076.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 96.7,
+   "source_sha256": "e42e3d6653d37bfa9181c69223368854974ece76e8063cb37b60cf5089b954e1"
+  },
+  "LogJ081": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J081.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 85.6,
+   "source_sha256": "db7e8db06fa5da6a9cf1c6f3080b69a8f788cd1ea5b7d1e59b6f8fe8d082c38b"
+  },
+  "LogJ002": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J002.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 108.1,
+   "source_sha256": "90c1dd470916d725093f72a4b92eaba69e44fcb36111234f094fcc02efde8d39"
+  },
+  "LogJ007": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J007.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 108.1,
+   "source_sha256": "ea2b3f8cb57bb91651b9d478c5b11c9a20a7119deef5a98ecaa2e59f44df4725"
+  },
+  "LogJ012": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J012.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 108.1,
+   "source_sha256": "3d2657606f6f714e98795559e06df03798de95245d5cfa0bcf790a781a3069fa"
+  },
+  "LogJ017": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J017.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 121.6,
+   "source_sha256": "bf31ba9b4a8ac8f58d15d6c731d7a8055807ca082202318772679c1f34cad964"
+  },
+  "LogJ022": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J022.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 136.1,
+   "source_sha256": "bf8267cf6237529f3b6475980bffee52a2045a397d5584287276bfa10ae98f4c"
+  },
+  "LogJ027": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J027.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 121.5,
+   "source_sha256": "0bb3c3a7814023cc464b9fb813e77fb7df1bd56ac5cd714c4aeb9f945d222812"
+  },
+  "LogJ032": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J032.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 121.6,
+   "source_sha256": "77058128551b7e1ac3b57def1daff76f8b949aaf8874755059dffbded06b617f"
+  },
+  "LogJ037": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J037.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 121.7,
+   "source_sha256": "55a5797a64d6d153794b62d6118404353b869e5ee86abe54ffa6381c9c305e7b"
+  },
+  "LogJ042": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J042.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 107.1,
+   "source_sha256": "dce81296ad008e1d21ad59d05b6d4ab26e0a1fa7587fdd6af3fcbe7bccd3f561"
+  },
+  "LogJ047": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J047.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 137.0,
+   "source_sha256": "2ac6e4b5ab862430463e7c88487fe5d6aa9768ee84e5832857510583d4228281"
+  },
+  "LogJ052": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J052.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 129.9,
+   "source_sha256": "4d7c7bd10db3824fb74ded04281ea2cc0a0f61cd1f382c7abdfff18c0df51631"
+  },
+  "LogJ057": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J057.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 133.8,
+   "source_sha256": "edd24ac61d9e08122a8732a9222a481837f7f38d1ce1cbb8db706e5baf0485fb"
+  },
+  "LogJ062": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J062.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 145.1,
+   "source_sha256": "90b3e744f552b21cf813cdf21ec9d894a6860e3dbc49062d3a3838c4415df37d"
+  },
+  "LogJ067": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J067.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 143.8,
+   "source_sha256": "b78d21b1ea1044522e145fccf43e14a5d9cd44b75980aa01acae19cebed4380c"
+  },
+  "LogJ072": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J072.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 130.3,
+   "source_sha256": "a4182edd518da2ba03cac2cde3db970038db11422e9d1c24a9e31efe8f0139a0"
+  },
+  "LogJ077": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J077.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 88.9,
+   "source_sha256": "8120e914e3294ccaad7d13001c3f01afaf3e7828faf7b06303910782b3f6460a"
+  },
+  "LogJ082": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J082.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 81.2,
+   "source_sha256": "d99565480851c0e2975c0d2df131cea28235cb014f99368736ad50b6a4c40a6f"
+  },
+  "LogJ003": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J003.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 97.5,
+   "source_sha256": "7587109d3a43a4791e403a29ecd3feeacde1c6629cd28ad82179ebccc1827e99"
+  },
+  "LogJ008": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J008.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 97.5,
+   "source_sha256": "e253de1951dc59926b6ba9602b987740f1cb89d9ce3df3d7cec912eaf74cd66c"
+  },
+  "LogJ013": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J013.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 97.5,
+   "source_sha256": "c339b5eaf5670e6b06e2c9fe979ed2be02fc2490bfff762635d8b6ec746633a1"
+  },
+  "LogJ018": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J018.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 129.0,
+   "source_sha256": "909fe306c293336de1b4f9d706dda4169c5f3077af7383fe54f961ff59a3ceb8"
+  },
+  "LogJ023": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J023.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 137.2,
+   "source_sha256": "8a729f6f05e5a6f9f98bcb1b09b7cf676cf4b88617d844f98094eff09799a7b4"
+  },
+  "LogJ028": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J028.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 138.3,
+   "source_sha256": "1e33ef5785e3bc8133d1325588e5ec0e53cd314f26a1efcf37c03bdec3bff0bf"
+  },
+  "LogJ033": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J033.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 112.0,
+   "source_sha256": "3dea7f86aad0ce3f4245585f035b7ede8acce097f439b90044453a2c6db829c3"
+  },
+  "LogJ038": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J038.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 113.1,
+   "source_sha256": "952e4f64a85348a821ee8c11f57aca3706eb6a7b9d867db721b492f88a6ecba6"
+  },
+  "LogJ043": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J043.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 119.3,
+   "source_sha256": "d6fd98c2edecc6e522c53d555c2e28ef24524524dae7a07a94edd61cc9a50232"
+  },
+  "LogJ048": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J048.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 133.5,
+   "source_sha256": "4e19c15e1d26cecba628dfb9151083572ca29efe47e59b0c18e89eee67de289e"
+  },
+  "LogJ053": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J053.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 117.6,
+   "source_sha256": "5c6290d0e5854daccac8653d8bce9985b05fcec6de207618c46114025b1a44e5"
+  },
+  "LogJ058": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J058.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 121.6,
+   "source_sha256": "e4bb9b486abb4dfa1b4b7a884cdf9e2e42f0d2689dbdada6dcc4daf483b0fa9f"
+  },
+  "LogJ063": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J063.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 148.4,
+   "source_sha256": "2378049d55e872c1e52f5b1d8dbe43be08b6f591a0725c8af3fdfd8b07f8f0b0"
+  },
+  "LogJ068": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J068.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 134.4,
+   "source_sha256": "3b19832bd90b47e3013a83e37d4527f57f19d2574470f81f3dcc970ce1029caa"
+  },
+  "LogJ073": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J073.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 142.2,
+   "source_sha256": "8832420ac4dd61497624241be3337d4efc886c2051e6ee403947d538e85480ec"
+  },
+  "LogJ078": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J078.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 78.4,
+   "source_sha256": "396920863e7ad0acd5cab2b0808d133eeb87f3fd27f0afee5b8045d0a0f21e48"
+  },
+  "LogJ083": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J083.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 71.3,
+   "source_sha256": "7437a0ecf4878d18d6c836687e2159694f6c0d0c99dd44859132d2de294ffc05"
+  },
+  "LogJ004": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J004.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 131.3,
+   "source_sha256": "abaf786b652ba1276b3a6c9ea60fed1f95d3f7c1fdcfa25e7642cbbec6acafba"
+  },
+  "LogJ009": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J009.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 131.3,
+   "source_sha256": "5c09a4639fcd551cc98399bdb82048308e50299b6a0bfaf4afc543663ce1b50a"
+  },
+  "LogJ014": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J014.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 131.2,
+   "source_sha256": "3373db3f1d763da68a250c79eb8c0b4bce077650f7caaf89efccb9af4b367435"
+  },
+  "LogJ019": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J019.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 150.5,
+   "source_sha256": "adb3521084763582b6c97caae65599e4f73014fca76da6bacc48f4a8a6fffb38"
+  },
+  "LogJ024": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J024.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 145.3,
+   "source_sha256": "d145daec77f5c5dcf08edcde2434df4befaf43cff5facde161f9c2cce89a54d6"
+  },
+  "LogJ029": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J029.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 145.4,
+   "source_sha256": "4398c121aa818722c69472946b1a4c2ca0011db37033537c6d01e7dc7d4c1088"
+  },
+  "LogJ034": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J034.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 169.1,
+   "source_sha256": "0eb87d73a98002679f0b582e3562528404bec79b9ae26ea5c28bb67e8a3ceabe"
+  },
+  "LogJ039": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J039.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 163.2,
+   "source_sha256": "4025a69fab1a2e43914f6965aaa5a1e3f9b7962e2bc8d88cd644febf7c07c699"
+  },
+  "LogJ044": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J044.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 158.2,
+   "source_sha256": "ea0edde762aedce26457a8f45407b3f8549a0f4e4638490dcae134a5325d4b7f"
+  },
+  "LogJ049": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J049.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 133.8,
+   "source_sha256": "9647c4015309f00624034c1d11e2a005b72d4045c11806db039b5ee78098427a"
+  },
+  "LogJ054": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J054.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 122.8,
+   "source_sha256": "798c51d7a29d43a3f3f99e6e493e3368b8f0cfa774265c5d9767c1ca3f3473e8"
+  },
+  "LogJ059": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J059.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 142.1,
+   "source_sha256": "660a063228cbeac6805883bd46be7e5acd613c2877cfafdff1db9617df0c992d"
+  },
+  "LogJ064": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J064.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 136.8,
+   "source_sha256": "7839ce13c946ba72a3e6d68b30b72f17e0865380ed5f0ea28a267a86ccfece5f"
+  },
+  "LogJ069": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J069.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 140.1,
+   "source_sha256": "45f45534586857377c63227d84ca5a42c26604a35f18185f2a4958287ec54c9e"
+  },
+  "LogJ074": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J074.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 96.4,
+   "source_sha256": "acf0e339a12b35a3da25f750a700a28ceb08b16f62e6ca439a8c85932fd35b6b"
+  },
+  "LogJ079": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J079.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 102.1,
+   "source_sha256": "6d38158d0e0a41390e98da8f01e748ad49ebcadc733172684d87251f70b83b8c"
+  },
+  "LogJ084": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J084.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 78.3,
+   "source_sha256": "2decb035063154e8ee7de239ed349614f0fa8114f094ed297f90ccf51b7b4a55"
+  },
+  "LogJ005": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J005.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 74.4,
+   "source_sha256": "bddd0ad5e28f79454be5802580589981e507816b0e2b5897eb0f49d8a2c3da37"
+  },
+  "LogJ010": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J010.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 67.6,
+   "source_sha256": "824c89222b125404bbfa7724ea412d8e1269f021922609f3c51b382e21e9ca5b"
+  },
+  "LogJ015": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J015.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 70.5,
+   "source_sha256": "e66a6b19f2e79cacc3634d833036978fbaaaf7a5f42756041b1add77ca508965"
+  },
+  "LogJ020": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J020.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 83.8,
+   "source_sha256": "39f14fb0a195bfc7ddfef6f6864d693c400610dd33020bebd7bab6614d1f700c"
+  },
+  "LogJ025": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J025.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 80.9,
+   "source_sha256": "cce8d228fd02b0f40229f63d3709c44dd786ed0cbbc5e31c6e634df853d3f2fa"
+  },
+  "LogJ030": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J030.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 79.5,
+   "source_sha256": "cd9963faf008cce9654b4013c4475dc968d3ce5edecafd660db4b7fb15c5d683"
+  },
+  "LogJ035": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J035.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 83.1,
+   "source_sha256": "023add3d77f48309028aecdd30ac21418d8564d7e48f79e2da3e4d4d62993863"
+  },
+  "LogJ040": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J040.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 83.1,
+   "source_sha256": "846b2ecf0c5d695feada1dfa9d8a39dd764c75346d9470e4779e96590243764a"
+  },
+  "LogJ045": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J045.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 81.6,
+   "source_sha256": "c8773f2a6e65f741fded80839945f1af21fe67d8eb283509e587790ebdf31761"
+  },
+  "LogJ050": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J050.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 81.9,
+   "source_sha256": "8ba7cf2375d165be1a9d62b3bc8b4bcdf50ce6196598600f550416b11139097e"
+  },
+  "LogJ055": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J055.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 84.5,
+   "source_sha256": "2576ae1490acfc1685e6e8370a9878ce6205a8fefd118a49b972cc6fe25ae13d"
+  },
+  "LogJ060": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J060.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 81.0,
+   "source_sha256": "8dfd629ed13b7de784a18d4134d797e73b30bc5dc0c642c8efd2892b5bbb58d8"
+  },
+  "LogJ065": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J065.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 83.3,
+   "source_sha256": "9932ae7c1a13f69a1bfbb7841f76c656c15c7d2e8a540319f8ec0afed81ed714"
+  },
+  "LogJ070": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J070.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 81.3,
+   "source_sha256": "25e7211eafd2e4b2c318be58aeaa0f9499dc16de4b2c09056db76e233fc4f02e"
+  },
+  "LogJ075": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J075.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 81.8,
+   "source_sha256": "7ec3ef51859539d74256d2f4206f0b4b47372fbbe079b9735d2db7a9846de5d9"
+  },
+  "LogJ080": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J080.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 61.9,
+   "source_sha256": "d9fa1d5adebd768aecef47bcf9e9f3d81cda9d6d87c5d8892c2cf599152c52ee"
+  },
+  "LogJ085": {
+   "status": "PASS",
+   "expected": 1,
+   "declarations": {
+    "CRALP.BulkLog.J085.logActual": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 59.6,
+   "source_sha256": "1cb12b53e200ed4b06836522f8f309afc2d222eb0b9beb417effb85b537ebd5c"
+  }
+ },
+ "scope": "Original 046 logarithm log((2049/4)^2+(j*pi/2.2/2)^2)/2, j=1..85, only; no aggregate theorem, Gamma enclosure, coefficient formula or tail claim."
+}

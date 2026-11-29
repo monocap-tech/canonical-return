@@ -1,0 +1,3 @@
+LogJ022.lean:824:58: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+LogJ022.lean:829:8: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'CRALP.BulkLog.J022.logActual' depends on axioms: [propext, Classical.choice, Quot.sound]
