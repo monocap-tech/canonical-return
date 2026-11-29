@@ -49,7 +49,8 @@ theorem radius_tendsto (c : ℝ) : Tendsto (radius c) atTop (𝓝 0) := by
   have he : radius c = fun n : ℕ => (c/2)*((n:ℝ)+1)⁻¹ := by
     funext n
     unfold radius
-    ring
+    rw [div_mul_eq_div_div]
+    exact div_eq_mul_inv _ _
   rw [he]
   simpa using (tendsto_const_nhds (x := c/2)).mul h'
 
@@ -60,6 +61,7 @@ def collarBump (c : ℝ) (hc : 0 < c) (n : ℕ) : ContDiffBump (0 : ℝ) :=
 theorem collarBump_rOut (c : ℝ) (hc : 0 < c) (n : ℕ) :
     (collarBump c hc n).rOut = radius c n := rfl
 
+set_option maxHeartbeats 2000000 in
 theorem smoothLift_tendsto (a s : ℝ) (ha : 0 ≤ a)
     (hs : (1/2 : ℝ) ≤ s) (hs' : s ≤ 1)
     (φ : ℕ → ContDiffBump (0 : ℝ))
@@ -68,33 +70,24 @@ theorem smoothLift_tendsto (a s : ℝ) (ha : 0 ≤ a)
     (g : V08I.logCarrier a) :
     Tendsto (fun n => smoothLift a s ha hs hs' (φ n) (hr n) g)
       atTop (𝓝 (compression a s ha hs hs' g)) := by
-  let m : ℕ → ℝ → ℂ := fun n => 𝓕 (bumpComplex (φ n))
-  have hm (n : ℕ) : Measurable (m n) :=
-    (VectorFourier.fourierIntegral_continuous (L := innerₗ ℝ)
-      Real.continuous_fourierChar continuous_inner (bumpComplex_integrable (φ n))).measurable
-  have hb (n : ℕ) (u : ℝ) : ‖m n u‖ ≤ 1 := bump_fourier_norm_le (φ n) u
-  have hlim : ∀ᵐ u ∂volume, Tendsto (fun n => m n u) atTop (𝓝 1) :=
+  have hm (n : ℕ) : Measurable (𝓕 (bumpComplex (φ n))) :=
+    (V08H.classical_fourier_continuous (bumpComplex (φ n))
+      (bumpComplex_integrable (φ n))).measurable
+  have hb (n : ℕ) (u : ℝ) : ‖(𝓕 (bumpComplex (φ n))) u‖ ≤ 1 :=
+    bump_fourier_norm_le (φ n) u
+  have hlim : ∀ᵐ u ∂volume,
+      Tendsto (fun n => (𝓕 (bumpComplex (φ n))) u) atTop (𝓝 1) :=
     Filter.Eventually.of_forall (bump_fourier_tendsto_one φ ht)
   have he := weighted_multiplier_error_integral_tendsto a
-    (compression a s ha hs hs' g) m hm hb hlim
-  simp only [compression_physical] at he
-  apply Metric.tendsto_atTop.mpr
-  intro ε hε
-  obtain ⟨N,hN⟩ := Metric.tendsto_atTop.mp he (ε^2) (by positivity)
-  refine ⟨N, fun n hn => ?_⟩
-  have h := hN n hn
-  change dist (∫ u, V08I.logWeight u *
-      ‖((𝓕 (bumpComplex (φ n))) u-1) *
-        (𝓕 (LogCarrierCompressionL2.compressedL2 a s (by linarith) g) : V08I.FullL2) u‖^2) 0 <
-      ε^2 at h
-  rw [← smoothLift_error a s ha hs hs' (φ n) (hr n) g,
-    Real.dist_eq, sub_zero, abs_of_nonneg (sq_nonneg _)] at h
-  rw [dist_eq_norm]
-  by_contra hbad
-  have hh := le_of_not_gt hbad
-  nlinarith [mul_nonneg (sub_nonneg.mpr hh)
-    (show 0 ≤ ‖smoothLift a s ha hs hs' (φ n) (hr n) g -
-      compression a s ha hs hs' g‖+ε by positivity)]
+    (compression a s ha hs hs' g) (fun n => 𝓕 (bumpComplex (φ n))) hm hb hlim
+  rw [compression_physical] at he
+  have hsq : Tendsto (fun n => ‖smoothLift a s ha hs hs' (φ n) (hr n) g -
+      compression a s ha hs hs' g‖^2) atTop (𝓝 0) :=
+    he.congr fun n => (smoothLift_error a s ha hs hs' (φ n) (hr n) g).symm
+  rw [tendsto_iff_norm_sub_tendsto_zero]
+  have h := hsq.sqrt
+  rw [Real.sqrt_zero] at h
+  exact h.congr fun n => Real.sqrt_sq (norm_nonneg _)
 
 theorem interiorCore_dense (a : ℝ) (ha : 0 < a) :
     Dense (interiorCore a) := by
