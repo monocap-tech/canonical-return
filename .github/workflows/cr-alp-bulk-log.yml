@@ -1,0 +1,79 @@
+name: CR-ALP bulk shifted logarithm (compact custody)
+on:
+  push:
+    branches: ['research/cr-alp-122-fixed-collar-transfer-staged']
+    paths: ['.github/workflows/cr-alp-bulk-log.yml']
+permissions:
+  contents: write
+concurrency:
+  group: cr-alp-bulk-log
+  cancel-in-progress: false
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Authenticate inputs, generate, replay and check hashes
+        run: python3 formalization/cr-alp/bulk_log_ci.py prepare "$RUNNER_TEMP/project" "$RUNNER_TEMP/prepared"
+      - name: Install pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$RUNNER_TEMP/project"
+          { lean --version; lake --version; lake exe cache get; } 2>&1 | tee "$RUNNER_TEMP/prepared/setup.log"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5ed2965256430c3649e86755f9576b54eca72435
+      - name: Compile and audit this shard
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/evidence"
+          cp -a "$RUNNER_TEMP/prepared/." "$RUNNER_TEMP/evidence/"
+          python3 formalization/cr-alp/bulk_log_ci.py compile "$RUNNER_TEMP/project" "$RUNNER_TEMP/evidence" ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bulk-log-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: warn
+  collect:
+    needs: [shard]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bulk-log-shard-*
+          path: ${{ runner.temp }}/shards
+      - name: Regenerate, audit all shards, preserve compact custody, enforce
+        run: |
+          set -euo pipefail
+          python3 formalization/cr-alp/bulk_log_ci.py prepare "$RUNNER_TEMP/project" "$RUNNER_TEMP/prepared"
+          ROOT="custody/cr-alp-bulk-log/L001-run-$GITHUB_RUN_ID-attempt-$GITHUB_RUN_ATTEMPT"
+          test ! -e "$ROOT"
+          python3 formalization/cr-alp/bulk_log_ci.py collect "$RUNNER_TEMP/shards" "$RUNNER_TEMP/prepared" "$ROOT"
+          printf '%s\n' "$GITHUB_SHA" > "$ROOT/source-head.txt"
+          (cd "$ROOT"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum --quiet -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin "refs/heads/$GITHUB_REF_NAME"
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git add -f "$ROOT"
+          git commit -qm "CR-ALP bulk log L001: preserve compact evidence [skip ci]"
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          git fetch origin "refs/heads/$GITHUB_REF_NAME"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          REMOTE="$(mktemp -d)"
+          git archive FETCH_HEAD "$ROOT" | tar -x -C "$REMOTE"
+          (cd "$REMOTE/$ROOT"; sha256sum --quiet -c SHA256SUMS)
+          echo 'Remote native evidence readback PASS'
+          python3 - "$ROOT/receipts.json" <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1]));assert r['status']=='NATIVE_BULK_LOG_PASS',(r['status'],r['issues'][:10])
+          PY
