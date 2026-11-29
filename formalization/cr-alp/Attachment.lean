@@ -438,11 +438,11 @@ theorem parity (f : ℝ → ℝ) (hf : Assembly.Dom f) :
 /-- The two inputs that remain unproven, stated for the actual domain and form. -/
 structure Sectors where
   even : Assembly.SectorInput D B 1 true 43 (fun i => 2 * (i : ℕ) + 1)
-    (251443/500000) (425975815994492321 / 1000000000000000000)
-    (277101 / 250000000000000000000000000000)
+    (51/100) (43/100)
+    (1 / 100000000000000000000)
   odd : Assembly.SectorInput D B (-1) false 42 (fun i => 2 * (i : ℕ) + 2)
-    (108431/250000) (188882199696291911 / 500000000000000000)
-    (170643 / 1000000000000000000000000000000)
+    (45/100) (39/100)
+    (1 / 100000000000000000000)
 
 /-- CONDITIONAL on the two sector inputs only. -/
 theorem fixed_collar_from_sectors (H : Sectors) :

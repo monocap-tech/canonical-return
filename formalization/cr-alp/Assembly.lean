@@ -332,63 +332,75 @@ theorem coercive (F : Facts S ρ) {σ : ℝ} (hσ : 0 < σ)
 
 end Facts
 
-/-! ### The two recorded budgets -/
+/-! ### The two budgets -/
 
-/-- Even (cosh) sector at the recorded AQ2 ceilings. -/
-theorem even_coercive {S : Sector X} (F : Facts S (251443/500000))
+/-- Even (cosh) sector at rounded ceilings, with room to spare over the recorded values. -/
+theorem even_coercive {S : Sector X} (F : Facts S (51/100))
     (hE : 0 < S.E)
-    (hU : S.U ≤ 425975815994492321 / 1000000000000000000 * S.E)
-    (hβ : S.β ≤ (1 - 251443/500000) * (277101 / 250000000000000000000000000000) * S.E) :
+    (hU : S.U ≤ 43/100 * S.E)
+    (hβ : S.β ≤ (1 - 51/100) * (1 / 100000000000000000000) * S.E) :
     ∃ K : ℝ, 0 < K ∧ ∀ f, S.N f ≤ K * S.B f f := by
-  have h1 : (0:ℝ) < 1 - 251443/500000 := by norm_num
-  have hd : (0:ℝ) < (1 - 251443/500000) * S.E := mul_pos h1 hE
-  have hx : 0 ≤ S.β / ((1 - 251443/500000) * S.E) := div_nonneg F.beta_nonneg hd.le
-  have hy : 0 ≤ (251443/500000) * S.U / ((1 - 251443/500000) * S.E) :=
+  have h1 : (0:ℝ) < 1 - 51/100 := by norm_num
+  have hd : (0:ℝ) < (1 - 51/100) * S.E := mul_pos h1 hE
+  have hx : 0 ≤ S.β / ((1 - 51/100) * S.E) := div_nonneg F.beta_nonneg hd.le
+  have hy : 0 ≤ (51/100) * S.U / ((1 - 51/100) * S.E) :=
     div_nonneg (mul_nonneg F.rho_nonneg F.U_nonneg) hd.le
-  have h := CRALP.coshTerminal (E := S.E) (u := S.U / S.E)
-    (x := Real.sqrt (S.β / ((1 - 251443/500000) * S.E)))
-    (y := Real.sqrt ((251443/500000) * S.U / ((1 - 251443/500000) * S.E)))
+  have h := CRALP.poleBudget (E := S.E) (u := S.U / S.E)
+    (x := Real.sqrt (S.β / ((1 - 51/100) * S.E)))
+    (y := Real.sqrt ((51/100) * S.U / ((1 - 51/100) * S.E)))
     (sigma := S.E - (S.U + S.β
-      + 2 * Real.sqrt (251443/500000) * Real.sqrt S.β * Real.sqrt S.U)
-        / (1 - 251443/500000))
-    hE (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+      + 2 * Real.sqrt (51/100) * Real.sqrt S.β * Real.sqrt S.U)
+        / (1 - 51/100))
+    (uMax := 43/100) (xMax := 1 / 10000000000) (yMax := 67/100) (loss := 88/100)
+    hE (Real.sqrt_nonneg _) (Real.sqrt_nonneg _) (by norm_num) (by norm_num)
     (by rw [div_le_iff₀ hE]; exact hU)
     (by
       rw [Real.sq_sqrt hx, div_le_iff₀ hd]
       exact le_trans hβ (le_of_eq (by ring)))
     (by
-      rw [Real.sq_sqrt hy]
-      exact le_of_eq (by field_simp; ring))
+      rw [Real.sq_sqrt hy, div_le_iff₀ hd]
+      have h2 : (51/100) * S.U ≤ (51/100) * (43/100 * S.E) :=
+        mul_le_mul_of_nonneg_left hU F.rho_nonneg
+      have h3 : (51/100) * (43/100) ≤ (67/100) ^ 2 * (1 - 51/100) := by norm_num
+      have h4 := mul_le_mul_of_nonneg_right h3 hE.le
+      linarith)
+    (by norm_num)
     (le_of_eq (F.physical hE))
-  exact F.coercive (mul_pos hE (by norm_num)) h
+  exact F.coercive (mul_pos hE (by norm_num : (0:ℝ) < 1 - 88/100)) h
 
-/-- Odd (sinh) sector at the recorded AQ2 ceilings. -/
-theorem odd_coercive {S : Sector X} (F : Facts S (108431/250000))
+/-- Odd (sinh) sector at rounded ceilings, with room to spare over the recorded values. -/
+theorem odd_coercive {S : Sector X} (F : Facts S (45/100))
     (hE : 0 < S.E)
-    (hU : S.U ≤ 188882199696291911 / 500000000000000000 * S.E)
-    (hβ : S.β ≤ (1 - 108431/250000) * (170643 / 1000000000000000000000000000000) * S.E) :
+    (hU : S.U ≤ 39/100 * S.E)
+    (hβ : S.β ≤ (1 - 45/100) * (1 / 100000000000000000000) * S.E) :
     ∃ K : ℝ, 0 < K ∧ ∀ f, S.N f ≤ K * S.B f f := by
-  have h1 : (0:ℝ) < 1 - 108431/250000 := by norm_num
-  have hd : (0:ℝ) < (1 - 108431/250000) * S.E := mul_pos h1 hE
-  have hx : 0 ≤ S.β / ((1 - 108431/250000) * S.E) := div_nonneg F.beta_nonneg hd.le
-  have hy : 0 ≤ (108431/250000) * S.U / ((1 - 108431/250000) * S.E) :=
+  have h1 : (0:ℝ) < 1 - 45/100 := by norm_num
+  have hd : (0:ℝ) < (1 - 45/100) * S.E := mul_pos h1 hE
+  have hx : 0 ≤ S.β / ((1 - 45/100) * S.E) := div_nonneg F.beta_nonneg hd.le
+  have hy : 0 ≤ (45/100) * S.U / ((1 - 45/100) * S.E) :=
     div_nonneg (mul_nonneg F.rho_nonneg F.U_nonneg) hd.le
-  have h := CRALP.sinhTerminal (E := S.E) (u := S.U / S.E)
-    (x := Real.sqrt (S.β / ((1 - 108431/250000) * S.E)))
-    (y := Real.sqrt ((108431/250000) * S.U / ((1 - 108431/250000) * S.E)))
+  have h := CRALP.poleBudget (E := S.E) (u := S.U / S.E)
+    (x := Real.sqrt (S.β / ((1 - 45/100) * S.E)))
+    (y := Real.sqrt ((45/100) * S.U / ((1 - 45/100) * S.E)))
     (sigma := S.E - (S.U + S.β
-      + 2 * Real.sqrt (108431/250000) * Real.sqrt S.β * Real.sqrt S.U)
-        / (1 - 108431/250000))
-    hE (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+      + 2 * Real.sqrt (45/100) * Real.sqrt S.β * Real.sqrt S.U)
+        / (1 - 45/100))
+    (uMax := 39/100) (xMax := 1 / 10000000000) (yMax := 565/1000) (loss := 71/100)
+    hE (Real.sqrt_nonneg _) (Real.sqrt_nonneg _) (by norm_num) (by norm_num)
     (by rw [div_le_iff₀ hE]; exact hU)
     (by
       rw [Real.sq_sqrt hx, div_le_iff₀ hd]
       exact le_trans hβ (le_of_eq (by ring)))
     (by
-      rw [Real.sq_sqrt hy]
-      exact le_of_eq (by field_simp; ring))
+      rw [Real.sq_sqrt hy, div_le_iff₀ hd]
+      have h2 : (45/100) * S.U ≤ (45/100) * (39/100 * S.E) :=
+        mul_le_mul_of_nonneg_left hU F.rho_nonneg
+      have h3 : (45/100) * (39/100) ≤ (565/1000) ^ 2 * (1 - 45/100) := by norm_num
+      have h4 := mul_le_mul_of_nonneg_right h3 hE.le
+      linarith)
+    (by norm_num)
     (le_of_eq (F.physical hE))
-  exact F.coercive (mul_pos hE (by norm_num)) h
+  exact F.coercive (mul_pos hE (by norm_num : (0:ℝ) < 1 - 71/100)) h
 
 /-! ### The sector hypotheses are not contradictory
 
@@ -436,7 +448,7 @@ noncomputable def toy : Sector Toy where
   U := 0
   β := 0
 
-theorem toy_facts : Facts toy (251443/500000) where
+theorem toy_facts : Facts toy (51/100) where
   Bsymm x y := by simp only [toy, dot_apply]; ring
   Csymm x y := by simp only [toy, dot_apply]; ring
   Nsmul t x := by simp only [toy, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring
@@ -477,7 +489,7 @@ theorem toy_facts : Facts toy (251443/500000) where
       simp only [toy, dot_apply]
       nlinarith [sq_nonneg r.1, sq_nonneg r.2.1, sq_nonneg r.2.2]
     rw [h]
-    have : 0 ≤ (251443/500000 : ℝ) * toy.Hm z :=
+    have : 0 ≤ (51/100 : ℝ) * toy.Hm z :=
       mul_nonneg (by norm_num) (sq_nonneg (z (0 : Fin 1)))
     simpa using mul_nonneg this hC
   moment_f0 := rfl
@@ -630,11 +642,11 @@ structure Unproven where
     ∧ (∀ x, g (-x) = 1 * g x) ∧ (∀ x, h (-x) = (-1) * h x)
     ∧ f = g + h ∧ Wlit f = Wlit g + Wlit h
   even : SectorInput D B 1 true 43 (fun i => 2 * (i : ℕ) + 1)
-    (251443/500000) (425975815994492321 / 1000000000000000000)
-    (277101 / 250000000000000000000000000000)
+    (51/100) (43/100)
+    (1 / 100000000000000000000)
   odd : SectorInput D B (-1) false 42 (fun i => 2 * (i : ℕ) + 2)
-    (108431/250000) (188882199696291911 / 500000000000000000)
-    (170643 / 1000000000000000000000000000000)
+    (45/100) (39/100)
+    (1 / 100000000000000000000)
 
 theorem normSq_nonneg (f : ℝ → ℝ) : 0 ≤ normSq f :=
   integral_nonneg fun _ => sq_nonneg _
