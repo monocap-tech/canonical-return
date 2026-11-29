@@ -427,6 +427,7 @@ theorem parity (f : ℝ → ℝ) (hf : Assembly.Dom f) :
   have e1 : Wb (g + h) (g + h) = Wb g g + Wb g h + (Wb h g + Wb h h) := by
     rw [Wb_add_left gd hd (dom_add gd hd), Wb_symm g, Wb_symm h (g + h),
       Wb_add_left gd hd gd, Wb_add_left gd hd hd]
+    ring
   rw [← Wb_diag f, ← Wb_diag g, ← Wb_diag h]
   conv_lhs => rw [hsum]
   rw [e1, Wb_symm h g, cross]
