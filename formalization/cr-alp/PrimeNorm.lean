@@ -324,17 +324,17 @@ lemma weights : ∀ n ∈ S, ArithmeticFunction.vonMangoldt n / Real.sqrt n ≤ 
   have hn' := hn
   simp only [S, Finset.mem_insert, Finset.mem_singleton] at hn'
   rcases hn' with rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact weight_bound hn v2 (weight_of (r := 1.41421) u2 (by positivity)
+  · exact weight_bound hn v2 (weight_of (r := 1.414213562) u2 (by positivity)
       (by norm_num) (by norm_num [wt]))
-  · exact weight_bound hn v3 (weight_of (r := 1.73205) u3 (by positivity)
+  · exact weight_bound hn v3 (weight_of (r := 1.732050807) u3 (by positivity)
       (by norm_num) (by norm_num [wt]))
   · exact weight_bound hn v4 (weight_of (r := 2) u2 (by positivity)
       (by norm_num) (by norm_num [wt]))
-  · exact weight_bound hn v5 (weight_of (r := 2.23606) u5 (by positivity)
+  · exact weight_bound hn v5 (weight_of (r := 2.236067977) u5 (by positivity)
       (by norm_num) (by norm_num [wt]))
-  · exact weight_bound hn v7 (weight_of (r := 2.64575) u7 (by positivity)
+  · exact weight_bound hn v7 (weight_of (r := 2.645751311) u7 (by positivity)
       (by norm_num) (by norm_num [wt]))
-  · exact weight_bound hn v8 (weight_of (r := 2.828427) u2 (by positivity)
+  · exact weight_bound hn v8 (weight_of (r := 2.828427124) u2 (by positivity)
       (by norm_num) (by norm_num [wt]))
   · exact weight_bound hn v9 (weight_of (r := 3) u3 (by positivity)
       (by norm_num) (by norm_num [wt]))
@@ -429,6 +429,7 @@ lemma pointwise {f : ℝ → ℝ} (hsupp : ∀ x, x ∉ Set.Icc (-a) a → f x =
   refine le_trans (mul_le_mul_of_nonneg_left hsum hc) (le_of_eq ?_)
   have := (H_pos x).ne'
   field_simp
+  ring
 
 /-- **The prime term of the literal form is bounded by 21/8 on the window.** -/
 theorem prime_term_bound {f : ℝ → ℝ} (hf : MemLp f 2 volume)
@@ -463,10 +464,10 @@ theorem prime_term_bound {f : ℝ → ℝ} (hf : MemLp f 2 volume)
     exact mul_le_mul (weights n hn) (two_corr_le hf hsupp _)
       (mul_nonneg (by norm_num) (abs_nonneg _)) (by positivity)
   refine le_trans (Finset.abs_sum_le_sum_abs _ _) (le_trans (Finset.sum_le_sum hterm) ?_)
-  rw [← integral_finset_sum _ (fun n _ => hint n)]
+  rw [← integral_finsetSum _ (fun n _ => hint n)]
   unfold normSq
   rw [← integral_const_mul]
-  exact integral_mono (integrable_finset_sum _ fun n _ => hint n)
+  exact integral_mono (integrable_finsetSum _ fun n _ => hint n)
     (hf.integrable_sq.const_mul _) (pointwise hsupp)
 
 end CRALP.PrimeNorm
