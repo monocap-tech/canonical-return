@@ -92,7 +92,7 @@ jobs:
           src = pathlib.Path("cralp/ReturnBridge.lean").read_text()
           assert not re.search(r"\b(sorry|admit|sorryAx|axiom|native_decide)\b", src)
           names = re.findall(r"^#print axioms (\S+)$", src, re.M)
-          assert len(names) == len(set(names)) == 6
+          assert len(names) == len(set(names)) == 7
           log = pathlib.Path("cralp/ReturnBridge.log").read_text()
           for n in names:
               found = re.findall(r"'" + re.escape(n) + r"' depends on axioms: \[([^\]]*)\]", log)
