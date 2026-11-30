@@ -269,3 +269,15 @@ by the kernel, about 120 s once. Every entry kind of the sector matrices now has
 (off-diagonal ones through the per-frequency numbers and the pilot's pair lemma). Still open:
 far-tail constants, rewiring the check to the proved ranges, certificates, data export, job layout,
 the bulk run (needs owner approval). Estimate about 9 kernel hours (extrapolation).
+
+## Update 22 (2026-11-30 PT): far-tail constants, one pass per frequency, representative block
+
+- Far-tail quantities that do not depend on certificate data have proven ranges (run 46454175141).
+- All per-frequency ranges are computed in one pass and proven (run 46476767064, after three
+  repairs): about 1.3 to 2.1 s per frequency depending on the machine.
+- A representative block passed end to end with no hypotheses (run 46479393641), with arbitrary
+  column values. Estimate about 8 kernel hours on the fastest machine type seen, perhaps 13 on the
+  slowest (extrapolation, not end to end). Details: `CR-ALP_FREQUENCY_RANGES.md`.
+
+Still open: the real contraction shapes and gram matrices, positivity certificates, data export, job
+layout, the bulk run (needs owner approval).

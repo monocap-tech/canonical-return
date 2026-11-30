@@ -1,0 +1,6 @@
+per frequency 1.26 s, per row 11.1 s
+frequencies, one pass (measured)         0.72 h
+tail rows as in the block (measured)     6.04 h
+gram entries (inferred earlier)          0.35 h
+other contractions (model, 151 us)       0.79 h
+total 7.9 h

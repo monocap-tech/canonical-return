@@ -127,3 +127,64 @@ sector, `D0c`, `Dc`, `E2c` (both infinite sums with their tails), `log (J0 / (4a
 
 **Replica only (not proof).** 287 replica ranges contain values computed separately at 130 digits.
 **Cost.** About 25 s once.
+
+## One pass per frequency (2026-11-30 PT)
+
+Run 46476767064 PASS; custody `custody/cr-alp-allfreq/OP001-run-46476767064-attempt-1`. Sources
+`FreqShiftNat`, `FreqAllCore`, `FreqAllSound`. Self-readback only.
+
+It took four runs. 46465791194 failed on a name clash; 46469118182 and 46473518018 failed on proof
+errors in `FreqAllSound`. The three repairs changed no statement or number and used all three
+retries. The last error was a kernel "deep recursion": the kernel tried to evaluate a computation at
+a general frequency. The final step is now proved with the computations abstract.
+
+**Proved** (standard axioms only). `all_sound`: for both sectors and every `j >= 1`, a passing
+`allCheck` proves the ranges of `v`, `AI`, `th`, the diagonal pair and the pole-sine pair together.
+The digamma shift sums run on natural numbers (`shNat_eq`: same boxes as before).
+
+**Measured.** 1.67 s per frequency on an EPYC 9V74 (32 frequencies, this run); 1.26 s on an EPYC
+9V45 (429 frequencies, block run below); 2.1 s on an EPYC 7763 (32 frequencies, run 46465791194,
+whose computation modules passed). Almost all the saving over the first one-pass version is the
+natural-number shift loop (same-job comparison 5.8 to 1.74 s, run 46464484549). The scripts
+`all_timing.py`, `all_profile.py`, `ab_timing.py`, `nat_timing.py` are kept as history and no longer
+match the current sources.
+
+## Representative block (2026-11-30 PT)
+
+Run 46479393641 PASS on the first try (EPYC 9V45); custody
+`custody/cr-alp-block/BL001-run-46479393641-attempt-1`. Sources `formalization/cr-alp/block/`.
+Self-readback only. **A timing test, not part of the bulk run.**
+
+**Contents.** Even sector: rows 851, 1023, 1535, 2047 against the 425 low and bank frequencies, 43
+columns, both entry kinds. All 429 frequencies are kernel-checked by `allCheck`. Entries are
+computed in place inside the contraction; each is checked to be no wider than 10^-68.
+
+**Proved** (standard axioms only). `contract_sound`: with proven frequency boxes and a passing check,
+each result is within `width * (sum of |column values|)` of the exact sum. `block851`, `block1023`,
+`block1535`, `block2047` state this with no hypotheses. The column values are arbitrary seeded
+integers, not certificate data. Widest entry seen: about 5.5e-72.
+
+**Measured.** 429 frequencies 542 s; each row 10.8 to 11.5 s (including loading its imports).
+
+**Estimate** (`CR-ALP_block_estimate.py`, output beside it), both parities:
+
+| part | kernel hours | basis |
+|---|---|---|
+| frequencies, one pass | 0.7 | measured |
+| tail rows shaped as in the block | 6.0 | measured |
+| gram entries | 0.35 | inferred earlier |
+| other contractions | 0.8 | operation count |
+| **total** | **about 8** | extrapolation |
+
+The earlier figure was about 9. The per-frequency part fell from about 3.9 h to under 1 h, but the
+row part, now measured with its error bound, is larger than the 4.8 h modelled before. The machine
+here was the fastest type seen; per-frequency time on the slowest was 1.67 times longer, so about
+13 h is possible if rows scale alike (not measured).
+
+**Possible saving, not confirmed.** The block contracts both entry kinds against all 43 columns for
+all 425 generators (36,550 multiply-adds per row). My earlier operation count for the real checks
+needs about half that per row. I have not confirmed the exact shapes against the Lean definition of
+the checks.
+
+**Not covered.** The real contraction shapes, the odd sector, gram matrices, positivity
+certificates, data export in Lean coordinates, job layout.
