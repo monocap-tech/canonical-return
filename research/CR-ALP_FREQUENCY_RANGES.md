@@ -38,3 +38,28 @@ to about 6 kernel hours. This is still an extrapolation, not an end-to-end run.
 - Diagonal entries, pole and trial entries, and the far-tail constants have no ranges yet. Their cost
   is not in the figure above.
 - The pilot block still uses its point-value boxes; it has not been rewired to `freqCalc`.
+
+## Diagonal entries (2026-11-30 PT)
+
+Run 46411078049 PASS on the first try; custody `custody/cr-alp-diag/D001-run-46411078049-attempt-1`.
+Self-readback only.
+
+**Proved.** `FreqDiagSound.diag_sound`: for every sector `e` and every `j >= 1`, if the flag of
+`diagCalc e j` is true then its two ranges contain `bE e j j` and `cE e j j`. Audited theorems use
+`propext`, `Classical.choice`, `Quot.sound` only. New ingredients: logarithm of a range, `log pi`,
+the real parts of digamma and of its derivative, the squared exponential series, cosines, the
+squared boundary coefficient, and the 114-branch weight table (`FreqDcap.dcap_eq`).
+
+**Evaluated.** In Lean: 33 diagonal frequencies (j from 1 to 2048, both sectors), all flags true,
+ranges equal to the replica digit for digit. The batch of 32 took 209 s, about **6.5 s per diagonal
+frequency**. In the replica only: 54 cases (j up to 2050) contain values computed separately at 130
+digits; widest range about 1.4e-71; flags true for all `j <= 2100`.
+
+**Cost.** Diagonals are needed for the mode generators, about 425 per sector: 850 x 6.5 s = about
+1.5 kernel hours. This was not in the earlier estimate, which moves from about 6 to about 7.5 hours
+(extrapolation). Where the 6.5 s goes has not been profiled; it recomputes the imaginary digamma
+part and could likely share more work with the off-diagonal computation.
+
+**Next.** The pole entries `bE e none j` and `cE e none j` are needed for every row frequency (about
+2,050), not only for generators. They need the real part of digamma and one more exponential series.
+Their cost is unmeasured and could be the largest remaining per-frequency line.

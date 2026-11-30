@@ -245,3 +245,11 @@ checks pass, so the enclosures of `v`, `AI`, `th` are no longer hypotheses. 33 s
 kernel-checked, about 1.5 s each; total estimate about 6 kernel hours (extrapolation). Still open:
 ranges for diagonal, pole, trial and far-tail quantities, certificates, data export, job layout, the
 bulk run (needs owner approval). Details: `CR-ALP_FREQUENCY_RANGES.md`.
+
+## Update 19 (2026-11-30 PT): diagonal entry ranges proved
+
+Run 46411078049 PASS: `diag_sound` encloses `bE e j j` and `cE e j j` for every `j >= 1` whose integer
+checks pass. About 6.5 s per frequency (33 sampled), about 1.5 h more for about 850 generators; total
+estimate about 7.5 kernel hours (extrapolation). Still open: pole-sine entries (every row), pole-pole
+entry, far-tail constants, certificates, data export, job layout, the bulk run (needs owner
+approval). Details: `CR-ALP_FREQUENCY_RANGES.md`.
