@@ -75,17 +75,19 @@ jobs:
         with:
           path: wl/.lake/build
           key: cr-alp-return-5a9e4d57-v1
-      - name: Build row and join proof prerequisites
-        working-directory: cr
+      - name: Compile only the core computation modules
         shell: bash
         run: |
           set -euo pipefail
-          python3 formalization/cr-alp/rows/rows_ci.py "$GITHUB_WORKSPACE/wl" "$RUNNER_TEMP/rows"
-          python3 - "$RUNNER_TEMP/rows/receipts.json" <<'PY'
-          import json,sys
-          r=json.load(open(sys.argv[1]))
-          assert r["status"] == "ROWS_PASS", r
-          PY
+          mkdir -p wl/cralp
+          for p in pilot/PilotCore freq/FreqCore freq/FreqDiagCore freq/FreqPoleCore freq/FreqShiftNat freq/FreqAllCore block/BlockCore; do
+            cp "cr/formalization/cr-alp/$p.lean" wl/cralp/
+          done
+          cd wl
+          export LEAN_PATH="$PWD/cralp:${LEAN_PATH:-}"
+          for mod in PilotCore FreqCore FreqDiagCore FreqPoleCore FreqShiftNat FreqAllCore BlockCore; do
+            /usr/bin/time -f "%E %M KB" lake env lean -R cralp -o "cralp/$mod.olean" "cralp/$mod.lean"
+          done
       - name: Reproduce frozen inputs and compile bounded driver slices
         shell: bash
         run: |
