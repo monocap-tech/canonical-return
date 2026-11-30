@@ -1,5 +1,5 @@
 name: CR-ALP one-pass per-frequency ranges (compact custody)
-# OP001
+# OP001 retry 1 (name clash; no statement or number change)
 on:
   push:
     branches: [research/cr-alp-122-fixed-collar-transfer-staged]
