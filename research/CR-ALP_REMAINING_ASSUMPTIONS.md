@@ -337,3 +337,19 @@ Run 46509905863 PASS after one compile repair (custody `custody/cr-alp-rows/`, f
 
 No row has been evaluated on data with this code yet. Still open in check 3: Gram and prefix sums,
 the far tail, export and construction of the two `Checks`.
+
+## Update 28 (2026-11-30 PT): Gram and prefix sums, final entries (check 3, third part)
+
+Run 46516329057 PASS after one compile repair (custody `custody/cr-alp-rows/SM001-run-46516329057-attempt-1`).
+The first run (46513144081) failed in one proof step that made the compiler expand the 2049-term sum;
+the step was replaced, with no change to any statement or number. Proved in Lean, standard axioms only
+(`SumSound`, 7 audited declarations): enclosed rows give enclosed
+- correction-form matrices between the columns and the trial (`cmat_sound`);
+- the tail Gram matrix `Gp` and the weighted prefix sum in `U_le` (`gram_sound`, `prefix_sound`),
+  for any list that contains each tail frequency below 2049 exactly once, with the inverse weights
+  taken from the proved `Dcap` table (`wt_enc`);
+- the entries of `Emat`, `resid` and `E0` (`emat_sound`, `resid_sound`, `e0_sound`).
+
+No row or sum has been evaluated on data with this code yet. Not yet written: the step from these
+boxes to the matrices handed to the certificate checker. Still open in check 3: that step, the far
+tail, export and construction of the two `Checks`.
