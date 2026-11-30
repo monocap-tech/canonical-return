@@ -63,3 +63,28 @@ part and could likely share more work with the off-diagonal computation.
 **Next.** The pole entries `bE e none j` and `cE e none j` are needed for every row frequency (about
 2,050), not only for generators. They need the real part of digamma and one more exponential series.
 Their cost is unmeasured and could be the largest remaining per-frequency line.
+
+## Pole-sine entries (2026-11-30 PT)
+
+Run 46430901594 PASS; custody `custody/cr-alp-pole/P001-run-46430901594-attempt-1`. The first try,
+46427994274, failed on one compile error in the proof file (a rewrite without its argument);
+repaired with no statement or number change (retry 1). Self-readback only.
+
+**Proved.** `FreqPoleSound.pole_sound`: for every sector `e` and every `j >= 1`, if the flag of
+`poleCalc e j` is true then its two ranges contain `bE e j none` and `cE e j none`. Audited theorems
+use `propext`, `Classical.choice`, `Quot.sound` only. New ingredients: digamma at 1 and at 1/4 and
+the closed form `S2 = 2 psi(1/4) - 2 psi(1) + 2 log 2 + 6`; the integral at the resonance
+`beta = 1/2`; `exp(+-11/20)`, `sqrt a`, `P(log n - a)`; the 44-term exponentially small series per
+sector with its tail bound.
+
+**Evaluated.** In Lean: 33 frequencies (j from 1 to 2048, both sectors), all flags true, ranges equal
+to the replica digit for digit. The batch of 32 took 83 s, about **2.6 s per frequency**. In the
+replica only: 54 cases contain values computed separately at 130 digits; widest range about 1.6e-74;
+the replica flags (reduction and logarithm checks) are true for all `j <= 2100` in both sectors.
+
+**Cost.** Needed at every row frequency, about 2,050 in total: about 1.5 kernel hours, not in the
+earlier figure of about 7.5. The total estimate is now **about 9 kernel hours** (extrapolation, not
+end to end). The pole computation repeats the digamma and sine work of `freqCalc`; sharing it could
+reduce the figure, unmeasured.
+
+**Not covered.** The pole-pole entry, the far-tail constants, certificates, data export, job layout.

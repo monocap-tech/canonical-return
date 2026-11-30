@@ -253,3 +253,11 @@ checks pass. About 6.5 s per frequency (33 sampled), about 1.5 h more for about 
 estimate about 7.5 kernel hours (extrapolation). Still open: pole-sine entries (every row), pole-pole
 entry, far-tail constants, certificates, data export, job layout, the bulk run (needs owner
 approval). Details: `CR-ALP_FREQUENCY_RANGES.md`.
+
+## Update 20 (2026-11-30 PT): pole-sine entry ranges proved
+
+Run 46430901594 PASS (retry 1): `pole_sound` encloses `bE e j none` and `cE e j none` for every
+`j >= 1` whose integer checks pass. About 2.6 s per frequency (33 sampled), about 1.5 h for about
+2,050 row frequencies; total estimate about 9 kernel hours (extrapolation). Still open: pole-pole
+entry, far-tail constants, rewiring the check to the proved ranges, certificates, data export, job
+layout, the bulk run (needs owner approval). Details: `CR-ALP_FREQUENCY_RANGES.md`.
