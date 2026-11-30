@@ -1,0 +1,23 @@
+cralp/FreqFarSound.lean:25:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/FreqFarSound.lean:30:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/FreqFarSound.lean:32:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/FreqFarSound.lean:39:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/FreqFarSound.lean:179:42: warning: `if_false` has been deprecated: Use `ite_false` instead
+cralp/FreqFarSound.lean:183:22: warning: `if_true` has been deprecated: Use `ite_true` instead
+cralp/FreqFarSound.lean:333:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/FreqFarSound.lean:333:37: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/FreqFarSound.lean:339:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/FreqFarSound.lean:339:36: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'CRALP.Freq.encl_d0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.encl_dc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.encl_e2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.encl_logJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.encl_gam2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.encl_gam3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.encl_pr2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.encl_pr3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.encl_wbt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.encl_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.encl_kern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.encl_nf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.encl_AG' depends on axioms: [propext, Classical.choice, Quot.sound]

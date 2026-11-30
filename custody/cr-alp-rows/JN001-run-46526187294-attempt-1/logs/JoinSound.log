@@ -1,0 +1,13 @@
+cralp/JoinSound.lean:114:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/JoinSound.lean:114:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/JoinSound.lean:117:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/JoinSound.lean:117:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'CRALP.Join.psd_of_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Join.corrected_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Join.basis_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Join.prefix_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Join.residual_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Join.cross_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Join.u_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Join.beta_le_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Join.checks_of_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]

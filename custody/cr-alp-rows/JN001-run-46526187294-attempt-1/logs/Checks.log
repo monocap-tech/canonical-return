@@ -1,0 +1,97 @@
+cralp/Checks.lean:95:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/Checks.lean:95:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/Checks.lean:137:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Checks.lean:145:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/Checks.lean:151:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/Checks.lean:189:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Checks.lean:362:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Checks.lean:362:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Checks.lean:367:22: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Checks.lean:370:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/Checks.lean:370:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/Checks.lean:375:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Checks.lean:375:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Checks.lean:377:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/Checks.lean:377:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/Checks.lean:395:2: warning: The namespace `Checks` is duplicated in the declaration `CRALP.Checks.Checks.inv`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+cralp/Checks.lean:386:2: warning: The namespace `Checks` is duplicated in the declaration `CRALP.Checks.Checks.lam`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+cralp/Checks.lean:401:2: warning: The namespace `Checks` is duplicated in the declaration `CRALP.Checks.Checks.psd_residual`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+cralp/Checks.lean:404:2: warning: The namespace `Checks` is duplicated in the declaration `CRALP.Checks.Checks.U_le`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+cralp/Checks.lean:406:2: warning: The namespace `Checks` is duplicated in the declaration `CRALP.Checks.Checks.beta_le`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+cralp/Checks.lean:397:2: warning: The namespace `Checks` is duplicated in the declaration `CRALP.Checks.Checks.beta_nonneg`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+cralp/Checks.lean:387:2: warning: The namespace `Checks` is duplicated in the declaration `CRALP.Checks.Checks.mu`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+cralp/Checks.lean:398:2: warning: The namespace `Checks` is duplicated in the declaration `CRALP.Checks.Checks.psd_corrected`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+cralp/Checks.lean:392:2: warning: The namespace `Checks` is duplicated in the declaration `CRALP.Checks.Checks.κ`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+cralp/Checks.lean:383:2: warning: The namespace `Checks` is duplicated in the declaration `CRALP.Checks.Checks.Q`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+cralp/Checks.lean:400:2: warning: The namespace `Checks` is duplicated in the declaration `CRALP.Checks.Checks.psd_prefix`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+cralp/Checks.lean:384:2: warning: The namespace `Checks` is duplicated in the declaration `CRALP.Checks.Checks.q`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+cralp/Checks.lean:389:2: warning: The namespace `Checks` is duplicated in the declaration `CRALP.Checks.Checks.W`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+cralp/Checks.lean:391:2: warning: The namespace `Checks` is duplicated in the declaration `CRALP.Checks.Checks.ord`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+cralp/Checks.lean:388:2: warning: The namespace `Checks` is duplicated in the declaration `CRALP.Checks.Checks.H`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+cralp/Checks.lean:393:2: warning: The namespace `Checks` is duplicated in the declaration `CRALP.Checks.Checks.p`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+cralp/Checks.lean:382:10: warning: The namespace `Checks` is duplicated in the declaration `CRALP.Checks.Checks`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+cralp/Checks.lean:399:2: warning: The namespace `Checks` is duplicated in the declaration `CRALP.Checks.Checks.psd_basis`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+cralp/Checks.lean:394:2: warning: The namespace `Checks` is duplicated in the declaration `CRALP.Checks.Checks.β`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+cralp/Checks.lean:403:2: warning: The namespace `Checks` is duplicated in the declaration `CRALP.Checks.Checks.value_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+cralp/Checks.lean:390:2: warning: The namespace `Checks` is duplicated in the declaration `CRALP.Checks.Checks.Wi`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+cralp/Checks.lean:385:2: warning: The namespace `Checks` is duplicated in the declaration `CRALP.Checks.Checks.d`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+cralp/Checks.lean:396:2: warning: The namespace `Checks` is duplicated in the declaration `CRALP.Checks.Checks.kappa_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+cralp/Checks.lean:402:2: warning: The namespace `Checks` is duplicated in the declaration `CRALP.Checks.Checks.cross_ratio`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+cralp/Checks.lean:382:10: warning: The namespace `Checks` is duplicated in the declaration `CRALP.Checks.Checks.mk`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+cralp/Checks.lean:408:18: warning: The namespace `Checks` is duplicated in the declaration `CRALP.Checks.Checks.reduced`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+'CRALP.Checks.psd_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Checks.rowR_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Checks.quad_Emat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Checks.fixed_collar_from_checks' depends on axioms: [propext, Classical.choice, Quot.sound]

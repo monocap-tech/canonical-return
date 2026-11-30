@@ -1,0 +1,117 @@
+{
+ "status": "ROWS_PASS",
+ "reason": null,
+ "modules": {
+  "RowIdentities": {
+   "seconds": 5.7,
+   "exit": 0,
+   "peak_mb": 7304,
+   "source_sha256": "2553a377381422d29ec1144b7c1b52e3386fc37e95e637bef3b125d2dfa2a09c",
+   "status": "PASS",
+   "issues": [],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "audited": 7
+  },
+  "RowCore": {
+   "seconds": 1.1,
+   "exit": 0,
+   "peak_mb": 504,
+   "source_sha256": "11e109027f591f2e00a8d36a079f42ad77ab605b21815f667b4697f3fa4b249c",
+   "status": "PASS"
+  },
+  "RowSound": {
+   "seconds": 7.4,
+   "exit": 0,
+   "peak_mb": 7400,
+   "source_sha256": "2b4643053ab263f47431f74ee7998282cec59e082670ca06419905b65434bb95",
+   "status": "PASS",
+   "issues": [],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "audited": 7
+  },
+  "SumCore": {
+   "seconds": 1.1,
+   "exit": 0,
+   "peak_mb": 497,
+   "source_sha256": "4e1b8a68dedf8e0b0afc88c4a98edc11983f2396bb72fd25841c8de7980a321d",
+   "status": "PASS"
+  },
+  "SumSound": {
+   "seconds": 6.1,
+   "exit": 0,
+   "peak_mb": 7383,
+   "source_sha256": "f1c4818622c10f276be5a06c2b9ccbfad2f55688a927b3afbffa6be4e277356d",
+   "status": "PASS",
+   "issues": [],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "audited": 7
+  },
+  "FarCore": {
+   "seconds": 1.1,
+   "exit": 0,
+   "peak_mb": 508,
+   "source_sha256": "e2d8980aa1441e1416a604e068033a30f5a8f548e3f802fc0e7bab935dd1b00d",
+   "status": "PASS"
+  },
+  "FarBoxSound": {
+   "seconds": 6.8,
+   "exit": 0,
+   "peak_mb": 7413,
+   "source_sha256": "35b22084b52cc4eaf199d2ae66b48e923695b20ce7ac13d25ff0018dd7e1ad81",
+   "status": "PASS",
+   "issues": [],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "audited": 9
+  },
+  "JoinCore": {
+   "seconds": 1.0,
+   "exit": 0,
+   "peak_mb": 496,
+   "source_sha256": "9b3eb83ae7d1a6d34dd7d8f2b8c4dd8b026d460fc6f8ddff87426be74348e2d0",
+   "status": "PASS"
+  },
+  "JoinSound": {
+   "seconds": 6.6,
+   "exit": 0,
+   "peak_mb": 7397,
+   "source_sha256": "74c09d38881493522e54b8521f052684e9d589ac117f979f987b00eec64acd5b",
+   "status": "PASS",
+   "issues": [],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "audited": 9
+  }
+ },
+ "sources": {
+  "formalization/cr-alp/rows/RowCore.lean": "11e109027f591f2e00a8d36a079f42ad77ab605b21815f667b4697f3fa4b249c",
+  "formalization/cr-alp/rows/RowIdentities.lean": "2553a377381422d29ec1144b7c1b52e3386fc37e95e637bef3b125d2dfa2a09c",
+  "formalization/cr-alp/rows/RowSound.lean": "2b4643053ab263f47431f74ee7998282cec59e082670ca06419905b65434bb95",
+  "formalization/cr-alp/rows/SumCore.lean": "4e1b8a68dedf8e0b0afc88c4a98edc11983f2396bb72fd25841c8de7980a321d",
+  "formalization/cr-alp/rows/SumSound.lean": "f1c4818622c10f276be5a06c2b9ccbfad2f55688a927b3afbffa6be4e277356d",
+  "formalization/cr-alp/rows/rows_ci.py": "786d6152a2015afa67f76d96312278716c5274468e4478a23f2b07287259d7e7",
+  "formalization/cr-alp/far/FarBoxSound.lean": "35b22084b52cc4eaf199d2ae66b48e923695b20ce7ac13d25ff0018dd7e1ad81",
+  "formalization/cr-alp/far/FarCore.lean": "e2d8980aa1441e1416a604e068033a30f5a8f548e3f802fc0e7bab935dd1b00d",
+  "formalization/cr-alp/join/JoinCore.lean": "9b3eb83ae7d1a6d34dd7d8f2b8c4dd8b026d460fc6f8ddff87426be74348e2d0",
+  "formalization/cr-alp/join/JoinSound.lean": "74c09d38881493522e54b8521f052684e9d589ac117f979f987b00eec64acd5b"
+ },
+ "scope": "Identities for the entries of Checks, the row computation, the sums, the far tail and the join to Checks on boxes, and their soundness. No data is evaluated. Not a proof of CR-ALP."
+}
