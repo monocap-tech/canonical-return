@@ -1,0 +1,24 @@
+/home/runner/work/canonical-return/canonical-return/wl/cralp/FreqDiagSound.lean:306:13: warning: This simp argument is unused:
+  forceB_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only at hok ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/runner/work/canonical-return/canonical-return/wl/cralp/FreqDiagSound.lean:685:37: warning: `if_false` has been deprecated: Use `ite_false` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/FreqDiagSound.lean:692:17: warning: `if_true` has been deprecated: Use `ite_true` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/FreqDiagSound.lean:753:77: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/FreqDiagSound.lean:755:57: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+'CRALP.Freq.logU_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.encl_logPi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.psiRe_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.e2sB_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.pdB_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.encl_cm2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.diag_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

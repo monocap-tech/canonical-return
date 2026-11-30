@@ -1,0 +1,19 @@
+/home/runner/work/canonical-return/canonical-return/wl/cralp/Short.lean:81:65: warning: `if_true` has been deprecated: Use `ite_true` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/Short.lean:85:40: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/Short.lean:211:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/Short.lean:211:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/Short.lean:212:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/Short.lean:212:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/Short.lean:228:43: warning: `if_true` has been deprecated: Use `ite_true` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/Short.lean:310:37: warning: `if_false` has been deprecated: Use `ite_false` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/Short.lean:312:17: warning: `if_true` has been deprecated: Use `ite_true` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/Short.lean:337:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/Short.lean:393:80: warning: `if_true` has been deprecated: Use `ite_true` instead
+'CRALP.Short.mode_ortho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Short.st_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Short.M_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Short.qhat_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Short.moment_f0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Short.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Short.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Short.fixed_collar_from_core' depends on axioms: [propext, Classical.choice, Quot.sound]

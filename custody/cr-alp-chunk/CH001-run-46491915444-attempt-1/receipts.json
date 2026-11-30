@@ -1,0 +1,869 @@
+{
+ "status": "CHUNK_PASS",
+ "reason": null,
+ "modules": {
+  "PilotSound": {
+   "exit": 0,
+   "elapsed": 3.71,
+   "user": 2.98,
+   "system": 1.45,
+   "peak_mb": 7298,
+   "source_sha256": "f865ddc3175cf4b08c1be7625bc5f8744d298dd036af64f35ea0018a4cc05c22",
+   "status": "PASS",
+   "issues": [],
+   "audited": 3,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "FreqSound": {
+   "exit": 0,
+   "elapsed": 6.82,
+   "user": 11.56,
+   "system": 1.53,
+   "peak_mb": 7458,
+   "source_sha256": "5423931fb63a66b6debe43fd75a4a86302364cde15a02c65c9781d94b8c224e6",
+   "status": "PASS",
+   "issues": [],
+   "audited": 8,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "FreqDcap": {
+   "exit": 0,
+   "elapsed": 11.04,
+   "user": 9.74,
+   "system": 1.34,
+   "peak_mb": 7236,
+   "source_sha256": "c89a267b5656409a93a41fc3b009779621e838c154575d98a1726bbf92b46f7c",
+   "status": "PASS",
+   "issues": [],
+   "audited": 1,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "FreqDiagSound": {
+   "exit": 0,
+   "elapsed": 5.81,
+   "user": 8.05,
+   "system": 1.48,
+   "peak_mb": 7422,
+   "source_sha256": "e6ead02606e9f0881091a1a250cf39452d7de8c0c5f76f0e29b2703054785e5c",
+   "status": "PASS",
+   "issues": [],
+   "audited": 7,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "FreqPoleSound": {
+   "exit": 0,
+   "elapsed": 4.96,
+   "user": 7.37,
+   "system": 1.49,
+   "peak_mb": 7415,
+   "source_sha256": "7d628b62ab0427f8f3baa87ee5459be2462fcf1727833d962f4c188e50aefd89",
+   "status": "PASS",
+   "issues": [],
+   "audited": 8,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "FreqAllSound": {
+   "exit": 0,
+   "elapsed": 4.0,
+   "user": 4.0,
+   "system": 1.41,
+   "peak_mb": 7348,
+   "source_sha256": "f3d45500cdd433cdddfa4758f6e6680e07c303547c403fdf669d1017c9493142",
+   "status": "PASS",
+   "issues": [],
+   "audited": 3,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "BlockSound": {
+   "exit": 0,
+   "elapsed": 4.46,
+   "user": 3.3,
+   "system": 1.42,
+   "peak_mb": 7327,
+   "source_sha256": "9689465c29958445575a049a00bfcb713d5e915490ec899ef1b38e63e0cb5047",
+   "status": "PASS",
+   "issues": [],
+   "audited": 2,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "LinkK2": {
+   "exit": 0,
+   "elapsed": 3.52,
+   "user": 2.54,
+   "system": 1.46,
+   "peak_mb": 7297,
+   "source_sha256": "e817f30159d0d4a861f79b41088655a6d1e81a0f3a8d64afe8f92989751801c4",
+   "status": "PASS",
+   "issues": [],
+   "audited": 1,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "LinkK4": {
+   "exit": 0,
+   "elapsed": 3.73,
+   "user": 3.18,
+   "system": 1.51,
+   "peak_mb": 7315,
+   "source_sha256": "d578db318df26fb2b436f33e80983ce52d8d8d3e4a8078543a7168a10b1510cc",
+   "status": "PASS",
+   "issues": [],
+   "audited": 1,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "BlockLink": {
+   "exit": 0,
+   "elapsed": 5.25,
+   "user": 7.77,
+   "system": 1.52,
+   "peak_mb": 7413,
+   "source_sha256": "0c836b2159eb9fe822225ac0327fcdba7453cc91a4809fc83cdc3ce9512f6144",
+   "status": "PASS",
+   "issues": [],
+   "audited": 1,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "Join4": {
+   "exit": 0,
+   "elapsed": 3.6,
+   "user": 2.32,
+   "system": 1.46,
+   "peak_mb": 7302,
+   "source_sha256": "184937bc96f87c1bafd42c9c7b0ad9c39cdacc1a03b52fd218faf16195011337",
+   "status": "PASS",
+   "issues": [],
+   "audited": 4,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "Join8": {
+   "exit": 0,
+   "elapsed": 3.82,
+   "user": 2.79,
+   "system": 1.41,
+   "peak_mb": 7317,
+   "source_sha256": "9a54a8606b5587a6e637d7d3bd63b4e6c8140d0f1b4d28f661be007e258f7d33",
+   "status": "PASS",
+   "issues": [],
+   "audited": 8,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "Join12": {
+   "exit": 0,
+   "elapsed": 4.02,
+   "user": 3.23,
+   "system": 1.37,
+   "peak_mb": 7333,
+   "source_sha256": "499bdbd47445115d605b3dc2005c4393638078639c63971347f7706d69bcbd68",
+   "status": "PASS",
+   "issues": [],
+   "audited": 12,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  }
+ },
+ "chunks": {
+  "prep": {
+   "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+   "machine": {
+    "lscpu": [
+     "CPU(s):                                  4",
+     "Model name:                              AMD EPYC 9V74 80-Core Processor",
+     "Thread(s) per core:                      2",
+     "Core(s) per socket:                      2",
+     ""
+    ],
+    "nproc": 4
+   },
+   "modules": {
+    "PilotCore": {
+     "exit": 0,
+     "elapsed": 0.26,
+     "user": 0.2,
+     "system": 0.09,
+     "peak_mb": 499,
+     "source_sha256": "d265106b21976048507daf79ca14d2eaf51fec66913923043ba04002bbe2633e",
+     "status": "PASS"
+    },
+    "FreqCore": {
+     "exit": 0,
+     "elapsed": 1.0,
+     "user": 1.08,
+     "system": 0.11,
+     "peak_mb": 565,
+     "source_sha256": "295f435f62a3343c87dcf103745bf2f295f51f8cb822adf27f6e255d8e7b2f3e",
+     "status": "PASS"
+    },
+    "FreqDiagCore": {
+     "exit": 0,
+     "elapsed": 0.47,
+     "user": 0.52,
+     "system": 0.09,
+     "peak_mb": 517,
+     "source_sha256": "7c755e8b585f7eba9303d73c0565b79b7509aacf02d1f272206b1316dfce1dc6",
+     "status": "PASS"
+    },
+    "FreqPoleCore": {
+     "exit": 0,
+     "elapsed": 2.01,
+     "user": 2.07,
+     "system": 0.12,
+     "peak_mb": 572,
+     "source_sha256": "786ecbcbddcdb10f5e9a634795502a36aa1b46fb551a66f43813f9754650d212",
+     "status": "PASS"
+    },
+    "FreqShiftNat": {
+     "exit": 0,
+     "elapsed": 0.25,
+     "user": 0.17,
+     "system": 0.09,
+     "peak_mb": 499,
+     "source_sha256": "36da26337d7132c6b56aeffb25195be297622336c9d6f6d93c8aeaea83ff22db",
+     "status": "PASS"
+    },
+    "FreqAllCore": {
+     "exit": 0,
+     "elapsed": 0.27,
+     "user": 0.22,
+     "system": 0.09,
+     "peak_mb": 506,
+     "source_sha256": "605949d1be4f1f75de7bf0675c5ec30fcc6a62d22111934d38db1dceaac0d52f",
+     "status": "PASS"
+    },
+    "BlockCore": {
+     "exit": 0,
+     "elapsed": 0.22,
+     "user": 0.16,
+     "system": 0.08,
+     "peak_mb": 497,
+     "source_sha256": "fd0358d6ed942f0ec9496de59a7c7cb52b69a8889a5210b0e8f7c3b3bbb86513",
+     "status": "PASS"
+    },
+    "BlockVal": {
+     "exit": 0,
+     "elapsed": 1.32,
+     "user": 1.94,
+     "system": 0.15,
+     "peak_mb": 612,
+     "source_sha256": "ee49f96adecab16320bbe9530181100063268536afaf70a330b5681960b5a38f",
+     "status": "PASS"
+    },
+    "BlockData": {
+     "exit": 0,
+     "elapsed": 20.26,
+     "user": 25.06,
+     "system": 0.27,
+     "peak_mb": 1396,
+     "source_sha256": "b45ed274aa6f4033e37bbe3110568bf1061b536ed39afda7c21e68aae4d1ffdf",
+     "status": "PASS"
+    }
+   },
+   "status": "PASS",
+   "oleans": {
+    "PilotCore.olean": "fa59e3240f5c34313ed72e9cb5b6e00a7e8d425824158e3ad388d0a54a0a7171",
+    "FreqCore.olean": "898b042041f0b3729d58a5c2c57dcb6db5001ce64a601d0801dbe9c3f057f0e8",
+    "FreqDiagCore.olean": "044fff86084665a4d1fe5a601f9ebf24366492d35b756c650308db3bd061eeb7",
+    "FreqPoleCore.olean": "a188e1889176b1e0aa6af33197e24151b1f59c27827066fb5fecce68afed4ae1",
+    "FreqShiftNat.olean": "2a79365c2267b6d9b6f5a896c1e1595988ce50c3785953e3368988a10612e39d",
+    "FreqAllCore.olean": "ab32db9a65052163ee3e9c023698927d4ad48a1a3a3fb5054ece17ab3cf27a84",
+    "BlockCore.olean": "086d1c31e9a533bbc400eab53799135d56e5faea5e4a3fd9dbd7f617fed71d5e",
+    "BlockVal.olean": "975cfd0be252fc95575d442f13db5c6933fadf25de32b42abe1a19e265e68030",
+    "BlockData.olean": "373ea778c52ac722c5e5e570e9df4a1d8ebfee1980078f4ca5b3d4b31b22cf7e"
+   },
+   "olean_mb": 64.0
+  },
+  "f0": {
+   "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+   "machine": {
+    "lscpu": [
+     "CPU(s):                                  4",
+     "Model name:                              AMD EPYC 9V45 96-Core Processor",
+     "Thread(s) per core:                      2",
+     "Core(s) per socket:                      2",
+     ""
+    ],
+    "nproc": 4
+   },
+   "modules": {
+    "BlockFreq0": {
+     "exit": 0,
+     "elapsed": 84.06,
+     "user": 83.24,
+     "system": 1.07,
+     "peak_mb": 872,
+     "source_sha256": "19d5e906d63a348d9d2e20a3f13ee2f887be7fb4cd4cc113e00608783ca4e9ff",
+     "status": "PASS"
+    },
+    "BlockFreq1": {
+     "exit": 0,
+     "elapsed": 83.87,
+     "user": 83.03,
+     "system": 1.12,
+     "peak_mb": 862,
+     "source_sha256": "58a1cd8c2c9892803d7040b6c94db7ace62f445145725129298259396a3e09ec",
+     "status": "PASS"
+    },
+    "BlockFreq2": {
+     "exit": 0,
+     "elapsed": 78.67,
+     "user": 78.08,
+     "system": 0.87,
+     "peak_mb": 867,
+     "source_sha256": "9afcfd7d3c98c35706e98ec04cef58b67e23b1f4d133801ef191a41f61abaa0e",
+     "status": "PASS"
+    },
+    "BlockFreq3": {
+     "exit": 0,
+     "elapsed": 74.01,
+     "user": 73.59,
+     "system": 0.68,
+     "peak_mb": 872,
+     "source_sha256": "4001961853c3ecb35e4d9e2782f27a7f6e07f601e287b1145f9605ff7588413b",
+     "status": "PASS"
+    }
+   },
+   "status": "PASS",
+   "sequential_wall": 320.6,
+   "parallel": {
+    "modules": {
+     "BlockFreq0": {
+      "exit": 0,
+      "elapsed": 121.88,
+      "user": 117.94,
+      "system": 0.95,
+      "peak_mb": 858,
+      "source_sha256": "19d5e906d63a348d9d2e20a3f13ee2f887be7fb4cd4cc113e00608783ca4e9ff",
+      "status": "PASS"
+     },
+     "BlockFreq1": {
+      "exit": 0,
+      "elapsed": 123.76,
+      "user": 121.02,
+      "system": 0.86,
+      "peak_mb": 888,
+      "source_sha256": "58a1cd8c2c9892803d7040b6c94db7ace62f445145725129298259396a3e09ec",
+      "status": "PASS"
+     },
+     "BlockFreq2": {
+      "exit": 0,
+      "elapsed": 121.72,
+      "user": 119.02,
+      "system": 0.76,
+      "peak_mb": 851,
+      "source_sha256": "9afcfd7d3c98c35706e98ec04cef58b67e23b1f4d133801ef191a41f61abaa0e",
+      "status": "PASS"
+     },
+     "BlockFreq3": {
+      "exit": 0,
+      "elapsed": 123.34,
+      "user": 119.86,
+      "system": 0.81,
+      "peak_mb": 888,
+      "source_sha256": "4001961853c3ecb35e4d9e2782f27a7f6e07f601e287b1145f9605ff7588413b",
+      "status": "PASS"
+     }
+    },
+    "wall": 123.8,
+    "sequential_wall_same_modules": 320.6
+   },
+   "oleans": {
+    "BlockFreq0.olean": "fcf611f17c0b89312bb6613ca78b06095007b288351247be8fe9d8efe8c64bec",
+    "BlockFreq1.olean": "44df4e2a442ba8b1767a643f5bab266afc4301b35de24f7897812bdbc36142ba",
+    "BlockFreq2.olean": "183ae8c026a4e29480ac9f46b09a6f234648f67f030df43194abe219d23a348d",
+    "BlockFreq3.olean": "5867eb65b88679e36252352a57aa20ea357151cb4397d6d3a157179cb19c40a6"
+   },
+   "olean_mb": 0.9,
+   "script_wall": 444.5
+  },
+  "f1": {
+   "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+   "machine": {
+    "lscpu": [
+     "CPU(s):                                  4",
+     "Model name:                              AMD EPYC 9V74 80-Core Processor",
+     "Thread(s) per core:                      2",
+     "Core(s) per socket:                      2",
+     ""
+    ],
+    "nproc": 4
+   },
+   "modules": {
+    "BlockFreq4": {
+     "exit": 0,
+     "elapsed": 120.25,
+     "user": 119.57,
+     "system": 1.06,
+     "peak_mb": 846,
+     "source_sha256": "a9627815f36d1b58900b29a8aad1c41483f39f81d57be4e5bb215b7b87ec5bf7",
+     "status": "PASS"
+    },
+    "BlockFreq5": {
+     "exit": 0,
+     "elapsed": 118.61,
+     "user": 117.97,
+     "system": 1.08,
+     "peak_mb": 840,
+     "source_sha256": "613fd94ddea1f78e83c4979b925f19420bef184293bdd351e6f106c39828cf73",
+     "status": "PASS"
+    },
+    "BlockFreq6": {
+     "exit": 0,
+     "elapsed": 123.98,
+     "user": 123.25,
+     "system": 1.13,
+     "peak_mb": 838,
+     "source_sha256": "e4dff3e4ad00a9ca4c932634825d565115a1291c622e89ba5ff7441dcf75e85e",
+     "status": "PASS"
+    },
+    "BlockFreq7": {
+     "exit": 0,
+     "elapsed": 110.63,
+     "user": 109.99,
+     "system": 0.99,
+     "peak_mb": 834,
+     "source_sha256": "e26cb6e9e253ddce4b896e0fc2f9c95030b4588d2c85afe2032ea0d96d3baa65",
+     "status": "PASS"
+    }
+   },
+   "status": "PASS",
+   "sequential_wall": 473.6,
+   "oleans": {
+    "BlockFreq4.olean": "64be91727e7094bd26dae07a7d48328204b8314652afb0d8f181ef4c4b43e78d",
+    "BlockFreq5.olean": "aa9cf3c13826cd3f811606a89e6eb9151bdc2aa55f4f9ed10c0abe67dc3349ac",
+    "BlockFreq6.olean": "f0a48bea9c1fb4726448a07d3323c259027d6473a7ee7f8b308ca635b5b21286",
+    "BlockFreq7.olean": "16debfae81799e61deadf30157c8028076fac64a10c791cdb3cf2443b5f0b39a"
+   },
+   "olean_mb": 0.8,
+   "script_wall": 473.8
+  },
+  "r0": {
+   "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+   "machine": {
+    "lscpu": [
+     "CPU(s):                                  4",
+     "Model name:                              AMD EPYC 7763 64-Core Processor",
+     "Thread(s) per core:                      2",
+     "Core(s) per socket:                      2",
+     ""
+    ],
+    "nproc": 4
+   },
+   "modules": {
+    "BlockRow851": {
+     "exit": 0,
+     "elapsed": 13.2,
+     "user": 12.95,
+     "system": 0.26,
+     "peak_mb": 2407,
+     "source_sha256": "b93429bfb521ac099727f66d890a668e727e502810845e63eac3ab2616ac49d0",
+     "status": "PASS"
+    },
+    "BlockRow1023": {
+     "exit": 0,
+     "elapsed": 13.22,
+     "user": 12.96,
+     "system": 0.26,
+     "peak_mb": 2407,
+     "source_sha256": "450eb9bfc64f0a5d219a1a4f58f46d3e814b36030a016e561211648bed0f6840",
+     "status": "PASS"
+    },
+    "BlockRow1535": {
+     "exit": 0,
+     "elapsed": 12.8,
+     "user": 12.54,
+     "system": 0.27,
+     "peak_mb": 2407,
+     "source_sha256": "f2f77dc765b7d5ef0eb25a6b1acdb617f02ced464a170eb592fe113c4648e380",
+     "status": "PASS"
+    },
+    "BlockRow2047": {
+     "exit": 0,
+     "elapsed": 13.12,
+     "user": 12.87,
+     "system": 0.26,
+     "peak_mb": 2407,
+     "source_sha256": "ee9fdaef9c6ac03d223d7502668b603bbd114bbd22355e236270d1cf472be348",
+     "status": "PASS"
+    },
+    "BlockRow901": {
+     "exit": 0,
+     "elapsed": 13.13,
+     "user": 12.89,
+     "system": 0.24,
+     "peak_mb": 2408,
+     "source_sha256": "293ee6c609940d63095986d8e4ee04d7df8acbae42627e52274e96d5de5e42e6",
+     "status": "PASS"
+    },
+    "BlockRow957": {
+     "exit": 0,
+     "elapsed": 12.98,
+     "user": 12.76,
+     "system": 0.24,
+     "peak_mb": 2407,
+     "source_sha256": "a64f2c44bceba82065fa049732260bd712d22fc93006b7a9fe739065e184ec39",
+     "status": "PASS"
+    },
+    "BlockRow1013": {
+     "exit": 0,
+     "elapsed": 12.94,
+     "user": 12.7,
+     "system": 0.24,
+     "peak_mb": 2407,
+     "source_sha256": "e1154aafc050c05daf4636795b606b92d9633df52c66ba05a5510daca3cf7417",
+     "status": "PASS"
+    },
+    "BlockRow1069": {
+     "exit": 0,
+     "elapsed": 13.21,
+     "user": 12.99,
+     "system": 0.23,
+     "peak_mb": 2407,
+     "source_sha256": "6d1f4cb77492769dd3fa2e7f6a73c6aff9d4fa60f048cba7970e1da93d3c2c85",
+     "status": "PASS"
+    },
+    "BlockRow1125": {
+     "exit": 0,
+     "elapsed": 13.21,
+     "user": 13.0,
+     "system": 0.23,
+     "peak_mb": 2407,
+     "source_sha256": "a676c8c89b6121bf0ab78c4cbf79b9c3e909a43cd1aeaa2fcc1eff0d3c481d37",
+     "status": "PASS"
+    },
+    "BlockRow1181": {
+     "exit": 0,
+     "elapsed": 13.41,
+     "user": 13.18,
+     "system": 0.24,
+     "peak_mb": 2407,
+     "source_sha256": "53c0f4b53837dbebcdee1e864b68c92a2be349fc97fca083aeaceb090d55a888",
+     "status": "PASS"
+    },
+    "BlockRow1237": {
+     "exit": 0,
+     "elapsed": 13.26,
+     "user": 13.03,
+     "system": 0.23,
+     "peak_mb": 2407,
+     "source_sha256": "2f18748383be001ff824e9caa29d1f0872f5e3d948c0b2ab698e52caf96dd395",
+     "status": "PASS"
+    },
+    "BlockRow1293": {
+     "exit": 0,
+     "elapsed": 13.07,
+     "user": 12.85,
+     "system": 0.23,
+     "peak_mb": 2407,
+     "source_sha256": "8b993b2e275d00e2aa21818cdc9b8d709d65e98d42afc333d6dcdeb0bf88370e",
+     "status": "PASS"
+    }
+   },
+   "status": "PASS",
+   "sequential_wall": 157.6,
+   "parallel": {
+    "modules": {
+     "BlockRow851": {
+      "exit": 0,
+      "elapsed": 21.07,
+      "user": 20.31,
+      "system": 0.32,
+      "peak_mb": 2413,
+      "source_sha256": "b93429bfb521ac099727f66d890a668e727e502810845e63eac3ab2616ac49d0",
+      "status": "PASS"
+     },
+     "BlockRow1023": {
+      "exit": 0,
+      "elapsed": 20.6,
+      "user": 20.0,
+      "system": 0.27,
+      "peak_mb": 2411,
+      "source_sha256": "450eb9bfc64f0a5d219a1a4f58f46d3e814b36030a016e561211648bed0f6840",
+      "status": "PASS"
+     },
+     "BlockRow1535": {
+      "exit": 0,
+      "elapsed": 20.12,
+      "user": 19.35,
+      "system": 0.33,
+      "peak_mb": 2407,
+      "source_sha256": "f2f77dc765b7d5ef0eb25a6b1acdb617f02ced464a170eb592fe113c4648e380",
+      "status": "PASS"
+     },
+     "BlockRow2047": {
+      "exit": 0,
+      "elapsed": 20.43,
+      "user": 19.53,
+      "system": 0.3,
+      "peak_mb": 2410,
+      "source_sha256": "ee9fdaef9c6ac03d223d7502668b603bbd114bbd22355e236270d1cf472be348",
+      "status": "PASS"
+     }
+    },
+    "wall": 21.1,
+    "sequential_wall_same_modules": 52.3
+   },
+   "oleans": {
+    "BlockRow851.olean": "f6a76c74d1ac1787492661c0e82f98dfcdc7745fb442d9e6b45f2c1fbffcbde8",
+    "BlockRow1023.olean": "adb6bfde45d3987c97da38cbca03b0fee340b9e2fe833af450dc423412930b1d",
+    "BlockRow1535.olean": "fb3d303adc98273b3178f798de1feef17755f7e4de53f42259c5466337147b3a",
+    "BlockRow2047.olean": "5bacfb026221b5b5aa54e6c74e45513a0494eb5e99369086e5d89a4837f868c7",
+    "BlockRow901.olean": "66a10a76bb9013c70cb59ada5348d8ff6c8255dbfa347c0d9ab8ce362927f496",
+    "BlockRow957.olean": "1594a1bef55e19df73df454d78c12467a13871567c2470da7a7c86dfd193433f",
+    "BlockRow1013.olean": "a534aa12c6245c702e26233d4b37bc1a528f6814e183dc856fd86bdcddd846a1",
+    "BlockRow1069.olean": "a91cd28656f44eb222dcf5a2fa436492b25e4a1ada48938e7ac3306e4b5fa9e2",
+    "BlockRow1125.olean": "195c04f9f25eee617429da7f446f1a74aa3c65dc02df9a6e88d945bce3e4145a",
+    "BlockRow1181.olean": "d6084ac990cb4641b8f3ef75f0b502706f8f6e04e06d72837d39b855a26d7905",
+    "BlockRow1237.olean": "02d4ecc36f7252f788eb3f5f956db333efd2f94be281d545490ef7d4d687202c",
+    "BlockRow1293.olean": "b400b85276fa7014b57b4a2561c2fdc73c3efecb7dedc13c91857a57a5fff343"
+   },
+   "olean_mb": 3.8,
+   "script_wall": 178.9
+  },
+  "r1": {
+   "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+   "machine": {
+    "lscpu": [
+     "CPU(s):                                  4",
+     "Model name:                              AMD EPYC 9V74 80-Core Processor",
+     "Thread(s) per core:                      2",
+     "Core(s) per socket:                      2",
+     ""
+    ],
+    "nproc": 4
+   },
+   "modules": {
+    "BlockRow1349": {
+     "exit": 0,
+     "elapsed": 11.93,
+     "user": 11.75,
+     "system": 0.19,
+     "peak_mb": 2407,
+     "source_sha256": "586f6c088bcae2a4b62d242e5106e5ced33c1401312baa33769eb0bd2e221a60",
+     "status": "PASS"
+    },
+    "BlockRow1405": {
+     "exit": 0,
+     "elapsed": 11.93,
+     "user": 11.76,
+     "system": 0.18,
+     "peak_mb": 2407,
+     "source_sha256": "e85db53bacafacf5b255f79323d41f63a57b5206a9e8060bc584f9749d0684fb",
+     "status": "PASS"
+    },
+    "BlockRow1461": {
+     "exit": 0,
+     "elapsed": 12.01,
+     "user": 11.82,
+     "system": 0.2,
+     "peak_mb": 2407,
+     "source_sha256": "cd8d9455c69aff66291d895ee942ce2d0910e285b14a6c8dd73c100d6be28499",
+     "status": "PASS"
+    },
+    "BlockRow1517": {
+     "exit": 0,
+     "elapsed": 11.87,
+     "user": 11.69,
+     "system": 0.19,
+     "peak_mb": 2405,
+     "source_sha256": "0f2c2f77a2d0dc360686943d8a8b3ee66f1f418218ca59f7532a099dac68c5cb",
+     "status": "PASS"
+    },
+    "BlockRow1573": {
+     "exit": 0,
+     "elapsed": 11.89,
+     "user": 11.71,
+     "system": 0.18,
+     "peak_mb": 2405,
+     "source_sha256": "7f7f490805181b4075255b306834221afa564f13bc5b54022f7a895903d9449c",
+     "status": "PASS"
+    },
+    "BlockRow1629": {
+     "exit": 0,
+     "elapsed": 11.85,
+     "user": 11.67,
+     "system": 0.19,
+     "peak_mb": 2405,
+     "source_sha256": "14fc5c32cd8b8333e99e4351b08cfe1527da4143fc86131dc6f5e06ae92673a8",
+     "status": "PASS"
+    },
+    "BlockRow1685": {
+     "exit": 0,
+     "elapsed": 11.94,
+     "user": 11.79,
+     "system": 0.16,
+     "peak_mb": 2407,
+     "source_sha256": "57611a7b4d2c10f8ad0efc969628a31ae219f286ec1f5824eb1de64109b10eaa",
+     "status": "PASS"
+    },
+    "BlockRow1741": {
+     "exit": 0,
+     "elapsed": 11.88,
+     "user": 11.71,
+     "system": 0.19,
+     "peak_mb": 2407,
+     "source_sha256": "3e466e9125a779c930dbecc500998cfa3af9d3c7beed433bdd72b7e8f9b4fbab",
+     "status": "PASS"
+    },
+    "BlockRow1797": {
+     "exit": 0,
+     "elapsed": 12.01,
+     "user": 11.83,
+     "system": 0.18,
+     "peak_mb": 2407,
+     "source_sha256": "e41febdc72c8f4cbd2b4689f7fdf37b78ada5ea010daa706f4938f16d07cf50c",
+     "status": "PASS"
+    },
+    "BlockRow1853": {
+     "exit": 0,
+     "elapsed": 11.86,
+     "user": 11.69,
+     "system": 0.18,
+     "peak_mb": 2405,
+     "source_sha256": "6646e329c845ca9b32ec24231da63f142d31e0360363b2400792682485ee76dd",
+     "status": "PASS"
+    },
+    "BlockRow1909": {
+     "exit": 0,
+     "elapsed": 12.06,
+     "user": 11.87,
+     "system": 0.19,
+     "peak_mb": 2407,
+     "source_sha256": "3e50cf1592254ddcf52148b2ac754cfa9dc04e66920348b807494c898079f5ad",
+     "status": "PASS"
+    },
+    "BlockRow1965": {
+     "exit": 0,
+     "elapsed": 12.12,
+     "user": 11.93,
+     "system": 0.2,
+     "peak_mb": 2405,
+     "source_sha256": "5de7cfbe2b200d9be2ba58bcc8ea82f4ac91897fec74c387280767b66f0e1f4f",
+     "status": "PASS"
+    }
+   },
+   "status": "PASS",
+   "sequential_wall": 143.5,
+   "oleans": {
+    "BlockRow1349.olean": "a798e1c85419b76cec1553472730677b8496c6e574fb09bdd2e3347f81c84a23",
+    "BlockRow1405.olean": "9d1218de99a11146fe582cdf9a08c5bf3ce535ff0ac046e3047fc3d59aacad33",
+    "BlockRow1461.olean": "71c58f3c0985876f377a784a3201e83860a95d009473c786f35ceb436ff7bd2c",
+    "BlockRow1517.olean": "fd6b56f36260502b7b075ae1e35af5ff12e6ab5aad87dc703118448ed9678b99",
+    "BlockRow1573.olean": "252f7662fe56e33b700b8bde7fb3f7c717fa3eae2cb932053b1dbc26a9b397e2",
+    "BlockRow1629.olean": "c46ad5819380102d19b3b62bc4395cbded1f0aa55ee3820b7bbd24512e4d23fa",
+    "BlockRow1685.olean": "9c9e568cbed938fa7a29c0b5da03be88306a706cef369dd626625754b863c4b5",
+    "BlockRow1741.olean": "ac9bd97f882f1728be651f4f23bc59581da11bd936a7cd10d24330eb6b83be06",
+    "BlockRow1797.olean": "df5402b6afb2da7a07078fefc36ad7b9003ab56a0a4f21a99677887e6647fb81",
+    "BlockRow1853.olean": "79516a10a16e60360d710cd2b46b084ed7a2f720fee5722b6443149fdb35c31c",
+    "BlockRow1909.olean": "68f291606dd73dfaa23fad21b515278369c55849f335704a6f8f8f271f3be633",
+    "BlockRow1965.olean": "f6f19ab2da7439f0d7102c6cd9b72a1512c5f1817cb58df6f5f183f3306bd8c9"
+   },
+   "olean_mb": 3.8,
+   "script_wall": 143.6
+  }
+ },
+ "scope": "Chunked version of the representative block: independent chunk jobs, one join job that imports their compiled results. Arbitrary column values. Not the bulk run, not a proof of CR-ALP.",
+ "lean": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+ "sources": {
+  "pilot/PilotCore.lean": "d265106b21976048507daf79ca14d2eaf51fec66913923043ba04002bbe2633e",
+  "pilot/PilotSound.lean": "a3449d27945745baad3ad3e68f12f1187aa83fa6d31d0c92e3af39ecd7a3619d",
+  "pilot/make_input.py": "319aaba463f4634b4ee9d8a0de1391a7f4b0d9f914e0972218e328142d08bbe4",
+  "pilot/pack_timing.py": "de30383168ce85466e42230d6384a02d0fda70c72a5fc6fafc377bb3a5f406c8",
+  "pilot/pilot_ci.py": "0dd0aaa120f2e506a5a483904e2fb3be7dbdfd411fd53451075a8627958c527d",
+  "pilot/pilot_gen.py": "585492cc2023eaa9fffacd948d37491590bc307be84fb2606c147cfa283f0110",
+  "pilot/pilot_input.json": "ef85a9cf8991736549adebf2b36b819994808577841edcffdd679908c60ca0cf",
+  "freq/FreqAllCore.lean": "605949d1be4f1f75de7bf0675c5ec30fcc6a62d22111934d38db1dceaac0d52f",
+  "freq/FreqAllSound.lean": "f3d45500cdd433cdddfa4758f6e6680e07c303547c403fdf669d1017c9493142",
+  "freq/FreqCore.lean": "295f435f62a3343c87dcf103745bf2f295f51f8cb822adf27f6e255d8e7b2f3e",
+  "freq/FreqDcap.lean": "c89a267b5656409a93a41fc3b009779621e838c154575d98a1726bbf92b46f7c",
+  "freq/FreqDiagCore.lean": "7c755e8b585f7eba9303d73c0565b79b7509aacf02d1f272206b1316dfce1dc6",
+  "freq/FreqDiagSound.lean": "e6ead02606e9f0881091a1a250cf39452d7de8c0c5f76f0e29b2703054785e5c",
+  "freq/FreqFarCore.lean": "e525ae5943cea100f0967c2ba5ec7b371250d6d0caeedc12d1d1b4697baede0b",
+  "freq/FreqFarSound.lean": "15cc5e986f7a448c1a90dc9a1b8fc7931d4954c6a702e161f59f3b42a91e3ad0",
+  "freq/FreqPPCore.lean": "8ea52f1d0c226c90457e977c4dd56247a2203cba5070f7ff66ee0f1f01297441",
+  "freq/FreqPPSound.lean": "115b2b1663227d4313bc3e3cff7f20bb72806c153fbd9dd233c3da1549a5277c",
+  "freq/FreqPoleCore.lean": "786ecbcbddcdb10f5e9a634795502a36aa1b46fb551a66f43813f9754650d212",
+  "freq/FreqPoleSound.lean": "7d628b62ab0427f8f3baa87ee5459be2462fcf1727833d962f4c188e50aefd89",
+  "freq/FreqShiftNat.lean": "36da26337d7132c6b56aeffb25195be297622336c9d6f6d93c8aeaea83ff22db",
+  "freq/FreqSound.lean": "5423931fb63a66b6debe43fd75a4a86302364cde15a02c65c9781d94b8c224e6",
+  "freq/ab_timing.py": "e22839dac3d86ccf70fa497621ad73d7ba10cc940293f8a49a95a4849488ba99",
+  "freq/all_ci.py": "0e463e7f30ddfd086fc00e6ddf7f4caeccf92cd8e1eafb78e831b10d9675bad1",
+  "freq/all_profile.py": "5badc9a35f3c3d335b1cb1c83749a1574c83ad2c99498fcffeb9bd251defb1d8",
+  "freq/all_timing.py": "d45d7aab094d894dfd085dfcfeda9123efdc6708183aef8be861bbe3dc771921",
+  "freq/diag_ci.py": "5aed16de2c22528219693f5c2be23893c2fcddd0411680ef611c5f4210d9ce18",
+  "freq/diag_replica.py": "6c5ebb8adb08bf22a4605784062d1ad16875653ebe16647682ef757d7cfbce22",
+  "freq/far_ci.py": "e84bb6403dec2fcb9b2d88a01ad2f3c4792ba3c17ba9a03de91273c281801bb0",
+  "freq/far_replica.py": "135ce831cb32ba2b038b1ba023029e8ea0060368583770364b477ac478905a77",
+  "freq/freq_ci.py": "bbf0af67988925af71a73bdf9144568fe69c4df6068e87bce3dd3df1716a2f02",
+  "freq/freq_replica.py": "8688e58b77ad0cde1c944e375a651090817acbe72755c366b45937bed1216f1b",
+  "freq/make_all_checks.py": "62405d3bc07450ecb78b1b81c5f6edc17f29ade4635e22c9ed4cb333157ebafc",
+  "freq/make_checks.py": "c90a2886f71614d44b6082e80b0c3e994a856b88cde019fd22a04e21c500e2ee",
+  "freq/make_core.py": "c0de73e9911a9d2f5c878655d189af5b5adb230a3ff13588bb4dd68c2cc9f4a6",
+  "freq/make_diag_checks.py": "40285d3607798ab17cfdc30193c71ec5e8174daa0d13d512b0c312edf8223c3d",
+  "freq/make_diag_core.py": "1248edfc2487b569815c0480b0db99175541992bcbfe63c0ca9753a5d17755e2",
+  "freq/make_far_checks.py": "9000377c40fc104dcaf83755a1a52afff8be919bb65e33fe641ba8cfd40c8d0a",
+  "freq/make_far_core.py": "6172a2f10f9a196122f3601838e1522bd0e59bca22b5a020e72d85d33a5b7c82",
+  "freq/make_pole_checks.py": "97e5b8caa895dfdfd598a6e95bee96157523a606c7d42a036a1c6d9fd8496f59",
+  "freq/make_pole_core.py": "6a8a295a7b8001aa65b3aa90dfad5efff0ddc0e6f9d283ae26d0d26cefd87291",
+  "freq/make_pp_checks.py": "8ffb3f4d35a9c5d3146d1442adf391773989afb1201535dcbaa26ffa0430ccc5",
+  "freq/nat_timing.py": "bf5d5ebc15164efffcc5340f05c325e13a9733422ca453a1670aff192ea8596d",
+  "freq/pole_ci.py": "a18c5af8adfa6f77fb0edc27313141196f7b6d38bb129737768b2fa5a93df700",
+  "freq/pole_replica.py": "4c4cc339a1e7ef831b6d6069d5f26083483a67fa20e3685754c09579d867c7dd",
+  "freq/pp_ci.py": "a5f4fc9fbdbc86515413df0b67983825845702079d25de9a7dfbf5dc7d0f92da",
+  "freq/pp_replica.py": "2b5fee15f56567d1989d5e8e8ecff501c15ad4ed85a8374b190bd1614fe432e0",
+  "block/BlockCore.lean": "fd0358d6ed942f0ec9496de59a7c7cb52b69a8889a5210b0e8f7c3b3bbb86513",
+  "block/BlockSound.lean": "9689465c29958445575a049a00bfcb713d5e915490ec899ef1b38e63e0cb5047",
+  "block/block_ci.py": "97cfe23076c11e46a650cbe67dbe33ef9e3f520bf7ca884163ce32bfdce5bbb6",
+  "block/block_gen.py": "e281d83f6b5f7a8832d565ce8078747c040742d7c5f2db943d9ccd53afedbb4f",
+  "chunk/chunk_ci.py": "7cd3a3b8f6c6d34bff84da1e49967b6fbfb262c044dee3f3c8822bc679845dae",
+  "chunk/chunk_gen.py": "c752e5c8c5686a2d5b959039295b05f6b8d5271f1832e6a3b77056d58d368837"
+ }
+}

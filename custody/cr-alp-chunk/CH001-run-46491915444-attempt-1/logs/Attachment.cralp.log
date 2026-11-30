@@ -1,0 +1,14 @@
+/home/runner/work/canonical-return/canonical-return/wl/cralp/Attachment.lean:629:35: warning: `if_false` has been deprecated: Use `ite_false` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/Attachment.lean:634:15: warning: `if_true` has been deprecated: Use `ite_true` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/Attachment.lean:654:39: warning: `if_false` has been deprecated: Use `ite_false` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/Attachment.lean:656:19: warning: `if_true` has been deprecated: Use `ite_true` instead
+'CRALP.Attachment.mem_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Attachment.B_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Attachment.B_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Attachment.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Attachment.fixed_collar_from_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Attachment.window_dom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Attachment.mode_dom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Attachment.pole_dom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Attachment.frame_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Attachment.both_frames' depends on axioms: [propext, Classical.choice, Quot.sound]

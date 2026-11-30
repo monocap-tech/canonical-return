@@ -1,0 +1,4 @@
+/home/runner/work/canonical-return/canonical-return/wl/cralp/PrimeNorm.lean:152:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'CRALP.PrimeNorm.row_certificate' depends on axioms: [propext]
+'CRALP.PrimeNorm.two_corr_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.PrimeNorm.prime_term_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

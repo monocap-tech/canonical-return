@@ -1,0 +1,54 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/runner/work/canonical-return/canonical-return/wl/cralp/FreqSound.lean:605:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/FreqSound.lean:605:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/FreqSound.lean:709:13: warning: This simp argument is unused:
+  forceB_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.and_eq_true, decide_eq_true_eq] at hok ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/canonical-return/canonical-return/wl/cralp/FreqSound.lean:748:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/FreqSound.lean:748:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/FreqSound.lean:769:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/FreqSound.lean:769:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/FreqSound.lean:902:13: warning: This simp argument is unused:
+  forceB_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only at hok ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/runner/work/canonical-return/canonical-return/wl/cralp/FreqSound.lean:1217:13: warning: This simp argument is unused:
+  forceB_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only at hok ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/canonical-return/canonical-return/wl/cralp/FreqSound.lean:1220:13: warning: This simp argument is unused:
+  forceB_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.and_eq_true] at hok ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CRALP.Freq.ser_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.sinS_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.atanS_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.encl_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.encl_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.imPsi_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.esB_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.freq_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

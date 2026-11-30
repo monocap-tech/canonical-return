@@ -1,0 +1,4 @@
+'CRALP.Block.block851' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Block.block1023' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Block.block1535' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Block.block2047' depends on axioms: [propext, Classical.choice, Quot.sound]
