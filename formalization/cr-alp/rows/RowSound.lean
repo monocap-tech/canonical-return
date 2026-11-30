@@ -6,9 +6,11 @@ import BlockSound
 
 namespace CRALP.Rows
 
+set_option autoImplicit false
+
 open Finset Matrix CRALP.Pilot CRALP.Freq CRALP.Block CRALP.Assembly CRALP.Short
   CRALP.Assemble CRALP.GammaEntries CRALP.PoleGamma CRALP.Represent CRALP.Checks
-  CRALP.Entries CRALP.FarSeries
+  CRALP.Entries CRALP.FarSeries CRALP.GammaSine
 open scoped Real BigOperators
 
 /-! ## Vectors of boxes -/
@@ -331,14 +333,14 @@ lemma contr_sound {K j : ℕ} {Y : Fin F.N → List ℤ} {fb : Fin F.N → Freq}
       (fun k hk => hA.2 k hk) fun k _ => ?_
     have t := (s k).1
     rw [z k, Int.cast_zero, sub_zero, absS k] at t
-    dsimp only
+    try dsimp only
     rw [cnv (fun i => rx F.even i j) k]
     exact t
   · refine mkc_sound w0 hA.1 len.2 (T := fun k => (is.map fun b => |((Y b).getD k 0 : ℝ)|).sum)
       (fun k hk => hA.2 k hk) fun k _ => ?_
     have t := (s k).2
     rw [z k, Int.cast_zero, sub_zero, absS k] at t
-    dsimp only
+    try dsimp only
     rw [cnv (fun i => cx F.even i j) k]
     exact t
 
@@ -410,7 +412,7 @@ lemma kap_sound (hY : ∀ b, (Y b).length = K) (x : Fin F.N → Box)
     (hx : ∀ b, Encl (x b) (cb F b / (Bm F.even - ∑ i, cl F i ^ 2))) :
     KapIn F (K := K) Y (colSum K ((List.finRange F.N).map fun b => (x b, Y b))) := by
   refine venc_congr (colSum_sound K Y hY x _ (List.finRange F.N) fun b _ => hx b) fun k _ => ?_
-  dsimp only
+  try dsimp only
   rw [kap_val, Fin.sum_univ_def]
   exact congrArg List.sum (List.map_congr_left fun b _ => mul_comm _ _)
 
@@ -443,7 +445,7 @@ theorem cmRow_sound {j : ℕ} {fb : Fin F.N → Freq} {is dl : List (Fin F.N)}
   unfold cmRow
   rw [AK]
   refine venc_congr (venc_rowBox (venc_add main diag) hk hh) fun k _ => ?_
-  dsimp only
+  try dsimp only
   unfold rowv
   rw [fsum (fun b => yv Y k b * cE F.even (some (F.bank b)) (some j)) is dl perm]
   have c1 : (is.map fun b => cx F.even (F.bank b) j * yv Y k b)
@@ -476,7 +478,7 @@ theorem bmRow_sound (m : Fin F.n) {fb : Fin F.N → Freq}
   have hh := encl_sub (cl_dot F mc bL _ hmc hbL) hbp
   unfold bmRow
   refine venc_congr (venc_rowBox (venc_add main (venc_smul ht hcm)) hk hh) fun k _ => ?_
-  dsimp only
+  try dsimp only
   unfold rowv
   have e : ∑ b, yv Y k b * bE F.even (some (F.bank b)) (some (F.idx m))
       = ((List.finRange F.N).map fun b => rx F.even (F.bank b) (F.idx m) * yv Y k b).sum
@@ -500,7 +502,7 @@ theorem poleRow_sound (E : Option ℕ → Option ℕ → ℝ) (hY : ∀ b, (Y b)
   have hh := encl_sub (cl_dot F mc xl _ hmc hxl) hPP
   unfold poleRow
   refine venc_congr (venc_rowBox main hk hh) fun k _ => ?_
-  dsimp only
+  try dsimp only
   unfold rowv
   rw [Fin.sum_univ_def (fun b => yv Y k b * E (some (F.bank b)) none)]
   have c : ((List.finRange F.N).map fun b => E (some (F.bank b)) none * yv Y k b)
