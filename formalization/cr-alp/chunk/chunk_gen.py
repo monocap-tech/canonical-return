@@ -70,7 +70,7 @@ def main(out):
         assert ok1 and ok2 and ok3
         freq[j], boxes[j] = (v, a, t), (bd, cd, bp, cp)
 
-    (out / "BlockVal.lean").write_text("import PilotCore\n" + HEAD + "".join(
+    (out / "BlockVal.lean").write_text("import FreqAllCore\n" + HEAD + "".join(
         "def f%d : Freq := ⟨%s, %s, %s⟩\n" % ((j,) + tuple(map(B, freq[j]))) for j in allj) + END)
 
     size = -(-len(allj) // FREQ_MODULES)
