@@ -261,3 +261,11 @@ Run 46430901594 PASS (retry 1): `pole_sound` encloses `bE e j none` and `cE e j 
 2,050 row frequencies; total estimate about 9 kernel hours (extrapolation). Still open: pole-pole
 entry, far-tail constants, rewiring the check to the proved ranges, certificates, data export, job
 layout, the bulk run (needs owner approval). Details: `CR-ALP_FREQUENCY_RANGES.md`.
+
+## Update 21 (2026-11-30 PT): pole-pole entry ranges proved
+
+Run 46448190712 PASS (retry 1): `bpp_sound`, `cpp_sound`, unconditional; all four numbers evaluated
+by the kernel, about 120 s once. Every entry kind of the sector matrices now has a proven range
+(off-diagonal ones through the per-frequency numbers and the pilot's pair lemma). Still open:
+far-tail constants, rewiring the check to the proved ranges, certificates, data export, job layout,
+the bulk run (needs owner approval). Estimate about 9 kernel hours (extrapolation).

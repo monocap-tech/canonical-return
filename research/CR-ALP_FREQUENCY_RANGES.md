@@ -88,3 +88,24 @@ end to end). The pole computation repeats the digamma and sine work of `freqCalc
 reduce the figure, unmeasured.
 
 **Not covered.** The pole-pole entry, the far-tail constants, certificates, data export, job layout.
+
+## Pole-pole entries (2026-11-30 PT)
+
+Run 46448190712 PASS; custody `custody/cr-alp-pp/Q001-run-46448190712-attempt-1`. The first try,
+46444753035, failed on one compile error (two leftover proof lines after a goal was already closed);
+repaired with no statement or number change (retry 1). Self-readback only.
+
+**Proved, with no side flags.** `FreqPPSound.bpp_sound` and `cpp_sound`: for both sectors, the
+computed ranges contain `bE e none none` and `cE e none none`. `FreqPPUse` states the four results
+with explicit integer endpoints (`bpp_value_true`, `cpp_value_true`, and the `false` pair). All four
+numbers are evaluated by the kernel in Lean; there is nothing left to sample. Standard axioms only.
+
+**Replica only (not proof).** The four ranges contain values computed separately at 130 digits;
+widest about 2.8e-75.
+
+**Cost.** About 120 s for all four, once. Most of it is likely the finite sums of 1,024 squared
+coefficients per sector (not profiled). The estimate stays about 9 kernel hours.
+
+**Entry status.** All four entry kinds of the sector matrices now have proven ranges (off-diagonal
+through `v`, `AI`, `th` and the pilot's pair lemma; diagonal; pole-sine; pole-pole). Not covered:
+far-tail constants, certificates, data export, job layout, and joining these into one checked run.
