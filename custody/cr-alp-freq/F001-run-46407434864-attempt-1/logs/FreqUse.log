@@ -1,0 +1,3 @@
+'CRALP.Freq.boxes_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.boxes_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.boxes_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
