@@ -289,3 +289,12 @@ results from their compiled output. Four files at once on a runner give about 2.
 throughput. Projected waiting time for frequencies and rows about 20 to 25 minutes on 20 runners
 (extrapolation). The row join should be split for memory. Gram matrices and certificates are not
 covered. The bulk run still needs owner approval. Details: `CR-ALP_CHUNKED_TEST.md`.
+
+## Update 24 (2026-11-30 PT): pre-launch checks 1 and 2
+
+Check 1: the planned computation fits `Checks`, but the block and chunk tests lacked some of its
+shapes (all 1024 rows per sector, the diagonal slot, the pole function, a range for `cm j`).
+Check 2: all eleven fields of `Checks` pass in both sectors in a dry run outside Lean on the real
+data; the smallest margin is the even cross ratio, .4914 against .51. Neither is a Lean proof.
+Details: `CR-ALP_LAUNCH_CHECKS_1_2.md`. Review brief rewritten: `CR-ALP_REVIEW_BRIEF_2.md` (no
+review has been started). The bulk run still needs owner approval.

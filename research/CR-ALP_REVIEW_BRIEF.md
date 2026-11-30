@@ -1,5 +1,7 @@
 # CR-ALP: brief for an independent reviewer of the classical argument (2026-11-29 PT)
 
+**Superseded (2026-11-30 PT) by `CR-ALP_REVIEW_BRIEF_2.md`.** Kept as history.
+
 For a reviewer who has not worked on CR-ALP. Written by the session that holds CR-ALP,
 which is therefore not independent. Treat every earlier "accepted" or "PASS" as a claim to test.
 
