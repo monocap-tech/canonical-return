@@ -541,6 +541,31 @@ lemma eq_sameB {a b : Box} (h : sameB a b = true) : a = b := by
   cases b
   simp_all
 
+lemma allCheck_def (e : Bool) (j : ℕ) (v' a' t' bd cd bp cp : Box) :
+    allCheck e j v' a' t' bd cd bp cp = allK e j (fun x1 x2 x3 x4 x5 x6 x7 ok =>
+      ok && sameB x1 v' && sameB x2 a' && sameB x3 t' && sameB x4 bd && sameB x5 cd
+        && sameB x6 bp && sameB x7 cp) := rfl
+
+/-- The comparison step with the three computations abstract. The kernel must never evaluate them
+at a variable `j`, so everything here is a variable. -/
+lemma glue (e : Bool) (j : ℕ) (fc : Freq × Bool) (dc pc : Box × Box × Bool) (o : Bool)
+    (v' a' t' bd cd bp cp : Box) (BD CD BP CP : ℝ)
+    (F : fc.2 = true → Boxes e j fc.1)
+    (D : dc.2.2 = true → Encl dc.1 BD ∧ Encl dc.2.1 CD)
+    (P : pc.2.2 = true → Encl pc.1 BP ∧ Encl pc.2.1 CP)
+    (flags : o = true → fc.2 = true ∧ dc.2.2 = true ∧ pc.2.2 = true)
+    (h : (o && sameB fc.1.v v' && sameB fc.1.a a' && sameB fc.1.t t' && sameB dc.1 bd
+      && sameB dc.2.1 cd && sameB pc.1 bp && sameB pc.2.1 cp) = true) :
+    Boxes e j ⟨v', a', t'⟩ ∧ Encl bd BD ∧ Encl cd CD ∧ Encl bp BP ∧ Encl cp CP := by
+  simp only [Bool.and_eq_true] at h
+  obtain ⟨⟨⟨⟨⟨⟨⟨ok, h1⟩, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩, h7⟩ := h
+  obtain ⟨f1, f2, f3⟩ := flags ok
+  rw [← eq_sameB h1, ← eq_sameB h2, ← eq_sameB h3, ← eq_sameB h4, ← eq_sameB h5,
+    ← eq_sameB h6, ← eq_sameB h7]
+  have B := F f1
+  unfold Boxes at B ⊢
+  exact ⟨⟨B.1, B.2.1, B.2.2⟩, (D f2).1, (D f2).2, (P f3).1, (P f3).2⟩
+
 /-- A passing one-pass check proves every per-frequency range of `j`. -/
 theorem all_sound (e : Bool) (j : ℕ) (hj : 1 ≤ j) (v' a' t' bd cd bp cp : Box)
     (h : allCheck e j v' a' t' bd cd bp cp = true) :
@@ -549,33 +574,12 @@ theorem all_sound (e : Bool) (j : ℕ) (hj : 1 ≤ j) (v' a' t' bd cd bp cp : Bo
       ∧ Encl cd (CRALP.Assemble.cE e (some j) (some j))
       ∧ Encl bp (CRALP.Assemble.bE e (some j) none)
       ∧ Encl cp (CRALP.Assemble.cE e (some j) none) := by
-  unfold allCheck at h
   obtain ⟨o, eq, flags⟩ := allK_eq e j (fun x1 x2 x3 x4 x5 x6 x7 ok =>
     ok && sameB x1 v' && sameB x2 a' && sameB x3 t' && sameB x4 bd && sameB x5 cd
       && sameB x6 bp && sameB x7 cp)
-  rw [eq] at h
-  simp only [Bool.and_eq_true] at h
-  obtain ⟨⟨⟨⟨⟨⟨⟨ok, h1⟩, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩, h7⟩ := h
-  obtain ⟨f1, f2, f3⟩ := flags ok
-  have F := freq_sound e j hj f1
-  have D := diag_sound e j hj f2
-  have P := pole_sound e j hj f3
-  have g1 := eq_sameB h1
-  have g2 := eq_sameB h2
-  have g3 := eq_sameB h3
-  have g4 := eq_sameB h4
-  have g5 := eq_sameB h5
-  have g6 := eq_sameB h6
-  have g7 := eq_sameB h7
-  clear h1 h2 h3 h4 h5 h6 h7 flags f1 f2 f3
-  -- Make the computed boxes opaque, so that nothing is ever evaluated at a variable `j`.
-  generalize (freqCalc e j).1 = x at F g1 g2 g3
-  generalize (diagCalc e j).1 = d1 at D g4
-  generalize (diagCalc e j).2.1 = d2 at D g5
-  generalize (poleCalc e j).1 = p1 at P g6
-  generalize (poleCalc e j).2.1 = p2 at P g7
-  subst g1 g2 g3 g4 g5 g6 g7
-  exact ⟨F, D.1, D.2, P.1, P.2⟩
+  exact glue e j (freqCalc e j) (diagCalc e j) (poleCalc e j) o v' a' t' bd cd bp cp _ _ _ _
+    (freq_sound e j hj) (diag_sound e j hj) (pole_sound e j hj) flags
+    (eq.symm.trans ((allCheck_def e j v' a' t' bd cd bp cp).symm.trans h))
 
 end CRALP.Freq
 
