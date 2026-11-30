@@ -44,7 +44,7 @@ def finish(status, reason=None):
     (out / "receipts.json").write_text(json.dumps({
         "status": status, "reason": reason, "modules": result,
         "sources": {str(p.relative_to(REPO)): sha(p) for p in sources if p.is_file()},
-        "scope": "Identities for the entries of Checks, the row computation on boxes and its soundness. No "
+        "scope": "Identities for the entries of Checks, the row computation and the sums on boxes, and their soundness. No "
                  "data is evaluated. Not a proof of CR-ALP."},
         indent=1) + "\n")
     print(status, reason or "")
@@ -72,7 +72,8 @@ for p in ("pilot/PilotCore.lean", "pilot/PilotSound.lean", "freq/FreqCore.lean",
           "freq/FreqPoleCore.lean", "freq/FreqPoleSound.lean",
           "freq/FreqShiftNat.lean", "freq/FreqAllCore.lean", "freq/FreqAllSound.lean",
           "block/BlockCore.lean", "block/BlockSound.lean",
-          "rows/RowIdentities.lean", "rows/RowCore.lean", "rows/RowSound.lean"):
+          "rows/RowIdentities.lean", "rows/RowCore.lean", "rows/RowSound.lean",
+          "rows/SumCore.lean", "rows/SumSound.lean"):
     shutil.copy(F / p, work)
 gen = wl / "freq-gen"
 gen.mkdir(exist_ok=True)
@@ -102,6 +103,8 @@ pre(["DirectedInterval", "AnalyticGuards", "ElementarySeries", "TrigSeries", "Pi
      "FreqPoleSound", "FreqShiftNat", "FreqAllCore", "FreqAllSound", "BlockCore", "BlockSound"])
 run("RowCore")
 run("RowSound", 7)
+run("SumCore")
+run("SumSound", 7)
 for x in ("lean-toolchain", "lake-manifest.json"):
     shutil.copy(wl / x, out)
 finish("ROWS_PASS")
