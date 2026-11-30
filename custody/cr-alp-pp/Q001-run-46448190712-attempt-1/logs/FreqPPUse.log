@@ -1,0 +1,4 @@
+'CRALP.Freq.bpp_value_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.cpp_value_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.bpp_value_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.cpp_value_false' depends on axioms: [propext, Classical.choice, Quot.sound]
