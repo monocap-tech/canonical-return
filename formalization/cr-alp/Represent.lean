@@ -543,6 +543,7 @@ lemma ft_decay (h h' : ℝ → ℝ) (hd : ∀ x, HasDerivAt h (h' x) x) (hc : Co
     rw [hw, norm_mul, Complex.norm_I, Complex.norm_real, Real.norm_eq_abs, one_mul]
   have key : w * FT ((Icc (-a) a).indicator h) r
       = (h a : ℂ) * E a - (h (-a) : ℂ) * E (-a) - ∫ u in (-a)..a, (h' u : ℂ) * E u := by
+    simp only [Pi.mul_apply] at ftc
     rw [← ftc]
     ring
   have b1 : ‖∫ u in (-a)..a, (h' u : ℂ) * E u‖ ≤ ∫ x in (-a)..a, |h' x| := by
@@ -663,12 +664,12 @@ lemma coef_off (r : paritySub D F.s) (hr : r ∈ T F) (j : ℕ) (h : ¬ Tl F j) 
         rw [F.hs]
         cases F.even <;> simp
       rcases neg_one_pow_eq_or ℝ j with h1 | h1 <;> rcases s1 with s2 | s2
-      · exact absurd (by rw [h1, s2]) hp
       · rw [h1, s2]
         norm_num
+      · exact False.elim (hp (by rw [h1, s2]))
+      · exact False.elim (hp (by rw [h1, s2]; norm_num))
       · rw [h1, s2]
         norm_num
-      · exact absurd (by rw [h1, s2]; norm_num) hp
     have key : coef ((r : D) : ℝ → ℝ) j
         = (F.s * -((-1 : ℝ) ^ j)) * coef ((r : D) : ℝ → ℝ) j := by
       unfold coef
