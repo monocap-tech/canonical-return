@@ -1,22 +1,13 @@
 import FreqPoleCore
+import FreqShiftNat
 
 /-! All integer ranges of one frequency in one pass: the same operations as `freqCalc`,
 `diagCalc` and `poleCalc`, with each shared quantity computed once and every intermediate
-result forced. Core Lean only. -/
+result forced; the digamma shift sums run on natural numbers (`FreqShiftNat`). Core Lean
+only. -/
 
 namespace CRALP.Freq
 open CRALP.Pilot
-
-/-- The shift sums of `imPsi` and `psiRe` on common denominators. -/
-def shAll (y y2 : Box) : Nat → Box × Box × Box
-  | 0 => (⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩)
-  | m+1 =>
-    match shAll y y2 m with
-    | (a, b, c) =>
-      forceB a fun a => forceB b fun b => forceB c fun c =>
-      forceB (gadd (ofQ ((4*(m:Int)+1)*(4*(m:Int)+1)) 16) y2) fun d =>
-      forceB (gdiv (ofQ (4*(m:Int)+1) 4) d) fun t =>
-      forceB (gdiv y d) fun s => (gadd a s, gadd b t, gadd c (gsub (gmul t t) (gmul s s)))
 
 /-- `esL` and `e2sL` in one loop. -/
 def esAll (v2 : Box) : Nat → Nat → Box → Box → Box → Box × Box
@@ -79,7 +70,7 @@ def psiAll {α : Type} (y : Box) (k : Box → Box → Box → Bool → Bool → 
           match lnB N with
           | (ln, ol) =>
             forceB ln fun ln =>
-            match shAll y y2 128 with
+            match shNat y y2 with
             | (a, b, c) =>
               forceB a fun a => forceB b fun b => forceB c fun c =>
               forceB (gadd (widen (gsub (gsub arg (divN ui 2)) i0) 1000) a) fun im =>
