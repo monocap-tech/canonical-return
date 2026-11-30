@@ -1,0 +1,14 @@
+{
+ "rows": [
+  851,
+  1023,
+  1535,
+  2047
+ ],
+ "generators": 425,
+ "columns": 43,
+ "freq_modules": 7,
+ "frequencies": 429,
+ "width_allowed": 1000000000000,
+ "widest_entry": 550227561
+}

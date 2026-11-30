@@ -1,0 +1,32 @@
+cralp/FreqPoleSound.lean:233:35: warning: `if_false` has been deprecated: Use `ite_false` instead
+cralp/FreqPoleSound.lean:236:15: warning: `if_true` has been deprecated: Use `ite_true` instead
+cralp/FreqPoleSound.lean:243:35: warning: `if_false` has been deprecated: Use `ite_false` instead
+cralp/FreqPoleSound.lean:249:15: warning: `if_true` has been deprecated: Use `ite_true` instead
+cralp/FreqPoleSound.lean:293:37: warning: `if_false` has been deprecated: Use `ite_false` instead
+cralp/FreqPoleSound.lean:296:17: warning: `if_true` has been deprecated: Use `ite_true` instead
+cralp/FreqPoleSound.lean:313:2: warning: Unused tactic linter: `beta_reduce` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+cralp/FreqPoleSound.lean:384:35: warning: `if_false` has been deprecated: Use `ite_false` instead
+cralp/FreqPoleSound.lean:387:15: warning: `if_true` has been deprecated: Use `ite_true` instead
+cralp/FreqPoleSound.lean:440:35: warning: `if_false` has been deprecated: Use `ite_false` instead
+cralp/FreqPoleSound.lean:448:15: warning: `if_true` has been deprecated: Use `ite_true` instead
+cralp/FreqPoleSound.lean:529:47: warning: `if_false` has been deprecated: Use `ite_false` instead
+cralp/FreqPoleSound.lean:529:57: warning: `if_true` has been deprecated: Use `ite_true` instead
+cralp/FreqPoleSound.lean:529:47: warning: `if_false` has been deprecated: Use `ite_false` instead
+cralp/FreqPoleSound.lean:529:57: warning: `if_true` has been deprecated: Use `ite_true` instead
+cralp/FreqPoleSound.lean:537:47: warning: `if_false` has been deprecated: Use `ite_false` instead
+cralp/FreqPoleSound.lean:537:57: warning: `if_true` has been deprecated: Use `ite_true` instead
+cralp/FreqPoleSound.lean:537:47: warning: `if_false` has been deprecated: Use `ite_false` instead
+cralp/FreqPoleSound.lean:537:57: warning: `if_true` has been deprecated: Use `ite_true` instead
+cralp/FreqPoleSound.lean:584:20: warning: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
+cralp/FreqPoleSound.lean:586:14: warning: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
+cralp/FreqPoleSound.lean:586:27: warning: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
+'CRALP.Freq.encl_psiQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.encl_psiOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.S2_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.Ib_res' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.encl_ecL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.ecSB_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.ppB_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.pole_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
