@@ -281,3 +281,11 @@ the bulk run (needs owner approval). Estimate about 9 kernel hours (extrapolatio
 
 Still open: the real contraction shapes and gram matrices, positivity certificates, data export, job
 layout, the bulk run (needs owner approval).
+
+## Update 23 (2026-11-30 PT): chunked computation with a join job
+
+Run 46491915444 PASS (after two repairs): independent chunk jobs, then one join job proving the row
+results from their compiled output. Four files at once on a runner give about 2.5 times the
+throughput. Projected waiting time for frequencies and rows about 20 to 25 minutes on 20 runners
+(extrapolation). The row join should be split for memory. Gram matrices and certificates are not
+covered. The bulk run still needs owner approval. Details: `CR-ALP_CHUNKED_TEST.md`.
