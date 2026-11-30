@@ -324,3 +324,16 @@ NOT proved: that the integer matrices tested enclose the matrices in `Checks`. T
 outside Lean from the exported data (hashes as before; numpy 2.5.5, Python 3.14.4 on the runner).
 Still open in check 3: row assembly, Gram and prefix sums, far tail, export and construction of the
 two `Checks`.
+
+## Update 27 (2026-11-30 PT): row assembly (check 3, second part)
+
+Run 46509905863 PASS after one compile repair (custody `custody/cr-alp-rows/`, files
+`formalization/cr-alp/rows/`). Proved in Lean, standard axioms only:
+- `RowIdentities`: the entries `Emat`, `resid`, `E0`, `zent`, `eent` of `Checks` equal explicit
+  finite expressions in the entry functions.
+- `RowSound`: enclosed inputs give enclosed rows (`kap`, correction rows including the bank
+  diagonal, low-mode response rows, pole rows, tail coefficients), and the missing range for the pole
+  coefficient `cm j` (`cm_sound`).
+
+No row has been evaluated on data with this code yet. Still open in check 3: Gram and prefix sums,
+the far tail, export and construction of the two `Checks`.
