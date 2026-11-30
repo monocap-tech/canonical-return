@@ -177,3 +177,10 @@ sine-factor bounds 4/5 (Gamma) and 4 (prime). `cross_tail` and `high_tail` remai
 moment expansion of the mode sums, the pole-function terms, and the final square-sum bound.
 The coefficient formulas those estimates start from are now derived in Lean (this replaces the
 corresponding sentence of Update 7).
+
+## Update 10 (2026-11-29 PT): far-tail bound reduced to the pole terms
+
+`FarSeries.lean` (run 46340005386) bounds both tail fields by (series norm + P)^2, where the
+series norm is a finite expression in moments and P^2 bounds the square sum of the pole terms.
+Open: P (123Y-style estimate), and the passage from each z to tau * Hm z. The coefficient
+definitions agree numerically with the program values (floating point, j <= 600).

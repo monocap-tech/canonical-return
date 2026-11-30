@@ -257,9 +257,27 @@ Cutoff stays 2049; sine-factor constants 4/5 (Gamma) and 4 (prime) on both sides
   123H section 1, compared by reading, not numerically). The multiple of the pole coefficients
   stays free.
 - [x] `freq_even`, `freq_odd`: all generator frequencies are below 2049.
-- [ ] Expansion of the three mode sums in moments, with remainder.
+- [x] Expansion of the three mode sums in moments, with remainder (see next section).
 - [ ] Bounds for the pole-function terms (record 123Y: sums with oscillating prime phases).
-- [ ] The square-sum bound for `cross_tail` and `high_tail` in finitely computable form.
+- [ ] The square-sum bound for `cross_tail` and `high_tail` in finitely computable form
+  (reduced to moments plus the pole terms; see next section).
+
+## Far-tail bound, second piece (added 2026-11-29 PT)
+
+`FarSeries.lean`, run 46340005386 (T026) PASS; custody/cr-alp-tail-wire/T026-run-46340005386-attempt-1.
+Two proof-only repairs (T024 and T025 failed; no statement or number changed).
+
+- [x] `coef_split`: past the cutoff, coefficient = pole terms + series part, with the series part
+  bounded by finitely many moments (centred as in the programs) and a remainder.
+- [x] `sum_v`: square sums of inverse powers of v over one parity.
+- [x] `high_tail_of`, `cross_tail_of`: the tail field is at most (series norm + P)^2, given only
+  that the pole terms have square sum at most P^2.
+- [ ] A bound P for the pole terms (record 123Y).
+- [ ] For the matrix side: turning the bound at each vector z into tau * Hm z by finite
+  quadratic-form checks.
+- Numeric comparison (floating point, not proof): the definitions behind AI, cm, the pole Gamma
+  entry and the pole prime entry agree with the 046/123AQ2 program values to 1e-12 or better for
+  j <= 600; research/CR-ALP_far_coeff_check.py.
 
 ## Lean gate items
 
