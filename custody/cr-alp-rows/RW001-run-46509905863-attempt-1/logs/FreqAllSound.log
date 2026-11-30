@@ -1,0 +1,50 @@
+cralp/FreqAllSound.lean:343:7: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+cralp/FreqAllSound.lean:344:7: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+cralp/FreqAllSound.lean:342:7: warning: Unused tactic linter: `rcases argB y with ⟨arg, oa⟩` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+cralp/FreqAllSound.lean:343:7: warning: Unused tactic linter: `simp only [forceB_eq]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+cralp/FreqAllSound.lean:344:7: warning: Unused tactic linter: `rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+cralp/FreqAllSound.lean:459:72: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+cralp/FreqAllSound.lean:459:72: warning: Unused tactic linter: `(try rfl)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+cralp/FreqAllSound.lean:479:42: warning: This simp argument is unused:
+  forceB_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+cralp/FreqAllSound.lean:479:58: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+cralp/FreqAllSound.lean:479:58: warning: Unused tactic linter: `(try rfl)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+cralp/FreqAllSound.lean:502:42: warning: This simp argument is unused:
+  forceB_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+cralp/FreqAllSound.lean:502:58: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+cralp/FreqAllSound.lean:502:58: warning: Unused tactic linter: `(try rfl)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'CRALP.Freq.shNat_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.allK_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.all_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

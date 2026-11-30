@@ -1,0 +1,9 @@
+cralp/BlockSound.lean:37:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/BlockSound.lean:38:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/BlockSound.lean:40:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/BlockSound.lean:41:17: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/BlockSound.lean:43:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/BlockSound.lean:44:19: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/BlockSound.lean:46:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'CRALP.Block.ordered_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Block.contract_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

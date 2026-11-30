@@ -1,0 +1,48 @@
+{
+ "status": "ROWS_PASS",
+ "reason": null,
+ "modules": {
+  "RowIdentities": {
+   "seconds": 5.1,
+   "exit": 0,
+   "peak_mb": 7307,
+   "source_sha256": "2553a377381422d29ec1144b7c1b52e3386fc37e95e637bef3b125d2dfa2a09c",
+   "status": "PASS",
+   "issues": [],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "audited": 7
+  },
+  "RowCore": {
+   "seconds": 0.8,
+   "exit": 0,
+   "peak_mb": 501,
+   "source_sha256": "11e109027f591f2e00a8d36a079f42ad77ab605b21815f667b4697f3fa4b249c",
+   "status": "PASS"
+  },
+  "RowSound": {
+   "seconds": 5.9,
+   "exit": 0,
+   "peak_mb": 7395,
+   "source_sha256": "2b4643053ab263f47431f74ee7998282cec59e082670ca06419905b65434bb95",
+   "status": "PASS",
+   "issues": [],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "audited": 7
+  }
+ },
+ "sources": {
+  "formalization/cr-alp/rows/RowCore.lean": "11e109027f591f2e00a8d36a079f42ad77ab605b21815f667b4697f3fa4b249c",
+  "formalization/cr-alp/rows/RowIdentities.lean": "2553a377381422d29ec1144b7c1b52e3386fc37e95e637bef3b125d2dfa2a09c",
+  "formalization/cr-alp/rows/RowSound.lean": "2b4643053ab263f47431f74ee7998282cec59e082670ca06419905b65434bb95",
+  "formalization/cr-alp/rows/rows_ci.py": "1aeceb841262beb5aeed602b2eada834409798ccfb33c2d39953e2f5baf76a15"
+ },
+ "scope": "Identities for the entries of Checks, the row computation on boxes and its soundness. No data is evaluated. Not a proof of CR-ALP."
+}

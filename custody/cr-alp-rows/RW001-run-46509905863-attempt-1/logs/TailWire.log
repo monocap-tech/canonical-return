@@ -1,0 +1,4 @@
+'CRALP.TailWire.plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.TailWire.tailFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.TailWire.C_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.TailWire.fixed_collar_from_rest' depends on axioms: [propext, Classical.choice, Quot.sound]

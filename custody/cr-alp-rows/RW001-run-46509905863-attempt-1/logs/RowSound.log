@@ -1,0 +1,9 @@
+cralp/RowSound.lean:383:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/RowSound.lean:390:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'CRALP.Rows.cm_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.kap_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.cmRow_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.bmRow_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.poleRow_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.zRow_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.eVal_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
