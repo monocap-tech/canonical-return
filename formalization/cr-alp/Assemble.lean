@@ -127,8 +127,11 @@ lemma coef_pole (e : Bool) (i : ℕ) : coef (poleFn e) i = pc e i := by
       exact TailWire.coef_mode_zero _
     have hi' : 1 ≤ i := hi
     have hs : sg e * -((-1 : ℝ) ^ i) = -1 := by
-      rcases neg_one_pow_eq_or ℝ i with h1 | h1 <;> cases e <;>
-        norm_num [sg, h1, hi'] at h ⊢
+      have hne : -((-1 : ℝ) ^ i) ≠ sg e := fun q => h ⟨hi', q⟩
+      rcases neg_one_pow_eq_or ℝ i with h1 | h1 <;> cases e <;> rw [h1] at hne ⊢ <;>
+        first
+          | exact absurd (by norm_num [sg]) hne
+          | norm_num [sg]
     have key : (∫ x, poleFn e x * mode i x)
         = (sg e * -((-1 : ℝ) ^ i)) * ∫ x, poleFn e x * mode i x := by
       rw [← integral_const_mul]
