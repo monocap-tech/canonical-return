@@ -1,0 +1,75 @@
+{
+ "status": "FAILED",
+ "reason": "SumSound",
+ "modules": {
+  "RowIdentities": {
+   "seconds": 6.0,
+   "exit": 0,
+   "peak_mb": 7307,
+   "source_sha256": "2553a377381422d29ec1144b7c1b52e3386fc37e95e637bef3b125d2dfa2a09c",
+   "status": "PASS",
+   "issues": [],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "audited": 7
+  },
+  "RowCore": {
+   "seconds": 1.3,
+   "exit": 0,
+   "peak_mb": 501,
+   "source_sha256": "11e109027f591f2e00a8d36a079f42ad77ab605b21815f667b4697f3fa4b249c",
+   "status": "PASS"
+  },
+  "RowSound": {
+   "seconds": 7.6,
+   "exit": 0,
+   "peak_mb": 7397,
+   "source_sha256": "2b4643053ab263f47431f74ee7998282cec59e082670ca06419905b65434bb95",
+   "status": "PASS",
+   "issues": [],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "audited": 7
+  },
+  "SumCore": {
+   "seconds": 1.3,
+   "exit": 0,
+   "peak_mb": 497,
+   "source_sha256": "4e1b8a68dedf8e0b0afc88c4a98edc11983f2396bb72fd25841c8de7980a321d",
+   "status": "PASS"
+  },
+  "SumSound": {
+   "seconds": 6.0,
+   "exit": 1,
+   "peak_mb": 7351,
+   "source_sha256": "f44902c3a4127ec6f2550d89fd0028c23ca51691730c45e24df18de0a2208947",
+   "status": "FAIL",
+   "issues": [
+    "compiler exit 1",
+    "compiler error",
+    "CRALP.Rows.gram_sound: forbidden axiom ['sorryAx']"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "audited": 6
+  }
+ },
+ "sources": {
+  "formalization/cr-alp/rows/RowCore.lean": "11e109027f591f2e00a8d36a079f42ad77ab605b21815f667b4697f3fa4b249c",
+  "formalization/cr-alp/rows/RowIdentities.lean": "2553a377381422d29ec1144b7c1b52e3386fc37e95e637bef3b125d2dfa2a09c",
+  "formalization/cr-alp/rows/RowSound.lean": "2b4643053ab263f47431f74ee7998282cec59e082670ca06419905b65434bb95",
+  "formalization/cr-alp/rows/SumCore.lean": "4e1b8a68dedf8e0b0afc88c4a98edc11983f2396bb72fd25841c8de7980a321d",
+  "formalization/cr-alp/rows/SumSound.lean": "f44902c3a4127ec6f2550d89fd0028c23ca51691730c45e24df18de0a2208947",
+  "formalization/cr-alp/rows/rows_ci.py": "878c3ae551c02ad7f0a40db735741f0336b1876d617933deec0a526a9040e6d4"
+ },
+ "scope": "Identities for the entries of Checks, the row computation and the sums on boxes, and their soundness. No data is evaluated. Not a proof of CR-ALP."
+}

@@ -1,0 +1,5 @@
+'CRALP.GammaEntries.gamma_polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.GammaEntries.gamma_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.GammaEntries.gamma_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.GammaEntries.form_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.GammaEntries.form_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
