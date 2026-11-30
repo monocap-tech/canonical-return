@@ -1,0 +1,25 @@
+{
+ "frequencies": 32,
+ "seconds": {
+  "PilotCore": 0.28,
+  "FreqCore": 1.26,
+  "FreqDiagCore": 0.48,
+  "FreqPoleCore": 2.49,
+  "FreqAllCore": 0.28,
+  "Bench_freq": 64.4,
+  "Bench_diag": 169.59,
+  "Bench_pole": 123.05,
+  "Bench_all": 182.32
+ },
+ "exit": {
+  "PilotCore": 0,
+  "FreqCore": 0,
+  "FreqDiagCore": 0,
+  "FreqPoleCore": 0,
+  "FreqAllCore": 0,
+  "Bench_freq": 0,
+  "Bench_diag": 0,
+  "Bench_pole": 0,
+  "Bench_all": 0
+ }
+}
