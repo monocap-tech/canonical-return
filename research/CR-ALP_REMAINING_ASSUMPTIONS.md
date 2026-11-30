@@ -369,3 +369,21 @@ proof steps; no statement or number changed. Proved in Lean, standard axioms onl
 
 The far-tail code has not been evaluated on data. Still open in check 3: the step from boxes to the
 certificate matrices, the final inequalities, the data export and the construction of the two `Checks`.
+
+## Update 30 (2026-11-30 PT): join from boxes to `Checks` (check 3, fifth part)
+
+Run 46526187294 PASS on the first compile (custody `custody/cr-alp-rows/JN001-run-46526187294-attempt-1`,
+files `formalization/cr-alp/join/`). Proved in Lean, standard axioms only (`JoinSound`, 9 audited):
+- boxes around a matrix plus a passing integer certificate give `Psd`, including the residual
+  condition on the 10^-160 grid (`psd_of_boxes`, `residual_psd`, `corrected_psd`, `basis_psd`,
+  `prefix_psd`);
+- the four final inequalities as Boolean tests on boxes (`cross_le`, `pos_of`, `u_le`, `beta_le_of`);
+- `checks_of_boxes`: integer data, boxes that enclose `Emat`, `Gp`, `resid`, `E0`, the prefix sum,
+  `tauT` and `tT`, and one passing Boolean (`sectorOk`) give `Checks` for the sector, with order 32,
+  `xMax = 1/10^20`, and `rho`, `uMax` in hundredths.
+
+`checks_of_boxes` takes the enclosures as a hypothesis (`Enclosed`). Still open in check 3:
+- the driver that runs the frequency, row, sum and far-tail code on a sector's data, split into
+  chunks, and proves `Enclosed` for its output;
+- the data export as Lean literals;
+- a test of the row, sum, far-tail and join code on real data in the kernel. None has been run.
