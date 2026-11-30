@@ -161,3 +161,11 @@ still need to be derived in Lean from the closed-form entries.
 Open computation-side work: `Hfloor`, `corrected`, `cross_prefix`, `cross_ratio`, `low_residual`,
 `value_pos`, `U_le`, `beta_le` restated as finite checks; enclosures of entries tied to data; the
 numeric runs (not started, no large run without owner approval).
+
+## Update 8 (2026-11-29 PT): cutoff screening
+
+Screening only; details in `CR-ALP_FAR_TAIL_SCREENING.md`. J = 1536 does not fit the
+present rho ceilings even with sharper constants. J about 1792 fits narrowly, but needs a
+prime-tail constant (11/10) with no derivation yet. At J = 2048, using the gamma constant
+4/5 on the trial side as well takes U/E from .43/.38 to .22/.20. This replaces the earlier
+statement that J = 2048 is forced: it is forced by the recorded tail constants.

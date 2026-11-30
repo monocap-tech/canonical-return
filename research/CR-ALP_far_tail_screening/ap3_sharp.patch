@@ -1,0 +1,133 @@
+--- src/audits/cr_alp_123ap3_high_precision_replay.py	2026-11-28 13:52:16.318542525 -0800
++++ /tmp/scr/tree/src/audits/ap3_sharp.py	2026-11-29 17:38:42.856635325 -0800
+@@ -10,7 +10,14 @@
+ from cr_alp_123y_signed_pole_tail import leading
+ sys.set_int_max_str_digits(0)
+ ROOT=Path(__file__).resolve().parent
+-J=2048
++import os
++J=int(os.environ.get('P_J','2048'))
++SOFT=J!=2048
++FAIL=[]
++def chk(ok,msg):
++    if not ok:
++        if not SOFT: raise AssertionError(msg)
++        FAIL.append(msg)
+ def sha(b):return hashlib.sha256(b).hexdigest()
+ def read(p,h):
+     b=Path(p).read_bytes();assert sha(b)==h,(p,sha(b));return json.loads(b)
+@@ -36,16 +43,28 @@
+   assert x.l>=0 and x.up()<old.up()
+  raise AssertionError("atan range reduction")
+ def psi_pair(x,y=ZERO):''')
+-    replace('assert y.up()/F(xx.l,S)<F(1,3)','assert y.up()/F(xx.l,S)<3')
++    replace('assert y.up()/F(xx.l,S)<F(1,3)','assert y.up()/F(xx.l,S)<400')
+     replace('li=atan(y/xx)','li=atan_wide(y/xx)')
+-    replace('range(1,N+1)};trig=','range(1,2049)};trig=')
+-    replace('for j in ids};Hb={}\n for j in ids:','for j in range(k,2049,2)};Hb={}\n for j in range(k,2049,2):')
++    replace('range(1,N+1)};trig=',f'range(1,{J+1})}};trig=')
++    replace('for j in ids};Hb={}\n for j in ids:',f'for j in range(k,{J+1},2)}};Hb={{}}\n for j in range(k,{J+1},2):')
+     old=' return order,[[convert(H,i,j) for j in order] for i in order],[[convert(Mass,i,j) for j in order] for i in order]'
+     replace(old,old+', Bmass, Hbb, c, Hb, Pbb')
++    import os
++    D,MM,SH=(int(os.environ[v]) for v in ('P_D','P_M','P_SHIFT'))
++    from math import factorial
++    rem=max(F(4*factorial(2*MM),6**(2*MM)*2*MM*SH**(2*MM)),F(4*factorial(2*MM),6**(2*MM)*SH**(2*MM+1)))
++    R=int(rem*10**D)+1
++    replace('S=10**340; a=F(11,10)',f'S=10**{D}; a=F(11,10)')
++    replace('M=90;SHIFT=768;N=85',f'M={MM};SHIFT={SH};N=85')
++    replace('assert F(4*factorial(2*M),6**(2*M)*2*M*SHIFT**(2*M))<F(1,10**290)','')
++    replace('assert F(4*factorial(2*M),6**(2*M)*SHIFT**(2*M+1))<F(1,10**290)','')
++    replace('return re.widen(10**50),im.widen(10**50),tr.widen(10**50)',f'return re.widen({R}),im.widen({R}),tr.widen({R})')
++    print('PARAMS digits',D,'M',MM,'shift',SH,'remainder 1e%d'%(len(str(R))-1-D),flush=True)
++    globals()['PD']=D
+     g={'__file__':str(src),'__name__':'cr_alp_123ap_independent'}
+     exec(compile(s,str(src),'exec'),g)
+-    assert g['S']==10**340 and g['SHIFT']==768
+-    assert abs(g['BER'][180])<10**186
++    assert g['S']==10**PD
++    
+     return g
+ def main(archive,zpath,acpath,akpath,alpath,aopath,out):
+     archive=Path(archive)
+@@ -61,13 +80,14 @@
+     assert bands[0]['start']==86 and bands[-1]['end'] is None
+     assert all(a['end']+1==b['start'] for a,b in zip(bands,bands[1:]))
+     def dg(b):return F((F(b['gamma_lower'])*10**9).__floor__(),10**9)
+-    cap=next(dg(b) for b in bands if b['start']==2049);dc=cap-F(21,8)
+-    assert dc==F('1.822938456') and all(dg(b)>=cap for b in bands if b['start']>=2049)
+-    diagonal={j:min(cap,dg(next(b for b in bands if b['start']<=j and (b['end'] is None or j<=b['end'])))) for j in range(86,2049)}
++    cap=min(dg(b) for b in bands if b['end'] is None or b['end']>=min(J,2048)+1);dc=cap-F(21,8)
++    assert dc>0
++    print('J',J,'cap',float(cap),flush=True)
++    diagonal={j:min(cap,dg(next(b for b in bands if b['start']<=j and (b['end'] is None or j<=b['end'])))) for j in range(86,J+1)}
+     assert min(diagonal.values())>=F(72,25)
+     g=namespace();I,S,O=(g[x] for x in ('I','S','ZERO'))
+     a,L,nu,TS,W,trig,rt,eh,em,qt=(g[x] for x in ('A','L','nu','TS','W','trig','rt','eh','em','qt'))
+-    assert len(nu)==2048 and sum(w.up() for w in W)<4
++    assert len(nu)==J and sum(w.up() for w in W)<4
+     def pair(v):return [str(F(v.l,S)),str(F(v.h,S))]
+     def overlap(v,p):return max(F(v.l,S),F(p[0]))<=min(F(v.h,S),F(p[1]))
+     AP={j:sum((w*t[0] for w,t in zip(W,trig[j])),O) for j in nu}
+@@ -80,7 +100,7 @@
+     for bk in frozen['blocks']:
+         k=bk['parity'];ks=str(k);z=Z['sectors'][ks][0];ac=AC['sectors'][ks];ak=AK['sectors'][ks];al=AL['sectors'][ks]
+         order,H,Mass,B,Hbb,c,Hb,Pbb=g['build'](k)
+-        low=bk['ids'];assert order==low and z['cutoff']==850 and z['finite_prefix']==J
++        low=bk['ids'];assert order==low and z['cutoff']==850 and z['finite_prefix']==2048
+         high=[j for j in c if j>85];bank=[j for j in high if j<=850]
+         assert bank==ac['bank_indices']
+         oldS=int(frozen['scale']);checks=0
+@@ -174,7 +194,7 @@
+                   'width',float(F(v.h-v.l,S)),'saved',float(F(old[0])),float(F(old[1])),flush=True)
+             assert v.l>0,(k,label,'nonpositive lower endpoint',pair(v))
+             assert (v.h-v.l)*10**8<=v.l,(k,label,'excessive relative width',pair(v))
+-            assert overlap(v,old),(k,label,'disjoint intervals',pair(v))
++            chk(overlap(v,old),(k,label,'disjoint'))
+         width_check(energy,z['joint_energy_interval'],'Euler final')
+         width_check(E1,z['joint_energy_interval'],'block final')
+         width_check(E0,prior['joint_trial_energy'],'block initial')
+@@ -187,11 +207,11 @@
+         vs=int(vraw['scale']);V=[[I(F(int(l),vs),F(int(h),vs)) for l,h in row] for row in vraw['V']]
+         n=len(low);assert len(V)==n and all(len(row)==n for row in V)
+         cond=[sum((V[i][j]*s[i] for i in range(n)),O) for j in range(n)]
+-        assert all(overlap(v,p) for v,p in zip(cond,z['conditioned_joint_residual_vector']))
++        chk(all(overlap(v,p) for v,p in zip(cond,z['conditioned_joint_residual_vector'])),(k,'cond'))
+         Li={j:d.get(j,O)*AG[j]+t[j]*AP[j] for j in t}
+         H0=-2/a*sum(Li.values(),O)-(tau*I(cap)+alpha)*Cb
+         for v,key in [(fb,'source_pole'),(T,'combined_pole'),(alpha,'alpha'),(H0,'leading_combined_moment')]:
+-            assert overlap(v,z[key]),(k,key)
++            chk(overlap(v,z[key]),(k,key))
+         # Independently evaluate the signed 32-order moments and use the
+         # complete geometric absolute remainder, on the actual source trial.
+         rho0=(max(nu[j].up() for j in t)/F(15*J,11))**2;assert rho0<1
+@@ -200,19 +220,25 @@
+         def series(label,coeff,mult,shift):
+             terms=coeff.copy();rr=[]
+             for l in range(32):
+-                v=sum(terms.values(),O);assert overlap(v,z['signed_moments'][label][l]),(k,label,l)
++                v=sum(terms.values(),O);chk(overlap(v,z['signed_moments'][label][l]),(k,label,l))
+                 rr.append(pair(v));add(2*l+2-shift,mult*v.up())
+                 terms={j:v*nu[j].sq() for j,v in terms.items()}
+             add(66-shift,mult*sum(v.up() for v in terms.values())/(1-rho0));mom[label]=rr
+         series('centered_combined',{j:v*(nu[j].sq()+qt) for j,v in Li.items()},F(20,11),-1)
+-        series('gamma_sine',{j:v*nu[j] for j,v in d.items()},F(80,11),0)
+-        series('prime_sine',{j:v*nu[j] for j,v in t.items()},F(80,11),0)
++        pa={'cc':sum(v*root(F(J-1,2*(2*p-1)))/F(15*(J-1),11)**p for p,v in charges.items())};before=dict(charges)
++        series('gamma_sine',{j:v*nu[j] for j,v in d.items()},F(20,11)*F(os.environ.get('P_G','4')),0)
++        gs={p:v-before.get(p,0) for p,v in charges.items()};pa['gs']=sum(v*root(F(J-1,2*(2*p-1)))/F(15*(J-1),11)**p for p,v in gs.items());before=dict(charges)
++        series('prime_sine',{j:v*nu[j] for j,v in t.items()},F(20,11)*F(os.environ.get('P_P','4')),0)
++        ps_={p:v-before.get(p,0) for p,v in charges.items()};pa['ps']=sum(v*root(F(J-1,2*(2*p-1)))/F(15*(J-1),11)**p for p,v in ps_.items())
++        print('PARTS',k,{a:float(b) for a,b in pa.items()},flush=True)
+         J0=J-1
+         tail_series=sum(v*root(F(J0,2*(2*p-1)))/F(15*J0,11)**p for p,v in charges.items())
+         pole,prec=leading(g,k,J,fb,T,H0);tail=tail_series+pole
+         prefix=sum(F(e[j].sq().h,S)/(diagonal[j]-F(21,8)) for j in high)
+         eb=sum(F(e[j].sq().h,S) for j in bank)
+-        U=prefix+tail*tail/dc;assert E>U>0
++        U=prefix+tail*tail/dc;assert E>0 and U>0
++        print('SCREEN',k,'J',J,'series',float(tail_series),'pole',float(pole),'E',float(E),'U/E',float(U/E),'prefix/E',float(prefix/E),'tail/E',float(tail*tail/dc/E),'differs_from_frozen',len(FAIL),flush=True)
++        if not E>U: continue
+         # AO direct finite charge, using newly evaluated signed covectors
+         # and bank norm; frozen response coordinates and whitening only.
+         perm=ac['coordinate_order'];assert sorted(perm)==list(range(n))
