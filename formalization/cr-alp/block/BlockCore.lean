@@ -22,7 +22,7 @@ def entry (w : Int) (f g : Freq) : Int × Int × Bool :=
 
 /-- `acc + x * q`, column by column, forced. -/
 def axpy {α : Type} (x : Int) : List Int → List Int → (List Int → α) → α
-  | q :: qs, a :: as, k => force (a + x * q) fun s => axpy x qs as fun r => k (s :: r)
+  | q :: qs, a :: acc, k => force (a + x * q) fun s => axpy x qs acc fun r => k (s :: r)
   | _, _, k => k []
 
 /-- Contract the row of frequency `g` against the generators `L`, each with its column values. -/

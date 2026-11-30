@@ -28,9 +28,7 @@ lemma ordered_entry (e : Bool) (i j : ℕ) (hij : i ≠ j) (w : ℤ) (f g : Freq
     simp only [forceB_eq, Prod.mk.injEq, Bool.and_eq_true, decide_eq_true_eq] at hab
     obtain ⟨hr, hc, ⟨⟨h0, h1⟩, w1⟩, w2⟩ := hab
     refine ⟨⟨gneg (dd a.v b.v a.a b.a), gneg (dd a.v b.v a.t b.t)⟩, ?_, hr, hc, w1, w2⟩
-    unfold orderedOk
-    simp only [Bool.and_eq_true, decide_eq_true_eq]
-    exact ⟨⟨⟨h0, h1⟩, trivial⟩, trivial⟩
+    simp [orderedOk, h0, h1]
   have pair : ∃ en : Ent, pairOk f g en = true ∧ en.r.lo = r ∧ en.c.lo = c
       ∧ en.r.hi - en.r.lo ≤ w ∧ en.c.hi - en.c.lo ≤ w := by
     unfold entry at h
@@ -59,16 +57,15 @@ lemma near {b : Box} {x : ℝ} {w : ℤ} (h : Encl b x) (hw : b.hi - b.lo ≤ w)
   rw [abs_le]
   constructor <;> linarith [h'.1, h'.2]
 
-lemma axpy_spec {α : Type} (x : ℤ) : ∀ (qs as : List ℤ) (k : List ℤ → α), qs.length = as.length →
-    ∃ out : List ℤ, axpy x qs as k = k out ∧ out.length = as.length
-      ∧ ∀ n, out.getD n 0 = as.getD n 0 + x * qs.getD n 0
+lemma axpy_spec {α : Type} (x : ℤ) : ∀ (qs acc : List ℤ) (k : List ℤ → α), qs.length = acc.length →
+    ∃ out : List ℤ, axpy x qs acc k = k out ∧ out.length = acc.length
+      ∧ ∀ n, out.getD n 0 = acc.getD n 0 + x * qs.getD n 0
   | [], [], k, _ => ⟨[], rfl, rfl, fun n => by simp⟩
-  | q :: qs, a :: as, k, h => by
-    have h' : qs.length = as.length := by simpa using h
-    obtain ⟨out, eq, len, val⟩ := axpy_spec x qs as (fun r => k ((a + x*q) :: r)) h'
+  | q :: qs, a :: acc, k, h => by
+    have h' : qs.length = acc.length := by simpa using h
+    obtain ⟨out, eq, len, val⟩ := axpy_spec x qs acc (fun r => k ((a + x*q) :: r)) h'
     refine ⟨(a + x*q) :: out, ?_, by simp [len], fun n => ?_⟩
-    · unfold axpy
-      rw [force_eq]
+    · simp only [axpy, force_eq]
       exact eq
     · cases n with
       | zero => simp
@@ -106,9 +103,7 @@ theorem contract_sound (e : Bool) (j width : ℕ) (w : ℤ) (g : Freq) (hg : Box
     intro rs cs ok lr lc outR outC hc
     obtain ⟨f, q⟩ := p
     rcases hent : entry w f g with ⟨r, c, o⟩
-    unfold contract at hc
-    rw [hent] at hc
-    simp only [force_eq] at hc
+    simp only [contract, hent, force_eq] at hc
     have ql : q.length = width := hp.len
     obtain ⟨rs', e1, l1, v1⟩ := axpy_spec r q rs
       (fun rs' => axpy c q cs fun cs' => contract w g L rs' cs' (ok && o)) (by omega)
@@ -123,11 +118,11 @@ theorem contract_sound (e : Bool) (j width : ℕ) (w : ℤ) (g : Freq) (hg : Box
     rw [o1] at hent
     obtain ⟨br, bc, bre, bce, wr, wc, er, ec⟩ :=
       ordered_entry e i j hp.ne w f g hp.box hg r c hent
-    have step : ∀ (x : ℝ) (lo : ℤ) (T A out as new qn : ℝ) (S : ℝ), |x * gS - lo| ≤ (w:ℝ) →
-        new = as + lo * qn → |T * gS - (out - new)| ≤ (w:ℝ) * S → A = x * qn + T →
-        |A * gS - (out - as)| ≤ (w:ℝ) * (|qn| + S) := by
-      intro x lo T A out as new qn S h1 h2 h3 h4
-      have e : A * gS - (out - as) = (x * gS - lo) * qn + (T * gS - (out - new)) := by
+    have step : ∀ (x : ℝ) (lo : ℤ) (T A out old new qn : ℝ) (S : ℝ), |x * gS - lo| ≤ (w:ℝ) →
+        new = old + lo * qn → |T * gS - (out - new)| ≤ (w:ℝ) * S → A = x * qn + T →
+        |A * gS - (out - old)| ≤ (w:ℝ) * (|qn| + S) := by
+      intro x lo T A out old new qn S h1 h2 h3 h4
+      have e : A * gS - (out - old) = (x * gS - lo) * qn + (T * gS - (out - new)) := by
         rw [h4, h2]
         ring
       rw [e]
@@ -135,13 +130,11 @@ theorem contract_sound (e : Bool) (j width : ℕ) (w : ℤ) (g : Freq) (hg : Box
       rw [abs_mul, mul_add]
       exact add_le_add (mul_le_mul_of_nonneg_right h1 (abs_nonneg _)) h3
     have nr : (rs'.getD n 0 : ℝ) = rs.getD n 0 + (br.lo:ℝ) * q.getD n 0 := by
-      rw [v1 n, bre]
-      push_cast
-      ring
+      rw [bre]
+      exact_mod_cast v1 n
     have nc : (cs'.getD n 0 : ℝ) = cs.getD n 0 + (bc.lo:ℝ) * q.getD n 0 := by
-      rw [v2 n, bce]
-      push_cast
-      ring
+      rw [bce]
+      exact_mod_cast v2 n
     have sumS : ∑ k : Fin ((f, q) :: L).length, |((((f, q) :: L)[k]).2.getD n 0 : ℝ)|
         = |(q.getD n 0 : ℝ)| + ∑ k : Fin L.length, |((L[k]).2.getD n 0 : ℝ)| := by
       exact Fin.sum_univ_succ (n := L.length) _
