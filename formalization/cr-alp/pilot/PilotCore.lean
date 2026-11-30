@@ -16,12 +16,27 @@ def fl (n d : Int) : Int := n / d
 def ce (n d : Int) : Int := -((-n) / d)
 def lo4 (a b c d : Int) : Int := min (min a b) (min c d)
 def hi4 (a b c d : Int) : Int := max (max a b) (max c d)
+/-- Evaluate an integer to a numeral before handing it on. Same value as `k a`; it stops the
+kernel recomputing an operand each time it is used. -/
+def pforce {α : Type} (a : Int) (k : Int → α) : α :=
+  match a with
+  | .ofNat 0 => k (.ofNat 0)
+  | .ofNat (m+1) => k (.ofNat (m+1))
+  | .negSucc 0 => k (.negSucc 0)
+  | .negSucc (m+1) => k (.negSucc (m+1))
+
 def gmul (a b : Box) : Box :=
-  ⟨fl (lo4 (a.lo*b.lo) (a.lo*b.hi) (a.hi*b.lo) (a.hi*b.hi)) gS,
-   ce (hi4 (a.lo*b.lo) (a.lo*b.hi) (a.hi*b.lo) (a.hi*b.hi)) gS⟩
+  pforce a.lo fun al => pforce a.hi fun ah => pforce b.lo fun bl => pforce b.hi fun bh =>
+  pforce (al*bl) fun p => pforce (al*bh) fun q => pforce (ah*bl) fun r => pforce (ah*bh) fun s =>
+  ⟨fl (lo4 p q r s) gS, ce (hi4 p q r s) gS⟩
 def gdiv (a b : Box) : Box :=
-  ⟨lo4 (fl (a.lo*gS) b.lo) (fl (a.lo*gS) b.hi) (fl (a.hi*gS) b.lo) (fl (a.hi*gS) b.hi),
-   hi4 (ce (a.lo*gS) b.lo) (ce (a.lo*gS) b.hi) (ce (a.hi*gS) b.lo) (ce (a.hi*gS) b.hi)⟩
+  pforce a.lo fun al => pforce a.hi fun ah => pforce b.lo fun bl => pforce b.hi fun bh =>
+  pforce (al*gS) fun x => pforce (ah*gS) fun y =>
+  pforce (fl x bl) fun p => pforce (fl x bh) fun q => pforce (fl y bl) fun r =>
+  pforce (fl y bh) fun s =>
+  pforce (ce x bl) fun p' => pforce (ce x bh) fun q' => pforce (ce y bl) fun r' =>
+  pforce (ce y bh) fun s' =>
+  ⟨lo4 p q r s, hi4 p' q' r' s'⟩
 
 /-- Box of `2/a = 20/11`. -/
 def kbox : Box := ⟨fl (20*gS) 11, ce (20*gS) 11⟩

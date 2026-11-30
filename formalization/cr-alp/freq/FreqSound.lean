@@ -117,7 +117,8 @@ lemma lo_le_hi {b : Box} {x : ℝ} (h : Encl b x) : b.lo ≤ b.hi := by
 
 lemma sq_lo_nonneg {y : Box} (h0 : 0 ≤ y.lo) (h1 : y.lo ≤ y.hi) : 0 ≤ (gmul y y).lo := by
   have h2 : 0 ≤ y.hi := h0.trans h1
-  unfold gmul fl lo4
+  rw [gmul_eq]
+  unfold fl lo4
   dsimp only
   refine Int.ediv_nonneg ?_ gS_pos.le
   exact le_min (le_min (mul_nonneg h0 h0) (mul_nonneg h0 h2))
