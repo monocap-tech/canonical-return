@@ -1,0 +1,8 @@
+per pair 14.1 ms, 11.7 KB compiled; multiply-add 136 us
+row pairs 836238, gram entries 218112
+row entries (measured)                           3.28 h
+gram entries (half a pair each, inferred)        0.43 h
+contractions (measured rate)                     1.93 h
+per-frequency constants (TIM001, not piloted)    3.03 h
+total 8.7 h
+compiled data about 11.1 GB

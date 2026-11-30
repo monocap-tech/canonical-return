@@ -224,3 +224,10 @@ coordinates, `psd_of_cert` certificates, timing at reduced size.
 Small standalone run 46352811499. Extrapolation at measured rates about 12 kernel hours for both
 parities (planning allowance 35); memory and data movement are the main unmeasured risk.
 Details: `CR-ALP_KERNEL_TIMING.md`. No bulk computation started.
+
+## Update 16 (2026-11-29 PT): pilot block of real entries
+
+Run 46354629074 PASS: prime-sum factorization and entry soundness proved; 108,700 real pairs
+checked and contracted. Estimate about 9 kernel hours; compiled data about 11 GB is the new
+constraint. Enclosures of the per-frequency quantities remain hypotheses.
+Details: `CR-ALP_PILOT_BLOCK.md`.
