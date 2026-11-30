@@ -1,0 +1,94 @@
+cralp/FreqSound.lean:150:6: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+cralp/FreqSound.lean:604:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/FreqSound.lean:604:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/FreqSound.lean:708:13: warning: This simp argument is unused:
+  forceB_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.and_eq_true, decide_eq_true_eq] at hok ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+cralp/FreqSound.lean:747:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/FreqSound.lean:747:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/FreqSound.lean:768:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/FreqSound.lean:768:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/FreqSound.lean:798:6: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+cralp/FreqSound.lean:859:2: error: Type mismatch
+  h
+has type
+  4 * ↑(Nat.factorial 48) * 10 ^ 77 * 4 ^ 48 ≤ 6 ^ 48 * 48 * 513 ^ 48
+but is expected to have type
+  4 * ↑(Nat.factorial 48) * 4 ^ 48 * 10 ^ 77 ≤ 6 ^ 48 * 48 * 513 ^ 48
+cralp/FreqSound.lean:899:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  cmul { re := ur, im := ui } { re := ur, im := ui }
+in the target expression
+  (argB y).2 = true
+
+y : Box
+Y : ℝ
+hy : Encl y Y
+hy0 : 0 ≤ y.lo
+hok : (argB y).2 = true
+y2 : Box := gmul y y
+hy2d : y2 = gmul y y
+N : Box := gadd (ofQ (513 * 513) 16) y2
+hNd : N = gadd (ofQ (513 * 513) 16) y2
+ur : Box := gdiv (ofQ 513 4) N
+hurd : ur = gdiv (ofQ 513 4) N
+ui : Box := gneg (gdiv y N)
+huid : ui = gneg (gdiv y N)
+w : ℂ := ↑(513 / 4) + ↑Y * Complex.I
+hw : w = ↑(513 / 4) + ↑Y * Complex.I
+wre : w.re = 513 / 4
+wim : w.im = Y
+ency2 : Encl y2 (Y * Y)
+y2lo : 0 ≤ y2.lo
+encN : Encl N ((513 / 4) ^ 2 + Y ^ 2)
+N0 : 0 < N.lo
+nsq : Complex.normSq w = (513 / 4) ^ 2 + Y ^ 2
+encur : Encl ur w⁻¹.re
+encui : Encl ui w⁻¹.im
+enc2u : Encl2 { re := ur, im := ui } w⁻¹
+encq : Encl2 (cmul { re := ur, im := ui } { re := ur, im := ui }) (w⁻¹ * w⁻¹)
+qr qi : Box
+hq : cmul { re := ur, im := ui } { re := ur, im := ui } = { re := qr, im := qi }
+⊢ Encl
+    (gadd
+      (widen
+        (gsub (gsub (argB y).1 (divN ui 2))
+          (horner { re := { re := qr, im := qi }.re, im := { re := qr, im := qi }.im } 24 0).im)
+        1000)
+      (shiftS y y2 128))
+    (1 / 4 + ↑Y * Complex.I).digamma.im
+cralp/FreqSound.lean:1029:6: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+cralp/FreqSound.lean:1215:13: warning: This simp argument is unused:
+  forceB_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only at hok ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+cralp/FreqSound.lean:1218:13: warning: This simp argument is unused:
+  forceB_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.and_eq_true] at hok ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CRALP.Freq.ser_sound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Freq.sinS_sound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Freq.atanS_sound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Freq.encl_pi' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Freq.encl_W' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Freq.imPsi_sound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Freq.esB_sound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Freq.freq_sound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

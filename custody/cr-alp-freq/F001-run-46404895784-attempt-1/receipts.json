@@ -1,0 +1,87 @@
+{
+ "status": "FAILED",
+ "reason": "FreqSound",
+ "modules": {
+  "PilotCore": {
+   "seconds": 1.1,
+   "exit": 0,
+   "peak_mb": 499,
+   "source_sha256": "d265106b21976048507daf79ca14d2eaf51fec66913923043ba04002bbe2633e",
+   "status": "PASS"
+  },
+  "FreqCore": {
+   "seconds": 2.1,
+   "exit": 0,
+   "peak_mb": 561,
+   "source_sha256": "295f435f62a3343c87dcf103745bf2f295f51f8cb822adf27f6e255d8e7b2f3e",
+   "status": "PASS"
+  },
+  "FreqOne": {
+   "seconds": 2.3,
+   "exit": 0,
+   "peak_mb": 625,
+   "source_sha256": "e39308c7eae960a67e22c2073fd4f5587fa688b33669d5efd4865638e0db10eb",
+   "status": "PASS"
+  },
+  "FreqBatch": {
+   "seconds": 45.7,
+   "exit": 0,
+   "peak_mb": 790,
+   "source_sha256": "5115cb01f1a1caa6426597021d33d689e1057d17e7d0f55083a5996dd2f2a29a",
+   "status": "PASS"
+  },
+  "PilotFreq": {
+   "seconds": 2.6,
+   "exit": 0,
+   "peak_mb": 613,
+   "source_sha256": "534af6c4b3d9c28dcad394819fadcc35a2d793fe6859094b36a5dcc4b2c91608",
+   "status": "PASS"
+  },
+  "PilotData0": {
+   "seconds": 450.0,
+   "exit": 0,
+   "peak_mb": 5319,
+   "source_sha256": "8376757459a969fd0c08414f2c94596bb68f51f4f0cc2c8386fe5689bfb13bdd",
+   "status": "PASS"
+  },
+  "PilotSound": {
+   "seconds": 6.3,
+   "exit": 0,
+   "peak_mb": 7346,
+   "source_sha256": "a3449d27945745baad3ad3e68f12f1187aa83fa6d31d0c92e3af39ecd7a3619d",
+   "status": "PASS",
+   "issues": [],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "audited": 4
+  },
+  "FreqSound": {
+   "seconds": 16.7,
+   "exit": 1,
+   "peak_mb": 7711,
+   "source_sha256": "7414ad72c3cb96cfb7d8ced57a0eb059a89b57a09e0d6ad4ac31b537f29c8f20",
+   "status": "FAIL",
+   "issues": [
+    "compiler exit 1",
+    "compiler error",
+    "CRALP.Freq.ser_sound: forbidden axiom ['sorryAx']",
+    "CRALP.Freq.sinS_sound: forbidden axiom ['sorryAx']",
+    "CRALP.Freq.atanS_sound: forbidden axiom ['sorryAx']"
+   ],
+   "axioms": [],
+   "audited": 0
+  }
+ },
+ "sources": {
+  "FreqCore.lean": "295f435f62a3343c87dcf103745bf2f295f51f8cb822adf27f6e255d8e7b2f3e",
+  "FreqSound.lean": "7414ad72c3cb96cfb7d8ced57a0eb059a89b57a09e0d6ad4ac31b537f29c8f20",
+  "freq_ci.py": "bbf0af67988925af71a73bdf9144568fe69c4df6068e87bce3dd3df1716a2f02",
+  "freq_replica.py": "8688e58b77ad0cde1c944e375a651090817acbe72755c366b45937bed1216f1b",
+  "make_checks.py": "c90a2886f71614d44b6082e80b0c3e994a856b88cde019fd22a04e21c500e2ee",
+  "make_core.py": "c0de73e9911a9d2f5c878655d189af5b5adb230a3ff13588bb4dd68c2cc9f4a6"
+ },
+ "scope": "Integer ranges for v_j, AI_j, th_j with generic soundness; a sample of frequencies evaluated by the kernel. Not the full set of frequencies and not a proof of CR-ALP."
+}
