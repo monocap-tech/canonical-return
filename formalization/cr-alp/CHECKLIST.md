@@ -246,6 +246,21 @@ axioms only.
   is not written out.
 - Compile repairs, no statement or number changed: T021 failed on two proof steps (retry 1 of 3).
 
+## Far-tail bound, first piece (added 2026-11-29 PT)
+
+`FarCoeff.lean`, run 46337957941 (T023) PASS; custody/cr-alp-tail-wire/T023-run-46337957941-attempt-1.
+Cutoff stays 2049; sine-factor constants 4/5 (Gamma) and 4 (prime) on both sides.
+
+- [x] `abs_AG_le`: |AG_j| <= 4/5 for j >= 2049.
+- [x] `abs_th_le`: |th_j| <= 4 for all j.
+- [x] `coef_far`: closed form of the combined coefficient past the cutoff (the split of record
+  123H section 1, compared by reading, not numerically). The multiple of the pole coefficients
+  stays free.
+- [x] `freq_even`, `freq_odd`: all generator frequencies are below 2049.
+- [ ] Expansion of the three mode sums in moments, with remainder.
+- [ ] Bounds for the pole-function terms (record 123Y: sums with oscillating prime phases).
+- [ ] The square-sum bound for `cross_tail` and `high_tail` in finitely computable form.
+
 ## Lean gate items
 
 | Gate item | Standing | Evidence |
@@ -263,7 +278,7 @@ axioms only.
 | 3 Series identities for R, R2, Gamma symbol, S1, S2, S4, 256-row tail | PASS (below) | custody/cr-alp-coefficient |
 | 3 Matrix-entry formulas equal to the Weil form | PASS (Entries, GammaEntries, PoleGamma, 2026-11-29); sector assembly proved (Assemble, 2026-11-29); entry enclosures not tied to data | custody/cr-alp-tail-wire |
 | 3 Gamma lower bound, band values, prime norm, infinite-tail comparator | PASS (2026-11-29) | custody/cr-alp-tail-wire |
-| 4 Infinite-dimensional Schur, two-pole completion, form attachment | Assembled in Lean, conditional on `Represent.Bounds`: representation identities proved; prefix bounds, far-tail bounds and computation fields open | Short, Reduce, Represent |
+| 4 Infinite-dimensional Schur, two-pole completion, form attachment | Assembled in Lean, conditional on `Represent.Bounds`: representation identities proved; prefix bounds, far-tail bounds (coefficient form and sine constants done) and computation fields open | Short, Reduce, Represent, FarCoeff |
 | 5 Final named theorem, axiom audit, pins | OPEN; conditional form only (`Represent.fixed_collar_from_bounds`) | none |
 | Independent terminal admission | OPEN | 123AW awaits review |
 

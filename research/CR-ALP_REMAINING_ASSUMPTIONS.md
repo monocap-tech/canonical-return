@@ -169,3 +169,11 @@ present rho ceilings even with sharper constants. J about 1792 fits narrowly, bu
 prime-tail constant (11/10) with no derivation yet. At J = 2048, using the gamma constant
 4/5 on the trial side as well takes U/E from .43/.38 to .22/.20. This replaces the earlier
 statement that J = 2048 is forced: it is forced by the recorded tail constants.
+
+## Update 9 (2026-11-29 PT): far-tail bound started
+
+`FarCoeff.lean` (run 46337957941) proves the closed form of the coefficients past 2048 and the
+sine-factor bounds 4/5 (Gamma) and 4 (prime). `cross_tail` and `high_tail` remain unproved: the
+moment expansion of the mode sums, the pole-function terms, and the final square-sum bound.
+The coefficient formulas those estimates start from are now derived in Lean (this replaces the
+corresponding sentence of Update 7).
