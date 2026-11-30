@@ -1,0 +1,11 @@
+cralp/FarSeries.lean:273:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/FarSeries.lean:274:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/FarSeries.lean:464:15: warning: `if_true` has been deprecated: Use `ite_true` instead
+cralp/FarSeries.lean:568:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'CRALP.FarSeries.coef_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarSeries.sum_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarSeries.parity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarSeries.high_tail_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarSeries.cross_tail_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarSeries.le850_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarSeries.le850_odd' depends on axioms: [propext, Classical.choice, Quot.sound]

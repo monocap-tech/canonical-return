@@ -1,0 +1,16 @@
+cralp/FarPole.lean:102:4: error: No goals to be solved
+cralp/FarPole.lean:181:6: error: No goals to be solved
+cralp/FarPole.lean:437:48: error: failed to prove positivity/nonnegativity/nonzeroness
+cralp/FarPole.lean:443:4: error: Type mismatch
+  LE.le.trans (mul_le_mul_of_nonneg_left q (abs_nonneg ?m.1176)) (le_of_eq ?m.1186)
+has type
+  |?m.1176| * (1 / 4 / (u ^ 2 * den)) ≤ ?m.1185
+but is expected to have type
+  D0c e * |1 / 4 / (u ^ 2 * den)| ≤ D0c e / 4 / u ^ 4
+'CRALP.FarPole.gamma_log' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.FarPole.Gam_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.FarPole.pMP_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarPole.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarPole.pole_norm' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.FarPole.high_tail_final' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.FarPole.cross_tail_final' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
