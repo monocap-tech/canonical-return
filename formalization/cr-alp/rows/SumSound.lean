@@ -220,7 +220,8 @@ theorem gram_sound (l : List ℕ) (hl : TailList F l) (iw : ℕ → Box) (z : �
   refine ⟨R.1, fun i hi => venc_congr (R.2 i hi) fun k hk => ?_⟩
   try dsimp only
   rw [zero_add, dif_pos ⟨hi, hk⟩]
-  show _ = ∑ j ∈ range 2049, zent F Q lam j ⟨i, hi⟩ * zent F Q lam j ⟨k, hk⟩ / wt j
+  unfold Gp
+  rw [Matrix.of_apply]
   rw [sum_range_list (fun j => zent F Q lam j ⟨i, hi⟩ * zent F Q lam j ⟨k, hk⟩ / wt j) 2049 l
     hl.nodup hl.lt (fun j hj hn => by
       have t : ¬ Tl F j := fun t => hn ((hl.mem j hj).2 t)
