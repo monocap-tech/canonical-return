@@ -1,0 +1,4 @@
+cralp/FarMatrix.lean:233:13: error: ambiguous term, use fully qualified name, possible interpretations [FarSeries.mom, Represent.mom]
+'CRALP.FarMatrix.cross_tail_basis' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.FarMatrix.floor_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarMatrix.fixed_collar_from_reduced' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
