@@ -1,0 +1,2 @@
+'CRALP.Freq.diag_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.diag_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
