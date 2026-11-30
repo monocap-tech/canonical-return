@@ -1,0 +1,4 @@
+Model name:                              Intel(R) Xeon(R) 6973P-C
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.1Gi       2.5Gi        48Mi        12Gi        14Gi
+Swap:          3.0Gi        80Ki       3.0Gi

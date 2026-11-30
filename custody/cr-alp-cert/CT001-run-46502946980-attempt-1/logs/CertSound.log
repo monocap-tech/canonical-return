@@ -1,0 +1,8 @@
+cralp/CertSound.lean:163:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/CertSound.lean:163:26: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/CertSound.lean:164:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/CertSound.lean:164:26: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/CertSound.lean:166:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+'CRALP.Cert.certOk_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Cert.inv_of_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Cert.complex_from_checks' depends on axioms: [propext, Classical.choice, Quot.sound]

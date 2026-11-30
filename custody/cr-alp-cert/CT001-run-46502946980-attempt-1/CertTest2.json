@@ -1,0 +1,25 @@
+{
+ "sector": 2,
+ "n": 42,
+ "certificates": {
+  "corrected": {
+   "smallest_relative_row_margin": 0.7531316737017982,
+   "max_digits": 15
+  },
+  "basis": {
+   "smallest_relative_row_margin": 0.9999152557756537,
+   "max_digits": 79
+  },
+  "prefix": {
+   "smallest_relative_row_margin": 0.7500000067438337,
+   "max_digits": 81
+  },
+  "residual": {
+   "smallest_relative_row_margin": 0.75,
+   "max_digits": 109
+  }
+ },
+ "bytes": 909601,
+ "sha256": "fb3abf1af182de23c4711567a3c64b9eca7601ece8023ef134ca46949164e745",
+ "axiom_prints": 8
+}

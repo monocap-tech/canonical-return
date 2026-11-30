@@ -1,0 +1,78 @@
+{
+ "status": "CERT_PASS",
+ "reason": null,
+ "modules": {
+  "PilotCore": {
+   "seconds": 1.0,
+   "exit": 0,
+   "peak_mb": 499,
+   "source_sha256": "d265106b21976048507daf79ca14d2eaf51fec66913923043ba04002bbe2633e",
+   "status": "PASS"
+  },
+  "FreqCore": {
+   "seconds": 1.8,
+   "exit": 0,
+   "peak_mb": 561,
+   "source_sha256": "295f435f62a3343c87dcf103745bf2f295f51f8cb822adf27f6e255d8e7b2f3e",
+   "status": "PASS"
+  },
+  "CertCore": {
+   "seconds": 1.0,
+   "exit": 0,
+   "peak_mb": 495,
+   "source_sha256": "f6c4368167abb66f7745c0473654793cf7bd1f99ea70f5dc863d8bb45af9fb92",
+   "status": "PASS"
+  },
+  "CertTest1": {
+   "seconds": 106.1,
+   "exit": 0,
+   "peak_mb": 3607,
+   "source_sha256": "db3e2c70aa01abe609973af81d73baa71220ff428ef2683131f813f2e319c356",
+   "status": "PASS",
+   "issues": [],
+   "axioms": [
+    "propext"
+   ],
+   "audited": 8
+  },
+  "CertTest2": {
+   "seconds": 98.1,
+   "exit": 0,
+   "peak_mb": 3422,
+   "source_sha256": "fb3abf1af182de23c4711567a3c64b9eca7601ece8023ef134ca46949164e745",
+   "status": "PASS",
+   "issues": [],
+   "axioms": [
+    "propext"
+   ],
+   "audited": 8
+  },
+  "CertSound": {
+   "seconds": 4.7,
+   "exit": 0,
+   "peak_mb": 7164,
+   "source_sha256": "4569e0b796bdbb73a837e55afb703ea47cef03e5cfd935694ec0a75767bde100",
+   "status": "PASS",
+   "issues": [],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "audited": 3
+  }
+ },
+ "data_tools": {
+  "python": "3.14.4",
+  "numpy": "2.5.5"
+ },
+ "sources": {
+  "formalization/cr-alp/cert/CertCore.lean": "f6c4368167abb66f7745c0473654793cf7bd1f99ea70f5dc863d8bb45af9fb92",
+  "formalization/cr-alp/cert/CertSound.lean": "4569e0b796bdbb73a837e55afb703ea47cef03e5cfd935694ec0a75767bde100",
+  "formalization/cr-alp/cert/cert_ci.py": "ec550b9609e73f9e75003c2913f5ca59c434e6d97c9447e28fbf0b538e74f5d2",
+  "formalization/cr-alp/cert/cert_gen.py": "0657c9ff1242b6f049936a10f73d5222016606b3539ca2d6f9e907245d5b98b6",
+  "research/CR-ALP_checks_dryrun.py": "06dc4546704d254f472a444eb7574a30e1e8686b55c07da8ef6c195153464ccd",
+  "research/CR-ALP_checks_dryrun_export.py": "36f8176d92e2e3a4f9ff2f724d33c35db01d6e804ffa98e71aa04aebab400aa1"
+ },
+ "scope": "Integer positivity-certificate checker: kernel tests on matrices computed outside Lean, its soundness, invertibility of the whitening matrix from psd_basis, and the conditional complex-carrier statement. The Checks inputs are not constructed. Not a proof of CR-ALP."
+}
