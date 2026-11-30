@@ -1,0 +1,14 @@
+{
+ "rows": 256,
+ "generators": 425,
+ "pairs": 108700,
+ "modules": 4,
+ "multiply_adds": 870400,
+ "audit_counts": {
+  "PilotData0": 64,
+  "PilotData1": 64,
+  "PilotData2": 64,
+  "PilotData3": 64,
+  "PilotUse": 256
+ }
+}

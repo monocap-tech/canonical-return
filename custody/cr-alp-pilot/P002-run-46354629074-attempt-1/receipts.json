@@ -1,0 +1,149 @@
+{
+ "status": "PILOT_PASS",
+ "info": {
+  "rows": 256,
+  "generators": 425,
+  "pairs": 108700,
+  "modules": 4,
+  "multiply_adds": 870400,
+  "audit_counts": {
+   "PilotData0": 64,
+   "PilotData1": 64,
+   "PilotData2": 64,
+   "PilotData3": 64,
+   "PilotUse": 256
+  }
+ },
+ "modules": {
+  "PilotCore": {
+   "seconds": 0.7,
+   "exit": 0,
+   "peak_mb": 501,
+   "olean_mb": 0.2,
+   "source_mb": 0.0,
+   "source_sha256": "d265106b21976048507daf79ca14d2eaf51fec66913923043ba04002bbe2633e",
+   "status": "PASS"
+  },
+  "PilotFreq": {
+   "seconds": 1.9,
+   "exit": 0,
+   "peak_mb": 611,
+   "olean_mb": 6.6,
+   "source_mb": 0.2,
+   "source_sha256": "534af6c4b3d9c28dcad394819fadcc35a2d793fe6859094b36a5dcc4b2c91608",
+   "status": "PASS"
+  },
+  "PilotData0": {
+   "seconds": 373.3,
+   "exit": 0,
+   "peak_mb": 5309,
+   "olean_mb": 301.6,
+   "source_mb": 9.3,
+   "source_sha256": "8376757459a969fd0c08414f2c94596bb68f51f4f0cc2c8386fe5689bfb13bdd",
+   "status": "PASS",
+   "issues": [],
+   "axioms": [
+    "propext"
+   ],
+   "audited": 64
+  },
+  "PilotSound": {
+   "seconds": 4.4,
+   "exit": 0,
+   "peak_mb": 7327,
+   "olean_mb": 0.6,
+   "source_mb": 0.0,
+   "source_sha256": "a3449d27945745baad3ad3e68f12f1187aa83fa6d31d0c92e3af39ecd7a3619d",
+   "status": "PASS",
+   "issues": [],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "audited": 4
+  },
+  "PilotPlain": {
+   "seconds": 81.0,
+   "exit": 0,
+   "peak_mb": 5046,
+   "olean_mb": 301.5,
+   "source_mb": 9.3,
+   "source_sha256": "8448040ed2e3bd80a6ded64ab89fb8a13ffadfb742c42208f8d792faf047d0a8",
+   "status": "PASS"
+  },
+  "PilotData1": {
+   "seconds": 390.5,
+   "exit": 0,
+   "peak_mb": 5469,
+   "olean_mb": 319.4,
+   "source_mb": 9.3,
+   "source_sha256": "5196e9fe709137138bdc6225d8f5b6d90f20fb5bcaa0403c1f6fc7f69143f275",
+   "status": "PASS",
+   "issues": [],
+   "axioms": [
+    "propext"
+   ],
+   "audited": 64
+  },
+  "PilotData2": {
+   "seconds": 389.8,
+   "exit": 0,
+   "peak_mb": 5567,
+   "olean_mb": 327.7,
+   "source_mb": 9.3,
+   "source_sha256": "ba6c788a39e263af45d991d331eff65d936002585343dac512f8ba27a11e3417",
+   "status": "PASS",
+   "issues": [],
+   "axioms": [
+    "propext"
+   ],
+   "audited": 64
+  },
+  "PilotData3": {
+   "seconds": 379.3,
+   "exit": 0,
+   "peak_mb": 5512,
+   "olean_mb": 324.6,
+   "source_mb": 9.3,
+   "source_sha256": "2f8b09d2c9f8c2480dd1fc0733ab3f88348d925ee9944c1e71de350706a7d728",
+   "status": "PASS",
+   "issues": [],
+   "axioms": [
+    "propext"
+   ],
+   "audited": 64
+  },
+  "PilotImport": {
+   "seconds": 0.9,
+   "exit": 0,
+   "peak_mb": 664,
+   "olean_mb": 0.0,
+   "source_mb": 0.0,
+   "source_sha256": "0385e7223e6aaa6b8770714f843a4f39535645388bcc7ddcaffa70f60f6c8620",
+   "status": "PASS"
+  },
+  "PilotUse": {
+   "seconds": 118.5,
+   "exit": 0,
+   "peak_mb": 1645,
+   "olean_mb": 6.8,
+   "source_mb": 0.5,
+   "source_sha256": "e2314e1481e06d3eae3e4e81ce9e79179af296fa96abc6b6ec24b0475f791509",
+   "status": "PASS",
+   "issues": [],
+   "axioms": [
+    "propext"
+   ],
+   "audited": 256
+  },
+  "sources": {
+   "PilotCore.lean": "d265106b21976048507daf79ca14d2eaf51fec66913923043ba04002bbe2633e",
+   "PilotSound.lean": "a3449d27945745baad3ad3e68f12f1187aa83fa6d31d0c92e3af39ecd7a3619d",
+   "pilot_gen.py": "585492cc2023eaa9fffacd948d37491590bc307be84fb2606c147cfa283f0110",
+   "pilot_input.json": "ef85a9cf8991736549adebf2b36b819994808577841edcffdd679908c60ca0cf",
+   "pilot_ci.py": "0dd0aaa120f2e506a5a483904e2fb3be7dbdfd411fd53451075a8627958c527d"
+  }
+ },
+ "scope": "One block of real off-diagonal sine-sine entries checked by integer arithmetic and tied to the entry definitions by generic soundness. The per-frequency boxes are hypotheses (point values, not proven enclosures). A measurement of cost, not part of a proof of CR-ALP."
+}
