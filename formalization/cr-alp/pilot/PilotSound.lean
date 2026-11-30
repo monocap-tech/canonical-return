@@ -67,27 +67,12 @@ lemma corner (l u p : ℤ) (hl : l ≤ p) (hu : p ≤ u) :
       have h := mul_le_mul_of_nonneg_right (hu.trans (leCe u gS_pos)) gS_pos.le
       simpa only [mul_assoc] using h)
 
-lemma pforce_eq {α : Type} (a : ℤ) (k : ℤ → α) : pforce a k = k a := by
-  unfold pforce
-  split <;> rfl
-
-lemma gmul_eq (a b : Box) : gmul a b
-    = ⟨fl (lo4 (a.lo*b.lo) (a.lo*b.hi) (a.hi*b.lo) (a.hi*b.hi)) gS,
-       ce (hi4 (a.lo*b.lo) (a.lo*b.hi) (a.hi*b.lo) (a.hi*b.hi)) gS⟩ := by
-  simp only [gmul, pforce_eq]
-
-lemma gdiv_eq (a b : Box) : gdiv a b
-    = ⟨lo4 (fl (a.lo*gS) b.lo) (fl (a.lo*gS) b.hi) (fl (a.hi*gS) b.lo) (fl (a.hi*gS) b.hi),
-       hi4 (ce (a.lo*gS) b.lo) (ce (a.lo*gS) b.hi) (ce (a.hi*gS) b.lo) (ce (a.hi*gS) b.hi)⟩ := by
-  simp only [gdiv, pforce_eq]
-
 lemma encl_mul {b c : Box} {x y : ℝ} (hx : Encl b x) (hy : Encl c y) :
     Encl (gmul b c) (x * y) := by
   have key : ∀ m n : ℤ, (m:ℝ)/gS * ((n:ℝ)/gS) = ((m*n : ℤ):ℝ)/((gS*gS : ℤ):ℝ) := by
     intro m n
     rw [Int.cast_mul, Int.cast_mul, div_mul_div_comm]
-  rw [gmul_eq]
-  unfold Encl
+  unfold Encl gmul
   dsimp only
   refine CRALP.DirectedInterval.mulCorners hx hy ?_ ?_ ?_ ?_
   · rw [key]; exact corner _ _ _ (lo4a _ _ _ _) (hi4a _ _ _ _)
@@ -116,7 +101,6 @@ lemma high_corner (U n d : ℤ) (hd : 0 < d) (h : ce (n*gS) d ≤ U) :
 
 lemma encl_div {b c : Box} {x y : ℝ} (hx : Encl b x) (hy : Encl c y)
     (h0 : 0 < c.lo) (h1 : 0 < c.hi) : Encl (gdiv b c) (x / y) := by
-  rw [gdiv_eq]
   have cl : (0:ℝ) < (c.lo:ℝ)/gS := div_pos (by exact_mod_cast h0) gS_posR
   have ch : (0:ℝ) < (c.hi:ℝ)/gS := div_pos (by exact_mod_cast h1) gS_posR
   have y0 : 0 < y := lt_of_lt_of_le cl hy.1
