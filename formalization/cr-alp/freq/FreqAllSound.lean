@@ -70,8 +70,8 @@ lemma gmul_pos {a : Box} (a0 : 0 ≤ a.lo) (a1 : a.lo ≤ a.hi) :
   have lh : a.lo * a.hi ≤ a.hi * a.hi := mul_le_mul_of_nonneg_right a1 h0
   have c : a.hi * a.lo = a.lo * a.hi := mul_comm _ _
   unfold gmul lo4 hi4
-  rw [c, min_eq_left ll, max_eq_right ll, min_eq_left lh, max_eq_right lh,
-    min_eq_left (ll.trans lh), max_eq_right (ll.trans lh)]
+  rw [c]
+  simp only [min_eq_left ll, max_eq_right ll, min_eq_left lh, max_eq_right lh]
 
 /-! ## The shift sums on natural numbers -/
 
@@ -186,6 +186,7 @@ lemma shN_step (y y2 : Box) (h : Pos y y2) (n m al ah bl bh pl ph ml mh : ℕ) :
     exact Nat.div_le_div_right (by omega)
   have dlZ : (0:ℤ) < (dl:ℤ) := by exact_mod_cast dl0
   have leZ : (dl:ℤ) ≤ (dh:ℤ) := by exact_mod_cast le_d
+  clear_value k kk dl dh cl ch
   refine ⟨y.lo.toNat * gN / dh, (y.hi.toNat * gN + (dl-1))/dl, cl * gN / dh,
     (ch * gN + (dl-1))/dl, ?_, ?_, ?_⟩
   · conv_lhs => unfold shN
@@ -251,7 +252,8 @@ lemma shN_sum (y y2 : Box) (h : Pos y y2) : ∀ n m al ah bl bh pl ph ml mh : �
         exact (fl_anti y0 dpos dle).trans ((fl_le_ce _ _ dpos).trans
           (ce_le_ce dpos (mul_le_mul_of_nonneg_right h.y1 gS_pos'.le)))
       rw [S] at this
-      exact_mod_cast this
+      have le' : (sl:ℤ) ≤ (sh:ℤ) := this
+      exact_mod_cast le'
     have tle : tl ≤ th := by
       have dle : (shD y2 m).lo ≤ (shD y2 m).hi := by
         show (ofQ _ 16).lo + y2.lo ≤ (ofQ _ 16).hi + y2.hi
@@ -269,7 +271,8 @@ lemma shN_sum (y y2 : Box) (h : Pos y y2) : ∀ n m al ah bl bh pl ph ml mh : �
         exact (fl_anti y0 dpos dle).trans ((fl_le_ce _ _ dpos).trans
           (ce_le_ce dpos (mul_le_mul_of_nonneg_right c1 gS_pos'.le)))
       rw [T] at this
-      exact_mod_cast this
+      have le' : (tl:ℤ) ≤ (th:ℤ) := this
+      exact_mod_cast le'
     have P : shPm y y2 m = ⟨((tl*tl/gN : ℕ):ℤ) - (((sh*sh + (gN-1))/gN : ℕ):ℤ),
         (((th*th + (gN-1))/gN : ℕ):ℤ) - ((sl*sl/gN : ℕ):ℤ)⟩ := by
       unfold shPm
@@ -336,20 +339,94 @@ lemma psiAll_eq {α : Type} (y : Box) (h : Pos y (gmul y y))
   unfold psiAll imPsi psiRe
   simp only [forceB_eq]
   rw [shNat_eq _ _ h]
-  rcases argB y with ⟨arg, oa⟩
+  try (rcases argB y with ⟨arg, oa⟩
+       simp only [forceB_eq]
+       rfl)
+
+/-! ### The prime sums -/
+
+def otB (v : Box) : Bool :=
+  (trigB 2 v).2.2 && (trigB 3 v).2.2 && (trigB 4 v).2.2 && (trigB 5 v).2.2
+    && (trigB 7 v).2.2 && (trigB 8 v).2.2 && (trigB 9 v).2.2
+
+lemma th_term (n : ℕ) (v : Box) : (thetaOne n v).1 = gmul (wL n) (trigB n v).1 := by
+  unfold thetaOne trigB
+  simp only [forceB_eq, force_eq]
+
+lemma th_ok (n : ℕ) (v : Box) : (thetaOne n v).2 = (trigB n v).2.2 := by
+  unfold thetaOne trigB
+  simp only [forceB_eq, force_eq]
+
+lemma pd_one (n : ℕ) (v : Box) : (pOne n v).1 = pdTrm n v (trigB n v).1 (trigB n v).2.1
+    ∧ (pOne n v).2 = (trigB n v).2.2 := by
+  unfold pOne pdTrm
+  rcases trigB n v with ⟨s, c, o⟩
+  exact ⟨rfl, rfl⟩
+
+lemma pp_one (e : Bool) (n : ℕ) (v : Box) :
+    (ppOne e n v).1 = ppTrm e n v (trigB n v).1 (trigB n v).2.1
+      ∧ (ppOne e n v).2 = (trigB n v).2.2 := by
+  unfold ppOne ppTrm
+  rcases trigB n v with ⟨s, c, o⟩
+  exact ⟨rfl, rfl⟩
+
+lemma thB_fst (v : Box) : (thB v).1 = sum7 (gmul (wL 2) (trigB 2 v).1)
+    (gmul (wL 3) (trigB 3 v).1) (gmul (wL 4) (trigB 4 v).1) (gmul (wL 5) (trigB 5 v).1)
+    (gmul (wL 7) (trigB 7 v).1) (gmul (wL 8) (trigB 8 v).1) (gmul (wL 9) (trigB 9 v).1) := by
+  have h : (thB v).1 = sum7 (thetaOne 2 v).1 (thetaOne 3 v).1 (thetaOne 4 v).1
+    (thetaOne 5 v).1 (thetaOne 7 v).1 (thetaOne 8 v).1 (thetaOne 9 v).1 := rfl
+  rw [h]
+  simp only [th_term]
+
+lemma thB_snd (v : Box) : (thB v).2 = otB v := by
+  have h : (thB v).2 = ((thetaOne 2 v).2 && (thetaOne 3 v).2 && (thetaOne 4 v).2
+    && (thetaOne 5 v).2 && (thetaOne 7 v).2 && (thetaOne 8 v).2 && (thetaOne 9 v).2) := rfl
+  rw [h]
+  simp only [th_ok, otB]
+
+lemma pdB_fst (v : Box) : (pdB v).1 = gmul (ofQ 10 11)
+    (sum7 (pdTrm 2 v (trigB 2 v).1 (trigB 2 v).2.1) (pdTrm 3 v (trigB 3 v).1 (trigB 3 v).2.1)
+      (pdTrm 4 v (trigB 4 v).1 (trigB 4 v).2.1) (pdTrm 5 v (trigB 5 v).1 (trigB 5 v).2.1)
+      (pdTrm 7 v (trigB 7 v).1 (trigB 7 v).2.1) (pdTrm 8 v (trigB 8 v).1 (trigB 8 v).2.1)
+      (pdTrm 9 v (trigB 9 v).1 (trigB 9 v).2.1)) := by
+  have h : (pdB v).1 = gmul (ofQ 10 11) (sum7 (pOne 2 v).1 (pOne 3 v).1 (pOne 4 v).1
+    (pOne 5 v).1 (pOne 7 v).1 (pOne 8 v).1 (pOne 9 v).1) := rfl
+  rw [h]
+  simp only [(pd_one _ _).1]
+
+lemma pdB_snd (v : Box) : (pdB v).2 = otB v := by
+  have h : (pdB v).2 = ((pOne 2 v).2 && (pOne 3 v).2 && (pOne 4 v).2 && (pOne 5 v).2
+    && (pOne 7 v).2 && (pOne 8 v).2 && (pOne 9 v).2) := rfl
+  rw [h]
+  simp only [(pd_one _ _).2, otB]
+
+lemma ppB_fst (e : Bool) (v : Box) : (ppB e v).1 = sum7
+    (ppTrm e 2 v (trigB 2 v).1 (trigB 2 v).2.1) (ppTrm e 3 v (trigB 3 v).1 (trigB 3 v).2.1)
+    (ppTrm e 4 v (trigB 4 v).1 (trigB 4 v).2.1) (ppTrm e 5 v (trigB 5 v).1 (trigB 5 v).2.1)
+    (ppTrm e 7 v (trigB 7 v).1 (trigB 7 v).2.1) (ppTrm e 8 v (trigB 8 v).1 (trigB 8 v).2.1)
+    (ppTrm e 9 v (trigB 9 v).1 (trigB 9 v).2.1) := by
+  have h : (ppB e v).1 = sum7 (ppOne e 2 v).1 (ppOne e 3 v).1 (ppOne e 4 v).1
+    (ppOne e 5 v).1 (ppOne e 7 v).1 (ppOne e 8 v).1 (ppOne e 9 v).1 := rfl
+  rw [h]
+  simp only [(pp_one _ _ _).1]
+
+lemma ppB_snd (e : Bool) (v : Box) : (ppB e v).2 = otB v := by
+  have h : (ppB e v).2 = ((ppOne e 2 v).2 && (ppOne e 3 v).2 && (ppOne e 4 v).2
+    && (ppOne e 5 v).2 && (ppOne e 7 v).2 && (ppOne e 8 v).2 && (ppOne e 9 v).2) := rfl
+  rw [h]
+  simp only [(pp_one _ _ _).2, otB]
+
+lemma forceT_eq {α : Type} (t : Box × Box × Bool) (k : Box → Box → Bool → α) :
+    forceT t k = k t.1 t.2.1 t.2.2 := by
+  unfold forceT
+  rcases t with ⟨s, c, o⟩
   simp only [forceB_eq]
-  rfl
 
 lemma primeAll_eq {α : Type} (e : Bool) (v : Box) (k : Box → Box → Box → Bool → α) :
-    ∃ o : Bool, primeAll e v k = k (thB v).1 (pdB v).1 (ppB e v).1 o
-      ∧ (o = true → (thB v).2 = true ∧ (pdB v).2 = true ∧ (ppB e v).2 = true) := by
-  refine ⟨(trigB 2 v).2.2 && (trigB 3 v).2.2 && (trigB 4 v).2.2 && (trigB 5 v).2.2
-    && (trigB 7 v).2.2 && (trigB 8 v).2.2 && (trigB 9 v).2.2, ?_, ?_⟩
-  · unfold primeAll forceT
-    simp only [forceB_eq]
-    rfl
-  · intro o
-    exact ⟨o, o, o⟩
+    primeAll e v k = k (thB v).1 (pdB v).1 (ppB e v).1 (otB v) := by
+  rw [thB_fst, pdB_fst, ppB_fst]
+  unfold primeAll otB
+  simp only [forceT_eq, forceB_eq]
 
 lemma pos_y (j : ℕ) : Pos (divN (vB j) 2) (gmul (divN (vB j) 2) (divN (vB j) 2)) := by
   have v0 : 0 ≤ (vB j).lo := vB_lo j
@@ -362,6 +439,68 @@ lemma pos_y (j : ℕ) : Pos (divN (vB j) 2) (gmul (divN (vB j) 2) (divN (vB j) 2
   rw [sq]
   exact (fl_le_fl gS_pos' (mul_le_mul y1 y1 y0 (y0.trans y1))).trans (fl_le_ce _ _ gS_pos')
 
+/-! ### The three separate computations, written out -/
+
+lemma freqCalc_eq (e : Bool) (j : ℕ) :
+    (freqCalc e j).1.v = vB j
+    ∧ (freqCalc e j).1.a = gadd (gadd (divN (imPsi (divN (vB j) 2)).1 2)
+        (if e then gmul (vB j) (widen (esL (gmul (vB j) (vB j)) 44 0 e1L ⟨0, 0⟩) 1)
+          else gneg (gmul (vB j) (widen (esL (gmul (vB j) (vB j)) 44 0 e1L ⟨0, 0⟩) 1))))
+        (thB (vB j)).1
+    ∧ (freqCalc e j).1.t = (thB (vB j)).1
+    ∧ (freqCalc e j).2 = ((thB (vB j)).2 && (imPsi (divN (vB j) 2)).2) := by
+  unfold freqCalc
+  simp only [forceB_eq]
+  generalize vB j = v
+  generalize thB v = t
+  generalize imPsi (divN v 2) = p
+  obtain ⟨th, o1⟩ := t
+  obtain ⟨psi, o2⟩ := p
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> (try simp only [forceB_eq, aiB, esB]) <;> (try rfl)
+
+lemma bdE_eq (e : Bool) (v im re0 re1 pd : Box) :
+    bdE e v (gmul v v) im re0 re1 pd (widen (e2sL (gmul v v) 44 0 e1L ⟨0, 0⟩) 1)
+      = bdB e v (gmul v v) im re0 re1 pd := by
+  unfold bdE bdB e2sB
+  simp only [forceB_eq]
+
+lemma diagCalc_eq (e : Bool) (j : ℕ) :
+    (diagCalc e j).1 = bdB e (vB j) (gmul (vB j) (vB j)) (imPsi (divN (vB j) 2)).1
+        (psiRe (divN (vB j) 2)).1 (psiRe (divN (vB j) 2)).2.1 (pdB (vB j)).1
+    ∧ (diagCalc e j).2.1 = gsub (ofQ (dcapQ j).1 (dcapQ j).2) (pdB (vB j)).1
+    ∧ (diagCalc e j).2.2 = ((imPsi (divN (vB j) 2)).2 && (psiRe (divN (vB j) 2)).2.2
+        && (pdB (vB j)).2) := by
+  unfold diagCalc
+  simp only [forceB_eq]
+  generalize vB j = v
+  generalize imPsi (divN v 2) = im
+  generalize psiRe (divN v 2) = re
+  generalize pdB v = pd
+  refine ⟨?_, ?_, ?_⟩ <;> (try simp only [forceB_eq]) <;> (try rfl)
+
+lemma poleCalc_eq (e : Bool) (j : ℕ) :
+    (poleCalc e j).1 = bmpB e (vB j)
+        (gdiv (scale 2 (gmul (vB j) (b0B e)))
+          (gmul rootAL (gadd (gmul (vB j) (vB j)) (ofQ 1 4))))
+        (gdiv (scale 2 (ppB e (vB j)).1) (gmul rootAL (gadd (gmul (vB j) (vB j)) (ofQ 1 4))))
+        (gsub (psiRe (divN (vB j) 2)).1 psiQL)
+        (espB e (vB j) (gmul (vB j) (vB j)) (gadd (gmul (vB j) (vB j)) (ofQ 1 4))
+          (imPsi (divN (vB j) 2)).1 (gsub (psiRe (divN (vB j) 2)).1 psiQL))
+    ∧ (poleCalc e j).2.1 = gsub (gmul (ofQ (dcapQ j).1 (dcapQ j).2)
+        (gdiv (scale 2 (gmul (vB j) (b0B e)))
+          (gmul rootAL (gadd (gmul (vB j) (vB j)) (ofQ 1 4)))))
+        (gdiv (scale 2 (ppB e (vB j)).1) (gmul rootAL (gadd (gmul (vB j) (vB j)) (ofQ 1 4))))
+    ∧ (poleCalc e j).2.2 = ((imPsi (divN (vB j) 2)).2 && (psiRe (divN (vB j) 2)).2.2
+        && (ppB e (vB j)).2
+        && divOk (vB j) (gmul (vB j) (vB j)) (gadd (gmul (vB j) (vB j)) (ofQ 1 4))) := by
+  unfold poleCalc
+  simp only [forceB_eq]
+  generalize vB j = w
+  generalize imPsi (divN w 2) = im
+  generalize psiRe (divN w 2) = re
+  generalize ppB e w = pp
+  refine ⟨?_, ?_, ?_⟩ <;> (try simp only [forceB_eq]) <;> (try rfl)
+
 /-- The one pass hands `k` the boxes of the three separate computations, and its flag implies
 theirs. -/
 theorem allK_eq {α : Type} (e : Bool) (j : ℕ)
@@ -371,54 +510,29 @@ theorem allK_eq {α : Type} (e : Bool) (j : ℕ)
       ∧ (o = true → (freqCalc e j).2 = true ∧ (diagCalc e j).2.2 = true
           ∧ (poleCalc e j).2.2 = true) := by
   have p := pos_y j
-  obtain ⟨ot, hp, ho⟩ := primeAll_eq (α := α) e (vB j) (fun th pd pp ot =>
-    match esAll (gmul (vB j) (vB j)) 44 0 e1L ⟨0, 0⟩ ⟨0, 0⟩ with
-    | (e1s, e2s) =>
-      forceB (widen e1s 1) fun es =>
-      forceB (widen e2s 1) fun es2 =>
-      forceB (gmul (vB j) es) fun ve =>
-      forceB (gadd (gadd (divN (imPsi (divN (vB j) 2)).1 2) (if e then ve else gneg ve)) th) fun a =>
-      forceB (bdE e (vB j) (gmul (vB j) (vB j)) (imPsi (divN (vB j) 2)).1
-        (psiRe (divN (vB j) 2)).1 (psiRe (divN (vB j) 2)).2.1 pd es2) fun bd =>
-      forceB (ofQ (dcapQ j).1 (dcapQ j).2) fun dc =>
-      forceB (gsub dc pd) fun cd =>
-      forceB (gadd (gmul (vB j) (vB j)) (ofQ 1 4)) fun q =>
-      forceB (gmul rootAL q) fun d =>
-      forceB (gdiv (scale 2 (gmul (vB j) (b0B e))) d) fun cm =>
-      forceB (gdiv (scale 2 pp) d) fun pmp =>
-      forceB (gsub (psiRe (divN (vB j) 2)).1 psiQL) fun lam =>
-      forceB (espB e (vB j) (gmul (vB j) (vB j)) q (imPsi (divN (vB j) 2)).1 lam) fun esp =>
-      forceB (bmpB e (vB j) cm pmp lam esp) fun bp =>
-      forceB (gsub (gmul dc cm) pmp) fun cp =>
-      k (vB j) a th bd cd bp cp ((imPsi (divN (vB j) 2)).2 && (psiRe (divN (vB j) 2)).2.2 && ot
-        && divOk (vB j) (gmul (vB j) (vB j)) q))
-  refine ⟨(imPsi (divN (vB j) 2)).2 && (psiRe (divN (vB j) 2)).2.2 && ot
+  obtain ⟨F1, F2, F3, F4⟩ := freqCalc_eq e j
+  obtain ⟨D1, D2, D3⟩ := diagCalc_eq e j
+  obtain ⟨P1, P2, P3⟩ := poleCalc_eq e j
+  refine ⟨(imPsi (divN (vB j) 2)).2 && (psiRe (divN (vB j) 2)).2.2 && otB (vB j)
     && divOk (vB j) (gmul (vB j) (vB j)) (gadd (gmul (vB j) (vB j)) (ofQ 1 4)), ?_, ?_⟩
-  · have lhs : allK e j k = primeAll e (vB j) _ := by
-      unfold allK
-      simp only [forceB_eq]
-      rw [psiAll_eq _ p]
-    rw [lhs, hp]
-    unfold freqCalc diagCalc poleCalc
+  · rw [F1, F2, F3, D1, D2, P1, P2, ← bdE_eq]
+    unfold allK
     simp only [forceB_eq]
-    rw [esAll_eq]
-    simp only [forceB_eq]
-    rfl
+    rw [psiAll_eq _ p, primeAll_eq, esAll_eq]
+    try simp only [forceB_eq]
+    try rfl
   · intro o
     simp only [Bool.and_eq_true] at o
     obtain ⟨⟨⟨oa, ol⟩, op⟩, od⟩ := o
-    obtain ⟨t1, t2, t3⟩ := ho op
     refine ⟨?_, ?_, ?_⟩
-    · unfold freqCalc
-      simp only [forceB_eq]
-      rw [Bool.and_eq_true]
-      exact ⟨t1, oa⟩
-    · unfold diagCalc
-      simp only [forceB_eq, Bool.and_eq_true]
-      exact ⟨⟨oa, ol⟩, t2⟩
-    · unfold poleCalc
-      simp only [forceB_eq, Bool.and_eq_true]
-      exact ⟨⟨⟨oa, ol⟩, t3⟩, od⟩
+    · rw [F4, thB_snd, Bool.and_eq_true]
+      exact ⟨op, oa⟩
+    · rw [D3, pdB_snd]
+      simp only [Bool.and_eq_true]
+      exact ⟨⟨oa, ol⟩, op⟩
+    · rw [P3, ppB_snd]
+      simp only [Bool.and_eq_true]
+      exact ⟨⟨⟨oa, ol⟩, op⟩, od⟩
 
 lemma eq_sameB {a b : Box} (h : sameB a b = true) : a = b := by
   unfold sameB at h
@@ -446,8 +560,21 @@ theorem all_sound (e : Bool) (j : ℕ) (hj : 1 ≤ j) (v' a' t' bd cd bp cp : Bo
   have F := freq_sound e j hj f1
   have D := diag_sound e j hj f2
   have P := pole_sound e j hj f3
-  rw [← eq_sameB h1, ← eq_sameB h2, ← eq_sameB h3, ← eq_sameB h4, ← eq_sameB h5,
-    ← eq_sameB h6, ← eq_sameB h7]
+  have g1 := eq_sameB h1
+  have g2 := eq_sameB h2
+  have g3 := eq_sameB h3
+  have g4 := eq_sameB h4
+  have g5 := eq_sameB h5
+  have g6 := eq_sameB h6
+  have g7 := eq_sameB h7
+  clear h1 h2 h3 h4 h5 h6 h7 flags f1 f2 f3
+  -- Make the computed boxes opaque, so that nothing is ever evaluated at a variable `j`.
+  generalize (freqCalc e j).1 = x at F g1 g2 g3
+  generalize (diagCalc e j).1 = d1 at D g4
+  generalize (diagCalc e j).2.1 = d2 at D g5
+  generalize (poleCalc e j).1 = p1 at P g6
+  generalize (poleCalc e j).2.1 = p2 at P g7
+  subst g1 g2 g3 g4 g5 g6 g7
   exact ⟨F, D.1, D.2, P.1, P.2⟩
 
 end CRALP.Freq
