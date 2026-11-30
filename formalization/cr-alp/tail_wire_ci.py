@@ -8,7 +8,7 @@ from pathlib import Path
 import bulk_trig_ci as T
 
 F=T.F
-MODS={"Receiver":6,"Assembly":11,"ReturnBridge":7,"Attachment":10,"DigammaBound":4,"CoefficientSeries":7,"GammaSine":5,"BoundaryBound":4,"PrimeNorm":3,"Comparator":4,"TailCore":3,"TailWire":4,"Short":8,"Reduce":5,"Entries":14,"GammaEntries":5,"PoleGamma":7}
+MODS={"Receiver":6,"Assembly":11,"ReturnBridge":7,"Attachment":10,"DigammaBound":4,"CoefficientSeries":7,"GammaSine":5,"BoundaryBound":4,"PrimeNorm":3,"Comparator":4,"TailCore":3,"TailWire":4,"Short":8,"Reduce":5,"Entries":14,"GammaEntries":5,"PoleGamma":7,"Assemble":8}
 wl,out=Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve();out.mkdir(parents=True,exist_ok=True);(out/"logs").mkdir(exist_ok=True)
 work=wl/"cralp";work.mkdir(exist_ok=True)
 result={}
@@ -25,5 +25,5 @@ for x in ("lean-toolchain","lake-manifest.json"):shutil.copy(wl/x,out)
 shutil.copy(F/"tail_wire_ci.py",out)
 status="NATIVE_TAIL_WIRE_PASS" if all(result.get(m,{}).get("status")=="PASS" for m in MODS) else "FAILED"
 (out/"receipts.json").write_text(json.dumps({"status":status,"modules":result,
-    "scope":"Comparison form on the log domain with floor 51/200 and comparator property on both parity tails; short fields proved and the two tail inequalities reduced to coefficient statements; final theorem conditional on the Coeffs inputs only. All sine and pole entries of the form proved in the shapes of the 046 program. No admission."},indent=1)+"\n")
+    "scope":"Comparison form on the log domain with floor 51/200 and comparator property on both parity tails; short fields proved and the two tail inequalities reduced to coefficient statements; final theorem conditional on the Coeffs inputs only. All sine and pole entries of the form proved in the shapes of the 046 program. The form and the tail correction expressed on the sector generators, with coefficient vectors of the four fields. No admission."},indent=1)+"\n")
 print(status)
