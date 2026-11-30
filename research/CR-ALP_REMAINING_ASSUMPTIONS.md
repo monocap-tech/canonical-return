@@ -209,5 +209,5 @@ four matrices of size 43 or 42, an exact inverse, and scalar inequalities, all b
 entry formulas. `psd_of_cert` turns entrywise enclosures plus a factor into the matrix
 conditions. Remaining: (1) enclosures in Lean of the entry values and far-tail constants for
 given data; (2) the data in Lean's coordinates; (3) evaluating the checks. The size of (1) is the
-cost driver: entries over 425 generators per sector and residual rows up to frequency 2048.
+cost driver: entries over 426 generators per sector and residual rows up to frequency 2048.
 Nothing has been timed.
