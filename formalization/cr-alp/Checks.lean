@@ -204,7 +204,7 @@ theorem psd_of_cert {m : ℕ} (A A0 R : Matrix (Fin n) (Fin n) ℝ)
 
 def ei (i : Fin n) : Fin n → ℝ := fun k => if i = k then 1 else 0
 
-lemma lin_basis {X : Type*} [AddCommGroup X] [Module ℝ X] (l : X →ₗ[ℝ] ℝ)
+lemma lin_basis {X : Type*} [AddCommMonoid X] [Module ℝ X] (l : X →ₗ[ℝ] ℝ)
     (f : (Fin n → ℝ) →ₗ[ℝ] X) (z : Fin n → ℝ) :
     l (f z) = ∑ i, l (f (ei i)) * z i := by
   have h := (l.comp f).pi_apply_eq_sum_univ z
@@ -214,7 +214,7 @@ lemma lin_basis {X : Type*} [AddCommGroup X] [Module ℝ X] (l : X →ₗ[ℝ] �
   rw [LinearMap.comp_apply, smul_eq_mul, mul_comm]
   rfl
 
-lemma bil_basis {X : Type*} [AddCommGroup X] [Module ℝ X] (L : X →ₗ[ℝ] X →ₗ[ℝ] ℝ)
+lemma bil_basis {X : Type*} [AddCommMonoid X] [Module ℝ X] (L : X →ₗ[ℝ] X →ₗ[ℝ] ℝ)
     (f g : (Fin n → ℝ) →ₗ[ℝ] X) (z : Fin n → ℝ) :
     L (f z) (g z) = ∑ i, ∑ k, z i * L (f (ei i)) (g (ei k)) * z k := by
   have h1 : L (f z) (g z) = ∑ k, L (f z) (g (ei k)) * z k := lin_basis (L (f z)) g z
