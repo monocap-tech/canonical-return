@@ -1,0 +1,24 @@
+cralp/Assemble.lean:99:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Assemble.lean:101:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/Assemble.lean:109:33: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/Assemble.lean:113:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Assemble.lean:113:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Assemble.lean:114:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/Assemble.lean:114:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/Assemble.lean:153:26: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Assemble.lean:156:26: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/Assemble.lean:161:26: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Assemble.lean:163:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Assemble.lean:165:26: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/Assemble.lean:214:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Assemble.lean:214:22: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Assemble.lean:218:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/Assemble.lean:218:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'CRALP.Assemble.B_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Assemble.C_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Assemble.B_comb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Assemble.C_comb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Assemble.V_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Assemble.qhat_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Assemble.M_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Assemble.f0_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

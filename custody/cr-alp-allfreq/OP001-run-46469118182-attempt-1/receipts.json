@@ -1,0 +1,204 @@
+{
+ "status": "FAILED",
+ "reason": "FreqAllSound",
+ "modules": {
+  "PilotCore": {
+   "seconds": 0.8,
+   "exit": 0,
+   "peak_mb": 499,
+   "source_sha256": "d265106b21976048507daf79ca14d2eaf51fec66913923043ba04002bbe2633e",
+   "status": "PASS"
+  },
+  "FreqCore": {
+   "seconds": 1.6,
+   "exit": 0,
+   "peak_mb": 561,
+   "source_sha256": "295f435f62a3343c87dcf103745bf2f295f51f8cb822adf27f6e255d8e7b2f3e",
+   "status": "PASS"
+  },
+  "FreqDiagCore": {
+   "seconds": 1.0,
+   "exit": 0,
+   "peak_mb": 520,
+   "source_sha256": "7c755e8b585f7eba9303d73c0565b79b7509aacf02d1f272206b1316dfce1dc6",
+   "status": "PASS"
+  },
+  "FreqPoleCore": {
+   "seconds": 2.6,
+   "exit": 0,
+   "peak_mb": 572,
+   "source_sha256": "786ecbcbddcdb10f5e9a634795502a36aa1b46fb551a66f43813f9754650d212",
+   "status": "PASS"
+  },
+  "FreqShiftNat": {
+   "seconds": 0.8,
+   "exit": 0,
+   "peak_mb": 499,
+   "source_sha256": "36da26337d7132c6b56aeffb25195be297622336c9d6f6d93c8aeaea83ff22db",
+   "status": "PASS"
+  },
+  "FreqAllCore": {
+   "seconds": 0.8,
+   "exit": 0,
+   "peak_mb": 505,
+   "source_sha256": "605949d1be4f1f75de7bf0675c5ec30fcc6a62d22111934d38db1dceaac0d52f",
+   "status": "PASS"
+  },
+  "FreqAllOne": {
+   "seconds": 2.5,
+   "exit": 0,
+   "peak_mb": 706,
+   "source_sha256": "9a963308849a863ce19b2fdb8a3589a34ea103a74391b752807fc2fdecc3349d",
+   "status": "PASS"
+  },
+  "FreqAllBatch": {
+   "seconds": 57.8,
+   "exit": 0,
+   "peak_mb": 814,
+   "source_sha256": "a2ed2f2da5184948d1cd04aa061d37ce55647a6e4f4dd4431fe85284eb186e7b",
+   "status": "PASS"
+  },
+  "PilotFreq": {
+   "seconds": 2.1,
+   "exit": 0,
+   "peak_mb": 613,
+   "source_sha256": "534af6c4b3d9c28dcad394819fadcc35a2d793fe6859094b36a5dcc4b2c91608",
+   "status": "PASS"
+  },
+  "PilotData0": {
+   "seconds": 407.6,
+   "exit": 0,
+   "peak_mb": 5311,
+   "source_sha256": "8376757459a969fd0c08414f2c94596bb68f51f4f0cc2c8386fe5689bfb13bdd",
+   "status": "PASS"
+  },
+  "PilotSound": {
+   "seconds": 4.6,
+   "exit": 0,
+   "peak_mb": 7337,
+   "source_sha256": "a3449d27945745baad3ad3e68f12f1187aa83fa6d31d0c92e3af39ecd7a3619d",
+   "status": "PASS",
+   "issues": [],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "audited": 4
+  },
+  "FreqSound": {
+   "seconds": 8.7,
+   "exit": 0,
+   "peak_mb": 7489,
+   "source_sha256": "5423931fb63a66b6debe43fd75a4a86302364cde15a02c65c9781d94b8c224e6",
+   "status": "PASS",
+   "issues": [],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "audited": 8
+  },
+  "FreqDcap": {
+   "seconds": 15.5,
+   "exit": 0,
+   "peak_mb": 7227,
+   "source_sha256": "c89a267b5656409a93a41fc3b009779621e838c154575d98a1726bbf92b46f7c",
+   "status": "PASS",
+   "issues": [],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "audited": 1
+  },
+  "FreqDiagSound": {
+   "seconds": 7.2,
+   "exit": 0,
+   "peak_mb": 7471,
+   "source_sha256": "e6ead02606e9f0881091a1a250cf39452d7de8c0c5f76f0e29b2703054785e5c",
+   "status": "PASS",
+   "issues": [],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "audited": 7
+  },
+  "FreqPoleSound": {
+   "seconds": 6.1,
+   "exit": 0,
+   "peak_mb": 7449,
+   "source_sha256": "7d628b62ab0427f8f3baa87ee5459be2462fcf1727833d962f4c188e50aefd89",
+   "status": "PASS",
+   "issues": [],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "audited": 8
+  },
+  "FreqAllSound": {
+   "seconds": 285.9,
+   "exit": 1,
+   "peak_mb": 14605,
+   "source_sha256": "5c7050be9142b61dc73df292d1a3e3d8123d96798fe35c67a7d042c3810689c4",
+   "status": "FAIL",
+   "issues": [
+    "compiler exit 1",
+    "compiler error",
+    "CRALP.Freq.shNat_eq: forbidden axiom ['sorryAx']",
+    "CRALP.Freq.allK_eq: forbidden axiom ['sorryAx']",
+    "CRALP.Freq.all_sound: forbidden axiom ['CRALP.Freq.all_sound']"
+   ],
+   "axioms": [],
+   "audited": 0
+  }
+ },
+ "sources": {
+  "FreqAllCore.lean": "605949d1be4f1f75de7bf0675c5ec30fcc6a62d22111934d38db1dceaac0d52f",
+  "FreqAllSound.lean": "5c7050be9142b61dc73df292d1a3e3d8123d96798fe35c67a7d042c3810689c4",
+  "FreqCore.lean": "295f435f62a3343c87dcf103745bf2f295f51f8cb822adf27f6e255d8e7b2f3e",
+  "FreqDcap.lean": "c89a267b5656409a93a41fc3b009779621e838c154575d98a1726bbf92b46f7c",
+  "FreqDiagCore.lean": "7c755e8b585f7eba9303d73c0565b79b7509aacf02d1f272206b1316dfce1dc6",
+  "FreqDiagSound.lean": "e6ead02606e9f0881091a1a250cf39452d7de8c0c5f76f0e29b2703054785e5c",
+  "FreqFarCore.lean": "e525ae5943cea100f0967c2ba5ec7b371250d6d0caeedc12d1d1b4697baede0b",
+  "FreqFarSound.lean": "15cc5e986f7a448c1a90dc9a1b8fc7931d4954c6a702e161f59f3b42a91e3ad0",
+  "FreqPPCore.lean": "8ea52f1d0c226c90457e977c4dd56247a2203cba5070f7ff66ee0f1f01297441",
+  "FreqPPSound.lean": "115b2b1663227d4313bc3e3cff7f20bb72806c153fbd9dd233c3da1549a5277c",
+  "FreqPoleCore.lean": "786ecbcbddcdb10f5e9a634795502a36aa1b46fb551a66f43813f9754650d212",
+  "FreqPoleSound.lean": "7d628b62ab0427f8f3baa87ee5459be2462fcf1727833d962f4c188e50aefd89",
+  "FreqShiftNat.lean": "36da26337d7132c6b56aeffb25195be297622336c9d6f6d93c8aeaea83ff22db",
+  "FreqSound.lean": "5423931fb63a66b6debe43fd75a4a86302364cde15a02c65c9781d94b8c224e6",
+  "ab_timing.py": "e22839dac3d86ccf70fa497621ad73d7ba10cc940293f8a49a95a4849488ba99",
+  "all_ci.py": "0e463e7f30ddfd086fc00e6ddf7f4caeccf92cd8e1eafb78e831b10d9675bad1",
+  "all_profile.py": "5badc9a35f3c3d335b1cb1c83749a1574c83ad2c99498fcffeb9bd251defb1d8",
+  "all_timing.py": "d45d7aab094d894dfd085dfcfeda9123efdc6708183aef8be861bbe3dc771921",
+  "diag_ci.py": "5aed16de2c22528219693f5c2be23893c2fcddd0411680ef611c5f4210d9ce18",
+  "diag_replica.py": "6c5ebb8adb08bf22a4605784062d1ad16875653ebe16647682ef757d7cfbce22",
+  "far_ci.py": "e84bb6403dec2fcb9b2d88a01ad2f3c4792ba3c17ba9a03de91273c281801bb0",
+  "far_replica.py": "135ce831cb32ba2b038b1ba023029e8ea0060368583770364b477ac478905a77",
+  "freq_ci.py": "bbf0af67988925af71a73bdf9144568fe69c4df6068e87bce3dd3df1716a2f02",
+  "freq_replica.py": "8688e58b77ad0cde1c944e375a651090817acbe72755c366b45937bed1216f1b",
+  "make_all_checks.py": "62405d3bc07450ecb78b1b81c5f6edc17f29ade4635e22c9ed4cb333157ebafc",
+  "make_checks.py": "c90a2886f71614d44b6082e80b0c3e994a856b88cde019fd22a04e21c500e2ee",
+  "make_core.py": "c0de73e9911a9d2f5c878655d189af5b5adb230a3ff13588bb4dd68c2cc9f4a6",
+  "make_diag_checks.py": "40285d3607798ab17cfdc30193c71ec5e8174daa0d13d512b0c312edf8223c3d",
+  "make_diag_core.py": "1248edfc2487b569815c0480b0db99175541992bcbfe63c0ca9753a5d17755e2",
+  "make_far_checks.py": "9000377c40fc104dcaf83755a1a52afff8be919bb65e33fe641ba8cfd40c8d0a",
+  "make_far_core.py": "6172a2f10f9a196122f3601838e1522bd0e59bca22b5a020e72d85d33a5b7c82",
+  "make_pole_checks.py": "97e5b8caa895dfdfd598a6e95bee96157523a606c7d42a036a1c6d9fd8496f59",
+  "make_pole_core.py": "6a8a295a7b8001aa65b3aa90dfad5efff0ddc0e6f9d283ae26d0d26cefd87291",
+  "make_pp_checks.py": "8ffb3f4d35a9c5d3146d1442adf391773989afb1201535dcbaa26ffa0430ccc5",
+  "nat_timing.py": "bf5d5ebc15164efffcc5340f05c325e13a9733422ca453a1670aff192ea8596d",
+  "pole_ci.py": "a18c5af8adfa6f77fb0edc27313141196f7b6d38bb129737768b2fa5a93df700",
+  "pole_replica.py": "4c4cc339a1e7ef831b6d6069d5f26083483a67fa20e3685754c09579d867c7dd",
+  "pp_ci.py": "a5f4fc9fbdbc86515413df0b67983825845702079d25de9a7dfbf5dc7d0f92da",
+  "pp_replica.py": "2b5fee15f56567d1989d5e8e8ecff501c15ad4ed85a8374b190bd1614fe432e0"
+ },
+ "scope": "One-pass per-frequency computation, proven equal to the three separate computations; sample frequencies evaluated by the kernel. Not the matrix checks and not a proof of CR-ALP."
+}

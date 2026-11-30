@@ -1,0 +1,179 @@
+cralp/FreqAllSound.lean:74:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  min (a.lo * a.lo) (a.hi * a.hi)
+in the target expression
+  { lo := fl (min (a.lo * a.lo) (a.lo * a.hi)) gS, hi := ce (max (a.lo * a.hi) (a.hi * a.hi)) gS } =
+    { lo := fl (a.lo * a.lo) gS, hi := ce (a.hi * a.hi) gS }
+
+a : Box
+a0 : 0 ≤ a.lo
+a1 : a.lo ≤ a.hi
+h0 : 0 ≤ a.hi
+ll : a.lo * a.lo ≤ a.lo * a.hi
+lh : a.lo * a.hi ≤ a.hi * a.hi
+c : a.hi * a.lo = a.lo * a.hi
+⊢ { lo := fl (min (a.lo * a.lo) (a.lo * a.hi)) gS, hi := ce (max (a.lo * a.hi) (a.hi * a.hi)) gS } =
+    { lo := fl (a.lo * a.lo) gS, hi := ce (a.hi * a.hi) gS }
+cralp/FreqAllSound.lean:205:4: error: unsolved goals
+case refine_3.left
+y y2 : Box
+h : Pos y y2
+n m al ah bl bh pl ph ml mh : ℕ
+yl : ↑y.lo.toNat = y.lo
+yh : ↑y.hi.toNat = y.hi
+zl : ↑y2.lo.toNat = y2.lo
+zh : ↑y2.hi.toNat = y2.hi
+k : ℕ := 4 * m + 1
+hk : k = 4 * m + 1
+kk : ℕ := k * k * gN
+hkk : kk = k * k * gN
+dl : ℕ := kk / 16 + y2.lo.toNat
+hdl : dl = kk / 16 + y2.lo.toNat
+dh : ℕ := (kk + 15) / 16 + y2.hi.toNat
+hdh : dh = (kk + 15) / 16 + y2.hi.toNat
+cl : ℕ := k * gN / 4
+hcl : cl = k * gN / 4
+ch : ℕ := (k * gN + 3) / 4
+hch : ch = (k * gN + 3) / 4
+kZ : ↑k = 4 * ↑m + 1
+g0 : 0 < gN
+k1 : 0 < k
+big : 16 ≤ kk
+dl0 : 0 < dl
+le_d : dl ≤ dh
+dh0 : 0 < dh
+kkZ : ↑kk = (4 * ↑m + 1) * (4 * ↑m + 1) * gS
+c16 : (kk + 15) / 16 = (kk + (16 - 1)) / 16
+D : shD y2 m = { lo := ↑dl, hi := ↑dh }
+c4 : (k * gN + 3) / 4 = (k * gN + (4 - 1)) / 4
+kgZ : ↑(k * gN) = (4 * ↑m + 1) * gS
+C : ofQ (4 * ↑m + 1) 4 = { lo := ↑cl, hi := ↑ch }
+cc : cl ≤ ch
+dlZ : 0 < ↑dl
+leZ : ↑dl ≤ ↑dh
+c0 : 0 ≤ ↑cl
+c1 : ↑cl ≤ ↑ch
+⊢ fl ({ lo := fl (↑k * gS) ↑4, hi := ↑ch }.lo * gS) { lo := ↑dl, hi := ↑dh }.hi = ↑(cl * gN / dh)
+cralp/FreqAllSound.lean:254:6: error: mod_cast has type
+  { lo := ↑sl, hi := ↑sh }.lo ≤ { lo := ↑sl, hi := ↑sh }.hi
+but is expected to have type
+  sl ≤ sh
+cralp/FreqAllSound.lean:272:6: error: mod_cast has type
+  { lo := ↑tl, hi := ↑th }.lo ≤ { lo := ↑tl, hi := ↑th }.hi
+but is expected to have type
+  tl ≤ th
+cralp/FreqAllSound.lean:339:2: error: No goals to be solved
+cralp/FreqAllSound.lean:350:4: error: Tactic `rfl` failed: The left-hand side
+  k
+    (sum7 (gmul (wL 2) (trigB 2 v).1) (gmul (wL 3) (trigB 3 v).1) (gmul (wL 4) (trigB 4 v).1)
+      (gmul (wL 5) (trigB 5 v).1) (gmul (wL 7) (trigB 7 v).1) (gmul (wL 8) (trigB 8 v).1) (gmul (wL 9) (trigB 9 v).1))
+    (gmul (ofQ 10 11)
+      (sum7 (pdTrm 2 v (trigB 2 v).1 (trigB 2 v).2.1) (pdTrm 3 v (trigB 3 v).1 (trigB 3 v).2.1)
+        (pdTrm 4 v (trigB 4 v).1 (trigB 4 v).2.1) (pdTrm 5 v (trigB 5 v).1 (trigB 5 v).2.1)
+        (pdTrm 7 v (trigB 7 v).1 (trigB 7 v).2.1) (pdTrm 8 v (trigB 8 v).1 (trigB 8 v).2.1)
+        (pdTrm 9 v (trigB 9 v).1 (trigB 9 v).2.1)))
+    (sum7 (ppTrm e 2 v (trigB 2 v).1 (trigB 2 v).2.1) (ppTrm e 3 v (trigB 3 v).1 (trigB 3 v).2.1)
+      (ppTrm e 4 v (trigB 4 v).1 (trigB 4 v).2.1) (ppTrm e 5 v (trigB 5 v).1 (trigB 5 v).2.1)
+      (ppTrm e 7 v (trigB 7 v).1 (trigB 7 v).2.1) (ppTrm e 8 v (trigB 8 v).1 (trigB 8 v).2.1)
+      (ppTrm e 9 v (trigB 9 v).1 (trigB 9 v).2.1))
+    ((trigB 2 v).2.2 && (trigB 3 v).2.2 && (trigB 4 v).2.2 && (trigB 5 v).2.2 && (trigB 7 v).2.2 && (trigB 8 v).2.2 &&
+      (trigB 9 v).2.2)
+is not definitionally equal to the right-hand side
+  k (thB v).1 (pdB v).1 (ppB e v).1
+    ((trigB 2 v).2.2 && (trigB 3 v).2.2 && (trigB 4 v).2.2 && (trigB 5 v).2.2 && (trigB 7 v).2.2 && (trigB 8 v).2.2 &&
+      (trigB 9 v).2.2)
+
+case refine_1
+α : Type
+e : Bool
+v : Box
+k : Box → Box → Box → Bool → α
+⊢ k
+      (sum7 (gmul (wL 2) (trigB 2 v).1) (gmul (wL 3) (trigB 3 v).1) (gmul (wL 4) (trigB 4 v).1)
+        (gmul (wL 5) (trigB 5 v).1) (gmul (wL 7) (trigB 7 v).1) (gmul (wL 8) (trigB 8 v).1) (gmul (wL 9) (trigB 9 v).1))
+      (gmul (ofQ 10 11)
+        (sum7 (pdTrm 2 v (trigB 2 v).1 (trigB 2 v).2.1) (pdTrm 3 v (trigB 3 v).1 (trigB 3 v).2.1)
+          (pdTrm 4 v (trigB 4 v).1 (trigB 4 v).2.1) (pdTrm 5 v (trigB 5 v).1 (trigB 5 v).2.1)
+          (pdTrm 7 v (trigB 7 v).1 (trigB 7 v).2.1) (pdTrm 8 v (trigB 8 v).1 (trigB 8 v).2.1)
+          (pdTrm 9 v (trigB 9 v).1 (trigB 9 v).2.1)))
+      (sum7 (ppTrm e 2 v (trigB 2 v).1 (trigB 2 v).2.1) (ppTrm e 3 v (trigB 3 v).1 (trigB 3 v).2.1)
+        (ppTrm e 4 v (trigB 4 v).1 (trigB 4 v).2.1) (ppTrm e 5 v (trigB 5 v).1 (trigB 5 v).2.1)
+        (ppTrm e 7 v (trigB 7 v).1 (trigB 7 v).2.1) (ppTrm e 8 v (trigB 8 v).1 (trigB 8 v).2.1)
+        (ppTrm e 9 v (trigB 9 v).1 (trigB 9 v).2.1))
+      ((trigB 2 v).2.2 && (trigB 3 v).2.2 && (trigB 4 v).2.2 && (trigB 5 v).2.2 && (trigB 7 v).2.2 && (trigB 8 v).2.2 &&
+        (trigB 9 v).2.2) =
+    k (thB v).1 (pdB v).1 (ppB e v).1
+      ((trigB 2 v).2.2 && (trigB 3 v).2.2 && (trigB 4 v).2.2 && (trigB 5 v).2.2 && (trigB 7 v).2.2 && (trigB 8 v).2.2 &&
+        (trigB 9 v).2.2)
+cralp/FreqAllSound.lean:352:11: error: Application type mismatch: The argument
+  o
+has type
+  ((trigB 2 v).2.2 && (trigB 3 v).2.2 && (trigB 4 v).2.2 && (trigB 5 v).2.2 && (trigB 7 v).2.2 && (trigB 8 v).2.2 &&
+      (trigB 9 v).2.2) =
+    true
+but is expected to have type
+  (thB v).2 = true
+in the application
+  And.intro o
+cralp/FreqAllSound.lean:397:46: error: don't know how to synthesize placeholder for argument `k`
+context:
+α : Type
+e : Bool
+j : ℕ
+k : Box → Box → Box → Box → Box → Box → Box → Bool → α
+p : Pos (divN (vB j) 2) (gmul (divN (vB j) 2) (divN (vB j) 2))
+ot : Bool
+hp :
+  (primeAll e (vB j) fun th pd pp ot =>
+      match esAll (gmul (vB j) (vB j)) 44 0 e1L { lo := 0, hi := 0 } { lo := 0, hi := 0 } with
+      | (e1s, e2s) =>
+        forceB (widen e1s 1) fun es =>
+          forceB (widen e2s 1) fun es2 =>
+            forceB (gmul (vB j) es) fun ve =>
+              forceB (gadd (gadd (divN (imPsi (divN (vB j) 2)).1 2) (if e = true then ve else gneg ve)) th) fun a =>
+                forceB
+                  (bdE e (vB j) (gmul (vB j) (vB j)) (imPsi (divN (vB j) 2)).1 (psiRe (divN (vB j) 2)).1
+                    (psiRe (divN (vB j) 2)).2.1 pd es2)
+                  fun bd =>
+                  forceB (ofQ (dcapQ j).1 (dcapQ j).2) fun dc =>
+                    forceB (gsub dc pd) fun cd =>
+                      forceB (gadd (gmul (vB j) (vB j)) (ofQ 1 4)) fun q =>
+                        forceB (gmul rootAL q) fun d =>
+                          forceB (gdiv (scale 2 (gmul (vB j) (b0B e))) d) fun cm =>
+                            forceB (gdiv (scale 2 pp) d) fun pmp =>
+                              forceB (gsub (psiRe (divN (vB j) 2)).1 psiQL) fun lam =>
+                                forceB (espB e (vB j) (gmul (vB j) (vB j)) q (imPsi (divN (vB j) 2)).1 lam) fun esp =>
+                                  forceB (bmpB e (vB j) cm pmp lam esp) fun bp =>
+                                    forceB (gsub (gmul dc cm) pmp) fun cp =>
+                                      k (vB j) a th bd cd bp cp
+                                        ((imPsi (divN (vB j) 2)).2 && (psiRe (divN (vB j) 2)).2.2 && ot &&
+                                          divOk (vB j) (gmul (vB j) (vB j)) q)) =
+    match esAll (gmul (vB j) (vB j)) 44 0 e1L { lo := 0, hi := 0 } { lo := 0, hi := 0 } with
+    | (e1s, e2s) =>
+      forceB (widen e1s 1) fun es =>
+        forceB (widen e2s 1) fun es2 =>
+          forceB (gmul (vB j) es) fun ve =>
+            forceB (gadd (gadd (divN (imPsi (divN (vB j) 2)).1 2) (if e = true then ve else gneg ve)) (thB (vB j)).1)
+              fun a =>
+              forceB
+                (bdE e (vB j) (gmul (vB j) (vB j)) (imPsi (divN (vB j) 2)).1 (psiRe (divN (vB j) 2)).1
+                  (psiRe (divN (vB j) 2)).2.1 (pdB (vB j)).1 es2)
+                fun bd =>
+                forceB (ofQ (dcapQ j).1 (dcapQ j).2) fun dc =>
+                  forceB (gsub dc (pdB (vB j)).1) fun cd =>
+                    forceB (gadd (gmul (vB j) (vB j)) (ofQ 1 4)) fun q =>
+                      forceB (gmul rootAL q) fun d =>
+                        forceB (gdiv (scale 2 (gmul (vB j) (b0B e))) d) fun cm =>
+                          forceB (gdiv (scale 2 (ppB e (vB j)).1) d) fun pmp =>
+                            forceB (gsub (psiRe (divN (vB j) 2)).1 psiQL) fun lam =>
+                              forceB (espB e (vB j) (gmul (vB j) (vB j)) q (imPsi (divN (vB j) 2)).1 lam) fun esp =>
+                                forceB (bmpB e (vB j) cm pmp lam esp) fun bp =>
+                                  forceB (gsub (gmul dc cm) pmp) fun cp =>
+                                    k (vB j) a (thB (vB j)).1 bd cd bp cp
+                                      ((imPsi (divN (vB j) 2)).2 && (psiRe (divN (vB j) 2)).2.2 && ot &&
+                                        divOk (vB j) (gmul (vB j) (vB j)) q)
+ho : ot = true → (thB (vB j)).2 = true ∧ (pdB (vB j)).2 = true ∧ (ppB e (vB j)).2 = true
+⊢ Box → Box → Box → Bool → α
+cralp/FreqAllSound.lean:431:8: error: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit
+'CRALP.Freq.shNat_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Freq.allK_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Freq.all_sound' depends on axioms: [propext, Classical.choice, Quot.sound, CRALP.Freq.all_sound]
