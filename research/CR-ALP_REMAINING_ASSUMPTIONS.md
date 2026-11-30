@@ -150,3 +150,14 @@ Open analysis: the representation identities `cross_rep`, `high_rep`; far-tail b
 Open computation-side work: finite-matrix checks restated as `corrected`, `value_pos`, `U_le`,
 `beta_le`; entry enclosures tied to data; the numeric runs themselves (not started, no large run
 without owner approval).
+
+## Update 7 (2026-11-29): representation identities proved
+
+`Represent.lean` (run 46330542082) proves `cross_rep`, `high_rep` and both square-summability fields
+with defined coefficients. The input of the final theorem is now `Represent.Bounds`.
+Open analysis: the far-tail bounds `cross_tail` and `high_tail` (123H/123Y/123Z style estimates,
+including whether J = 2048 can be lowered). The coefficient formulas those estimates start from
+still need to be derived in Lean from the closed-form entries.
+Open computation-side work: `Hfloor`, `corrected`, `cross_prefix`, `cross_ratio`, `low_residual`,
+`value_pos`, `U_le`, `beta_le` restated as finite checks; enclosures of entries tied to data; the
+numeric runs (not started, no large run without owner approval).

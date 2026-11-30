@@ -224,6 +224,28 @@ axioms only.
 - Compile repairs, no statement or number changed: T018, T019 failed on one parity step
   (retries 1 and 2 of 3).
 
+## Representation identities (added 2026-11-29 PT)
+
+`Represent.lean`, run 46330542082 (T022) PASS; custody/cr-alp-tail-wire/T022-run-46330542082-attempt-1.
+19 modules, 125 declarations, standard axioms only. Source commit 278678b, evidence commit f9c7a81.
+
+- `rep`: a linear functional on the domain bounded in the L2 norm is the series of its values on the
+  sine modes times the sine coefficients, and those values are square summable.
+- Applied to `R(g,·)` (the form without its pole term) for sine modes and the pole function
+  (`reg_mode`, `reg_pole`: Gamma weight times transform is square integrable), hence for every sector
+  field; and to the tail correction `C(g,·)` for every g in the domain.
+- `cross_rep`, `high_rep`: the two identities on all pole-null tail elements, with coefficients
+  defined as `Zc`, `ec'`. A free multiple (`lam`, `mu`) of the pole coefficients is allowed, which
+  covers the records' choice of projection. Coefficients vanish at low modes and wrong parity.
+- `cross_summable`, `high_summable`: proved for those coefficients.
+- `R_entry`, `C_value`: the values on generators in closed form.
+- `fixed_collar_from_bounds`: the final theorem conditional on `Bounds` for each parity; `Bounds` is
+  `Coeffs` without `Z`, `e`, the two identities and the two summability fields.
+- Agreement of `ec'` with the raw coefficient formula of 123H is by reading of its structure only;
+  not checked term by term or numerically. The closed form of `ec'` and `Zc` for the combined fields
+  is not written out.
+- Compile repairs, no statement or number changed: T021 failed on two proof steps (retry 1 of 3).
+
 ## Lean gate items
 
 | Gate item | Standing | Evidence |
@@ -241,8 +263,8 @@ axioms only.
 | 3 Series identities for R, R2, Gamma symbol, S1, S2, S4, 256-row tail | PASS (below) | custody/cr-alp-coefficient |
 | 3 Matrix-entry formulas equal to the Weil form | PASS (Entries, GammaEntries, PoleGamma, 2026-11-29); sector assembly proved (Assemble, 2026-11-29); entry enclosures not tied to data | custody/cr-alp-tail-wire |
 | 3 Gamma lower bound, band values, prime norm, infinite-tail comparator | PASS (2026-11-29) | custody/cr-alp-tail-wire |
-| 4 Infinite-dimensional Schur, two-pole completion, form attachment | Assembled in Lean, conditional on `Reduce.Coeffs`: representation identities, far-tail bounds and computation fields open | Short, Reduce |
-| 5 Final named theorem, axiom audit, pins | OPEN; conditional form only (`Reduce.fixed_collar_from_coeffs`) | none |
+| 4 Infinite-dimensional Schur, two-pole completion, form attachment | Assembled in Lean, conditional on `Represent.Bounds`: representation identities proved; prefix bounds, far-tail bounds and computation fields open | Short, Reduce, Represent |
+| 5 Final named theorem, axiom audit, pins | OPEN; conditional form only (`Represent.fixed_collar_from_bounds`) | none |
 | Independent terminal admission | OPEN | 123AW awaits review |
 
 ## 595-pair record
