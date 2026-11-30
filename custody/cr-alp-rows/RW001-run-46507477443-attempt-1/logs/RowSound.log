@@ -1,0 +1,79 @@
+cralp/RowSound.lean:334:4: error: `dsimp` made no progress
+cralp/RowSound.lean:341:4: error: `dsimp` made no progress
+cralp/RowSound.lean:347:58: error: Function expected at
+  v
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  j
+
+Hint: The identifier `v` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+cralp/RowSound.lean:352:45: error: Function expected at
+  v
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  j
+cralp/RowSound.lean:352:51: error: Function expected at
+  v
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  j
+cralp/RowSound.lean:355:26: error: Function expected at
+  v
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  j
+cralp/RowSound.lean:355:56: error: Function expected at
+  v
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  j
+cralp/RowSound.lean:355:62: error: Function expected at
+  v
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  j
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+cralp/RowSound.lean:355:77: error: unsolved goals
+x✝ : Sort u_1
+v : x✝
+e : Bool
+j : ℕ
+w : Box
+hv : Encl w sorry
+ok : decide (0 < (cmDen w).lo) = true
+d0 : 0 < (cmDen w).lo
+quarter : Encl (ofQ 1 4) (1 / 4)
+encd : Encl (cmDen w) (√a * (sorry * sorry + 1 / 4))
+h : Encl (gdiv (scale 2 (gmul w (b0B e))) (cmDen w)) (2 * (sorry * b0 e) / (√a * (sorry * sorry + 1 / 4)))
+⊢ GammaSine.v j * P e (-a) * (GammaSine.v j ^ 2 * √a + √a * (1 / 4))⁻¹ * 2 =
+    P e (-a) * sorry * (√a * (1 / 4) + √a * sorry ^ 2)⁻¹ * 2
+cralp/RowSound.lean:381:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/RowSound.lean:388:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/RowSound.lean:413:2: error: `dsimp` made no progress
+cralp/RowSound.lean:446:2: error: `dsimp` made no progress
+cralp/RowSound.lean:479:2: error: `dsimp` made no progress
+cralp/RowSound.lean:503:2: error: `dsimp` made no progress
+'CRALP.Rows.cm_sound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Rows.kap_sound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Rows.cmRow_sound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Rows.bmRow_sound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Rows.poleRow_sound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Rows.zRow_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.eVal_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
