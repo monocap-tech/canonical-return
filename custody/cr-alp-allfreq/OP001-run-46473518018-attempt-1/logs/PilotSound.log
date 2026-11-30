@@ -1,0 +1,11 @@
+cralp/PilotSound.lean:179:52: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/PilotSound.lean:184:51: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/PilotSound.lean:188:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/PilotSound.lean:190:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/PilotSound.lean:192:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/PilotSound.lean:196:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/PilotSound.lean:208:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'CRALP.Pilot.pN_agg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Pilot.pair_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Pilot.row_sound' depends on axioms: [propext]
+'CRALP.Pilot.first_row' depends on axioms: [propext]
