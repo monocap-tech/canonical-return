@@ -1,0 +1,118 @@
+cralp/FarSeries.lean:273:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/FarSeries.lean:274:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+cralp/FarSeries.lean:279:48: error: unsolved goals
+F : Frame
+x y : Gen F → ℝ
+p j : ℕ
+l : Fin (p + 1)
+x✝ : l ∈ univ
+e : pw (0, l) = 2 * ↑l + 2 + 1
+⊢ (if ↑l < p then a⁻¹ * |mom F (cw F x y) ↑l| * 2 else a⁻¹ * amom F (cw F x y) p * (1 - rr)⁻¹ * 2) * (v j)⁻¹ ^ 3 *
+      (v j)⁻¹ ^ (↑l * 2) =
+    (a⁻¹ * (v j)⁻¹ ^ 3 * (v j)⁻¹ ^ (↑l * 2) *
+        if ↑l < p then |mom F (cw F x y) ↑l| else amom F (cw F x y) p * (1 - rr)⁻¹) *
+      2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+cralp/FarSeries.lean:287:46: error: unsolved goals
+F : Frame
+x y : Gen F → ℝ
+p j : ℕ
+c0 : ∑ l, qc F x y (0, l) / v j ^ pw (0, l) = 2 / a * (bnd F (cw F x y) p j / v j)
+l : Fin (p + 1)
+x✝ : l ∈ univ
+e : pw (1, l) = 2 * ↑l + 2
+⊢ (if ↑l < p then a⁻¹ * |mom F (dw F x) ↑l| * (8 / 5) else a⁻¹ * amom F (dw F x) p * (1 - rr)⁻¹ * (8 / 5)) *
+        (v j)⁻¹ ^ 2 *
+      (v j)⁻¹ ^ (↑l * 2) =
+    (a⁻¹ * (v j)⁻¹ ^ 2 * (v j)⁻¹ ^ (↑l * 2) * if ↑l < p then |mom F (dw F x) ↑l| else amom F (dw F x) p * (1 - rr)⁻¹) *
+      (8 / 5)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+cralp/FarSeries.lean:295:46: error: unsolved goals
+F : Frame
+x y : Gen F → ℝ
+p j : ℕ
+c0 : ∑ l, qc F x y (0, l) / v j ^ pw (0, l) = 2 / a * (bnd F (cw F x y) p j / v j)
+c1 : ∑ l, qc F x y (1, l) / v j ^ pw (1, l) = 2 / a * (4 / 5 * bnd F (dw F x) p j)
+l : Fin (p + 1)
+x✝ : l ∈ univ
+e : pw (2, l) = 2 * ↑l + 2
+⊢ (if ↑l < p then a⁻¹ * |mom F (tw F x y) ↑l| * 8 else a⁻¹ * amom F (tw F x y) p * (1 - rr)⁻¹ * 8) * (v j)⁻¹ ^ 2 *
+      (v j)⁻¹ ^ (↑l * 2) =
+    (a⁻¹ * (v j)⁻¹ ^ 2 * (v j)⁻¹ ^ (↑l * 2) *
+        if ↑l < p then |mom F (tw F x y) ↑l| else amom F (tw F x y) p * (1 - rr)⁻¹) *
+      8
+cralp/FarSeries.lean:464:15: warning: `if_true` has been deprecated: Use `ite_true` instead
+cralp/FarSeries.lean:555:21: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (Tl F (i + 2049))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+cralp/FarSeries.lean:568:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/FarSeries.lean:568:32: error: Invalid projection: Type of
+  t
+is not known; cannot resolve projection `2`
+cralp/FarSeries.lean:595:54: error: unsolved goals
+F : Frame
+hF : ∀ (k : Fin F.n ⊕ Fin F.N), freq F k ≤ 850
+q : Fin F.N → ℝ
+d : Fin F.n → ℝ
+mu : ℝ
+p : ℕ
+P : ℝ
+P0 : 0 ≤ P
+hP : ∀ (N : ℕ), ∑ n ∈ range N, polePart F (xf F d) (yq F q) mu (jn F n) ^ 2 ≤ P ^ 2
+i : ℕ
+e :
+  (RD ↑(f0 F d)) (md (i + 2049)) + (TailWire.CD ↑(qhat F q)) (md (i + 2049)) - mu * c F (i + 2049) =
+    E F (xf F d) (yq F q) mu (i + 2049)
+⊢ (if Tl F (i + 2049) then E F (xf F d) (yq F q) mu (i + 2049) else 0) = sorry
+cralp/FarSeries.lean:617:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  -∑ x ∈ ?m.214, ?f x
+in the target expression
+  ∑ g, (-yq F (Q.mulVec z)) g • gen F g = -∑ g, yq F (Q.mulVec z) g • gen F g
+
+F : Frame
+hF : ∀ (k : Fin F.n ⊕ Fin F.N), freq F k ≤ 850
+Q : Matrix (Fin F.N) (Fin F.n) ℝ
+lam z : Fin F.n → ℝ
+p : ℕ
+P : ℝ
+P0 : 0 ≤ P
+hP : ∀ (N : ℕ), ∑ n ∈ range N, polePart F (xV F z) (-yq F (Q.mulVec z)) (∑ i, lam i * z i) (jn F n) ^ 2 ≤ P ^ 2
+i : ℕ
+⊢ ∑ g, (-yq F (Q.mulVec z)) g • gen F g = -∑ g, yq F (Q.mulVec z) g • gen F g
+cralp/FarSeries.lean:611:68: error: unsolved goals
+F : Frame
+hF : ∀ (k : Fin F.n ⊕ Fin F.N), freq F k ≤ 850
+Q : Matrix (Fin F.N) (Fin F.n) ℝ
+lam z : Fin F.n → ℝ
+p : ℕ
+P : ℝ
+P0 : 0 ≤ P
+hP : ∀ (N : ℕ), ∑ n ∈ range N, polePart F (xV F z) (-yq F (Q.mulVec z)) (∑ i, lam i * z i) (jn F n) ^ 2 ≤ P ^ 2
+i : ℕ
+neg : comb F (-yq F (Q.mulVec z)) = -(M F Q) z
+e : (Represent.phi F Q lam (i + 2049)) z = E F (xV F z) (-yq F (Q.mulVec z)) (∑ i, lam i * z i) (i + 2049)
+⊢ (if Tl F (i + 2049) then E F (xV F z) (-yq F (Q.mulVec z)) (∑ i, lam i * z i) (i + 2049) else 0) = sorry
+'CRALP.FarSeries.coef_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarSeries.sum_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarSeries.parity_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.FarSeries.high_tail_of' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.FarSeries.cross_tail_of' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.FarSeries.le850_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarSeries.le850_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
