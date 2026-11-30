@@ -1,5 +1,5 @@
 name: CR-ALP chunked block test (compact custody)
-# CH001 retry 1 of 3 (wrong import in the values file; no statement or number change)
+# CH001 retry 2 of 3 (join trimmed the proof file wrongly; no statement or number change)
 on:
   push:
     branches: [research/cr-alp-122-fixed-collar-transfer-staged]
