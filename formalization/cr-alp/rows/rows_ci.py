@@ -40,11 +40,11 @@ def compile_(mod):
 
 
 def finish(status, reason=None):
-    sources = sorted((F / "rows").glob("*")) + sorted((F / "far").glob("*"))
+    sources = sorted((F / "rows").glob("*")) + sorted((F / "far").glob("*")) + sorted((F / "join").glob("*"))
     (out / "receipts.json").write_text(json.dumps({
         "status": status, "reason": reason, "modules": result,
         "sources": {str(p.relative_to(REPO)): sha(p) for p in sources if p.is_file()},
-        "scope": "Identities for the entries of Checks, the row computation, the sums and the far tail on boxes, and their soundness. No "
+        "scope": "Identities for the entries of Checks, the row computation, the sums, the far tail and the join to Checks on boxes, and their soundness. No "
                  "data is evaluated. Not a proof of CR-ALP."},
         indent=1) + "\n")
     print(status, reason or "")
@@ -75,7 +75,8 @@ for p in ("pilot/PilotCore.lean", "pilot/PilotSound.lean", "freq/FreqCore.lean",
           "rows/RowIdentities.lean", "rows/RowCore.lean", "rows/RowSound.lean",
           "rows/SumCore.lean", "rows/SumSound.lean",
           "freq/FreqPPCore.lean", "freq/FreqPPSound.lean", "freq/FreqFarCore.lean", "freq/FreqFarSound.lean",
-          "far/FarCore.lean", "far/FarBoxSound.lean"):
+          "far/FarCore.lean", "far/FarBoxSound.lean",
+          "cert/CertCore.lean", "cert/CertSound.lean", "join/JoinCore.lean", "join/JoinSound.lean"):
     shutil.copy(F / p, work)
 gen = wl / "freq-gen"
 gen.mkdir(exist_ok=True)
@@ -110,6 +111,9 @@ run("SumSound", 7)
 pre(["FreqPPCore", "FreqPPSound", "FreqFarCore", "FreqFarSound"])
 run("FarCore")
 run("FarBoxSound", 9)
+pre(["CertCore", "CertSound"])
+run("JoinCore")
+run("JoinSound", 9)
 for x in ("lean-toolchain", "lake-manifest.json"):
     shutil.copy(wl / x, out)
 finish("ROWS_PASS")
