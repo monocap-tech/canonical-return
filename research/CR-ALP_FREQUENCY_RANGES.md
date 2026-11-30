@@ -109,3 +109,21 @@ coefficients per sector (not profiled). The estimate stays about 9 kernel hours.
 **Entry status.** All four entry kinds of the sector matrices now have proven ranges (off-diagonal
 through `v`, `AI`, `th` and the pilot's pair lemma; diagonal; pole-sine; pole-pole). Not covered:
 far-tail constants, certificates, data export, job layout, and joining these into one checked run.
+
+## Far-tail constants (2026-11-30 PT)
+
+Run 46454175141 PASS on the first try; custody `custody/cr-alp-far/FC001-run-46454175141-attempt-1`.
+Sources `formalization/cr-alp/freq/FreqFarCore.lean`, `FreqFarSound.lean`. Self-readback only.
+
+**Scope of the word "constants".** The far-tail quantities `Sbar`, `Pbar`, `tauT`, `tT` depend on the
+certificate data (`W`, `Q`, `q`, `d`, `lam`, `mu`). They are not constants and are not computed here;
+they belong to the final checks. What is proved is the part of them that does not depend on that data.
+
+**Proved** (standard axioms only, 13 audited declarations): integer ranges containing, for each
+sector, `D0c`, `Dc`, `E2c` (both infinite sums with their tails), `log (J0 / (4a))`, `gam2`, `gam3`,
+`pr2`, `pr3`, `Σ W_n bt_n`; for the seven prime powers, `sin` and `cos` of `thS` and the kernel
+`FarOsc.kern` for all 49 pairs; `Nf (2l+k) · 1214^(2l)` for `l <= 32`, `k = 2, 3` (scaled, because
+`Nf` alone falls below the integer grid); and `AG e j` from the per-frequency ranges.
+
+**Replica only (not proof).** 287 replica ranges contain values computed separately at 130 digits.
+**Cost.** About 25 s once.
