@@ -486,7 +486,7 @@ lemma ecLoop_sound (e : Bool) {v2 : Box} {V : ℝ} (hv : Encl v2 (V*V)) (h0 : 0 
         push_cast
         ring
       have h := encl_add q hv
-      rwa [← sq] at h
+      rwa [← sq V] at h
     have d0 : 0 < (gadd (ofQ ((4*(n:ℤ)+5)*(4*(n:ℤ)+5)) 4) v2).lo := by
       have p : 0 < (ofQ ((4*(n:ℤ)+5)*(4*(n:ℤ)+5)) 4).lo := by
         refine ofQ_lo_pos _ _ (by norm_num) ?_
