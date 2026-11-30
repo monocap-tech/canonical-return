@@ -1,0 +1,13 @@
+cralp/SumSound.lean:209:19: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+cralp/SumSound.lean:222:16: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+cralp/SumSound.lean:230:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/SumSound.lean:233:17: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+cralp/SumSound.lean:233:29: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+cralp/SumSound.lean:258:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'CRALP.Rows.cmat_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.wt_enc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.gram_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.prefix_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.emat_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.resid_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.e0_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
