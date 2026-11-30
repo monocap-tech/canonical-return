@@ -1,0 +1,14 @@
+cralp/RowIdentities.lean:39:53: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/RowIdentities.lean:40:51: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/RowIdentities.lean:49:54: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/RowIdentities.lean:50:52: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/RowIdentities.lean:181:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/RowIdentities.lean:334:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/RowIdentities.lean:341:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+'CRALP.Rows.cc_yq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.bb_yq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.Emat_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.resid_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.E0_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.zent_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.eent_val' depends on axioms: [propext, Classical.choice, Quot.sound]

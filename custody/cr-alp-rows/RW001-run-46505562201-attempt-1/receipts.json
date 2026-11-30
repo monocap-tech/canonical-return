@@ -1,0 +1,25 @@
+{
+ "status": "ROWS_PASS",
+ "reason": null,
+ "modules": {
+  "RowIdentities": {
+   "seconds": 4.8,
+   "exit": 0,
+   "peak_mb": 7307,
+   "source_sha256": "2553a377381422d29ec1144b7c1b52e3386fc37e95e637bef3b125d2dfa2a09c",
+   "status": "PASS",
+   "issues": [],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "audited": 7
+  }
+ },
+ "sources": {
+  "formalization/cr-alp/rows/RowIdentities.lean": "2553a377381422d29ec1144b7c1b52e3386fc37e95e637bef3b125d2dfa2a09c",
+  "formalization/cr-alp/rows/rows_ci.py": "11edc6eff2902ffadc0573aa2a89185ad9714be302392913c7594fbc26818dd2"
+ },
+ "scope": "Algebraic identities rewriting the entries of Checks as the expressions the row computation forms. Nothing is computed. Not a proof of CR-ALP."
+}
