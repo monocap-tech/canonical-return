@@ -26,10 +26,10 @@ def forceT {α : Type} (t : Box × Box × Bool) (k : Box → Box → Bool → α
 def sum7 (a b c d e f g : Box) : Box :=
   gadd a (gadd b (gadd c (gadd d (gadd e (gadd f g)))))
 
-def pdT (n : Nat) (v s c : Box) : Box :=
+def pdTrm (n : Nat) (v s c : Box) : Box :=
   gmul (wL n) (gadd (gmul (gsub (ofQ 11 5) (logL n)) c) (gdiv s v))
 
-def ppT (e : Bool) (n : Nat) (v s c : Box) : Box :=
+def ppTrm (e : Bool) (n : Nat) (v s c : Box) : Box :=
   gmul (wL n) (gsub (gmul v (gadd (pnB e n) (gmul (b0B e) c))) (gmul (b1B e) s))
 
 /-- The three prime sums `th`, `pd`, `pp` from one set of sines and cosines. -/
@@ -43,10 +43,10 @@ def primeAll {α : Type} (e : Bool) (v : Box) (k : Box → Box → Box → Bool 
   forceT (trigB 9 v) fun s9 c9 o9 =>
   forceB (sum7 (gmul (wL 2) s2) (gmul (wL 3) s3) (gmul (wL 4) s4) (gmul (wL 5) s5)
     (gmul (wL 7) s7) (gmul (wL 8) s8) (gmul (wL 9) s9)) fun th =>
-  forceB (gmul (ofQ 10 11) (sum7 (pdT 2 v s2 c2) (pdT 3 v s3 c3) (pdT 4 v s4 c4)
-    (pdT 5 v s5 c5) (pdT 7 v s7 c7) (pdT 8 v s8 c8) (pdT 9 v s9 c9))) fun pd =>
-  forceB (sum7 (ppT e 2 v s2 c2) (ppT e 3 v s3 c3) (ppT e 4 v s4 c4) (ppT e 5 v s5 c5)
-    (ppT e 7 v s7 c7) (ppT e 8 v s8 c8) (ppT e 9 v s9 c9)) fun pp =>
+  forceB (gmul (ofQ 10 11) (sum7 (pdTrm 2 v s2 c2) (pdTrm 3 v s3 c3) (pdTrm 4 v s4 c4)
+    (pdTrm 5 v s5 c5) (pdTrm 7 v s7 c7) (pdTrm 8 v s8 c8) (pdTrm 9 v s9 c9))) fun pd =>
+  forceB (sum7 (ppTrm e 2 v s2 c2) (ppTrm e 3 v s3 c3) (ppTrm e 4 v s4 c4) (ppTrm e 5 v s5 c5)
+    (ppTrm e 7 v s7 c7) (ppTrm e 8 v s8 c8) (ppTrm e 9 v s9 c9)) fun pp =>
   k th pd pp (o2 && o3 && o4 && o5 && o7 && o8 && o9)
 
 /-- `Im psi`, `Re psi`, `Re psi'` at `1/4 + iy`, and the two range checks. -/
