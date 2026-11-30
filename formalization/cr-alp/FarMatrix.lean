@@ -214,11 +214,11 @@ lemma qc_cols (s : Ix ord) (u : Fin F.n → ℝ) :
   unfold qcol qc
   have e : ∑ i, |u i| * (2 / a * fac s.1 *
         (if (s.2 : ℕ) < ord then
-          |mom F (wv F (X F (col F W i)) (Y F Q (col F W i)) s.1) s.2|
+          |FarSeries.mom F (wv F (X F (col F W i)) (Y F Q (col F W i)) s.1) s.2|
         else amom F (wv F (X F (col F W i)) (Y F Q (col F W i)) s.1) ord / (1 - rr)))
       = 2 / a * fac s.1 * ∑ i, |u i| *
         (if (s.2 : ℕ) < ord then
-          |mom F (wv F (X F (col F W i)) (Y F Q (col F W i)) s.1) s.2|
+          |FarSeries.mom F (wv F (X F (col F W i)) (Y F Q (col F W i)) s.1) s.2|
         else amom F (wv F (X F (col F W i)) (Y F Q (col F W i)) s.1) ord / (1 - rr)) := by
     rw [mul_sum]
     exact sum_congr rfl fun i _ => by ring
@@ -227,10 +227,10 @@ lemma qc_cols (s : Ix ord) (u : Fin F.n → ℝ) :
   split_ifs with h
   · set f : (Fin F.n → ℝ) →ₗ[ℝ] ℝ :=
       ∑ k, ((nu F k ^ 2) ^ (s.2 : ℕ)) • wvL F Q s.1 k with hf
-    have ev : ∀ z, mom F (wv F (X F z) (Y F Q z) s.1) s.2 = f z := by
+    have ev : ∀ z, FarSeries.mom F (wv F (X F z) (Y F Q z) s.1) s.2 = f z := by
       intro z
       rw [hf, LinearMap.sum_apply]
-      unfold mom
+      unfold FarSeries.mom
       refine sum_congr rfl fun k _ => ?_
       rw [LinearMap.smul_apply, smul_eq_mul, mul_comm]
       rfl
