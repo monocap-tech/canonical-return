@@ -1,0 +1,50 @@
+PilotCore 0.32 0 
+FreqCore 1.28 0 
+FreqDiagCore 0.61 0 
+FreqPoleCore 2.47 0 
+FreqAllCore 0.34 0 
+P_empty 0.28 0 
+P_trig7 21.83 0 
+P_psi 139.59 0 
+P_es 8.97 0 
+P_shift 125.58 0 
+P_horner 2.93 0 
+P_hornerG 2.95 0 
+P_arg 1.98 0 /home/runner/work/_temp/bench/P_arg.lean:12:94: warning: Variable name `y2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/runner/work/_temp/bench/P_arg.lean:14:94: warning: Variable name `y2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/runner/work/_temp/bench/P_arg.lean:16:96: warning: Variable name `y2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/runner/work/_temp/bench/P_arg.lean:18:96: warning: Variable name `y2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/runner/work/_temp/bench/P_arg.lean:20:96: warning: Variable name `y2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/runner/work/_temp/bench/P_arg.lean:22:98: warning: Variable name `y2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply
+P_ln 2.19 0 
+P_dcap 0.36 0 
+P_pole_tail 3.39 0 
+{"frequencies": 32, "seconds": {"PilotCore": 0.32, "FreqCore": 1.28, "FreqDiagCore": 0.61, "FreqPoleCore": 2.47, "FreqAllCore": 0.34, "P_empty": 0.28, "P_trig7": 21.83, "P_psi": 139.59, "P_es": 8.97, "P_shift": 125.58, "P_horner": 2.93, "P_hornerG": 2.95, "P_arg": 1.98, "P_ln": 2.19, "P_dcap": 0.36, "P_pole_tail": 3.39}, "exit": {"PilotCore": 0, "FreqCore": 0, "FreqDiagCore": 0, "FreqPoleCore": 0, "FreqAllCore": 0, "P_empty": 0, "P_trig7": 0, "P_psi": 0, "P_es": 0, "P_shift": 0, "P_horner": 0, "P_hornerG": 0, "P_arg": 0, "P_ln": 0, "P_dcap": 0, "P_pole_tail": 0}}
