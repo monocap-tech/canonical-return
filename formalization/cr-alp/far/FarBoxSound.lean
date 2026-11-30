@@ -122,6 +122,7 @@ lemma powL_sound {s : Box} {S : ℝ} (hs : Encl s S) : ∀ (n : ℕ) (p : Box) (
     | succ k =>
       have h := r.2 k (by omega)
       rw [List.getD_cons_succ]
+      show Encl _ (P * S ^ (k+1))
       have e : P * S ^ (k+1) = P * S * S ^ k := by ring
       rw [e]
       exact h
@@ -194,10 +195,10 @@ lemma qcB_sound {ι : Type*} (wb : ι → Box) (pwb : ι → List Box) (W St : �
       rw [List.getD_append _ _ _ _ (len1.symm ▸ c), getD_lt _ _ _ (len1.symm ▸ c),
         List.getElem_map, List.getElem_take, getD_lt M t ⟨0, 0⟩ tM]
     rw [e]
-    dsimp only
+    try dsimp only
     rw [if_pos c]
     have h := S.2 t ht
-    dsimp only at h
+    try dsimp only at h
     rw [zero_add] at h
     exact encl_mul hf (encl_absB h)
   · have t32 : t = 32 := by omega
@@ -209,7 +210,7 @@ lemma qcB_sound {ι : Type*} (wb : ι → Box) (pwb : ι → List Box) (W St : �
       rw [List.getD_append_right _ _ _ _ (by omega), len1, t32]
       rfl
     rw [e]
-    dsimp only
+    try dsimp only
     rw [if_neg c]
     exact encl_mul hf (encl_mul A encl_ir)
 
@@ -233,20 +234,20 @@ lemma qc_scaled (x y : Gen F → ℝ) (i : Fin 3) (t : Fin 33) :
     rw [div_pow, ← pow_mul (1214:ℝ) 2 m]
   rw [sum_lk, sum_lk]
   unfold qc
-  dsimp only
+  try dsimp only
   rw [mul_div_assoc]
   congr 1
   split_ifs with c
   · have e : ∑ k, wv F x y i k * (nu F k ^ 2 / 1214 ^ 2) ^ t.val
-        = mom F (wv F x y i) t.val / (1214:ℝ) ^ (2 * t.val) := by
-      unfold mom
+        = CRALP.FarSeries.mom F (wv F x y i) t.val / (1214:ℝ) ^ (2 * t.val) := by
+      unfold CRALP.FarSeries.mom
       rw [sum_div]
       exact sum_congr rfl fun k _ => by rw [pw, mul_div_assoc]
     rw [e, abs_div, abs_of_pos T]
   · have t32 : t.val = 32 := by omega
     have e : ∑ k, |wv F x y i k| * (nu F k ^ 2 / 1214 ^ 2) ^ 32
-        = amom F (wv F x y i) 32 / (1214:ℝ) ^ (2 * 32) := by
-      unfold amom
+        = CRALP.FarSeries.amom F (wv F x y i) 32 / (1214:ℝ) ^ (2 * 32) := by
+      unfold CRALP.FarSeries.amom
       rw [sum_div]
       exact sum_congr rfl fun k _ => by rw [pw, mul_div_assoc]
     rw [e, t32]
@@ -299,7 +300,7 @@ theorem farCol_sound (md : Fin F.n ⊕ Fin F.N → ModeD) (xb yb : Fin F.n ⊕ F
       (fun k => nu F k ^ 2 / 1214 ^ 2) (lk F) (fun k _ => hg k) (fun k _ => (hm k).pw)
       (encl_fac i)
     refine venc_congr r fun t ht => ?_
-    dsimp only
+    try dsimp only
     unfold scq
     rw [dif_pos ht]
     exact (qc_scaled F x y i ⟨t, ht⟩).symm
