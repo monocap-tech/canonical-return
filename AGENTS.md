@@ -1,5 +1,7 @@
 # Agent entrypoint — Canonical Return
 
+**Current programme restart:** Read the [dated cross-repository coordination and receiving-contract guide](https://github.com/monocap-tech/weil-lab/blob/main/docs/PROGRAM_RESTART.md) first for active IV/NF/ALP/RETURN/RECON/FINAL-COMP work. It identifies the remaining global sign gap, scoped completed terminals, owner responsibilities, and applicable governance. It is a navigation guide, not a native admission or new execution authorization. Reconcile moving refs and native receipts before acting.
+
 This file is a provider-neutral restart guide. The governing claim and change rules remain [governance/CLAIMS.md](governance/CLAIMS.md) and [governance/WORKFLOW.md](governance/WORKFLOW.md). Read them before editing. This repository owns Canonical Return mathematics and its native evidence. Do not edit another repository's acceptance ledger through this one.
 
 The dated [three-repository current situation](https://github.com/monocap-tech/provenance/blob/main/CURRENT_SITUATION.md) is a navigation index when private provenance access is available. Check its observation and reviewed-standing timestamps, then verify the exact native evidence here. If it is stale or inaccessible, record that and proceed from this repository's live refs and governing ledger.
