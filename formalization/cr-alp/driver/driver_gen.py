@@ -95,7 +95,7 @@ def write(out, name, contents, hashes):
     hashes[name] = hashlib.sha256(dest.read_bytes()).hexdigest()
 
 
-def generate(source, out, slice_count, freq_size, row_size, compute=False):
+def generate(source, out, slice_count, freq_size, row_size, compute=False, check_frequencies=None):
     sector, low, bank, data, source_hash = load(source)
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
@@ -131,6 +131,7 @@ def generate(source, out, slice_count, freq_size, row_size, compute=False):
                      for key in ("q", "d", "lam"))
     write(out, f"{s}Vectors.lean", module(s, body + f"\ndef {s}mu : Int := {data['mu']}"), hashes)
     computation = {}
+    checked = []
     if compute:
         # Use the same integer replicas as the existing proved FreqAllCore and BlockCore pilots.
         root = Path(__file__).resolve().parent.parent
@@ -153,7 +154,14 @@ def generate(source, out, slice_count, freq_size, row_size, compute=False):
                                f"⟨{', '.join(map(box, values[j]))}⟩"
                                for j in frequencies)
         write(out, f"{s}Values.lean", "import FreqAllCore\n" + module(s, value_body), hashes)
-        for i, group in enumerate(chunks(frequencies, freq_size)):
+        if check_frequencies is None or check_frequencies >= len(frequencies):
+            checked = frequencies
+        elif check_frequencies == 1:
+            checked = [frequencies[0]]
+        else:
+            checked = sorted({frequencies[k * (len(frequencies) - 1) // (check_frequencies - 1)]
+                              for k in range(check_frequencies)})
+        for i, group in enumerate(chunks(checked, freq_size)):
             body = []
             for j in group:
                 bd, cd, bp, cp = entries[j]
@@ -193,8 +201,9 @@ def generate(source, out, slice_count, freq_size, row_size, compute=False):
                     "  decide +kernel")
             write(out, f"{s}Row{j}.lean", f"import {s}Bank\n" + module(s, body), hashes)
         computation = {"widest_entry": widest, "entry_width": 10**12,
-                       "frequency_checks": len(frequencies), "row_checks": len(rows)}
-    freq_jobs = chunks(frequencies, freq_size)
+                       "frequency_checks": len(checked), "row_checks": len(rows),
+                       "unchecked_frequencies": len(frequencies) - len(checked)}
+    freq_jobs = chunks(checked if compute else frequencies, freq_size)
     row_jobs = chunks(rows, row_size)
     manifest = {
         "source": str(source.resolve()), "source_sha256": source_hash,
@@ -224,14 +233,19 @@ def main():
     p.add_argument("--freq-chunk", type=int, default=32)
     p.add_argument("--row-chunk", type=int, default=16)
     p.add_argument("--compute", action="store_true", help="emit frequency and mode-row checks")
+    p.add_argument("--freq-check-limit", type=int,
+                   help="pilot only: emit checks for a spread of this many frequencies")
     a = p.parse_args()
     if a.slice_count is not None and not 1 <= a.slice_count <= 1024:
         p.error("--slice must be in 1..1024")
     if a.freq_chunk < 1 or a.row_chunk < 1:
         p.error("chunk sizes must be positive")
+    if a.freq_check_limit is not None and (not a.compute or a.freq_check_limit < 1):
+        p.error("--freq-check-limit requires --compute and a positive count")
     if a.compute and a.slice_count is None:
         p.error("full --compute is reserved for the separately authorized bulk run")
-    m = generate(a.source, a.out, a.slice_count, a.freq_chunk, a.row_chunk, a.compute)
+    m = generate(a.source, a.out, a.slice_count, a.freq_chunk, a.row_chunk, a.compute,
+                 a.freq_check_limit)
     print(json.dumps({k: m[k] for k in ("sector", "frequency_count", "mode_row_count",
                                      "pole_row_count", "source_sha256", "proof_status")}))
 
