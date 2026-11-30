@@ -57,8 +57,6 @@ lemma encl_ppTerm (e : Bool) {n : ℕ} (n0 : (0:ℝ) < n) (hL : Encl (logL n) (R
   have e1 : Real.exp (a - Real.log n / 2) = Real.exp (11/10) / Real.sqrt n := by
     rw [s, ← Real.exp_sub]
     congr 1
-    unfold a
-    ring
   have e2 : Real.exp (-(a - Real.log n / 2)) = Real.sqrt n * Real.exp (-11/10) := by
     rw [s, ← Real.exp_add]
     congr 1
