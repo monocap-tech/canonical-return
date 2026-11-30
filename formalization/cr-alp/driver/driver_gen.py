@@ -151,7 +151,7 @@ def generate(source, out, slice_count, freq_size, row_size, compute=False, check
                 raise ValueError(f"frequency {j}: integer replica check failed")
             values[j] = (v, a, th)
             entries[j] = (bd, cd, bp, cp)
-        value_body = "\n".join(f"def {s}v{j} : CRALP.Freq.Freq := "
+        value_body = "\n".join(f"def {s}v{j} : CRALP.Pilot.Freq := "
                                f"⟨{', '.join(map(box, values[j]))}⟩"
                                for j in frequencies)
         write(out, f"{s}Values.lean", "import FreqAllCore\n" + module(s, value_body), hashes)
@@ -193,7 +193,7 @@ def generate(source, out, slice_count, freq_size, row_size, compute=False, check
             if widest > width:
                 raise ValueError(f"row {j}: entry width {widest} exceeds {width}")
             items = "[" + ", ".join(f"({s}v{b}, {s}q{b})" for b in off) + "]"
-            body = (f"def {s}off{j} : List (CRALP.Freq.Freq × List Int) := {items}\n"
+            body = (f"def {s}off{j} : List (CRALP.Pilot.Freq × List Int) := {items}\n"
                     f"def {s}rs{j} : List Int := {literal(rs)}\n"
                     f"def {s}cs{j} : List Int := {literal(cs)}\n"
                     f"theorem {s}row{j} : CRALP.Block.sameRow "
