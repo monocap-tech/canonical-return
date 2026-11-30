@@ -237,3 +237,11 @@ Details: `CR-ALP_PILOT_BLOCK.md`.
 Entries can be computed inside the contraction, so they need not be stored; packed numerals work for
 data that must be. The 11 GB constraint of Update 16 no longer applies. Estimate about 8 kernel
 hours. Details: `CR-ALP_LAYOUT_COMPARISON.md`.
+
+## Update 18 (2026-11-30 PT): per-frequency ranges proved
+
+Run 46407434864 PASS: `freq_sound` gives `Pilot.Boxes` for every frequency `j >= 1` whose integer
+checks pass, so the enclosures of `v`, `AI`, `th` are no longer hypotheses. 33 sample frequencies are
+kernel-checked, about 1.5 s each; total estimate about 6 kernel hours (extrapolation). Still open:
+ranges for diagonal, pole, trial and far-tail quantities, certificates, data export, job layout, the
+bulk run (needs owner approval). Details: `CR-ALP_FREQUENCY_RANGES.md`.
