@@ -1,5 +1,5 @@
 name: CR-ALP kernel timing (small, no custody commit)
-# TIM003
+# TIM004
 on:
   push:
     branches: [research/cr-alp-122-fixed-collar-transfer-staged]
