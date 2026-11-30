@@ -76,7 +76,8 @@ def decodeChunk : Nat → Nat → List Ent
 def decodeRow (K : Nat) : Nat → List Nat → List Ent
   | _, [] => []
   | left, x :: xs => decodeChunk (min K left) x ++ decodeRow K (left - K) xs
-''' % W + 'def qs43 : List (List Int) := [%s]\n' % ','.join('[%s]' % ','.join(map(i, q)) for q in Q) \
+''' % W + ''.join('def qg%d : List Int := [%s]\n' % (k, ','.join(map(i, q))) for k, q in enumerate(Q)) \
+    + 'def qs43 : List (List Int) := [%s]\n' % ','.join('qg%d' % k for k in range(len(Q))) \
     + 'def qs4 : List (List Int) := qs43.map (fun q => q.take 4)\n'
 (out / 'PackCommon.lean').write_text(COMMON)
 
@@ -176,6 +177,8 @@ for src in (HERE / 'PilotCore.lean',):
 base = {m: compile_(out / (m + '.lean')) for m in ('PilotCore', 'PackCommon')}
 for m, v in base.items():
     print(m, v['exit'], v['seconds'], v['olean_kb'], v['messages'].replace('\n', ' | ')[:400], flush=True)
+if any(v['exit'] for v in base.values()):
+    sys.exit('shared module failed')
 results = {'base': base}
 for name, info in cases.items():
     full = compile_(out / (name + '.lean'))
