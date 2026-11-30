@@ -1,0 +1,33 @@
+{
+ "frequencies": 32,
+ "seconds": {
+  "PilotCore": 0.24,
+  "FreqCore": 0.82,
+  "FreqDiagCore": 0.4,
+  "FreqPoleCore": 1.57,
+  "FreqAllCore": 0.25,
+  "P_shift": 65.96,
+  "P_shiftTail": 65.55,
+  "P_shiftPos": 13.98,
+  "P_div1280": 3.51,
+  "P_divP1280": 3.53,
+  "P_mul1280": 3.46,
+  "P_add1280": 3.48,
+  "P_trig7": 13.63
+ },
+ "exit": {
+  "PilotCore": 0,
+  "FreqCore": 0,
+  "FreqDiagCore": 0,
+  "FreqPoleCore": 0,
+  "FreqAllCore": 0,
+  "P_shift": 0,
+  "P_shiftTail": 0,
+  "P_shiftPos": 0,
+  "P_div1280": 0,
+  "P_divP1280": 0,
+  "P_mul1280": 0,
+  "P_add1280": 0,
+  "P_trig7": 0
+ }
+}
