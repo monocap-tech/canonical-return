@@ -1,0 +1,4 @@
+Model name:                              AMD EPYC 9V45 96-Core Processor
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.4Gi        10Gi        43Mi       4.5Gi        14Gi
+Swap:          3.0Gi          0B       3.0Gi
