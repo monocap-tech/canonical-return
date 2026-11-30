@@ -10,7 +10,7 @@ namespace CRALP.FarSeries
 open Finset CRALP.Assembly CRALP.Attachment CRALP.Tail CRALP.Comparator CRALP.Short
   CRALP.Reduce CRALP.Entries CRALP.GammaSine CRALP.GammaEntries CRALP.PoleGamma
   CRALP.Assemble CRALP.Represent CRALP.FarCoeff
-open scoped Real BigOperators
+open scoped Real BigOperators Classical
 
 /-! ## The geometric expansion -/
 
@@ -282,7 +282,7 @@ lemma maj_eq (p j : ℕ) : maj F x y p j = ∑ s : Ix p, qc F x y s / v j ^ pw s
     have e : pw ((0 : Fin 3), l) = (2 * (l : ℕ) + 2) + 1 := by simp [pw]
     rw [e, pow_succ]
     simp [qc, fac, wv]
-    ring
+    split_ifs <;> ring
   have c1 : ∑ l : Fin (p+1), qc F x y ((1 : Fin 3), l) / v j ^ pw ((1 : Fin 3), l)
       = 2 / a * (4/5 * bnd F (dw F x) p j) := by
     rw [bnd_fin, mul_sum, mul_sum]
@@ -290,7 +290,7 @@ lemma maj_eq (p j : ℕ) : maj F x y p j = ∑ s : Ix p, qc F x y s / v j ^ pw s
     have e : pw ((1 : Fin 3), l) = 2 * (l : ℕ) + 2 := by simp [pw]
     rw [e]
     simp [qc, fac, wv]
-    ring
+    split_ifs <;> ring
   have c2 : ∑ l : Fin (p+1), qc F x y ((2 : Fin 3), l) / v j ^ pw ((2 : Fin 3), l)
       = 2 / a * (4 * bnd F (tw F x y) p j) := by
     rw [bnd_fin, mul_sum, mul_sum]
@@ -300,7 +300,7 @@ lemma maj_eq (p j : ℕ) : maj F x y p j = ∑ s : Ix p, qc F x y s / v j ^ pw s
       simp [pw, n]
     rw [e]
     simp [qc, fac, wv]
-    ring
+    split_ifs <;> ring
   rw [c0, c1, c2]
   unfold maj
   ring
@@ -614,8 +614,7 @@ theorem cross_tail_of (hF : ∀ k, freq F k ≤ 850) (Q : Matrix (Fin F.N) (Fin 
   have neg : comb F (-(yq F (Q.mulVec z))) = -(M F Q z) := by
     have h : comb F (-(yq F (Q.mulVec z))) = -(comb F (yq F (Q.mulVec z))) := by
       unfold comb
-      rw [← sum_neg_distrib]
-      exact sum_congr rfl fun g _ => by rw [Pi.neg_apply, neg_smul]
+      simp only [Pi.neg_apply, neg_smul, Finset.sum_neg_distrib]
     rw [h, M_eq, qhat_eq]
     rfl
   have e : phi F Q lam (i + 2049) z
