@@ -1,5 +1,5 @@
 name: CR-ALP diagonal ranges (compact custody)
-# D001
+# D001 first run
 on:
   push:
     branches: [research/cr-alp-122-fixed-collar-transfer-staged]
