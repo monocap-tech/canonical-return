@@ -1,5 +1,5 @@
 name: CR-ALP certificate checker (compact custody)
-# CT001
+# CT001 retry 1
 on:
   push:
     branches: [research/cr-alp-122-fixed-collar-transfer-staged]
@@ -75,6 +75,8 @@ jobs:
         with:
           path: wl/.lake/build
           key: cr-alp-return-5a9e4d57-v1
+      - name: Install numpy for the data export (output is hash-checked)
+        run: python3 -m pip install --break-system-packages "numpy>=2.3.2,<3"
       - name: Compile and measure, preserve compact custody, enforce
         shell: bash
         working-directory: cr
