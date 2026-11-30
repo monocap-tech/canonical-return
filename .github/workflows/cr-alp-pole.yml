@@ -1,5 +1,5 @@
 name: CR-ALP pole-sine ranges (compact custody)
-# P001 first run
+# P001 retry 1 (compile fix in FreqPoleSound; no statement or number change)
 on:
   push:
     branches: [research/cr-alp-122-fixed-collar-transfer-staged]
