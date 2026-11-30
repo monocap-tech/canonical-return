@@ -27,21 +27,57 @@ def Q (v : Box) : Box :=
     ⟨ofQ 1 129, ⟨0, 0⟩⟩ with
   | ⟨qr, _⟩ => qr
 
+/- candidate cheaper forms, timed only -/
+def gdivP (a b : Box) : Box := ⟨fl (a.lo * gS) b.hi, ce (a.hi * gS) b.lo⟩
+def gmulP (a b : Box) : Box := ⟨fl (a.lo * b.lo) gS, ce (a.hi * b.hi) gS⟩
+
+def shT (y y2 : Box) : Nat → Nat → Box → Box → Box → Box × Box × Box
+  | 0, _, a, b, c => (a, b, c)
+  | n+1, m, a, b, c =>
+    forceB (gadd (ofQ ((4*(m:Int)+1)*(4*(m:Int)+1)) 16) y2) fun d =>
+    forceB (gdiv (ofQ (4*(m:Int)+1) 4) d) fun t =>
+    forceB (gdiv y d) fun s =>
+    forceB (gadd a s) fun a' => forceB (gadd b t) fun b' =>
+    forceB (gadd c (gsub (gmul t t) (gmul s s))) fun c' => shT y y2 n (m+1) a' b' c'
+
+def shP (y y2 : Box) : Nat → Nat → Box → Box → Box → Box × Box × Box
+  | 0, _, a, b, c => (a, b, c)
+  | n+1, m, a, b, c =>
+    forceB (gadd (ofQ ((4*(m:Int)+1)*(4*(m:Int)+1)) 16) y2) fun d =>
+    forceB (gdivP (ofQ (4*(m:Int)+1) 4) d) fun t =>
+    forceB (gdivP y d) fun s =>
+    forceB (gadd a s) fun a' => forceB (gadd b t) fun b' =>
+    forceB (gadd c (gsub (gmulP t t) (gmulP s s))) fun c' => shP y y2 n (m+1) a' b' c'
+
+def divLoop (d : Box) : Nat → Box → Box
+  | 0, acc => acc
+  | n+1, acc => forceB (gadd acc (gdiv d d)) fun a => divLoop d n a
+
+def divPLoop (d : Box) : Nat → Box → Box
+  | 0, acc => acc
+  | n+1, acc => forceB (gadd acc (gdivP d d)) fun a => divPLoop d n a
+
+def mulLoop (d : Box) : Nat → Box → Box
+  | 0, acc => acc
+  | n+1, acc => forceB (gadd acc (gmul d d)) fun a => mulLoop d n a
+
+def addLoop (d : Box) : Nat → Box → Box
+  | 0, acc => acc
+  | n+1, acc => forceB (gadd acc d) fun a => addLoop d n a
+
 """
 V = "forceB (vB {j}) fun v => "
 Y = V + "forceB (divN v 2) fun y => forceB (gmul y y) fun y2 => "
+Z = "⟨0, 0⟩"
 PARTS = {
-    "empty": V + "tB v",
-    "trig7": V + "primeAll {s} v fun a b c o => o && tB a && tB b && tB c",
-    "psi": V + "forceB (divN v 2) fun y => psiAll y fun a b c o p => o && p && tB a && tB b && tB c",
-    "es": V + "forceB (gmul v v) fun v2 => match esAll v2 44 0 e1L ⟨0, 0⟩ ⟨0, 0⟩ with | (a, b) => tB a && tB b",
     "shift": Y + "match shAll y y2 128 with | (a, b, c) => tB a && tB b && tB c",
-    "horner": V + "forceB (Q v) fun q => match horner ⟨q, q⟩ 24 0 with | ⟨a, b⟩ => tB a && tB b",
-    "hornerG": V + "forceB (Q v) fun q => match hornerG bernB ⟨q, q⟩ 24 0 with | ⟨a, b⟩ => tB a && tB b",
-    "arg": Y + "match argB y with | (a, o) => o && tB a",
-    "ln": Y + "forceB (gadd (ofQ (513*513) 16) y2) fun N => match lnB N with | (a, o) => o && tB a",
-    "dcap": V + "tB v && decide (0 < (dcapQ {j}).2)",
-    "pole_tail": V + "forceB (gmul v v) fun v2 => tB (ecSB {s} v2)",
+    "shiftTail": Y + f"match shT y y2 128 0 {Z} {Z} {Z} with | (a, b, c) => tB a && tB b && tB c",
+    "shiftPos": Y + f"match shP y y2 128 0 {Z} {Z} {Z} with | (a, b, c) => tB a && tB b && tB c",
+    "div1280": Y + f"tB (divLoop y2 1280 {Z})",
+    "divP1280": Y + f"tB (divPLoop y2 1280 {Z})",
+    "mul1280": Y + f"tB (mulLoop y2 1280 {Z})",
+    "add1280": Y + f"tB (addLoop y2 1280 {Z})",
+    "trig7": V + "primeAll {s} v fun a b c o => o && tB a && tB b && tB c",
 }
 for name, body in PARTS.items():
     text = HEAD
