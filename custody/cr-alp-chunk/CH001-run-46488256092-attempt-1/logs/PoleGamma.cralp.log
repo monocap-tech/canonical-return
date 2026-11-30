@@ -1,0 +1,9 @@
+/home/runner/work/canonical-return/canonical-return/wl/cralp/PoleGamma.lean:925:42: warning: `if_false` has been deprecated: Use `ite_false` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/PoleGamma.lean:928:22: warning: `if_true` has been deprecated: Use `ite_true` instead
+'CRALP.PoleGamma.gamma_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.PoleGamma.resP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.PoleGamma.resP_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.PoleGamma.gamma_pole_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.PoleGamma.gamma_mode_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.PoleGamma.form_mode_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.PoleGamma.form_pole_pole' depends on axioms: [propext, Classical.choice, Quot.sound]

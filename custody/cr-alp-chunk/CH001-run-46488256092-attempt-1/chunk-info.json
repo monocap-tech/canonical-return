@@ -1,0 +1,97 @@
+{
+ "rows": [
+  851,
+  1023,
+  1535,
+  2047,
+  901,
+  957,
+  1013,
+  1069,
+  1125,
+  1181,
+  1237,
+  1293,
+  1349,
+  1405,
+  1461,
+  1517,
+  1573,
+  1629,
+  1685,
+  1741,
+  1797,
+  1853,
+  1909,
+  1965
+ ],
+ "generators": 425,
+ "columns": 43,
+ "frequencies": 449,
+ "width_allowed": 1000000000000,
+ "widest_entry": 550227561,
+ "chunks": {
+  "f0": [
+   "BlockFreq0",
+   "BlockFreq1",
+   "BlockFreq2",
+   "BlockFreq3"
+  ],
+  "f1": [
+   "BlockFreq4",
+   "BlockFreq5",
+   "BlockFreq6",
+   "BlockFreq7"
+  ],
+  "r0": [
+   "BlockRow851",
+   "BlockRow1023",
+   "BlockRow1535",
+   "BlockRow2047",
+   "BlockRow901",
+   "BlockRow957",
+   "BlockRow1013",
+   "BlockRow1069",
+   "BlockRow1125",
+   "BlockRow1181",
+   "BlockRow1237",
+   "BlockRow1293"
+  ],
+  "r1": [
+   "BlockRow1349",
+   "BlockRow1405",
+   "BlockRow1461",
+   "BlockRow1517",
+   "BlockRow1573",
+   "BlockRow1629",
+   "BlockRow1685",
+   "BlockRow1741",
+   "BlockRow1797",
+   "BlockRow1853",
+   "BlockRow1909",
+   "BlockRow1965"
+  ]
+ },
+ "parallel_test": [
+  "f0",
+  "r0"
+ ],
+ "audits": {
+  "LinkK2": 1,
+  "LinkK4": 1,
+  "BlockLink": 1,
+  "Join4": 4,
+  "Join8": 8,
+  "Join12": 12
+ },
+ "link_frequencies": {
+  "LinkK2": 114,
+  "LinkK4": 228,
+  "BlockLink": 449
+ },
+ "join_rows": {
+  "Join4": 4,
+  "Join8": 8,
+  "Join12": 12
+ }
+}

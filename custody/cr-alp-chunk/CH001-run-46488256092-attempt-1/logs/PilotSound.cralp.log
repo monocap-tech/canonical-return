@@ -1,0 +1,11 @@
+/home/runner/work/canonical-return/canonical-return/wl/cralp/PilotSound.lean:178:52: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/PilotSound.lean:183:51: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/PilotSound.lean:187:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/PilotSound.lean:189:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/PilotSound.lean:191:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/PilotSound.lean:195:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/PilotSound.lean:207:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/runner/work/canonical-return/canonical-return/wl/cralp/PilotSound.lean:214:57: error: unexpected token 'end'; expected 'lemma'
+'CRALP.Pilot.pN_agg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Pilot.pair_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Pilot.row_sound' depends on axioms: [propext]
