@@ -99,7 +99,6 @@ lemma cell_bound (u : ℝ) (u0 : 0 < u) (n : ℕ) :
     have := (den y).ne'
     push_cast
     field_simp
-    ring
   obtain ⟨c, hc1, hc2⟩ := exists_hasDerivAt_eq_slope F f lt
     (fun y _ => (dF y).continuousAt.continuousWithinAt) (fun y _ => dF y)
   have two : bm (n+1) - bm n = 2 := by linarith
@@ -178,7 +177,6 @@ theorem gamma_log (u : ℝ) (u1 : 1 ≤ u) :
       unfold bm
       have := N0.ne'
       field_simp
-      ring
     have pos : 0 < (2 + (1/2) * ((1:ℝ) / N)) ^ 2 + u ^ 2 * ((1:ℝ) / N) ^ 2 := by positivity
     rw [fac, Real.log_mul (pow_ne_zero 2 N0.ne') pos.ne', Real.log_pow]
     push_cast
@@ -434,7 +432,8 @@ lemma EsP_bound (e : Bool) (j : ℕ) (hj : 2049 ≤ j) :
       have := u0.ne'
       field_simp
       ring
-    rw [abs_mul, e1, abs_neg, abs_of_nonneg (by positivity)]
+    rw [abs_mul, e1, abs_neg, abs_of_nonneg (show (0:ℝ) ≤ (1/4) / (u ^ 2 * den) from
+      div_nonneg (by norm_num) (mul_nonneg (sq_nonneg u) d0.le))]
     have q : (1/4) / (u ^ 2 * den) ≤ (1/4) / u ^ 4 := by
       refine div_le_div_of_nonneg_left (by norm_num) u4 ?_
       have e4 : u ^ 4 = u ^ 2 * u ^ 2 := by ring
