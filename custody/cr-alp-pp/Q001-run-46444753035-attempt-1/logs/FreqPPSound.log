@@ -1,0 +1,27 @@
+cralp/FreqPPSound.lean:60:4: error: No goals to be solved
+cralp/FreqPPSound.lean:80:35: warning: `if_false` has been deprecated: Use `ite_false` instead
+cralp/FreqPPSound.lean:85:37: warning: `if_false` has been deprecated: Use `ite_false` instead
+cralp/FreqPPSound.lean:89:15: warning: `if_true` has been deprecated: Use `ite_true` instead
+cralp/FreqPPSound.lean:93:17: warning: `if_true` has been deprecated: Use `ite_true` instead
+cralp/FreqPPSound.lean:147:45: warning: `if_false` has been deprecated: Use `ite_false` instead
+cralp/FreqPPSound.lean:147:55: warning: `if_true` has been deprecated: Use `ite_true` instead
+cralp/FreqPPSound.lean:147:45: warning: `if_false` has been deprecated: Use `ite_false` instead
+cralp/FreqPPSound.lean:147:55: warning: `if_true` has been deprecated: Use `ite_true` instead
+cralp/FreqPPSound.lean:338:38: warning: Variable name `hj` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hj
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+cralp/FreqPPSound.lean:381:45: warning: `if_false` has been deprecated: Use `ite_false` instead
+cralp/FreqPPSound.lean:381:55: warning: `if_true` has been deprecated: Use `ite_true` instead
+cralp/FreqPPSound.lean:381:45: warning: `if_false` has been deprecated: Use `ite_false` instead
+cralp/FreqPPSound.lean:381:55: warning: `if_true` has been deprecated: Use `ite_true` instead
+cralp/FreqPPSound.lean:394:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'CRALP.Freq.encl_ppP' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Freq.encl_kh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.encl_gppS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.encl_jtail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.encl_cmSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.bpp_sound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Freq.cpp_sound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
