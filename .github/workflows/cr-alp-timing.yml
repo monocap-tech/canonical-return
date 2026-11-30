@@ -1,0 +1,35 @@
+name: CR-ALP kernel timing (small, no custody commit)
+# TIM001
+on:
+  push:
+    branches: [research/cr-alp-122-fixed-collar-transfer-staged]
+    paths:
+      - ".github/workflows/cr-alp-timing.yml"
+permissions:
+  contents: read
+concurrency:
+  group: cr-alp-timing
+  cancel-in-progress: false
+jobs:
+  time:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.34.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Time the cases
+        run: |
+          lean --version
+          nproc; free -h; lscpu | grep "Model name"
+          ulimit -s unlimited || true
+          python3 formalization/cr-alp/timing/lean_timing.py "$RUNNER_TEMP/bench"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cr-alp-timing
+          path: ${{ runner.temp }}/bench/*.json
