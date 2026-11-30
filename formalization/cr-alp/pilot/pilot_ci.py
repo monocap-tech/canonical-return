@@ -68,8 +68,8 @@ info = json.loads((gen / "pilot-info.json").read_text())
 shutil.copy(gen / "pilot-info.json", out)
 
 audits = dict(info["audit_counts"], PilotSound=4)
-order = ["PilotCore", "PilotFreq", "PilotPlain"] + ["PilotData%d" % k for k in range(info["modules"])] \
-    + ["PilotImport", "PilotUse", "PilotSound"]
+order = ["PilotCore", "PilotFreq", "PilotData0", "PilotSound", "PilotPlain"] \
+    + ["PilotData%d" % k for k in range(1, info["modules"])] + ["PilotImport", "PilotUse"]
 for mod in order:
     m, log = compile_(mod)
     result[mod] = m
