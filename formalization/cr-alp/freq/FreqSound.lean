@@ -145,9 +145,10 @@ lemma ser_sound {x : Box} {X : ℝ} {st ot : ℕ → ℤ} {T : ℕ → ℝ} (hx 
     have h := ih (k+1) _ _ _ ht' ha'
     have e : A + ∑ i ∈ range (n+1), T (k+i) / ot (k+i)
         = (A + T k / ot k) + ∑ i ∈ range n, T (k+1+i) / ot (k+1+i) := by
-      rw [sum_range_succ']
-      have e' : ∀ i, k + (i+1) = k+1+i := fun i => by omega
-      simp only [e', add_zero]
+      have e' : ∑ i ∈ range n, T (k+(i+1)) / (ot (k+(i+1)) : ℝ)
+          = ∑ i ∈ range n, T (k+1+i) / (ot (k+1+i) : ℝ) :=
+        sum_congr rfl (fun i _ => by rw [show k+(i+1) = k+1+i by omega])
+      rw [sum_range_succ', e', Nat.add_zero]
       ring
     rw [e]
     exact h
@@ -793,12 +794,12 @@ lemma horner_sound {q : CB} {Q : ℂ} (hq : Encl2 q Q) : ∀ (n i : ℕ), i + n 
     have h := ih (i+1) (by omega)
     have e : ∑ k ∈ range (n+1), β (i+k) * Q^(k+1)
         = Q * (β i + ∑ k ∈ range n, β (i+1+k) * Q^(k+1)) := by
-      rw [sum_range_succ', mul_add, mul_sum, add_comm]
-      have e' : ∀ k, i + (k+1) = i+1+k := fun k => by omega
-      simp only [e', add_zero, zero_add, pow_one]
+      rw [sum_range_succ', mul_add, mul_sum, add_comm (Q * β i)]
       congr 1
-      · ring
       · refine sum_congr rfl (fun k _ => ?_)
+        rw [show i+(k+1) = i+1+k by omega, pow_succ Q (k+1)]
+        ring
+      · rw [Nat.add_zero, zero_add, pow_one]
         ring
     rw [e]
     unfold horner
@@ -856,7 +857,8 @@ lemma digamma_guard : Bm 48 / 48 * ((513/4 : ℝ)⁻¹)^48 ≤ (1000:ℝ)/(10:�
   unfold Bm
   rw [inv_div, div_pow, div_div, div_mul_div_comm,
     div_le_div_iff₀ (by positivity) (by positivity), one_mul]
-  exact h
+  refine le_trans (le_of_eq ?_) h
+  ring
 
 lemma imPsi_sound {y : Box} {Y : ℝ} (hy : Encl y Y) (hy0 : 0 ≤ y.lo)
     (hok : (imPsi y).2 = true) :
@@ -896,7 +898,7 @@ lemma imPsi_sound {y : Box} {Y : ℝ} (hy : Encl y Y) (hy0 : 0 ≤ y.lo)
   have enc2u : Encl2 ⟨ur, ui⟩ w⁻¹ := ⟨encur, encui⟩
   have encq := encl_cmul enc2u enc2u
   rcases hq : cmul ⟨ur, ui⟩ ⟨ur, ui⟩ with ⟨qr, qi⟩
-  rw [hq] at hok encq
+  rw [hq] at encq
   simp only [forceB_eq] at hok ⊢
   rcases ha : argB y with ⟨arg, o⟩
   rw [ha] at hok
@@ -1024,9 +1026,9 @@ lemma esL_sound {v2 : Box} {V : ℝ} (hv : Encl v2 (V*V)) (h0 : 0 ≤ v2.lo) :
     have h := ih (m+1) _ _ _ hn' (encl_add ha ht)
     have e : A + ∑ i ∈ range (n+1), esT V (m+i)
         = (A + esT V m) + ∑ i ∈ range n, esT V (m+1+i) := by
-      rw [sum_range_succ']
-      have e' : ∀ i, m + (i+1) = m+1+i := fun i => by omega
-      simp only [e', add_zero]
+      have e' : ∑ i ∈ range n, esT V (m+(i+1)) = ∑ i ∈ range n, esT V (m+1+i) :=
+        sum_congr rfl (fun i _ => by rw [show m+(i+1) = m+1+i by omega])
+      rw [sum_range_succ', e', Nat.add_zero]
       ring
     rw [e]
     exact h
