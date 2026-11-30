@@ -1,0 +1,7 @@
+'CRALP.ReturnBridge.coercive_of_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.ReturnBridge.real_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.ReturnBridge.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.ReturnBridge.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.ReturnBridge.carrier_coercive_of_real_positivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.ReturnBridge.coercive_of_real_positivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.ReturnBridge.coercive_of_l2_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

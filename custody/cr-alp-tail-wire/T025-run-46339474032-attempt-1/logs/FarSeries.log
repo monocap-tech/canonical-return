@@ -1,0 +1,36 @@
+cralp/FarSeries.lean:273:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/FarSeries.lean:274:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/FarSeries.lean:464:15: warning: `if_true` has been deprecated: Use `ite_true` instead
+cralp/FarSeries.lean:568:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/FarSeries.lean:615:78: error: unsolved goals
+F : Frame
+hF : ∀ (k : Fin F.n ⊕ Fin F.N), freq F k ≤ 850
+Q : Matrix (Fin F.N) (Fin F.n) ℝ
+lam z : Fin F.n → ℝ
+p : ℕ
+P : ℝ
+P0 : 0 ≤ P
+hP : ∀ (N : ℕ), ∑ n ∈ range N, polePart F (xV F z) (-yq F (Q.mulVec z)) (∑ i, lam i * z i) (jn F n) ^ 2 ≤ P ^ 2
+i : ℕ
+⊢ ∑ x, -yq F (Q.mulVec z) x • gen F x = -∑ g, yq F (Q.mulVec z) g • gen F g
+cralp/FarSeries.lean:617:31: warning: This simp argument is unused:
+  neg_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pi.neg_apply, Finset.sum_neg_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+cralp/FarSeries.lean:617:41: warning: This simp argument is unused:
+  Finset.sum_neg_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pi.neg_apply, neg_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CRALP.FarSeries.coef_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarSeries.sum_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarSeries.parity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarSeries.high_tail_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarSeries.cross_tail_of' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.FarSeries.le850_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarSeries.le850_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
