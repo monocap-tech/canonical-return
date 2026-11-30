@@ -305,3 +305,22 @@ An outside review found no fatal defect in what it inspected and withheld admiss
 compile Lean or reproduce numbers. Added to the open items: a compiled complex-carrier statement
 composed with the two `Checks`, and a build without cached weil-lab outputs. Record:
 `custody/cr-alp-independent-review-II/`.
+
+## Update 26 (2026-11-30 PT): certificate checker (check 3, first part)
+
+Run 46502946980 PASS (custody `custody/cr-alp-cert/CT001-run-46502946980-attempt-1`; the first run,
+46502095733, stopped before Lean because the runner lacked numpy for the data export).
+
+Proved in Lean (`formalization/cr-alp/cert/CertSound.lean`, standard axioms only):
+- `certOk_sound`: a passing integer certificate, with an enclosure of the symmetrised matrix times a
+  positive constant, gives `Psd`.
+- `inv_of_basis`: `psd_basis` makes `W` invertible, so `Wi` can be taken as `W⁻¹`.
+- `complex_from_checks`: CONDITIONAL on the two `Checks`, the inequality on the complex carrier.
+
+Kernel test (`decide +kernel`): the four certificates of each sector, each with a rejected control,
+compile in 106 s (even) and 98 s (odd), peak about 3.6 GB.
+
+NOT proved: that the integer matrices tested enclose the matrices in `Checks`. They were computed
+outside Lean from the exported data (hashes as before; numpy 2.5.5, Python 3.14.4 on the runner).
+Still open in check 3: row assembly, Gram and prefix sums, far tail, export and construction of the
+two `Checks`.
