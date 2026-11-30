@@ -1,0 +1,7 @@
+cralp/FarCoeff.lean:168:48: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/FarCoeff.lean:191:47: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'CRALP.FarCoeff.abs_AG_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarCoeff.abs_th_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarCoeff.coef_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarCoeff.freq_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarCoeff.freq_odd' depends on axioms: [propext, Classical.choice, Quot.sound]

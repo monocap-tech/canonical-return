@@ -1,0 +1,16 @@
+cralp/FarBoxSound.lean:199:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/FarBoxSound.lean:214:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/FarBoxSound.lean:305:8: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+cralp/FarBoxSound.lean:335:19: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+cralp/FarBoxSound.lean:338:17: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+cralp/FarBoxSound.lean:534:10: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+cralp/FarBoxSound.lean:606:10: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+'CRALP.Rows.sqOk_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.modeD_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.farCol_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.qp_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.pn_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.xV_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.neg_yq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.tau_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.tt_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
