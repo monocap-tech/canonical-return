@@ -3,7 +3,7 @@
 
   cert_ci.py WL OUT     (WL is the weil-lab checkout with its RETURN modules built)
 """
-import hashlib, json, shutil, subprocess, sys, time
+import hashlib, json, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 
 F = Path("formalization/cr-alp").resolve()
@@ -16,6 +16,7 @@ wl, out = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
 work = wl / "cralp"
 work.mkdir(exist_ok=True)
 result = {}
+data_tools = {}
 
 
 def sha(p):
@@ -43,6 +44,7 @@ def finish(status, reason=None):
     sources = sorted((F / "cert").glob("*")) + sorted((REPO / "research").glob("CR-ALP_checks_dryrun*.py"))
     (out / "receipts.json").write_text(json.dumps({
         "status": status, "reason": reason, "modules": result,
+        "data_tools": data_tools,
         "sources": {str(p.relative_to(REPO)): sha(p) for p in sources if p.is_file()},
         "scope": "Integer positivity-certificate checker: kernel tests on matrices computed outside Lean, its "
                  "soundness, invertibility of the whitening matrix from psd_basis, and the conditional "
@@ -72,12 +74,14 @@ for p in ("pilot/PilotCore.lean", "freq/FreqCore.lean", "cert/CertCore.lean", "c
     shutil.copy(F / p, work)
 
 # certificate data, rebuilt from repository files only
-tmp = out.parent / "cert-work"
+tmp = Path(tempfile.mkdtemp())  # outside the repository
 for d in ("pkg", "data", "gen"):
     (tmp / d).mkdir(parents=True, exist_ok=True)
 py = [sys.executable, "-B"]
 subprocess.run(py + [str(REPO / "src/audits/cr_alp_058_archive/reassemble.py"), str(tmp / "pkg/package.zip")], check=True)
 subprocess.run([sys.executable, "-I", "-m", "zipfile", "-e", str(tmp / "pkg/package.zip"), str(tmp / "pkg")], check=True)
+import numpy  # used by the archived data section run by the export script
+data_tools.update(python=sys.version.split()[0], numpy=numpy.__version__)
 WANT = {"1": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
         "2": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92"}
 for s in ("1", "2"):
