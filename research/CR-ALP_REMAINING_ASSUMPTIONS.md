@@ -387,3 +387,22 @@ files `formalization/cr-alp/join/`). Proved in Lean, standard axioms only (`Join
   chunks, and proves `Enclosed` for its output;
 - the data export as Lean literals;
 - a test of the row, sum, far-tail and join code on real data in the kernel. None has been run.
+
+## Update 31 (2026-11-30 PT): temporary ALP work transfer; driver input stage
+
+The owner temporarily transferred ALP work rights to this session. Branch head before work was
+`c79230c7bc4e0a235934aaefb61874077f424f99`, with no workflow running. Added
+`formalization/cr-alp/driver/driver_gen.py` at commit `f8febdf597be68c929a9d1dbf479dcc3fa1bfced`.
+It validates the frozen 10^-80 sector input shape, exports bounded Lean literals, enumerates all
+1024 mode rows and one pole row per sector, and, on an explicitly selected slice, emits
+`allCheck` frequency tests and `sameRow` response/correction contractions. It refuses full
+`--compute` to avoid accidentally starting the large run. No generated inputs or traces were
+committed. Synthetic even/odd low-row and first bank-diagonal-row generation passed locally;
+there is no Lean compiler in this session's workspace, so **none of the generated Lean modules
+has compiled**.
+
+This is *partial check 3 work*, not a completed driver: frequency/row checks still need soundness
+links to the actual `Enclosed` quantities, including the bank diagonal and pole rows; the sums
+and far tail must be computed on the real data; the complete join must pass in the Lean kernel.
+No real-data run or workflow was started and no claim level changed. The bulk authorization
+remains outstanding.
