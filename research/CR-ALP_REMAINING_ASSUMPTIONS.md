@@ -192,3 +192,12 @@ expression `Pn`. Both far-tail fields are now bounded by (seriesNorm + Pn)^2 wit
 hypothesis left. This closes item (a) of Update 10. Open: the passage from each z to tau * Hm z;
 enclosures of the constants in seriesNorm and Pn for the data; the check that they meet the
 ceilings. The screening ratio .503 against .51 is a program value, not a Lean evaluation.
+
+## Update 12 (2026-11-29 PT): far tail closed on the analytic side
+
+`FarMatrix.lean` (run 46348315478) proves the matrix-side inequality from one condition on a
+column basis, derives `Hfloor` from the same condition, and fills `high_tail`. The theorem's input
+is now `FarMatrix.Reduced`. This closes the open items of Updates 10 and 11 other than numerics.
+Remaining fields: `corrected`, `whiten`, `cross_prefix`, `cross_ratio`, `low_residual`,
+`value_pos`, `U_le`, `beta_le`. Each concerns finitely many quantities for fixed data, but they are
+not yet written as checks on enclosed numbers; no enclosure is tied to data and no data is in Lean.

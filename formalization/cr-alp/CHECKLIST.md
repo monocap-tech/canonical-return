@@ -444,3 +444,14 @@ With beta_m = 2m+1/2 and psi = Mathlib `Complex.digamma` (CoefficientSeries.lean
 - NATIVE_TAIL_WIRE_PASS; Actions run 46346563341 (T028), 23 modules. T027 (46345802645): FarOsc passed, four proof-only errors in FarPole.
 - Custody: custody/cr-alp-tail-wire/T028-run-46346563341-attempt-1. Axioms: propext, Classical.choice, Quot.sound. Read back by the producing session only; no independent review.
 - Not covered: enclosures of D, E2, the sines and the other constants in `Pn`; that (seriesNorm + Pn)^2 meets the ceilings for the actual data; the matrix side (tau * Hm z).
+
+## Far-tail bound, matrix side (added 2026-11-29 PT)
+
+- `CRALP.FarMatrix.cross_tail_basis`: if W * Wi = 1 and sum u^2 <= kappa * Hm (W u) for all u, then the cross tail of every z is <= tauT * Hm z, with tauT = kappa * (Sbar + Pbar)^2.
+- Sbar: for each series charge, square root of the sum over the columns of W of the squared charge, times Nf. Pbar: square root of the sum over columns of Pn^2.
+- `floor_basis`: the same condition (kappa > 0) gives `Hfloor`.
+- `Reduced`: `Bounds` without `cross_tail`, `high_tail`, `Hfloor`; tau and t are defined. `fixed_collar_from_reduced` concludes coercivity from the two `Reduced` inputs.
+- Same grouping as cr_alp_123aq2_frozen_response_audit.py (column basis, one norm per power, trace of the pole part), compared by reading. Not evaluated numerically from the Lean definitions.
+- NATIVE_TAIL_WIRE_PASS; Actions run 46348315478 (T030), 24 modules. T029 (46347712377): one ambiguous name.
+- Custody: custody/cr-alp-tail-wire/T030-run-46348315478-attempt-1. Axioms: propext, Classical.choice, Quot.sound. Read back by the producing session only; no independent review.
+- Not covered: that any data satisfies `Reduced`; enclosures of the constants; the record's integer whitening matrix needs an exact inverse supplied.
