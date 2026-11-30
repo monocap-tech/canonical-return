@@ -1,5 +1,5 @@
 name: CR-ALP row assembly (compact custody)
-# RW001
+# RW002
 on:
   push:
     branches: [research/cr-alp-122-fixed-collar-transfer-staged]
