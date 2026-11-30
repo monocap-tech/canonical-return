@@ -1,0 +1,741 @@
+{
+ "status": "NATIVE_TAIL_WIRE_PASS",
+ "modules": {
+  "Receiver": {
+   "status": "PASS",
+   "expected": 6,
+   "declarations": {
+    "CRALP.directSchurLower": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.squareCeiling": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.poleBudget": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.coshTerminal": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.sinhTerminal": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.bothMarginsPositive": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 2.0,
+   "source_sha256": "61cd4ccca4b55a19c447f1a3e74f63e55a68f16b3ed94d22076f21bd5151a8ab"
+  },
+  "Assembly": {
+   "status": "PASS",
+   "expected": 11,
+   "declarations": {
+    "CRALP.Assembly.two_var_min": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.Facts.tail_lower": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.Facts.pole_lower": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.Facts.physical": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.Facts.coercive": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.even_coercive": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.odd_coercive": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.toy_facts": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.toy_value": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.normSq_add": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assembly.fixed_collar_conditional": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 9.4,
+   "source_sha256": "74edec96e6b46906115e5845eace3cd87e87d66e6a0e48ff39e0592e2417cb61"
+  },
+  "ReturnBridge": {
+   "status": "PASS",
+   "expected": 7,
+   "declarations": {
+    "CRALP.ReturnBridge.coercive_of_strict": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.ReturnBridge.real_embed": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.ReturnBridge.decompose": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.ReturnBridge.formula": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.ReturnBridge.carrier_coercive_of_real_positivity": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.ReturnBridge.coercive_of_real_positivity": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.ReturnBridge.coercive_of_l2_bound": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 7.0,
+   "source_sha256": "c923ae8c30da4296620a4e4cbdce5b842392d2c038574da14869c0d39a506459"
+  },
+  "Attachment": {
+   "status": "PASS",
+   "expected": 10,
+   "declarations": {
+    "CRALP.Attachment.mem_D": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Attachment.B_symm": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Attachment.B_diag": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Attachment.parity": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Attachment.fixed_collar_from_sectors": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Attachment.window_dom": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Attachment.mode_dom": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Attachment.pole_dom": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Attachment.frame_exists": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Attachment.both_frames": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 6.0,
+   "source_sha256": "01c16ba9ced74d8bee1fe7a0c9ea67be9b6116f0f308e0a67802bcdcac26b1e5"
+  },
+  "DigammaBound": {
+   "status": "PASS",
+   "expected": 4,
+   "declarations": {
+    "CRALP.Digamma.digamma_512": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Digamma.trigamma_512": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Digamma.digamma_shift": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Digamma.trigamma_shift": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 7.0,
+   "source_sha256": "3880f76c2548df099dba10a514f7d764bfe5fefe24e09bc8f05d38d6416b55b7"
+  },
+  "CoefficientSeries": {
+   "status": "PASS",
+   "expected": 7,
+   "declarations": {
+    "CRALP.Coefficients.R_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Coefficients.symbol_series": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Coefficients.R2_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Coefficients.S1_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Coefficients.S2_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Coefficients.S4_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Coefficients.resolvent_tail": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 5.8,
+   "source_sha256": "60a6904e9e99704d9ea67bba8610345adf34ea07418c3a05deb23daad3f7dcff"
+  },
+  "GammaSine": {
+   "status": "PASS",
+   "expected": 5,
+   "declarations": {
+    "CRALP.GammaSine.normSq_q": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.GammaSine.res_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.GammaSine.lor_FT": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.GammaSine.plancherel": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.GammaSine.gamma_sine": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 7.6,
+   "source_sha256": "49569f26956590d9ae8f3da40421cfc5c3c89ed0bd93c2d4c53a4d97d2304f51"
+  },
+  "BoundaryBound": {
+   "status": "PASS",
+   "expected": 4,
+   "declarations": {
+    "CRALP.Boundary.sum_unimodal": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Boundary.boundary_bound": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Boundary.pole_null": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Boundary.gamma_lower": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 10.0,
+   "source_sha256": "fd44a224462e3365a94c8a0cae4047810598a7b32025f124b5ed225ba72a9fc9"
+  },
+  "PrimeNorm": {
+   "status": "PASS",
+   "expected": 3,
+   "declarations": {
+    "CRALP.PrimeNorm.row_certificate": [
+     "propext"
+    ],
+    "CRALP.PrimeNorm.two_corr_le": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.PrimeNorm.prime_term_bound": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 7.5,
+   "source_sha256": "59c3240f709ae5cd4b90c79eba34d0209fe06672fd73c8112d1e9160babc0e7b"
+  },
+  "Comparator": {
+   "status": "PASS",
+   "expected": 4,
+   "declarations": {
+    "CRALP.Comparator.gamma_weight_lower": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Comparator.dcap_le": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Comparator.dcap_floor": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Comparator.comparison": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 20.7,
+   "source_sha256": "959d1a5fa19deceb8267ce6b4a16dafbfd7d2905ed52245726c4b9861ea5aed0"
+  },
+  "TailCore": {
+   "status": "PASS",
+   "expected": 3,
+   "declarations": {
+    "CRALP.Tail.sine_parseval": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Tail.gamma_tail": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Tail.tail_comparison": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 10.5,
+   "source_sha256": "20f9a6d34834337990bd6ecbb7f3cc22274c34e5fe8161936c544e1f7bb35d20"
+  },
+  "TailWire": {
+   "status": "PASS",
+   "expected": 4,
+   "declarations": {
+    "CRALP.TailWire.plan": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.TailWire.tailFn": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.TailWire.C_bounds": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.TailWire.fixed_collar_from_rest": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 5.1,
+   "source_sha256": "92e9e1fbe126df0a46a35d49ea078bb9227fcc1de635f9a6c658b986ade35d93"
+  },
+  "Short": {
+   "status": "PASS",
+   "expected": 8,
+   "declarations": {
+    "CRALP.Short.mode_ortho": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Short.st_pos": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Short.M_mem": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Short.qhat_mem": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Short.moment_f0": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Short.split": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Short.frame": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Short.fixed_collar_from_core": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 6.6,
+   "source_sha256": "9766be20a7f4742dff2c3a2ccb6937c8067e0dda5008d4bc31e67541af645ce6"
+  },
+  "Reduce": {
+   "status": "PASS",
+   "expected": 5,
+   "declarations": {
+    "CRALP.Reduce.wt_tail": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Reduce.C_lower": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Reduce.tsum_cs": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Reduce.split_bound": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Reduce.fixed_collar_from_coeffs": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 5.3,
+   "source_sha256": "2c77b51cb4203ad207f81b538dafc51aa6a67c5827cd6e2cb62df93782c3d258"
+  },
+  "Entries": {
+   "status": "PASS",
+   "expected": 14,
+   "declarations": {
+    "CRALP.Entries.overlap_ne": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Entries.overlap_diag": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Entries.overlap_pole": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Entries.pole_moment": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Entries.overlap_pole_pole": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Entries.pole_mass": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Entries.prime_sum": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Entries.log_mem": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Entries.weights": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Entries.pole_term": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Entries.prime_modes_ne": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Entries.prime_modes_diag": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Entries.prime_mode_pole": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Entries.prime_pole_pole": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 5.6,
+   "source_sha256": "ebffa3681862ddc685e048d87ae382bb390686566692ad45f5e9c52156569c5f"
+  },
+  "GammaEntries": {
+   "status": "PASS",
+   "expected": 5,
+   "declarations": {
+    "CRALP.GammaEntries.gamma_polar": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.GammaEntries.gamma_diag": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.GammaEntries.gamma_ne": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.GammaEntries.form_ne": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.GammaEntries.form_diag": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 4.7,
+   "source_sha256": "eb162a1b895a09b7908cad418642ab5bc842f5acfdc55ef2476b7d45d6880c58"
+  },
+  "PoleGamma": {
+   "status": "PASS",
+   "expected": 7,
+   "declarations": {
+    "CRALP.PoleGamma.gamma_general": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.PoleGamma.resP": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.PoleGamma.resP_half": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.PoleGamma.gamma_pole_pole": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.PoleGamma.gamma_mode_pole": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.PoleGamma.form_mode_pole": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.PoleGamma.form_pole_pole": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 12.2,
+   "source_sha256": "7a1bb9b6ae4115bd1c7bbb109b6eb7fbf6cfdba755eba70a1bab4336fcf36fa9"
+  },
+  "Assemble": {
+   "status": "PASS",
+   "expected": 8,
+   "declarations": {
+    "CRALP.Assemble.B_entry": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assemble.C_entry": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assemble.B_comb": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assemble.C_comb": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assemble.V_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assemble.qhat_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assemble.M_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "CRALP.Assemble.f0_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "issues": [],
+   "seconds": 4.8,
+   "source_sha256": "e5f4c14d6fdd2def83fb5ff98676a7798a3a77a6c03f40073746efcd41314e59"
+  }
+ },
+ "scope": "Comparison form on the log domain with floor 51/200 and comparator property on both parity tails; short fields proved and the two tail inequalities reduced to coefficient statements; final theorem conditional on the Coeffs inputs only. All sine and pole entries of the form proved in the shapes of the 046 program. The form and the tail correction expressed on the sector generators, with coefficient vectors of the four fields. No admission."
+}
