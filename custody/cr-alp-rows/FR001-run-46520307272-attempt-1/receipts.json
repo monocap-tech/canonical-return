@@ -1,0 +1,99 @@
+{
+ "status": "FAILED",
+ "reason": "FarBoxSound",
+ "modules": {
+  "RowIdentities": {
+   "seconds": 4.4,
+   "exit": 0,
+   "peak_mb": 7304,
+   "source_sha256": "2553a377381422d29ec1144b7c1b52e3386fc37e95e637bef3b125d2dfa2a09c",
+   "status": "PASS",
+   "issues": [],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "audited": 7
+  },
+  "RowCore": {
+   "seconds": 0.9,
+   "exit": 0,
+   "peak_mb": 501,
+   "source_sha256": "11e109027f591f2e00a8d36a079f42ad77ab605b21815f667b4697f3fa4b249c",
+   "status": "PASS"
+  },
+  "RowSound": {
+   "seconds": 5.4,
+   "exit": 0,
+   "peak_mb": 7397,
+   "source_sha256": "2b4643053ab263f47431f74ee7998282cec59e082670ca06419905b65434bb95",
+   "status": "PASS",
+   "issues": [],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "audited": 7
+  },
+  "SumCore": {
+   "seconds": 0.9,
+   "exit": 0,
+   "peak_mb": 497,
+   "source_sha256": "4e1b8a68dedf8e0b0afc88c4a98edc11983f2396bb72fd25841c8de7980a321d",
+   "status": "PASS"
+  },
+  "SumSound": {
+   "seconds": 4.7,
+   "exit": 0,
+   "peak_mb": 7379,
+   "source_sha256": "f1c4818622c10f276be5a06c2b9ccbfad2f55688a927b3afbffa6be4e277356d",
+   "status": "PASS",
+   "issues": [],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "audited": 7
+  },
+  "FarCore": {
+   "seconds": 1.0,
+   "exit": 0,
+   "peak_mb": 508,
+   "source_sha256": "e2d8980aa1441e1416a604e068033a30f5a8f548e3f802fc0e7bab935dd1b00d",
+   "status": "PASS"
+  },
+  "FarBoxSound": {
+   "seconds": 5.1,
+   "exit": 1,
+   "peak_mb": 7390,
+   "source_sha256": "a2303e209380fb33e0517b7e0473af2a8f963925ff3c1e57b37253bf7149c6ab",
+   "status": "FAIL",
+   "issues": [
+    "compiler exit 1",
+    "compiler error",
+    "CRALP.Rows.modeD_sound: forbidden axiom ['sorryAx']",
+    "CRALP.Rows.farCol_sound: forbidden axiom ['sorryAx']"
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "audited": 7
+  }
+ },
+ "sources": {
+  "formalization/cr-alp/rows/RowCore.lean": "11e109027f591f2e00a8d36a079f42ad77ab605b21815f667b4697f3fa4b249c",
+  "formalization/cr-alp/rows/RowIdentities.lean": "2553a377381422d29ec1144b7c1b52e3386fc37e95e637bef3b125d2dfa2a09c",
+  "formalization/cr-alp/rows/RowSound.lean": "2b4643053ab263f47431f74ee7998282cec59e082670ca06419905b65434bb95",
+  "formalization/cr-alp/rows/SumCore.lean": "4e1b8a68dedf8e0b0afc88c4a98edc11983f2396bb72fd25841c8de7980a321d",
+  "formalization/cr-alp/rows/SumSound.lean": "f1c4818622c10f276be5a06c2b9ccbfad2f55688a927b3afbffa6be4e277356d",
+  "formalization/cr-alp/rows/rows_ci.py": "eeee10b7f8a97c1a10b4ae1480ad3a6dcc97e372a5d208bd389684832d3d0c14",
+  "formalization/cr-alp/far/FarBoxSound.lean": "a2303e209380fb33e0517b7e0473af2a8f963925ff3c1e57b37253bf7149c6ab",
+  "formalization/cr-alp/far/FarCore.lean": "e2d8980aa1441e1416a604e068033a30f5a8f548e3f802fc0e7bab935dd1b00d"
+ },
+ "scope": "Identities for the entries of Checks, the row computation, the sums and the far tail on boxes, and their soundness. No data is evaluated. Not a proof of CR-ALP."
+}

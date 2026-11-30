@@ -1,0 +1,3 @@
+'CRALP.FarMatrix.cross_tail_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarMatrix.floor_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarMatrix.fixed_collar_from_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]

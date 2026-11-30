@@ -1,0 +1,24 @@
+cralp/Represent.lean:114:24: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/Represent.lean:118:22: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Represent.lean:130:47: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/Represent.lean:131:42: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Represent.lean:770:15: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Represent.lean:774:15: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/Represent.lean:800:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Represent.lean:802:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/Represent.lean:822:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Represent.lean:824:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/Represent.lean:849:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Represent.lean:852:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/Represent.lean:865:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Represent.lean:868:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'CRALP.Represent.rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Represent.C_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Represent.reg_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Represent.reg_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Represent.cross_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Represent.high_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Represent.cross_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Represent.high_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Represent.R_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Represent.fixed_collar_from_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

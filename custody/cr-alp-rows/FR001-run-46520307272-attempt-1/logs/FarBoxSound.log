@@ -1,0 +1,36 @@
+cralp/FarBoxSound.lean:126:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  P * S ^ (k + 1)
+in the target expression
+  Encl ((powL s n (gmul p s)).getD k { lo := 0, hi := 0 }) ((fun l => P * S ^ l) (k + 1))
+
+case succ
+s : Box
+S : ℝ
+hs : Encl s S
+n : ℕ
+p : Box
+P : ℝ
+hp : Encl p P
+r : VEncl n (powL s n (gmul p s)) fun l => P * S * S ^ l
+k : ℕ
+hk : k + 1 < n + 1
+h : Encl ((powL s n (gmul p s)).getD k { lo := 0, hi := 0 }) ((fun l => P * S * S ^ l) k)
+e : P * S ^ (k + 1) = P * S * S ^ k
+⊢ Encl ((powL s n (gmul p s)).getD k { lo := 0, hi := 0 }) ((fun l => P * S ^ l) (k + 1))
+cralp/FarBoxSound.lean:198:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/FarBoxSound.lean:213:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/FarBoxSound.lean:242:13: error: ambiguous term, use fully qualified name, possible interpretations [FarSeries.mom, Represent.mom]
+cralp/FarBoxSound.lean:302:4: error: `dsimp` made no progress
+cralp/FarBoxSound.lean:334:19: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+cralp/FarBoxSound.lean:337:17: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+cralp/FarBoxSound.lean:533:10: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+cralp/FarBoxSound.lean:605:10: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+'CRALP.Rows.sqOk_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.modeD_sound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Rows.farCol_sound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Rows.qp_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.pn_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.xV_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.neg_yq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.tau_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Rows.tt_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
