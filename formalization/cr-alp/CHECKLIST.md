@@ -205,6 +205,25 @@ axioms only.
   exists); assembly of the projected matrix H from these entries.
 - Compile repairs, no statement or number changed: T015, T016 failed on proof steps.
 
+## Assembly of the sector matrices (added 2026-11-29 PT)
+
+`Assemble.lean`, run 46327556250 (T020) PASS; custody/cr-alp-tail-wire/T020-run-46327556250-attempt-1.
+18 modules, standard axioms only. Source commit 688e844, evidence commit 7cd4d13.
+
+- `B_entry`, `C_entry`: the form `Wb` and the tail correction `Cf` on every pair of generators
+  (sine modes of the sector parity, pole function), in closed form.
+- The correction of the pole with itself has an infinite capped sum. By Parseval and the constant
+  weight from frequency 2049 it equals (21/8+dc)·mass plus a sum over the first 2049 frequencies
+  (`cPP`). It was not compared with any program output.
+- `B_comb`, `C_comb`: both forms on any two combinations of the generators of a sector, as finite
+  double sums of these entries.
+- `V_eq`, `qhat_eq`, `M_eq`, `f0_eq`: coefficient vectors of the four fields that `Reduce.Coeffs` uses.
+- Not covered: the `Coeffs` fields are still stated through `B` and `C`; no theorem yet turns a
+  finite numeric matrix check into `corrected`, `value_pos`, `U_le` or `beta_le`; no enclosures of
+  the entries (series E, E2, EC, gpp, digamma values) tied to data; no numeric run.
+- Compile repairs, no statement or number changed: T018, T019 failed on one parity step
+  (retries 1 and 2 of 3).
+
 ## Lean gate items
 
 | Gate item | Standing | Evidence |
@@ -220,7 +239,7 @@ axioms only.
 | 3 Finite expression of psi_pair at the real arguments 1/4, 1, 5/4, 3/2; B_2..B_180 = Mathlib bernoulli | PASS (below) | custody/cr-alp-psi-real |
 | 3 The 10^-290 remainder bound; the program's psi_pair values used by 046 enclose digamma and trigamma | PASS (below) | custody/cr-alp-digamma |
 | 3 Series identities for R, R2, Gamma symbol, S1, S2, S4, 256-row tail | PASS (below) | custody/cr-alp-coefficient |
-| 3 Matrix-entry formulas equal to the Weil form | PASS (Entries, GammaEntries, PoleGamma, 2026-11-29); projected-matrix assembly not written | custody/cr-alp-tail-wire |
+| 3 Matrix-entry formulas equal to the Weil form | PASS (Entries, GammaEntries, PoleGamma, 2026-11-29); sector assembly proved (Assemble, 2026-11-29); entry enclosures not tied to data | custody/cr-alp-tail-wire |
 | 3 Gamma lower bound, band values, prime norm, infinite-tail comparator | PASS (2026-11-29) | custody/cr-alp-tail-wire |
 | 4 Infinite-dimensional Schur, two-pole completion, form attachment | Assembled in Lean, conditional on `Reduce.Coeffs`: representation identities, far-tail bounds and computation fields open | Short, Reduce |
 | 5 Final named theorem, axiom audit, pins | OPEN; conditional form only (`Reduce.fixed_collar_from_coeffs`) | none |

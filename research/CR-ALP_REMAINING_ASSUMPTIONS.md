@@ -139,3 +139,14 @@ its identification with `Wb` on the pole-projected modes used by `Coeffs`.
 Open analysis: that assembly; the representation identities `cross_rep`, `high_rep`; far-tail bounds
 beyond 2048.
 
+## Update 6 (2026-11-29): sector assembly proved
+
+`Assemble.lean` (run 46327556250) gives `B` and `C` on the sector generators in closed form and writes
+`V z`, `M Q z`, `qhat q`, `f0 d` as coefficient vectors, so the assembly item of Update 5 is done.
+One new computation item appears: the pole-with-pole correction contains a sum over the first 2049
+frequencies.
+Open analysis: the representation identities `cross_rep`, `high_rep`; far-tail bounds beyond 2048
+(including whether J = 2048 can be lowered).
+Open computation-side work: finite-matrix checks restated as `corrected`, `value_pos`, `U_le`,
+`beta_le`; entry enclosures tied to data; the numeric runs themselves (not started, no large run
+without owner approval).
