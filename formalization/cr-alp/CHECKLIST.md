@@ -430,3 +430,17 @@ With beta_m = 2m+1/2 and psi = Mathlib `Complex.digamma` (CoefficientSeries.lean
 - Axioms: propext, Classical.choice, Quot.sound. Read back by the producing session only; no independent review.
 - Compile checks before qualification: 46243344040 failed (three tactic steps), 46243644701 passed.
 - Not covered: that the entry formulas Hss, Hb, Hbb equal the Weil form on the sine basis; the interval assembly of any matrix; other tails; positivity.
+
+## Far-tail bound, third piece: pole terms (added 2026-11-29 PT)
+
+- `CRALP.FarOsc.abel`, `cos_partial`: summation by parts with a dominating weight; one-parity cosine sums bounded by 1/|sin|.
+- `radial`, `lead_bound`: square sum of (A + B log(j/J) + sum C_i cos(j theta_i))/j over j = J+2, J+4, ... bounded by `Qlead`.
+- `CRALP.FarPole.gamma_log` (u >= 1): |Gamma bracket(u) - log(u/(2 pi))| <= 4/u.
+- `Gam_bound`, `pMP_bound` (j >= 2049): leading term plus inverse square and cube remainders for the two pole entries.
+- `regular`: the sines of the seven prime phases, their doubles, sums and differences are nonzero.
+- `pole_norm`: for every x, y, mu and N, sum over one parity of polePart^2 <= Pn^2.
+- `high_tail_final`, `cross_tail_final`: both far-tail fields <= (seriesNorm + Pn)^2, for any frame with frequencies <= 850 and any moment order p. No pole hypothesis remains.
+- `Pn` has the same terms as `leading` in cr_alp_123y_signed_pole_tail.py (compared by reading; the remainder norm uses 2047 and 15/11 where the program uses J0 and a lower bound for nu). Not evaluated numerically.
+- NATIVE_TAIL_WIRE_PASS; Actions run 46346563341 (T028), 23 modules. T027 (46345802645): FarOsc passed, four proof-only errors in FarPole.
+- Custody: custody/cr-alp-tail-wire/T028-run-46346563341-attempt-1. Axioms: propext, Classical.choice, Quot.sound. Read back by the producing session only; no independent review.
+- Not covered: enclosures of D, E2, the sines and the other constants in `Pn`; that (seriesNorm + Pn)^2 meets the ceilings for the actual data; the matrix side (tau * Hm z).

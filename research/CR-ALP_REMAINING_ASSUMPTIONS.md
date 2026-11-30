@@ -184,3 +184,11 @@ corresponding sentence of Update 7).
 series norm is a finite expression in moments and P^2 bounds the square sum of the pole terms.
 Open: P (123Y-style estimate), and the passage from each z to tau * Hm z. The coefficient
 definitions agree numerically with the program values (floating point, j <= 600).
+
+## Update 11 (2026-11-29 PT): pole terms bounded
+
+`FarOsc.lean` and `FarPole.lean` (run 46346563341) prove the pole-term bound P as an explicit
+expression `Pn`. Both far-tail fields are now bounded by (seriesNorm + Pn)^2 with no analytic
+hypothesis left. This closes item (a) of Update 10. Open: the passage from each z to tau * Hm z;
+enclosures of the constants in seriesNorm and Pn for the data; the check that they meet the
+ceilings. The screening ratio .503 against .51 is a program value, not a Lean evaluation.
