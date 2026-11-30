@@ -1,0 +1,2 @@
+'CRALP.Freq.pole_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Freq.pole_top' depends on axioms: [propext, Classical.choice, Quot.sound]
