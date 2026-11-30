@@ -1,0 +1,119 @@
+{
+ "frequencies": 8,
+ "variants": {
+  "old": {
+   "PilotCore": {
+    "seconds": 0.27,
+    "exit": 0
+   },
+   "FreqCore": {
+    "seconds": 0.96,
+    "exit": 0
+   },
+   "FreqDiagCore": {
+    "seconds": 0.43,
+    "exit": 0
+   },
+   "FreqPoleCore": {
+    "seconds": 2.08,
+    "exit": 0
+   },
+   "FreqAllCore": {
+    "seconds": 0.27,
+    "exit": 0
+   },
+   "Bench_freq": {
+    "seconds": 8.79,
+    "exit": 0
+   },
+   "Bench_diag": {
+    "seconds": 45.05,
+    "exit": 0
+   },
+   "Bench_pole": {
+    "seconds": 15.18,
+    "exit": 0
+   },
+   "Bench_all": {
+    "seconds": 39.53,
+    "exit": 0
+   }
+  },
+  "forced": {
+   "PilotCore": {
+    "seconds": 0.27,
+    "exit": 0
+   },
+   "FreqCore": {
+    "seconds": 1.13,
+    "exit": 0
+   },
+   "FreqDiagCore": {
+    "seconds": 0.46,
+    "exit": 0
+   },
+   "FreqPoleCore": {
+    "seconds": 2.37,
+    "exit": 0
+   },
+   "FreqAllCore": {
+    "seconds": 0.29,
+    "exit": 0
+   },
+   "Bench_freq": {
+    "seconds": 16.33,
+    "exit": 0
+   },
+   "Bench_diag": {
+    "seconds": 41.37,
+    "exit": 0
+   },
+   "Bench_pole": {
+    "seconds": 26.25,
+    "exit": 0
+   },
+   "Bench_all": {
+    "seconds": 40.41,
+    "exit": 0
+   }
+  },
+  "signed": {
+   "PilotCore": {
+    "seconds": 0.26,
+    "exit": 0
+   },
+   "FreqCore": {
+    "seconds": 0.97,
+    "exit": 0
+   },
+   "FreqDiagCore": {
+    "seconds": 0.46,
+    "exit": 0
+   },
+   "FreqPoleCore": {
+    "seconds": 2.25,
+    "exit": 0
+   },
+   "FreqAllCore": {
+    "seconds": 0.26,
+    "exit": 0
+   },
+   "Bench_freq": {
+    "seconds": 10.3,
+    "exit": 0
+   },
+   "Bench_diag": {
+    "seconds": 27.14,
+    "exit": 0
+   },
+   "Bench_pole": {
+    "seconds": 18.55,
+    "exit": 0
+   },
+   "Bench_all": {
+    "seconds": 30.42,
+    "exit": 0
+   }
+  }
+ }
+}
