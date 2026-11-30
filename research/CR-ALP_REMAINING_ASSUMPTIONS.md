@@ -353,3 +353,19 @@ the step was replaced, with no change to any statement or number. Proved in Lean
 No row or sum has been evaluated on data with this code yet. Not yet written: the step from these
 boxes to the matrices handed to the certificate checker. Still open in check 3: that step, the far
 tail, export and construction of the two `Checks`.
+
+## Update 29 (2026-11-30 PT): far tail (check 3, fourth part)
+
+Run 46522644026 PASS after one compile repair (custody `custody/cr-alp-rows/FR001-run-46522644026-attempt-1`,
+files `formalization/cr-alp/far/`). The first run (46520307272) failed on an ambiguous name and two
+proof steps; no statement or number changed. Proved in Lean, standard axioms only (`FarBoxSound`,
+9 audited declarations):
+- square roots may be supplied as data and are checked (`sqOk_sound`);
+- enclosed coefficients give enclosed moment charges and `H0` for one column or for the trial
+  (`modeD_sound`, `farCol_sound`), and an enclosed pole entry (`qp_sound`, `pn_sound`);
+- the coefficient vectors of a basis column and of the trial in the form the code uses
+  (`xV_val`, `neg_yq`);
+- over all columns, boxes for `tauT` and `tT` of `Checks` with order 32 (`tau_sound`, `tt_sound`).
+
+The far-tail code has not been evaluated on data. Still open in check 3: the step from boxes to the
+certificate matrices, the final inequalities, the data export and the construction of the two `Checks`.
