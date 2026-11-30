@@ -1,5 +1,5 @@
 name: CR-ALP per-frequency ranges (compact custody)
-# F001
+# F001 first run
 on:
   push:
     branches: [research/cr-alp-122-fixed-collar-transfer-staged]
