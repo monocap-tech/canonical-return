@@ -1,5 +1,5 @@
 name: CR-ALP kernel timing (small, no custody commit)
-# TIM001
+# TIM002
 on:
   push:
     branches: [research/cr-alp-122-fixed-collar-transfer-staged]
@@ -27,7 +27,7 @@ jobs:
           lean --version
           nproc; free -h; lscpu | grep "Model name"
           ulimit -s unlimited || true
-          python3 formalization/cr-alp/timing/lean_timing.py "$RUNNER_TEMP/bench"
+          python3 formalization/cr-alp/pilot/pack_timing.py "$RUNNER_TEMP/bench"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
