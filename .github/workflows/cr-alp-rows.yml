@@ -1,5 +1,5 @@
 name: CR-ALP row assembly (compact custody)
-# SM001
+# SM001 retry 1
 on:
   push:
     branches: [research/cr-alp-122-fixed-collar-transfer-staged]
