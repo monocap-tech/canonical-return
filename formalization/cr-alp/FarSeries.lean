@@ -613,8 +613,7 @@ theorem cross_tail_of (hF : ∀ k, freq F k ≤ 850) (Q : Matrix (Fin F.N) (Fin 
     (fun j => ∑ i, Zc F Q lam (j + 2049) i * z i) p P P0 (fun i => ?_) hP
   have neg : comb F (-(yq F (Q.mulVec z))) = -(M F Q z) := by
     have h : comb F (-(yq F (Q.mulVec z))) = -(comb F (yq F (Q.mulVec z))) := by
-      unfold comb
-      simp only [Pi.neg_apply, neg_smul, Finset.sum_neg_distrib]
+      exact map_neg (Fintype.linearCombination ℝ (gen F)) (yq F (Q.mulVec z))
     rw [h, M_eq, qhat_eq]
     rfl
   have e : phi F Q lam (i + 2049) z
