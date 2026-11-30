@@ -1,0 +1,7 @@
+'CRALP.FarPole.gamma_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarPole.Gam_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarPole.pMP_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarPole.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarPole.pole_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarPole.high_tail_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.FarPole.cross_tail_final' depends on axioms: [propext, Classical.choice, Quot.sound]
