@@ -1,0 +1,130 @@
+{
+ "dot_2e11": {
+  "units": 2048,
+  "unit": "multiply-add",
+  "full": {
+   "seconds": 2.41,
+   "peak_mb": 649,
+   "exit": 0
+  },
+  "data_only": {
+   "seconds": 2.13,
+   "peak_mb": 594,
+   "exit": 0
+  },
+  "kernel_seconds": 0.28,
+  "bytes": 359807
+ },
+ "dot_2e13": {
+  "units": 8192,
+  "unit": "multiply-add",
+  "full": {
+   "seconds": 8.74,
+   "peak_mb": 1113,
+   "exit": 0
+  },
+  "data_only": {
+   "seconds": 7.41,
+   "peak_mb": 887,
+   "exit": 0
+  },
+  "kernel_seconds": 1.33,
+  "bytes": 1435744
+ },
+ "dot_2e15": {
+  "units": 32768,
+  "unit": "multiply-add",
+  "full": {
+   "seconds": 34.8,
+   "peak_mb": 3168,
+   "exit": 0
+  },
+  "data_only": {
+   "seconds": 28.29,
+   "peak_mb": 2260,
+   "exit": 0
+  },
+  "kernel_seconds": 6.51,
+  "bytes": 5738199
+ },
+ "dot_8x2e12": {
+  "units": 32768,
+  "unit": "multiply-add",
+  "full": {
+   "seconds": 33.57,
+   "peak_mb": 2408,
+   "exit": 0
+  },
+  "data_only": {
+   "seconds": 28.87,
+   "peak_mb": 2264,
+   "exit": 0
+  },
+  "kernel_seconds": 4.7,
+  "bytes": 5739891
+ },
+ "entry_1024": {
+  "units": 1024,
+  "unit": "entry",
+  "full": {
+   "seconds": 13.19,
+   "peak_mb": 815,
+   "exit": 0
+  },
+  "data_only": {
+   "seconds": 4.86,
+   "peak_mb": 698,
+   "exit": 0
+  },
+  "kernel_seconds": 8.33,
+  "bytes": 899068
+ },
+ "entry_4096": {
+  "units": 4096,
+  "unit": "entry",
+  "full": {
+   "seconds": 50.52,
+   "peak_mb": 1551,
+   "exit": 0
+  },
+  "data_only": {
+   "seconds": 17.49,
+   "peak_mb": 1304,
+   "exit": 0
+  },
+  "kernel_seconds": 33.03,
+  "bytes": 3592952
+ },
+ "series_32x90": {
+  "units": 2880,
+  "unit": "series step",
+  "full": {
+   "seconds": 9.31,
+   "peak_mb": 941,
+   "exit": 0
+  },
+  "data_only": {
+   "seconds": 6.57,
+   "peak_mb": 814,
+   "exit": 0
+  },
+  "kernel_seconds": 2.74,
+  "bytes": 1012522
+ },
+ "psi_4freq": {
+  "units": 4,
+  "unit": "frequency",
+  "full": {
+   "seconds": 18.83,
+   "peak_mb": 706,
+   "exit": 0
+  },
+  "data_only": {
+   "seconds": 0.56,
+   "peak_mb": 499,
+   "exit": 0
+  },
+  "kernel_seconds": 18.27,
+  "bytes": 35114
+ }
+}

@@ -1,0 +1,11 @@
+Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+Mem:            15Gi       1.6Gi       9.9Gi        44Mi       4.5Gi        14Gi
+Model name:                              AMD EPYC 7763 64-Core Processor
+dot_2e11 exit 0 full 2.41 data 2.13 peakMB 649 MAXRSS 664752 | 
+dot_2e13 exit 0 full 8.74 data 7.41 peakMB 1113 MAXRSS 1140704 | 
+dot_2e15 exit 0 full 34.8 data 28.29 peakMB 3168 MAXRSS 3244712 | 
+dot_8x2e12 exit 0 full 33.57 data 28.87 peakMB 2408 MAXRSS 2466520 | 
+entry_1024 exit 0 full 13.19 data 4.86 peakMB 815 MAXRSS 835012 | 
+entry_4096 exit 0 full 50.52 data 17.49 peakMB 1551 MAXRSS 1588232 | 
+series_32x90 exit 0 full 9.31 data 6.57 peakMB 941 MAXRSS 964128 | 
+psi_4freq exit 0 full 18.83 data 0.56 peakMB 706 MAXRSS 723792 | 

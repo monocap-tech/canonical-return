@@ -218,3 +218,9 @@ All conditions of `Checks` pass in both parities in a local high-precision evalu
 bounds; my own check only): cross ratio .4901 / .4182 against .51 / .45, U/E0 .218 / .199 against
 .43 / .39. Details: `CR-ALP_CHECKS_EVALUATION.md`. Still open: enclosures in Lean, data in Lean
 coordinates, `psd_of_cert` certificates, timing at reduced size.
+
+## Update 15 (2026-11-29 PT): kernel timing
+
+Small standalone run 46352811499. Extrapolation at measured rates about 12 kernel hours for both
+parities (planning allowance 35); memory and data movement are the main unmeasured risk.
+Details: `CR-ALP_KERNEL_TIMING.md`. No bulk computation started.

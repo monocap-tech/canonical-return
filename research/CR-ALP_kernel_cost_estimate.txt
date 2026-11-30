@@ -1,0 +1,7 @@
+rates: multiply-add 143 us, entry unit 8.1 ms, series step 0.95 ms, digamma 4.6 s, literal 0.43 ms, 28 KB per literal
+counts: multiply-adds 51.1 M, row-generator pairs 0.84 M, gram entries 0.22 M, literals 3.8 M
+constants per frequency      3.03 h
+matrix entries               6.11 h
+contractions                 2.04 h
+elaborating entry literals   0.45 h
+total 11.6 h
