@@ -231,3 +231,9 @@ Run 46354629074 PASS: prime-sum factorization and entry soundness proved; 108,70
 checked and contracted. Estimate about 9 kernel hours; compiled data about 11 GB is the new
 constraint. Enclosures of the per-frequency quantities remain hypotheses.
 Details: `CR-ALP_PILOT_BLOCK.md`.
+
+## Update 17 (2026-11-29 PT): layout of the entry data
+
+Entries can be computed inside the contraction, so they need not be stored; packed numerals work for
+data that must be. The 11 GB constraint of Update 16 no longer applies. Estimate about 8 kernel
+hours. Details: `CR-ALP_LAYOUT_COMPARISON.md`.

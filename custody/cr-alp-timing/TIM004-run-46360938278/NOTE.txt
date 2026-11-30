@@ -1,0 +1,4 @@
+Run 46360938278, conclusion: failure. All numeral layouts compiled; the job was terminated (code 143) during the
+last case, string_8pairs, about three minutes after the previous case. Cause not established.
+Source: the run log. Earlier runs of the same day: 46358642060 (shared module timed out, nothing measured),
+46359850766 (unfixed script, cancelled by the producing session).

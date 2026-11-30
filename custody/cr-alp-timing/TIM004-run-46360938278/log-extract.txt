@@ -1,0 +1,15 @@
+Mem:            15Gi       1.4Gi        10Gi        43Mi       4.5Gi        14Gi
+Model name:                              AMD EPYC 7763 64-Core Processor
+bits per value 267 max width 5 bits per pair 550
+PilotCore 0 0.38 220 MAXRSS 511280 | 
+PackCommon 0 36.53 58050 MAXRSS 1584548 | 
+plain_check exit 0 full 117.59 data 25.72 peakMB 1923 dataPeakMB 1617 oleanKB 81661 MAXRSS 1970148 | 
+plain_contract4 exit 0 full 35.48 data 26.48 peakMB 1715 dataPeakMB 1643 oleanKB 81661 MAXRSS 1756472 | 
+pack4_check exit 0 full 96.62 data 1.97 peakMB 1254 dataPeakMB 554 oleanKB 3411 MAXRSS 1284628 | 
+pack16_check exit 0 full 91.86 data 2.06 peakMB 1237 dataPeakMB 521 oleanKB 1218 MAXRSS 1266884 | 
+pack64_check exit 0 full 93.67 data 4.58 peakMB 1267 dataPeakMB 513 oleanKB 693 MAXRSS 1297700 | 
+pack16_contract4 exit 0 full 12.43 data 2.04 peakMB 708 dataPeakMB 521 oleanKB 1218 MAXRSS 725692 | 
+pack16_contract43 exit 0 full 22.71 data 0.7 peakMB 1353 dataPeakMB 511 oleanKB 323 MAXRSS 1386348 | 
+inplace_contract4 exit 0 full 86.85 data 0.27 peakMB 1176 dataPeakMB 493 oleanKB 1 MAXRSS 1205072 | 
+inplace_contract43 exit 0 full 41.38 data 0.25 peakMB 1821 dataPeakMB 492 oleanKB 1 MAXRSS 1865684 | 
+##[error]Process completed with exit code 143.

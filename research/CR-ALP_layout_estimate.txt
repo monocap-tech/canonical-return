@@ -1,0 +1,11 @@
+multiply-add 151 us, entry pair computed in place 11.5 ms
+in place, 43 columns: predicted 41.6 s, measured 41.1 s (recomputing per column would be 865 s)
+plain_check   check 91.9 s, load 25.7 s, compiled 12.0 KB per pair
+pack4_check   check 94.7 s, load 2.0 s, compiled 0.5 KB per pair
+pack16_check  check 89.8 s, load 2.1 s, compiled 0.2 KB per pair
+pack64_check  check 89.1 s, load 4.6 s, compiled 0.1 KB per pair
+row entries, computed once               2.68 h
+gram entries (half a pair, inferred)     0.35 h
+contractions                             2.14 h
+per-frequency constants (TIM001)         3.03 h
+total 8.2 h
