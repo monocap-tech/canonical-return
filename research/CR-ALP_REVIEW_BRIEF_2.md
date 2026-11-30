@@ -68,3 +68,12 @@ hand are now Lean theorems.
 
 For each question: holds / flaw / could not check, with file and line, and what was read or rerun.
 Say plainly what was not covered. Do not edit this branch; return findings to the owner.
+
+## Correction and addition (2026-11-30 PT, after review II)
+
+- Complex f: no single compiled theorem yet states the complex inequality from the two `Checks`;
+  the bridge step exists but is not composed with the final theorem.
+- Data and dry run can be rebuilt from the repository alone:
+  `bash research/CR-ALP_checks_dryrun_reproduce.sh WORKDIR`.
+- The recorded compile restored a cache of weil-lab build outputs. For question 3, build without it.
+- Review II and the holder's disposition: `custody/cr-alp-independent-review-II/`.

@@ -298,3 +298,10 @@ Check 2: all eleven fields of `Checks` pass in both sectors in a dry run outside
 data; the smallest margin is the even cross ratio, .4914 against .51. Neither is a Lean proof.
 Details: `CR-ALP_LAUNCH_CHECKS_1_2.md`. Review brief rewritten: `CR-ALP_REVIEW_BRIEF_2.md` (no
 review has been started). The bulk run still needs owner approval.
+
+## Update 25 (2026-11-30 PT): independent review II
+
+An outside review found no fatal defect in what it inspected and withheld admission; it did not
+compile Lean or reproduce numbers. Added to the open items: a compiled complex-carrier statement
+composed with the two `Checks`, and a build without cached weil-lab outputs. Record:
+`custody/cr-alp-independent-review-II/`.
