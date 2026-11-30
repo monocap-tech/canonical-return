@@ -8,7 +8,7 @@ from pathlib import Path
 import bulk_trig_ci as T
 
 F=T.F
-MODS={"Receiver":6,"Assembly":11,"ReturnBridge":7,"Attachment":10,"DigammaBound":4,"CoefficientSeries":7,"GammaSine":5,"BoundaryBound":4,"PrimeNorm":3,"Comparator":4,"TailCore":3,"TailWire":4,"Short":8,"Reduce":5,"Entries":14,"GammaEntries":5,"PoleGamma":7,"Assemble":8,"Represent":10,"FarCoeff":5,"FarSeries":7}
+MODS={"Receiver":6,"Assembly":11,"ReturnBridge":7,"Attachment":10,"DigammaBound":4,"CoefficientSeries":7,"GammaSine":5,"BoundaryBound":4,"PrimeNorm":3,"Comparator":4,"TailCore":3,"TailWire":4,"Short":8,"Reduce":5,"Entries":14,"GammaEntries":5,"PoleGamma":7,"Assemble":8,"Represent":10,"FarCoeff":5,"FarSeries":7,"FarOsc":3,"FarPole":7}
 wl,out=Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve();out.mkdir(parents=True,exist_ok=True);(out/"logs").mkdir(exist_ok=True)
 work=wl/"cralp";work.mkdir(exist_ok=True)
 result={}
