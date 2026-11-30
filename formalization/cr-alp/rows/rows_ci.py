@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile the row-assembly identities (and, later, the row computation and its soundness).
+"""Compile the row-assembly identities, the row computation and its soundness.
 
   rows_ci.py WL OUT     (WL is the weil-lab checkout with its RETURN modules built)
 """
@@ -44,8 +44,8 @@ def finish(status, reason=None):
     (out / "receipts.json").write_text(json.dumps({
         "status": status, "reason": reason, "modules": result,
         "sources": {str(p.relative_to(REPO)): sha(p) for p in sources if p.is_file()},
-        "scope": "Algebraic identities rewriting the entries of Checks as the expressions the row computation "
-                 "forms. Nothing is computed. Not a proof of CR-ALP."},
+        "scope": "Identities for the entries of Checks, the row computation on boxes and its soundness. No "
+                 "data is evaluated. Not a proof of CR-ALP."},
         indent=1) + "\n")
     print(status, reason or "")
     sys.exit(0)
@@ -67,17 +67,41 @@ def run(mod, audit_count=None):
         finish("FAILED", mod)
 
 
-for mod in ("Receiver", "Assembly", "ReturnBridge", "Attachment", "DigammaBound", "CoefficientSeries",
-            "GammaSine", "BoundaryBound", "PrimeNorm", "Comparator", "TailCore", "TailWire", "Short",
-            "Reduce", "Entries", "GammaEntries", "PoleGamma", "Assemble", "Represent", "FarCoeff",
-            "FarSeries", "FarOsc", "FarPole", "FarMatrix", "Checks"):
-    shutil.copy(F / (mod + ".lean"), work)
-    m, log = compile_(mod)
-    if m["exit"] != 0:
-        print(log[:4000])
-        finish("FAILED", "prerequisite " + mod)
-shutil.copy(F / "rows/RowIdentities.lean", work)
+for p in ("pilot/PilotCore.lean", "pilot/PilotSound.lean", "freq/FreqCore.lean", "freq/FreqSound.lean",
+          "freq/FreqDiagCore.lean", "freq/FreqDcap.lean", "freq/FreqDiagSound.lean",
+          "freq/FreqPoleCore.lean", "freq/FreqPoleSound.lean",
+          "freq/FreqShiftNat.lean", "freq/FreqAllCore.lean", "freq/FreqAllSound.lean",
+          "block/BlockCore.lean", "block/BlockSound.lean",
+          "rows/RowIdentities.lean", "rows/RowCore.lean", "rows/RowSound.lean"):
+    shutil.copy(F / p, work)
+gen = wl / "freq-gen"
+gen.mkdir(exist_ok=True)
+subprocess.run([sys.executable, str(F / "pilot" / "pilot_gen.py"), str(F / "pilot" / "pilot_input.json"), str(gen)], check=True)
+for p in gen.glob("*.lean"):
+    shutil.copy(p, work)
+
+
+def pre(mods):
+    for mod in mods:
+        if not (work / (mod + ".lean")).exists():
+            shutil.copy(F / (mod + ".lean"), work)
+        m, log = compile_(mod)
+        if m["exit"] != 0:
+            print(log[:4000])
+            finish("FAILED", "prerequisite " + mod)
+
+
+pre(["Receiver", "Assembly", "ReturnBridge", "Attachment", "DigammaBound", "CoefficientSeries",
+     "GammaSine", "BoundaryBound", "PrimeNorm", "Comparator", "TailCore", "TailWire", "Short",
+     "Reduce", "Entries", "GammaEntries", "PoleGamma", "Assemble", "Represent", "FarCoeff",
+     "FarSeries", "FarOsc", "FarPole", "FarMatrix", "Checks"])
 run("RowIdentities", 7)
+pre(["DirectedInterval", "AnalyticGuards", "ElementarySeries", "TrigSeries", "PilotCore", "PilotFreq",
+     "PilotData0",
+     "PilotSound", "FreqCore", "FreqSound", "FreqDiagCore", "FreqDcap", "FreqDiagSound", "FreqPoleCore",
+     "FreqPoleSound", "FreqShiftNat", "FreqAllCore", "FreqAllSound", "BlockCore", "BlockSound"])
+run("RowCore")
+run("RowSound", 7)
 for x in ("lean-toolchain", "lake-manifest.json"):
     shutil.copy(wl / x, out)
 finish("ROWS_PASS")
