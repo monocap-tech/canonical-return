@@ -199,7 +199,8 @@ def join(wl, parts, out):
         run(mod, keep=False)
     # PilotSound without its one sample theorem about the pilot data, so that data need not be built
     src = (F / "pilot" / "PilotSound.lean").read_text()
-    a, b = src.index("theorem first_row"), src.index("end CRALP.Pilot")
+    cut = src.index("theorem first_row")
+    a, b = src.rindex("/--", 0, cut), src.index("end CRALP.Pilot")   # with its docstring
     trimmed = (src[:a] + src[b:]).replace("import PilotData0\n", "").replace("#print axioms CRALP.Pilot.first_row\n", "")
     (work / "PilotSound.lean").write_text(trimmed)
     run("PilotSound", 3)
