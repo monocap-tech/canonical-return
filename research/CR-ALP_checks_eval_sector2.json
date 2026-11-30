@@ -1,0 +1,35 @@
+{
+  "sector": "2",
+  "generators": 426,
+  "low": 42,
+  "E0": "3.10405688772749251295e-33",
+  "record_energy": 3.1040568877274925e-33,
+  "whitened_eigen_min": 1.0000020000010772,
+  "whitened_eigen_max": 1.0000020029269179,
+  "kappa": 0.9999990000009227,
+  "p": 0.13068300127273255,
+  "tail_tau_over_dc": 0.28755718610739167,
+  "cross_ratio": 0.41824018738012425,
+  "rho_ceiling": 0.45,
+  "U_over_E0": 0.1993758146639756,
+  "U_ceiling": 0.39,
+  "U_prefix_over_E0": 0.04864105263853448,
+  "U_tail_over_E0": 0.15073476202544114,
+  "beta": 2.890057711502389e-64,
+  "beta_limit": 1.7072312882501208e-53,
+  "beta_over_limit": 1.6928331453347734e-11,
+  "series_parts": {
+    "centred": 0.026466138898372633,
+    "gamma_sine": 0.07829959982272622,
+    "prime_sine": 0.2369873402843229
+  },
+  "Sbar": 0.34175307900542173,
+  "Pbar": 0.3822632033069352,
+  "pass": {
+    "value_pos": true,
+    "psd_basis": true,
+    "cross_ratio": true,
+    "U_le": true,
+    "beta_le": true
+  }
+}

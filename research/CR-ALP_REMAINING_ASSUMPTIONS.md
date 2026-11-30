@@ -211,3 +211,10 @@ conditions. Remaining: (1) enclosures in Lean of the entry values and far-tail c
 given data; (2) the data in Lean's coordinates; (3) evaluating the checks. The size of (1) is the
 cost driver: entries over 426 generators per sector and residual rows up to frequency 2048.
 Nothing has been timed.
+
+## Update 14 (2026-11-29 PT): checks evaluated on the recorded data
+
+All conditions of `Checks` pass in both parities in a local high-precision evaluation (no interval
+bounds; my own check only): cross ratio .4901 / .4182 against .51 / .45, U/E0 .218 / .199 against
+.43 / .39. Details: `CR-ALP_CHECKS_EVALUATION.md`. Still open: enclosures in Lean, data in Lean
+coordinates, `psd_of_cert` certificates, timing at reduced size.
