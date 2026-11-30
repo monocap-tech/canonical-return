@@ -47,7 +47,8 @@ def literal(values):
 
 
 def module(name, body):
-    return "namespace CRALP.Driver\n" + body + "\nend CRALP.Driver\n"
+    return ("set_option maxRecDepth 200000\nset_option maxHeartbeats 0\n"
+            "namespace CRALP.Driver\n" + body + "\nend CRALP.Driver\n")
 
 
 def box(value):
