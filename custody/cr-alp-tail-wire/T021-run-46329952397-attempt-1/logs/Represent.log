@@ -1,0 +1,102 @@
+cralp/Represent.lean:114:24: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/Represent.lean:118:22: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Represent.lean:130:47: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/Represent.lean:131:42: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Represent.lean:546:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((fun y => ↑(h y)) * E) a - ((fun y => ↑(h y)) * E) (-a)
+in the target expression
+  w * FT ((Set.Icc (-a) a).indicator h) ↑r = ↑(h a) * E a - ↑(h (-a)) * E (-a) - ∫ (u : ℝ) in -a..a, ↑(h' u) * E u
+
+h h' : ℝ → ℝ
+hd : ∀ (x : ℝ), HasDerivAt h (h' x) x
+hc : Continuous h'
+r : ℝ
+hr : r ≠ 0
+ha : -a ≤ a
+w : ℂ := Complex.I * ↑r
+hw : w = Complex.I * ↑r
+E : ℝ → ℂ := fun u => Complex.exp (w * ↑u)
+hE : E = fun u => Complex.exp (w * ↑u)
+e1 : FT ((Set.Icc (-a) a).indicator h) ↑r = ∫ (u : ℝ) in -a..a, ↑(h u) * E u
+dE : ∀ (u : ℝ), HasDerivAt E (w * E u) u
+cE : Continuous E
+ch : Continuous h
+i1 : IntervalIntegrable (fun u => ↑(h' u) * E u) volume (-a) a
+i2 : IntervalIntegrable (fun u => ↑(h u) * (w * E u)) volume (-a) a
+ftc :
+  (∫ (x : ℝ) in -a..a, ↑(h' x) * E x) + w * FT ((Set.Icc (-a) a).indicator h) ↑r =
+    ((fun y => ↑(h y)) * E) a - ((fun y => ↑(h y)) * E) (-a)
+e2 : ∫ (u : ℝ) in -a..a, ↑(h u) * (w * E u) = w * ∫ (u : ℝ) in -a..a, ↑(h u) * E u
+nE : ∀ (u : ℝ), ‖E u‖ = 1
+nw : ‖w‖ = |r|
+⊢ w * FT ((Set.Icc (-a) a).indicator h) ↑r = ↑(h a) * E a - ↑(h (-a)) * E (-a) - ∫ (u : ℝ) in -a..a, ↑(h' u) * E u
+cralp/Represent.lean:666:22: error: unsolved goals
+F : Frame
+r : ↥(paritySub D F.s)
+hr : r ∈ T F
+j : ℕ
+h : ¬Tl F j
+hj : j > 0
+hj' : 1 ≤ j
+hp : ¬-(-1) ^ j = F.s
+h1 : (-1) ^ j = 1
+s2 : F.s = 1
+⊢ -1 = 1
+cralp/Represent.lean:667:6: error: unsolved goals
+case inl.inr
+F : Frame
+r : ↥(paritySub D F.s)
+hr : r ∈ T F
+j : ℕ
+h : ¬Tl F j
+hj : j > 0
+hj' : 1 ≤ j
+hp : ¬-(-1) ^ j = F.s
+h1 : (-1) ^ j = 1
+s2 : F.s = -1
+⊢ False
+cralp/Represent.lean:669:6: error: unsolved goals
+case inr.inl
+F : Frame
+r : ↥(paritySub D F.s)
+hr : r ∈ T F
+j : ℕ
+h : ¬Tl F j
+hj : j > 0
+hj' : 1 ≤ j
+hp : ¬-(-1) ^ j = F.s
+h1 : (-1) ^ j = -1
+s2 : F.s = 1
+⊢ False
+cralp/Represent.lean:671:22: error: unsolved goals
+F : Frame
+r : ↥(paritySub D F.s)
+hr : r ∈ T F
+j : ℕ
+h : ¬Tl F j
+hj : j > 0
+hj' : 1 ≤ j
+hp : ¬-(-1) ^ j = F.s
+h1 : (-1) ^ j = -1
+s2 : F.s = -1
+⊢ False
+cralp/Represent.lean:769:15: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Represent.lean:773:15: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/Represent.lean:799:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Represent.lean:801:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/Represent.lean:821:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Represent.lean:823:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/Represent.lean:848:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Represent.lean:851:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+cralp/Represent.lean:864:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+cralp/Represent.lean:867:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'CRALP.Represent.rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Represent.C_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Represent.reg_mode' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Represent.reg_pole' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Represent.cross_rep' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Represent.high_rep' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Represent.cross_summable' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Represent.high_summable' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CRALP.Represent.R_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.Represent.fixed_collar_from_bounds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
