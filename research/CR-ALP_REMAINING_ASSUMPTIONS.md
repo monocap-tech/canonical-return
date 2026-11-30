@@ -201,3 +201,13 @@ is now `FarMatrix.Reduced`. This closes the open items of Updates 10 and 11 othe
 Remaining fields: `corrected`, `whiten`, `cross_prefix`, `cross_ratio`, `low_residual`,
 `value_pos`, `U_le`, `beta_le`. Each concerns finitely many quantities for fixed data, but they are
 not yet written as checks on enclosed numbers; no enclosure is tied to data and no data is in Lean.
+
+## Update 13 (2026-11-29 PT): conditions written as finite checks
+
+`Checks.lean` (run 46350052150) replaces `Reduced` by `Checks`: positive semidefiniteness of
+four matrices of size 43 or 42, an exact inverse, and scalar inequalities, all built from the
+entry formulas. `psd_of_cert` turns entrywise enclosures plus a factor into the matrix
+conditions. Remaining: (1) enclosures in Lean of the entry values and far-tail constants for
+given data; (2) the data in Lean's coordinates; (3) evaluating the checks. The size of (1) is the
+cost driver: entries over 425 generators per sector and residual rows up to frequency 2048.
+Nothing has been timed.

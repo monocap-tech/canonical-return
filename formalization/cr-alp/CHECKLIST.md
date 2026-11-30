@@ -455,3 +455,14 @@ With beta_m = 2m+1/2 and psi = Mathlib `Complex.digamma` (CoefficientSeries.lean
 - NATIVE_TAIL_WIRE_PASS; Actions run 46348315478 (T030), 24 modules. T029 (46347712377): one ambiguous name.
 - Custody: custody/cr-alp-tail-wire/T030-run-46348315478-attempt-1. Axioms: propext, Classical.choice, Quot.sound. Read back by the producing session only; no independent review.
 - Not covered: that any data satisfies `Reduced`; enclosures of the constants; the record's integer whitening matrix needs an exact inverse supplied.
+
+## Remaining conditions as finite checks (added 2026-11-29 PT)
+
+- `CRALP.Checks.Checks`: per sector, data (Q, q, d, lam, mu, H, W, Wi, ord, kappa, p, beta) and conditions on finite expressions in the entry formulas bE, cE, cm and the far-tail constants.
+- Conditions: W * Wi = 1; kappa > 0; beta >= 0; Psd of Emat - H, of kappa W^T H W - 1, of p H - Gp, of beta H - resid resid^T; cross_ratio; value_pos; U_le; beta_le.
+- `fixed_collar_from_checks`: coercivity from the two `Checks` inputs. No hypothesis about the form, the comparator or the tails remains in the input type.
+- `psd_of_cert`: |A - A0| <= R entrywise and diagonal dominance of A0 - L L^T (with the radius added) imply Psd A.
+- `rowR_eq`, `rowC_eq`, `quad_Emat`, `resid_sum`, `value_eq`: the entry expansions used.
+- NATIVE_TAIL_WIRE_PASS; Actions run 46350052150 (T032), 25 modules. T031 (46349398790): two lemmas had an over-strong class assumption.
+- Custody: custody/cr-alp-tail-wire/T032-run-46350052150-attempt-1. Axioms: propext, Classical.choice, Quot.sound. Read back by the producing session only; no independent review.
+- Not covered: any data; enclosures of bE, cE, cm and of the far-tail constants; the change from the records' coordinates to Lean's; whether the recorded data passes these checks.
