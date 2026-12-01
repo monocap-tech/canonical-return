@@ -1,5 +1,5 @@
 name: CR-ALP bounded real-data driver pilot
-# DR001
+# DR002: retry bounded pilot after correcting the row validity conjunction seed
 on:
   push:
     branches: [research/cr-alp-122-fixed-collar-transfer-staged]
