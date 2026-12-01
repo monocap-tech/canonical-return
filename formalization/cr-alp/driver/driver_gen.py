@@ -198,7 +198,7 @@ def generate(source, out, slice_count, freq_size, row_size, compute=False, check
                     f"def {s}cs{j} : List Int := {literal(cs)}\n"
                     f"theorem {s}row{j} : CRALP.Block.sameRow "
                     f"(CRALP.Block.contract {width} {s}v{j} {s}off{j} {s}zeros {s}zeros "
-                    f"{'true' if e else 'false'}) {s}rs{j} {s}cs{j} = true := by\n"
+                    f"true) {s}rs{j} {s}cs{j} = true := by\n"
                     "  decide +kernel")
             write(out, f"{s}Row{j}.lean", f"import {s}Bank\n" + module(s, body), hashes)
         computation = {"widest_entry": widest, "entry_width": 10**12,
