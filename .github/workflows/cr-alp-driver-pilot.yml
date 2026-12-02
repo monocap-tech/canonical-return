@@ -384,7 +384,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C cr hash-object formalization/cr-alp/driver/partialsum_gen.py)" = 9c886f65be6b6d374255c9eb2f47d212506be795
+          test "$(git -C cr hash-object formalization/cr-alp/driver/partialsum_gen.py)" = dd0c3721cb44184c571315d807b58a6d4590e80e
           for s in 1 2; do
             python3 -B cr/formalization/cr-alp/driver/partialsum_gen.py "$RUNNER_TEMP/replay/out/data$s.json" "$RUNNER_TEMP/typed" "$RUNNER_TEMP/lowphysical" "$RUNNER_TEMP/polephysical" "$RUNNER_TEMP/partialsum"
           done
