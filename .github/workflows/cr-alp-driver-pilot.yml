@@ -1,5 +1,5 @@
 name: CR-ALP bounded real-data driver pilot
-# DR005-A retry: normalize fixed-frame affine injectivity hypotheses
+# DR005-B1: typed frozen bank and multiplier attachments
 on:
   push:
     branches: [research/cr-alp-122-fixed-collar-transfer-staged]
@@ -182,3 +182,102 @@ jobs:
           PY
           done
           echo PASS_DR005A_FIXED_POLE_NORMALIZATION_NO_ADMISSION
+      - name: Reproduce frozen inputs and generate two complete-frequency row pilots
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C cr hash-object formalization/cr-alp/driver/driver_gen.py)" = d8febca76eb13285af4f0c6f240a837beb749591
+          python3 -m pip install --disable-pip-version-check numpy==2.5.5
+          bash cr/research/CR-ALP_checks_dryrun_reproduce.sh "$RUNNER_TEMP/replay"
+          for s in 1 2; do
+            python3 -B cr/formalization/cr-alp/driver/driver_gen.py "$RUNNER_TEMP/replay/out/data$s.json" "$RUNNER_TEMP/closure/sector$s" --slice 1 --compute --freq-chunk 8
+          done
+      - name: Verify complete coverage and compile unconditional row soundness
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd wl
+          export LEAN_PATH="$PWD/cralp:${LEAN_PATH:-}"
+          for s in 1 2; do
+            gen="$RUNNER_TEMP/closure/sector$s"
+            python3 - "$s" "$gen" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          s=int(sys.argv[1]); root=Path(sys.argv[2]); m=json.loads((root/"manifest.json").read_bytes())
+          expected=["c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48","ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92"][s-1]
+          assert m["source_sha256"]==expected and m["sector"]==str(s)
+          assert m["slice"]==1 and m["mode_row_jobs"]==[[s]]
+          assert m["frequency_count"]==425 and m["computation"]["frequency_checks"]==425
+          assert m["computation"]["unchecked_frequencies"]==0 and m["computation"]["closed_row_sources"]==[s]
+          assert [j for part in m["frequency_jobs"] for j in part]==list(range(s,851,2))
+          assert set(m["files_sha256"])=={p.name for p in root.glob("*.lean")}
+          for name,digest in m["files_sha256"].items():
+              assert hashlib.sha256((root/name).read_bytes()).hexdigest()==digest,name
+          print("PASS_COMPLETE_FREQUENCY_SOURCE_MANIFEST",s,hashlib.sha256((root/"manifest.json").read_bytes()).hexdigest())
+          PY
+            cp "$gen"/*.lean cralp/
+            for mod in S${s}Index S${s}Vectors S${s}Values S${s}Bank; do
+              /usr/bin/time -f "%E %M KB" timeout 20m lake env lean -R cralp -o "cralp/$mod.olean" "cralp/$mod.lean"
+            done
+            for file in "$gen"/S${s}Freq[0-9][0-9][0-9].lean; do
+              mod="$(basename "$file" .lean)"
+              echo "FREQUENCY_CHUNK $mod"
+              /usr/bin/time -f "%E %M KB" timeout 20m lake env lean -R cralp -o "cralp/$mod.olean" "cralp/$mod.lean"
+            done
+            for mod in S${s}Row${s} S${s}RowSound${s} S${s}RowClosed${s}; do
+              /usr/bin/time -f "%E %M KB" timeout 30m lake env lean -R cralp -o "cralp/$mod.olean" "cralp/$mod.lean" 2>&1 | tee "$RUNNER_TEMP/$mod.log"
+            done
+            python3 - "$s" "$gen" "$RUNNER_TEMP/S${s}RowClosed${s}.log" <<'PY'
+          import hashlib,json,re,sys
+          from pathlib import Path
+          s=sys.argv[1]; root=Path(sys.argv[2]); m=json.loads((root/"manifest.json").read_bytes())
+          src=root/f"S{s}RowClosed{s}.lean"
+          names=[f"CRALP.Driver.S{s}gensOk{s}",f"CRALP.Driver.S{s}rowClosed{s}"]
+          body=src.read_text()
+          assert re.findall(r"(?m)^#print axioms ([\w.]+)$",body)==names
+          assert not re.search(r"\b(?:sorry|admit|sorryAx|axiom|native_decide)\b",body)
+          log=Path(sys.argv[3]).read_text()
+          for name in names:
+              hits=re.findall(r"(?m)^'"+re.escape(name)+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)\s*$",log)
+              assert len(hits)==1,(name,hits)
+              axioms={a.strip() for a in hits[0].split(",") if a.strip()}
+              assert axioms<={"propext","Classical.choice","Quot.sound"},axioms
+              print(json.dumps({"status":"PASS_UNCONDITIONAL_CONTRACTION","name":name,"axioms":sorted(axioms),"input_sha256":m["source_sha256"],"source_sha256":hashlib.sha256(src.read_bytes()).hexdigest(),"frequency_checks":425,"unchecked_frequencies":0,"CR_ALP_admitted":False},sort_keys=True))
+          PY
+          done
+          echo PASS_DR004B_UNCONDITIONAL_CONTRACTION_NO_ADMISSION
+      - name: Generate and verify typed frozen-data attachments
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C cr hash-object formalization/cr-alp/driver/typed_gen.py)" = d95975ddb2119884aa1d745a9adb3004d354fee2
+          for s in 1 2; do
+            python3 -B cr/formalization/cr-alp/driver/typed_gen.py "$RUNNER_TEMP/replay/out/data$s.json" "$RUNNER_TEMP/closure/sector$s" "$RUNNER_TEMP/typed" 
+          done
+          cd wl
+          export LEAN_PATH="$PWD/cralp:${LEAN_PATH:-}"
+          for s in 1 2; do
+            mod="S${s}Typed"
+            cp "$RUNNER_TEMP/typed/$mod.lean" cralp/
+            /usr/bin/time -f "%E %M KB" timeout 40m lake env lean -R cralp -o "cralp/$mod.olean" "cralp/$mod.lean" 2>&1 | tee "$RUNNER_TEMP/$mod.log"
+            python3 - "$s" "$RUNNER_TEMP/$mod.log" "$RUNNER_TEMP/closure/sector$s/manifest.json" <<'PY'
+          import hashlib,json,re,sys
+          from pathlib import Path
+          s=sys.argv[1]
+          src=Path("cralp")/f"S{s}Typed.lean"
+          names=[f"CRALP.Driver.S{s}"+n for n in ["indexIdentity","bankIdentity","typedLength","typedOrder","typedBoxes","typedBank","typedContract","typedAbs_sound","typedKap_sound"]]
+          body=src.read_text()
+          assert re.findall(r"(?m)^#print axioms ([\w.]+)$",body)==names
+          assert not re.search(r"\b(?:sorry|admit|sorryAx|axiom|native_decide)\b",body)
+          log=Path(sys.argv[2]).read_text()
+          assert not re.search(r"(?m)^\s*(?:error:|.*: error:)",log)
+          m=json.loads(Path(sys.argv[3]).read_bytes())
+          for name in names:
+              hits=re.findall(r"(?m)^'"+re.escape(name)+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)\s*$",log)
+              assert len(hits)==1,(name,hits)
+              axioms={a.strip() for a in hits[0].split(",") if a.strip()}
+              assert axioms<={"propext","Classical.choice","Quot.sound"},axioms
+              print(json.dumps({"status":"PASS_TYPED_FROZEN_ATTACHMENT","name":name,"axioms":sorted(axioms),"source_sha256":hashlib.sha256(src.read_bytes()).hexdigest(),"input_sha256":m["source_sha256"],"CR_ALP_admitted":False},sort_keys=True))
+          PY
+          done
+          echo PASS_DR005B1_TYPED_FROZEN_ATTACHMENT_NO_ADMISSION
