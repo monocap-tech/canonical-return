@@ -1,0 +1,255 @@
+{
+  "status": "PASS_DR005B3_POLE_PHYSICAL_ROWS_NO_ADMISSION",
+  "run_id": 46940501563,
+  "job_id": 143673438264,
+  "head": "0aeac6b52433af2d22aaf8c5b2b0a92d2b390754",
+  "generator_commit": "cbbeab3cccfbb1af2ea32e2d44754b4d63192319",
+  "generator_blob": "3dc7c15e57ea8ec0faa292c9e7c544dcff5bfa32",
+  "workflow_blob": "b183d859dfd454ac66bd72e310beeda8303d3e0f",
+  "pole_core_blob": "3df2ce5c7f37bbf90e9c021bec6bbac499a72ca6",
+  "pole_sound_blob": "01736e97ec447ba8737cacc3cfe256404f944ce2",
+  "prior_custody_commit": "140a8458db48f5e3c2a1be05a7e5be8d04b9f055",
+  "receipts": [
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "mixed_frequencies": 425,
+      "name": "CRALP.Driver.S1poleLowB_sound",
+      "source_sha256": "c3865ca73cc5542c21ce436e8c731c268e846de4c773ccf172dd426476ce7be5",
+      "status": "PASS_POLE_PHYSICAL_ROW",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "mixed_frequencies": 425,
+      "name": "CRALP.Driver.S1poleLowC_sound",
+      "source_sha256": "c3865ca73cc5542c21ce436e8c731c268e846de4c773ccf172dd426476ce7be5",
+      "status": "PASS_POLE_PHYSICAL_ROW",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "mixed_frequencies": 425,
+      "name": "CRALP.Driver.S1poleBankB_sound",
+      "source_sha256": "c3865ca73cc5542c21ce436e8c731c268e846de4c773ccf172dd426476ce7be5",
+      "status": "PASS_POLE_PHYSICAL_ROW",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "mixed_frequencies": 425,
+      "name": "CRALP.Driver.S1poleBankC_sound",
+      "source_sha256": "c3865ca73cc5542c21ce436e8c731c268e846de4c773ccf172dd426476ce7be5",
+      "status": "PASS_POLE_PHYSICAL_ROW",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "mixed_frequencies": 425,
+      "name": "CRALP.Driver.S1poleSelfB_sound",
+      "source_sha256": "c3865ca73cc5542c21ce436e8c731c268e846de4c773ccf172dd426476ce7be5",
+      "status": "PASS_POLE_PHYSICAL_ROW",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "mixed_frequencies": 425,
+      "name": "CRALP.Driver.S1physicalPoleB_sound",
+      "source_sha256": "c3865ca73cc5542c21ce436e8c731c268e846de4c773ccf172dd426476ce7be5",
+      "status": "PASS_POLE_PHYSICAL_ROW",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "mixed_frequencies": 425,
+      "name": "CRALP.Driver.S1poleSelfC_sound",
+      "source_sha256": "c3865ca73cc5542c21ce436e8c731c268e846de4c773ccf172dd426476ce7be5",
+      "status": "PASS_POLE_PHYSICAL_ROW",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "mixed_frequencies": 425,
+      "name": "CRALP.Driver.S1physicalPoleC_sound",
+      "source_sha256": "c3865ca73cc5542c21ce436e8c731c268e846de4c773ccf172dd426476ce7be5",
+      "status": "PASS_POLE_PHYSICAL_ROW",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "mixed_frequencies": 425,
+      "name": "CRALP.Driver.S2poleLowB_sound",
+      "source_sha256": "e2ed407d4a586d84f0b30a55360d124589b512a93301936372da6ab52e9cbda2",
+      "status": "PASS_POLE_PHYSICAL_ROW",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "mixed_frequencies": 425,
+      "name": "CRALP.Driver.S2poleLowC_sound",
+      "source_sha256": "e2ed407d4a586d84f0b30a55360d124589b512a93301936372da6ab52e9cbda2",
+      "status": "PASS_POLE_PHYSICAL_ROW",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "mixed_frequencies": 425,
+      "name": "CRALP.Driver.S2poleBankB_sound",
+      "source_sha256": "e2ed407d4a586d84f0b30a55360d124589b512a93301936372da6ab52e9cbda2",
+      "status": "PASS_POLE_PHYSICAL_ROW",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "mixed_frequencies": 425,
+      "name": "CRALP.Driver.S2poleBankC_sound",
+      "source_sha256": "e2ed407d4a586d84f0b30a55360d124589b512a93301936372da6ab52e9cbda2",
+      "status": "PASS_POLE_PHYSICAL_ROW",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "mixed_frequencies": 425,
+      "name": "CRALP.Driver.S2poleSelfB_sound",
+      "source_sha256": "e2ed407d4a586d84f0b30a55360d124589b512a93301936372da6ab52e9cbda2",
+      "status": "PASS_POLE_PHYSICAL_ROW",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "mixed_frequencies": 425,
+      "name": "CRALP.Driver.S2physicalPoleB_sound",
+      "source_sha256": "e2ed407d4a586d84f0b30a55360d124589b512a93301936372da6ab52e9cbda2",
+      "status": "PASS_POLE_PHYSICAL_ROW",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "mixed_frequencies": 425,
+      "name": "CRALP.Driver.S2poleSelfC_sound",
+      "source_sha256": "e2ed407d4a586d84f0b30a55360d124589b512a93301936372da6ab52e9cbda2",
+      "status": "PASS_POLE_PHYSICAL_ROW",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "mixed_frequencies": 425,
+      "name": "CRALP.Driver.S2physicalPoleC_sound",
+      "source_sha256": "e2ed407d4a586d84f0b30a55360d124589b512a93301936372da6ab52e9cbda2",
+      "status": "PASS_POLE_PHYSICAL_ROW",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    }
+  ],
+  "scope": "Both fixed sectors: 850 mixed pole frequencies, 1700 mixed response/correction entry enclosures, four pole-pole self enclosures, four complete pole response/correction row enclosures covering 170 frozen Q column coefficients. Remaining mode rows, trial q columns, finite sums, far tail, terminal Checks and CR-ALP admission remain open."
+}
