@@ -25,6 +25,7 @@ def evenFrame : Frame where
   bank_pos := by intro b; omega
   idx_inj := by
     intro i k h
+    change 2 * i.val + 1 = 2 * k.val + 1 at h
     apply Fin.ext
     omega
   bank_new := by
@@ -50,6 +51,7 @@ def oddFrame : Frame where
   bank_pos := by intro b; omega
   idx_inj := by
     intro i k h
+    change 2 * i.val + 2 = 2 * k.val + 2 at h
     apply Fin.ext
     omega
   bank_new := by
