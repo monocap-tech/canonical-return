@@ -53,7 +53,7 @@ def generate(source, typed, lowphysical, polephysical, out):
             f"theorem {partial}_sound : MEncl {n} {n} {partial} (fun i k => kap {F} (yv {p}typedY i) * ({real_mom} * {real_row} - {real_pole})) := by",
             f"  have h := venc_zip gsub {weighted}_sound {pole}_sound (fun _ _ _ _ a b => encl_sub a b)",
             f"  have R := menc_addOuter (menc_zmat {n} {n}) {p}typedKap_sound h",
-            f"  simpa only [{partial}, cmatBox, List.map_nil, sumOuter, addOuter_eq, zero_add, ← {weighted}] using R",
+            f"  simpa only [{partial}, cmatBox, List.map_nil, sumOuter, addOuter_eq, zero_add, {weighted}] using R",
         ]
         names += [f"weighted{kind}_sound", f"partial{kind}_sound"]
     L += ["end CRALP.Driver"] + [f"#print axioms CRALP.Driver.{p}{name}" for name in names]
