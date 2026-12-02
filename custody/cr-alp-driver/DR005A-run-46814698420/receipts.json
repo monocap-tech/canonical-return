@@ -1,0 +1,77 @@
+{
+  "status": "PASS_DR005A_FIXED_POLE_NORMALIZATION_NO_ADMISSION",
+  "run_id": 46814698420,
+  "job_id": 143233307863,
+  "head": "b669f8b9213f4761d9d9b49d4a74997bf99b94a7",
+  "failed_predecessor_run": 46812693404,
+  "frame_repair_commit": "715ee2ea44464b7bf3d26581af99e7b8e60dddd7",
+  "receipts": [
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "name": "CRALP.Driver.evenFrame",
+      "source_sha256": "46374f45343935b5c8357c98953bd09d72760a31bf49c2862baf729b65374db3",
+      "status": "PASS_FIXED_POLE_NORMALIZATION"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "name": "CRALP.Driver.oddFrame",
+      "source_sha256": "46374f45343935b5c8357c98953bd09d72760a31bf49c2862baf729b65374db3",
+      "status": "PASS_FIXED_POLE_NORMALIZATION"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "name": "CRALP.Driver.evenDenPos",
+      "source_sha256": "7199aadccf621413b011c40073f10870bf992398e9b677944c6bc21be880c719",
+      "status": "PASS_FIXED_POLE_NORMALIZATION"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "name": "CRALP.Driver.oddDenPos",
+      "source_sha256": "7199aadccf621413b011c40073f10870bf992398e9b677944c6bc21be880c719",
+      "status": "PASS_FIXED_POLE_NORMALIZATION"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "name": "CRALP.Driver.evenKap",
+      "source_sha256": "7199aadccf621413b011c40073f10870bf992398e9b677944c6bc21be880c719",
+      "status": "PASS_FIXED_POLE_NORMALIZATION"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "name": "CRALP.Driver.oddKap",
+      "source_sha256": "7199aadccf621413b011c40073f10870bf992398e9b677944c6bc21be880c719",
+      "status": "PASS_FIXED_POLE_NORMALIZATION"
+    }
+  ],
+  "scope": "Fixed frames, positive common pole denominators, KapIn construction for dimension-compatible integer columns. Actual frozen columns, complete physical rows, terminal Checks and CR-ALP admission remain open."
+}
