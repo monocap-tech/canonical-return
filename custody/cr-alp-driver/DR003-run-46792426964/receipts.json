@@ -1,0 +1,36 @@
+{
+  "status": "PASS_DR003_CONDITIONAL_ROW_SOUNDNESS_NO_ADMISSION",
+  "run_id": 46792426964,
+  "job_id": 143157935839,
+  "head": "8127dac0e07e8a4962b39877317b30d0e9289774",
+  "receipts": [
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generator_relation_hypothesis_retained": true,
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "name": "CRALP.Driver.S1rowSound1",
+      "source_sha256": "1034941b4ffc05eb9df7d8db3de8e5a1766e1b93c185d27a4189714c3e76eebe",
+      "status": "PASS_CONDITIONAL_REAL_DATA_ROW_SOUNDNESS",
+      "unchecked_frequencies": 421
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generator_relation_hypothesis_retained": true,
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "name": "CRALP.Driver.S2rowSound2",
+      "source_sha256": "7f37489a07e85dc62c751f0a10fa5562741c9e55601728cab9122a172e35c1c9",
+      "status": "PASS_CONDITIONAL_REAL_DATA_ROW_SOUNDNESS",
+      "unchecked_frequencies": 421
+    }
+  ]
+}
