@@ -285,7 +285,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C cr hash-object formalization/cr-alp/driver/lowrow_gen.py)" = c88cc2a32fc843d3756564eb232d9028b2e834b7
+          test "$(git -C cr hash-object formalization/cr-alp/driver/lowrow_gen.py)" = 9c603ceb971f16c5fd0a78f18425cccd0415cb98
           for s in 1 2; do
             python3 -B cr/formalization/cr-alp/driver/lowrow_gen.py "$RUNNER_TEMP/replay/out/data$s.json" "$RUNNER_TEMP/closure/sector$s" "$RUNNER_TEMP/typed" "$RUNNER_TEMP/lowphysical"
           done
