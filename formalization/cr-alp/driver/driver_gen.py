@@ -242,9 +242,55 @@ def generate(source, out, slice_count, freq_size, row_size, compute=False, check
             write(out, f"{s}RowSound{j}.lean", "\n".join(imports) + "\nopen scoped BigOperators\n" +
                   module(s, "\n".join(body)) +
                   f"\n#print axioms CRALP.Driver.{s}rowSound{j}\n", hashes)
+        # Discharge the list relation in bounded pieces only when every required
+        # frequency has a kernel-check source. No sampled certificate is promoted.
+        complete_rows = []
+        for j in rows:
+            off = [b for b in bank if b != j]
+            if not set(off + [j]).issubset(checked):
+                continue
+            flag = "true" if e else "false"
+            n = len(low)
+            rel = f"CRALP.Block.Gen {flag} {j} {n}"
+            imports = [f"import {s}RowSound{j}"]
+            imports += [f"import {s}Freq{k:03}" for k, group in enumerate(chunks(checked, freq_size))
+                        if set(group).intersection(off)]
+            body = []
+            for b in off:
+                body += [f"private theorem {s}genBox{j}_{b} : CRALP.Pilot.Boxes {flag} {b} {s}v{b} :=",
+                         f"  (CRALP.Freq.all_sound {flag} {b} (by norm_num) _ _ _ _ _ _ _ {s}freq{b}).1"]
+            parts = chunks(off, 32)
+            for k, part in enumerate(parts):
+                chain = "h"
+                for b in reversed(part):
+                    chain = f"(List.Forall₂.cons ⟨(by decide), {s}genBox{j}_{b}, rfl⟩ {chain})"
+                pairs = "[" + ", ".join(f"({s}v{b}, {s}q{b})" for b in part) + "]"
+                body += [
+                    f"private theorem {s}genPiece{j}_{k}",
+                    "    {L : List (CRALP.Pilot.Freq × List Int)} {I : List Nat}",
+                    f"    (h : List.Forall₂ ({rel}) L I) :",
+                    f"    List.Forall₂ ({rel}) ({pairs} ++ L) ({literal(part)} ++ I) :=",
+                    f"  {chain}",
+                ]
+            chain = "List.Forall₂.nil"
+            for k in reversed(range(len(parts))):
+                chain = f"({s}genPiece{j}_{k} {chain})"
+            body += [f"theorem {s}gensOk{j} : List.Forall₂ ({rel}) {s}off{j} {s}offIdx{j} :=",
+                     f"  {chain}",
+                     f"theorem {s}rowClosed{j} (k : Nat) :",
+                     f"    |(∑ i : Fin {s}off{j}.length, CRALP.Block.rx {flag} ({s}offIdx{j}.getD i 0) {j} * (({s}off{j}[i]).2.getD k 0 : ℝ)) * CRALP.Pilot.gS",
+                     f"        - ({s}rs{j}.getD k 0 : ℝ)| ≤ ({width}:ℝ) * ∑ i : Fin {s}off{j}.length, |(({s}off{j}[i]).2.getD k 0 : ℝ)|",
+                     f"    ∧ |(∑ i : Fin {s}off{j}.length, CRALP.Block.cx {flag} ({s}offIdx{j}.getD i 0) {j} * (({s}off{j}[i]).2.getD k 0 : ℝ)) * CRALP.Pilot.gS",
+                     f"        - ({s}cs{j}.getD k 0 : ℝ)| ≤ ({width}:ℝ) * ∑ i : Fin {s}off{j}.length, |(({s}off{j}[i]).2.getD k 0 : ℝ)| :=",
+                     f"  {s}rowSound{j} {s}gensOk{j} k"]
+            write(out, f"{s}RowClosed{j}.lean", "\n".join(imports) + "\nopen scoped BigOperators\n" +
+                  module(s, "\n".join(body)) +
+                  f"\n#print axioms CRALP.Driver.{s}gensOk{j}\n#print axioms CRALP.Driver.{s}rowClosed{j}\n", hashes)
+            complete_rows.append(j)
         computation = {"widest_entry": widest, "entry_width": 10**12,
                        "frequency_checks": len(checked), "row_checks": len(rows),
-                       "unchecked_frequencies": len(frequencies) - len(checked)}
+                       "unchecked_frequencies": len(frequencies) - len(checked),
+                       "closed_row_sources": complete_rows}
     freq_jobs = chunks(checked if compute else frequencies, freq_size)
     row_jobs = chunks(rows, row_size)
     manifest = {
