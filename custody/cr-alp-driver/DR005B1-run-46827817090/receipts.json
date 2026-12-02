@@ -1,0 +1,229 @@
+{
+  "status": "PASS_DR005B1_TYPED_FROZEN_ATTACHMENT_NO_ADMISSION",
+  "run_id": 46827817090,
+  "job_id": 143277157481,
+  "head": "d12e28c2e9a15223440ca26c5d196150eb40be64",
+  "failed_predecessor_run": 46819116543,
+  "repair_commit": "1729bba34451e9044a971b1c90d990d82ad7b536",
+  "generator_blob": "4e33b278b3022f49ccfebe3886bec28c3826ce79",
+  "workflow_blob": "63adaf6341f6e3794c45e0c4cf93f307bd340efb",
+  "receipts": [
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "name": "CRALP.Driver.S1indexIdentity",
+      "source_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0",
+      "status": "PASS_TYPED_FROZEN_ATTACHMENT"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "name": "CRALP.Driver.S1bankIdentity",
+      "source_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0",
+      "status": "PASS_TYPED_FROZEN_ATTACHMENT"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "name": "CRALP.Driver.S1typedLength",
+      "source_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0",
+      "status": "PASS_TYPED_FROZEN_ATTACHMENT"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "name": "CRALP.Driver.S1typedOrder",
+      "source_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0",
+      "status": "PASS_TYPED_FROZEN_ATTACHMENT"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "name": "CRALP.Driver.S1typedBoxes",
+      "source_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0",
+      "status": "PASS_TYPED_FROZEN_ATTACHMENT"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "name": "CRALP.Driver.S1typedBank",
+      "source_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0",
+      "status": "PASS_TYPED_FROZEN_ATTACHMENT"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "name": "CRALP.Driver.S1typedContract",
+      "source_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0",
+      "status": "PASS_TYPED_FROZEN_ATTACHMENT"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "name": "CRALP.Driver.S1typedAbs_sound",
+      "source_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0",
+      "status": "PASS_TYPED_FROZEN_ATTACHMENT"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "name": "CRALP.Driver.S1typedKap_sound",
+      "source_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0",
+      "status": "PASS_TYPED_FROZEN_ATTACHMENT"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "name": "CRALP.Driver.S2indexIdentity",
+      "source_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966",
+      "status": "PASS_TYPED_FROZEN_ATTACHMENT"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "name": "CRALP.Driver.S2bankIdentity",
+      "source_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966",
+      "status": "PASS_TYPED_FROZEN_ATTACHMENT"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "name": "CRALP.Driver.S2typedLength",
+      "source_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966",
+      "status": "PASS_TYPED_FROZEN_ATTACHMENT"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "name": "CRALP.Driver.S2typedOrder",
+      "source_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966",
+      "status": "PASS_TYPED_FROZEN_ATTACHMENT"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "name": "CRALP.Driver.S2typedBoxes",
+      "source_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966",
+      "status": "PASS_TYPED_FROZEN_ATTACHMENT"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "name": "CRALP.Driver.S2typedBank",
+      "source_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966",
+      "status": "PASS_TYPED_FROZEN_ATTACHMENT"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "name": "CRALP.Driver.S2typedContract",
+      "source_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966",
+      "status": "PASS_TYPED_FROZEN_ATTACHMENT"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "name": "CRALP.Driver.S2typedAbs_sound",
+      "source_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966",
+      "status": "PASS_TYPED_FROZEN_ATTACHMENT"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "name": "CRALP.Driver.S2typedKap_sound",
+      "source_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966",
+      "status": "PASS_TYPED_FROZEN_ATTACHMENT"
+    }
+  ],
+  "scope": "Exact typed frozen Q columns, bank identities and frequency enclosures, contraction equality, absolute column bounds and pole multipliers for one low mode per sector. Complete physical rows, trial q columns, finite sums, far tail, terminal Checks and CR-ALP admission remain open."
+}
