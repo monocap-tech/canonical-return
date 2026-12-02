@@ -1,5 +1,5 @@
 name: CR-ALP bounded real-data driver pilot
-# DR003: bounded conditional real-data row soundness and named axiom audit
+# DR004-A: verify typed bank and pole adapters only
 on:
   push:
     branches: [research/cr-alp-122-fixed-collar-transfer-staged]
@@ -88,38 +88,7 @@ jobs:
           for mod in PilotCore FreqCore FreqDiagCore FreqPoleCore FreqShiftNat FreqAllCore BlockCore; do
             /usr/bin/time -f "%E %M KB" lake env lean -R cralp -o "cralp/$mod.olean" "cralp/$mod.lean"
           done
-      - name: Reproduce frozen inputs and compile bounded driver slices
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 -m pip install --disable-pip-version-check numpy==2.5.5
-          bash cr/research/CR-ALP_checks_dryrun_reproduce.sh "$RUNNER_TEMP/replay"
-          mkdir -p "$RUNNER_TEMP/pilot/sector1" "$RUNNER_TEMP/pilot/sector2"
-          for s in 1 2; do
-            python3 -B cr/formalization/cr-alp/driver/driver_gen.py "$RUNNER_TEMP/replay/out/data$s.json" "$RUNNER_TEMP/pilot/sector$s" --slice 1 --compute --freq-check-limit 4
-          done
-          cd wl
-          cp "$RUNNER_TEMP"/pilot/sector{1,2}/*.lean cralp/
-          export LEAN_PATH="$PWD/cralp:${LEAN_PATH:-}"
-          for s in 1 2; do
-            for mod in S${s}Index S${s}Vectors S${s}Values S${s}Bank S${s}Freq000; do
-              /usr/bin/time -f "%E %M KB" lake env lean -R cralp -o "cralp/$mod.olean" "cralp/$mod.lean"
-            done
-            row=$(python3 - "$RUNNER_TEMP/pilot/sector$s/manifest.json" <<'PY'
-          import json,sys
-          print(json.load(open(sys.argv[1]))["mode_row_jobs"][0][0])
-          PY
-            )
-            /usr/bin/time -f "%E %M KB" timeout 20m lake env lean -R cralp -o "cralp/S${s}Row${row}.olean" "cralp/S${s}Row${row}.lean"
-            python3 - "$RUNNER_TEMP/pilot/sector$s/manifest.json" <<'PY'
-          import json,sys
-          m=json.load(open(sys.argv[1]))
-          assert m["computation"]["frequency_checks"] == 4
-          assert m["computation"]["row_checks"] == 1
-          assert m["computation"]["unchecked_frequencies"] == 421
-          PY
-          done
-      - name: Compile original soundness closure and two conditional real-data row attachments
+      - name: Compile original soundness closure
         shell: bash
         run: |
           set -euo pipefail
@@ -140,32 +109,43 @@ jobs:
             echo "DEPENDENCY $mod"
             /usr/bin/time -f "%E %M KB" timeout 30m lake env lean -R cralp -o "cralp/$mod.olean" "cralp/$mod.lean"
           done
-          for s in 1 2; do
-            row="$s"
-            mod="S${s}RowSound${row}"
+      - name: Compile original row receiver and audit the six adapter declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          F="$PWD/cr/formalization/cr-alp"
+          W="$PWD/wl/cralp"
+          for mod in Represent FarCoeff FarSeries FarOsc FarPole FarMatrix Checks; do
+            cp "$F/$mod.lean" "$W/"
+          done
+          for p in rows/RowIdentities rows/RowCore rows/RowSound driver/BankAdapter driver/PoleAdapter; do
+            cp "$F/$p.lean" "$W/"
+          done
+          cd wl
+          export LEAN_PATH="$PWD/cralp:${LEAN_PATH:-}"
+          for mod in Represent FarCoeff FarSeries FarOsc FarPole FarMatrix Checks RowIdentities RowCore RowSound; do
+            /usr/bin/time -f "%E %M KB" timeout 30m lake env lean -R cralp -o "cralp/$mod.olean" "cralp/$mod.lean"
+          done
+          for mod in BankAdapter PoleAdapter; do
             /usr/bin/time -f "%E %M KB" timeout 20m lake env lean -R cralp -o "cralp/$mod.olean" "cralp/$mod.lean" 2>&1 | tee "$RUNNER_TEMP/$mod.log"
-            python3 - "$s" "$RUNNER_TEMP/pilot/sector$s/manifest.json" "$RUNNER_TEMP/$mod.log" <<'PY'
+            python3 - "$mod" "$RUNNER_TEMP/$mod.log" <<'PY'
           import hashlib,json,re,sys
           from pathlib import Path
-          s=sys.argv[1]; mod=f"S{s}RowSound{s}"
-          source=Path("cralp")/(mod+".lean")
-          manifest=json.loads(Path(sys.argv[2]).read_bytes())
-          digest=hashlib.sha256(source.read_bytes()).hexdigest()
-          assert manifest["files_sha256"][source.name]==digest
-          assert manifest["mode_row_jobs"]==[[int(s)]]
-          assert manifest["computation"]["unchecked_frequencies"]==421
-          name=f"CRALP.Driver.S{s}rowSound{s}"
-          body=source.read_text()
-          assert re.findall(r"(?m)^#print axioms ([\w.]+)$",body)==[name]
+          mod=sys.argv[1]
+          names={"BankAdapter":["absColumns_sound","bankIn_of_boxes","contract_of_sameRow"],"PoleAdapter":["poleDen_sound","poleRatio_sound","kap_from_pole_boxes"]}[mod]
+          names=["CRALP.Driver."+n for n in names]
+          src=Path("cralp")/(mod+".lean")
+          body=src.read_text()
+          assert re.findall(r"(?m)^#print axioms ([\w.]+)$",body)==names
           assert not re.search(r"\b(?:sorry|admit|sorryAx|axiom|native_decide)\b",body)
-          assert "(hgen : List.Forall₂" in body
-          log=Path(sys.argv[3]).read_text()
+          log=Path(sys.argv[2]).read_text()
           assert not re.search(r"(?m)^\s*(?:error:|.*: error:)",log)
-          hits=re.findall(r"(?m)^'"+re.escape(name)+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)\s*$",log)
-          assert len(hits)==1,(name,hits)
-          axioms={a.strip() for a in hits[0].split(",") if a.strip()}
-          assert axioms<={"propext","Classical.choice","Quot.sound"},axioms
-          print(json.dumps({"status":"PASS_CONDITIONAL_REAL_DATA_ROW_SOUNDNESS","name":name,"source_sha256":digest,"input_sha256":manifest["source_sha256"],"axioms":sorted(axioms),"generator_relation_hypothesis_retained":True,"unchecked_frequencies":421,"CR_ALP_admitted":False},sort_keys=True))
+          for name in names:
+              hits=re.findall(r"(?m)^'"+re.escape(name)+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)\s*$",log)
+              assert len(hits)==1,(name,hits)
+              axioms={a.strip() for a in hits[0].split(",") if a.strip()}
+              assert axioms<={"propext","Classical.choice","Quot.sound"},axioms
+              print(json.dumps({"status":"PASS_ADAPTER","name":name,"axioms":sorted(axioms),"source_sha256":hashlib.sha256(src.read_bytes()).hexdigest(),"CR_ALP_admitted":False},sort_keys=True))
           PY
           done
-          echo PASS_DR003_CONDITIONAL_ROW_SOUNDNESS_NO_ADMISSION
+          echo PASS_DR004A_ADAPTERS_NO_ADMISSION
