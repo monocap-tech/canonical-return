@@ -1,5 +1,5 @@
 name: CR-ALP bounded real-data driver pilot
-# DR005-B1 retry: definitional ordered-bank equality
+# DR005-B2: complete original low-mode response and correction rows
 on:
   push:
     branches: [research/cr-alp-122-fixed-collar-transfer-staged]
@@ -281,3 +281,38 @@ jobs:
           PY
           done
           echo PASS_DR005B1_TYPED_FROZEN_ATTACHMENT_NO_ADMISSION
+      - name: Generate and verify complete low-mode physical rows
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C cr hash-object formalization/cr-alp/driver/lowrow_gen.py)" = c88cc2a32fc843d3756564eb232d9028b2e834b7
+          for s in 1 2; do
+            python3 -B cr/formalization/cr-alp/driver/lowrow_gen.py "$RUNNER_TEMP/replay/out/data$s.json" "$RUNNER_TEMP/closure/sector$s" "$RUNNER_TEMP/typed" "$RUNNER_TEMP/lowphysical"
+          done
+          cd wl
+          export LEAN_PATH="$PWD/cralp:${LEAN_PATH:-}"
+          for s in 1 2; do
+            mod="S${s}LowPhysical"
+            cp "$RUNNER_TEMP/lowphysical/$mod.lean" cralp/
+            /usr/bin/time -f "%E %M KB" timeout 40m lake env lean -R cralp -o "cralp/$mod.olean" "cralp/$mod.lean" 2>&1 | tee "$RUNNER_TEMP/$mod.log"
+            python3 - "$s" "$RUNNER_TEMP/$mod.log" "$RUNNER_TEMP/closure/sector$s/manifest.json" <<'PY'
+          import hashlib,json,re,sys
+          from pathlib import Path
+          s=sys.argv[1]
+          src=Path("cralp")/f"S{s}LowPhysical.lean"
+          names=[f"CRALP.Driver.S{s}"+n for n in ["targetEntries","lowFreq_sound","lowPairOk","lowPair_sound","cmY_sound","physicalC_sound","physicalB_sound"]]
+          body=src.read_text()
+          assert re.findall(r"(?m)^#print axioms ([\w.]+)$",body)==names
+          assert not re.search(r"\b(?:sorry|admit|sorryAx|axiom|native_decide)\b",body)
+          log=Path(sys.argv[2]).read_text()
+          assert not re.search(r"(?m)^\s*(?:error:|.*: error:)",log)
+          m=json.loads(Path(sys.argv[3]).read_bytes())
+          for name in names:
+              hits=re.findall(r"(?m)^'"+re.escape(name)+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)\s*$",log)
+              assert len(hits)==1,(name,hits)
+              axioms={a.strip() for a in hits[0].split(",") if a.strip()}
+              assert axioms<={"propext","Classical.choice","Quot.sound"},axioms
+              print(json.dumps({"status":"PASS_LOW_PHYSICAL_ROW","name":name,"axioms":sorted(axioms),"source_sha256":hashlib.sha256(src.read_bytes()).hexdigest(),"input_sha256":m["source_sha256"],"typed_sha256":hashlib.sha256((Path("cralp")/f"S{s}Typed.lean").read_bytes()).hexdigest(),"low_pairs":43 if s=="1" else 42,"CR_ALP_admitted":False},sort_keys=True))
+          PY
+          done
+          echo PASS_DR005B2_LOW_PHYSICAL_ROWS_NO_ADMISSION
