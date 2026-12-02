@@ -1,5 +1,5 @@
 name: CR-ALP bounded real-data driver pilot
-# DR005-B3: complete original pole response and correction rows
+# DR006-A1: bounded low-plus-pole finite accumulation
 on:
   push:
     branches: [research/cr-alp-122-fixed-collar-transfer-staged]
@@ -367,3 +367,55 @@ jobs:
           PY
           done
           echo PASS_DR005B3_POLE_PHYSICAL_ROWS_NO_ADMISSION
+      - name: Compile original finite accumulation receiver
+        shell: bash
+        run: |
+          set -euo pipefail
+          F="$PWD/cr/formalization/cr-alp/rows"
+          test "$(git hash-object "$F/SumCore.lean")" = 21a5540dc45f6a3c4b717f38abfc097c72a5b7b3
+          test "$(git hash-object "$F/SumSound.lean")" = d6e76eafcec8d3ce4eacdfc2e828c8e15185093a
+          cp "$F/SumCore.lean" "$F/SumSound.lean" wl/cralp/
+          cd wl
+          export LEAN_PATH="$PWD/cralp:${LEAN_PATH:-}"
+          for mod in SumCore SumSound; do
+            /usr/bin/time -f "%E %M KB" timeout 30m lake env lean -R cralp -o "cralp/$mod.olean" "cralp/$mod.lean" 2>&1 | tee "$RUNNER_TEMP/$mod.log"
+          done
+      - name: Generate and verify bounded partial finite sums
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C cr hash-object formalization/cr-alp/driver/partialsum_gen.py)" = 9c886f65be6b6d374255c9eb2f47d212506be795
+          for s in 1 2; do
+            python3 -B cr/formalization/cr-alp/driver/partialsum_gen.py "$RUNNER_TEMP/replay/out/data$s.json" "$RUNNER_TEMP/typed" "$RUNNER_TEMP/lowphysical" "$RUNNER_TEMP/polephysical" "$RUNNER_TEMP/partialsum"
+          done
+          cd wl
+          export LEAN_PATH="$PWD/cralp:${LEAN_PATH:-}"
+          for s in 1 2; do
+            mod="S${s}PartialSum"
+            cp "$RUNNER_TEMP/partialsum/$mod.lean" cralp/
+            /usr/bin/time -f "%E %M KB" timeout 30m lake env lean -R cralp -o "cralp/$mod.olean" "cralp/$mod.lean" 2>&1 | tee "$RUNNER_TEMP/$mod.log"
+            python3 - "$s" "$RUNNER_TEMP/$mod.log" "$RUNNER_TEMP/closure/sector$s/manifest.json" <<'PY'
+          import hashlib,json,re,sys
+          from pathlib import Path
+          s=sys.argv[1]
+          root=Path("cralp")
+          src=root/f"S{s}PartialSum.lean"
+          names=[f"CRALP.Driver.S{s}"+n for n in ["weightedB_sound","partialB_sound","weightedC_sound","partialC_sound"]]
+          body=src.read_text()
+          assert re.findall(r"(?m)^#print axioms ([\w.]+)$",body)==names
+          assert not re.search(r"\b(?:sorry|admit|sorryAx|axiom|native_decide)\b",body)
+          log=Path(sys.argv[2]).read_text()
+          assert not re.search(r"(?m)^\s*(?:error:|.*: error:)",log)
+          m=json.loads(Path(sys.argv[3]).read_bytes())
+          def sha(p):
+              return hashlib.sha256(p.read_bytes()).hexdigest()
+          n=43 if s=="1" else 42
+          for name in names:
+              hits=re.findall(r"(?m)^'"+re.escape(name)+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)\s*$",log)
+              assert len(hits)==1,(name,hits)
+              axioms={a.strip() for a in hits[0].split(",") if a.strip()}
+              assert axioms<={"propext","Classical.choice","Quot.sound"},axioms
+              print(json.dumps({"status":"PASS_PARTIAL_FINITE_SUM","name":name,"axioms":sorted(axioms),"source_sha256":sha(src),"input_sha256":m["source_sha256"],"typed_sha256":sha(root/f"S{s}Typed.lean"),"lowphysical_sha256":sha(root/f"S{s}LowPhysical.lean"),"polephysical_sha256":sha(root/f"S{s}PolePhysical.lean"),"low_modes":1,"pole_modes":1,"bank_modes":0,"columns":n,"complete_matrix":False,"CR_ALP_admitted":False},sort_keys=True))
+          PY
+          done
+          echo PASS_DR006A1_PARTIAL_FINITE_SUMS_NO_ADMISSION
