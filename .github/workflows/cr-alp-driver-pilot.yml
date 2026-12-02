@@ -1,5 +1,5 @@
 name: CR-ALP bounded real-data driver pilot
-# DR005-A: verify fixed-sector pole normalization and multiplier construction
+# DR005-A retry: normalize fixed-frame affine injectivity hypotheses
 on:
   push:
     branches: [research/cr-alp-122-fixed-collar-transfer-staged]
@@ -155,6 +155,7 @@ jobs:
           set -euo pipefail
           F="$PWD/cr/formalization/cr-alp"
           test "$(git -C cr hash-object formalization/cr-alp/driver/PolePilot.lean)" = bd24c0efda05e0f3da415b418c63c2d463913f0d
+          test "$(git -C cr hash-object formalization/cr-alp/driver/DriverFrames.lean)" = 51cc5c8845e30b1b9cf6b72f3501763e593d0136
           cp "$F/driver/DriverFrames.lean" "$F/driver/PolePilot.lean" wl/cralp/
           cd wl
           export LEAN_PATH="$PWD/cralp:${LEAN_PATH:-}"
