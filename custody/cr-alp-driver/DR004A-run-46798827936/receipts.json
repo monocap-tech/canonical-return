@@ -1,0 +1,72 @@
+{
+  "status": "PASS_DR004A_ADAPTERS_NO_ADMISSION",
+  "run_id": 46798827936,
+  "job_id": 143179674526,
+  "head": "bcb083c5c9d63beef9a2bd2759cf973837f60a67",
+  "receipts": [
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "name": "CRALP.Driver.absColumns_sound",
+      "source_sha256": "b0df0d8b67bb3fd452d867bdc1fa8e8b8f5c1e9e8d11612f33dd831e2b19c670",
+      "status": "PASS_ADAPTER"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "name": "CRALP.Driver.bankIn_of_boxes",
+      "source_sha256": "b0df0d8b67bb3fd452d867bdc1fa8e8b8f5c1e9e8d11612f33dd831e2b19c670",
+      "status": "PASS_ADAPTER"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "propext"
+      ],
+      "name": "CRALP.Driver.contract_of_sameRow",
+      "source_sha256": "b0df0d8b67bb3fd452d867bdc1fa8e8b8f5c1e9e8d11612f33dd831e2b19c670",
+      "status": "PASS_ADAPTER"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "name": "CRALP.Driver.poleDen_sound",
+      "source_sha256": "274dc8dc8380a22427e43d4ac2ac6210a642b494d3068765caeff72f8dd5f4fb",
+      "status": "PASS_ADAPTER"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "name": "CRALP.Driver.poleRatio_sound",
+      "source_sha256": "274dc8dc8380a22427e43d4ac2ac6210a642b494d3068765caeff72f8dd5f4fb",
+      "status": "PASS_ADAPTER"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "name": "CRALP.Driver.kap_from_pole_boxes",
+      "source_sha256": "274dc8dc8380a22427e43d4ac2ac6210a642b494d3068765caeff72f8dd5f4fb",
+      "status": "PASS_ADAPTER"
+    }
+  ]
+}
