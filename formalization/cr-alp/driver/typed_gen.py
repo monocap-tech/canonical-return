@@ -54,7 +54,7 @@ def generate(source, root, out):
         f"theorem {p}typedLength : ∀ b : Fin {F}.N, ({p}typedY b).length = {n} := by",
         "  decide +kernel",
         f"theorem {p}typedOrder : (List.finRange {F}.N).map (fun b => ({p}typedFreq b, {p}typedY b)) = {p}off{s} := by",
-        "  decide +kernel",
+        "  rfl",
         f"theorem {p}typedBoxes (b : Fin {F}.N) : Boxes {F}.even ({F}.bank b) ({p}typedFreq b) := by",
         "  fin_cases b",
     ]
