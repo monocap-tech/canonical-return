@@ -87,7 +87,7 @@ def generate(source, root, typed, out):
         f"def {p}cmY := colSum {n} ((List.finRange {F}.N).map fun b => (bankMom {F} b, {p}typedY b))",
         f"theorem {p}cmY_sound : VEncl {n} {p}cmY (fun k => ∑ b, cb {F} b * yv {p}typedY k b) := by",
         f"  have h := colSum_sound {n} {p}typedY {p}typedLength (bankMom {F}) (cb {F}) (List.finRange {F}.N) (fun b _ => bankMom_sound {F} {side}BankOk b)",
-        "  simpa only [← Fin.sum_univ_def] using h",
+        f"  simpa only [{p}cmY, ← Fin.sum_univ_def] using h",
         f"def {p}physicalC := cmRow (10^12) {p}typedAbs {p}cs{s} [] {p}typedKap ((List.finRange {F}.n).map (lowMom {F})) ((List.finRange {F}.n).map {p}lowC) {p}cp",
         f"def {p}physicalB := bmRow (10^12) {p}typedAbs {p}rs{s} {p}typedKap {p}cmY (sg2 {e} (lowMom {F} {p}m)) ((List.finRange {F}.n).map (lowMom {F})) ((List.finRange {F}.n).map {p}lowB) {p}bp",
         f"theorem {p}physicalC_sound : VEncl {n} {p}physicalC (fun k => rowv {F} (cE {e}) (yv {p}typedY k) (some {s})) := by",
