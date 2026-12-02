@@ -201,6 +201,47 @@ def generate(source, out, slice_count, freq_size, row_size, compute=False, check
                     f"true) {s}rs{j} {s}cs{j} = true := by\n"
                     "  decide +kernel")
             write(out, f"{s}Row{j}.lean", f"import {s}Bank\n" + module(s, body), hashes)
+        # Analytic attachment: the sampled pilot explicitly retains generator-box hypotheses.
+        for j in rows:
+            off = [b for b in bank if b != j]
+            flag = "true" if e else "false"
+            n = len(low)
+            idx = f"{s}offIdx{j}"
+            body = [f"def {idx} : List Nat := {literal(off)}"]
+            imports = ["import BlockSound", f"import {s}Row{j}"]
+            imports += [f"import {s}Freq{k:03}" for k, group in enumerate(chunks(checked, freq_size))
+                        if j in group]
+            if j in checked:
+                body += [f"theorem {s}targetBox{j} : CRALP.Pilot.Boxes {flag} {j} {s}v{j} :=",
+                         f"  (CRALP.Freq.all_sound {flag} {j} (by norm_num) _ _ _ _ _ _ _ {s}freq{j}).1"]
+            target = f"{s}targetBox{j}" if j in checked else "hg"
+            hyp = "" if j in checked else f" (hg : CRALP.Pilot.Boxes {flag} {j} {s}v{j})"
+            body += [
+                f"theorem {s}rowSound{j}{hyp}",
+                f"    (hgen : List.Forall₂ (CRALP.Block.Gen {flag} {j} {n}) {s}off{j} {idx})",
+                "    (k : Nat) :",
+                f"    |(∑ i : Fin {s}off{j}.length, CRALP.Block.rx {flag} ({idx}.getD i 0) {j} * (({s}off{j}[i]).2.getD k 0 : ℝ)) * CRALP.Pilot.gS",
+                f"        - ({s}rs{j}.getD k 0 : ℝ)| ≤ ({width}:ℝ) * ∑ i : Fin {s}off{j}.length, |(({s}off{j}[i]).2.getD k 0 : ℝ)|",
+                f"    ∧ |(∑ i : Fin {s}off{j}.length, CRALP.Block.cx {flag} ({idx}.getD i 0) {j} * (({s}off{j}[i]).2.getD k 0 : ℝ)) * CRALP.Pilot.gS",
+                f"        - ({s}cs{j}.getD k 0 : ℝ)| ≤ ({width}:ℝ) * ∑ i : Fin {s}off{j}.length, |(({s}off{j}[i]).2.getD k 0 : ℝ)| := by",
+                f"  have c := {s}row{j}",
+                "  unfold CRALP.Block.sameRow at c",
+                "  simp only [Bool.and_eq_true, decide_eq_true_eq] at c",
+                "  obtain ⟨⟨c1, c2⟩, c3⟩ := c",
+                f"  have run : CRALP.Block.contract {width} {s}v{j} {s}off{j} {s}zeros {s}zeros true = ({s}rs{j}, {s}cs{j}, true) :=",
+                "    Prod.ext c2 (Prod.ext c3 c1)",
+                f"  have h := (CRALP.Block.contract_sound {flag} {j} {n} {width} {s}v{j} {target} {s}off{j} {idx}",
+                f"    hgen {s}zeros {s}zeros true (by rfl) (by rfl) _ _ run).2 k",
+                f"  have z : {s}zeros.getD k 0 = 0 := by",
+                f"    have eq : {s}zeros = List.replicate {n} (0:ℤ) := by rfl",
+                "    rw [eq, List.getD_eq_getElem?_getD, List.getElem?_replicate]",
+                "    split <;> rfl",
+                "  rw [z] at h",
+                "  simpa only [Int.cast_zero, sub_zero, Int.cast_ofNat] using h",
+            ]
+            write(out, f"{s}RowSound{j}.lean", "\n".join(imports) + "\nopen scoped BigOperators\n" +
+                  module(s, "\n".join(body)) +
+                  f"\n#print axioms CRALP.Driver.{s}rowSound{j}\n", hashes)
         computation = {"widest_entry": widest, "entry_width": 10**12,
                        "frequency_checks": len(checked), "row_checks": len(rows),
                        "unchecked_frequencies": len(frequencies) - len(checked)}
@@ -219,7 +260,7 @@ def generate(source, out, slice_count, freq_size, row_size, compute=False, check
         "files_sha256": hashes,
         "computation": computation,
         "proof_status": ("KERNEL_CHECK_SOURCES_ONLY: frequency/row Boolean checks require compilation; "
-                         "soundness, sums, far tail and join remain open" if compute else
+                         "conditional row soundness sources emitted; generator boxes, sums, far tail and join remain open" if compute else
                          "INPUT_ONLY: row/sum/far enclosures and join remain to be proved"),
     }
     write(out, "manifest.json", json.dumps(manifest, indent=2) + "\n", {})
