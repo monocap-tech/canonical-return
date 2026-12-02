@@ -1,5 +1,5 @@
 name: CR-ALP bounded real-data driver pilot
-# DR002: retry bounded pilot after correcting the row validity conjunction seed
+# DR003: bounded conditional real-data row soundness and named axiom audit
 on:
   push:
     branches: [research/cr-alp-122-fixed-collar-transfer-staged]
@@ -119,3 +119,53 @@ jobs:
           assert m["computation"]["unchecked_frequencies"] == 421
           PY
           done
+      - name: Compile original soundness closure and two conditional real-data row attachments
+        shell: bash
+        run: |
+          set -euo pipefail
+          F="$PWD/cr/formalization/cr-alp"
+          W="$PWD/wl/cralp"
+          mkdir -p "$RUNNER_TEMP/pilot-base"
+          python3 -B "$F/pilot/pilot_gen.py" "$F/pilot/pilot_input.json" "$RUNNER_TEMP/pilot-base"
+          cp "$RUNNER_TEMP/pilot-base/PilotFreq.lean" "$RUNNER_TEMP/pilot-base/PilotData0.lean" "$W/"
+          for mod in Receiver Assembly ReturnBridge Attachment DigammaBound CoefficientSeries GammaSine BoundaryBound PrimeNorm Comparator TailCore TailWire Short Reduce Entries GammaEntries PoleGamma Assemble DirectedInterval AnalyticGuards ElementarySeries TrigSeries; do
+            cp "$F/$mod.lean" "$W/"
+          done
+          for p in pilot/PilotSound freq/FreqSound freq/FreqDcap freq/FreqDiagSound freq/FreqPoleSound freq/FreqAllSound block/BlockSound; do
+            cp "$F/$p.lean" "$W/"
+          done
+          cd wl
+          export LEAN_PATH="$PWD/cralp:${LEAN_PATH:-}"
+          for mod in Receiver Assembly ReturnBridge Attachment DigammaBound CoefficientSeries GammaSine BoundaryBound PrimeNorm Comparator TailCore TailWire Short Reduce Entries GammaEntries PoleGamma Assemble DirectedInterval AnalyticGuards ElementarySeries TrigSeries PilotFreq PilotData0 PilotSound FreqSound FreqDcap FreqDiagSound FreqPoleSound FreqAllSound BlockSound; do
+            echo "DEPENDENCY $mod"
+            /usr/bin/time -f "%E %M KB" timeout 30m lake env lean -R cralp -o "cralp/$mod.olean" "cralp/$mod.lean"
+          done
+          for s in 1 2; do
+            row="$s"
+            mod="S${s}RowSound${row}"
+            /usr/bin/time -f "%E %M KB" timeout 20m lake env lean -R cralp -o "cralp/$mod.olean" "cralp/$mod.lean" 2>&1 | tee "$RUNNER_TEMP/$mod.log"
+            python3 - "$s" "$RUNNER_TEMP/pilot/sector$s/manifest.json" "$RUNNER_TEMP/$mod.log" <<'PY'
+          import hashlib,json,re,sys
+          from pathlib import Path
+          s=sys.argv[1]; mod=f"S{s}RowSound{s}"
+          source=Path("cralp")/(mod+".lean")
+          manifest=json.loads(Path(sys.argv[2]).read_bytes())
+          digest=hashlib.sha256(source.read_bytes()).hexdigest()
+          assert manifest["files_sha256"][source.name]==digest
+          assert manifest["mode_row_jobs"]==[[int(s)]]
+          assert manifest["computation"]["unchecked_frequencies"]==421
+          name=f"CRALP.Driver.S{s}rowSound{s}"
+          body=source.read_text()
+          assert re.findall(r"(?m)^#print axioms ([\w.]+)$",body)==[name]
+          assert not re.search(r"\b(?:sorry|admit|sorryAx|axiom|native_decide)\b",body)
+          assert "(hgen : List.Forall₂" in body
+          log=Path(sys.argv[3]).read_text()
+          assert not re.search(r"(?m)^\s*(?:error:|.*: error:)",log)
+          hits=re.findall(r"(?m)^'"+re.escape(name)+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)\s*$",log)
+          assert len(hits)==1,(name,hits)
+          axioms={a.strip() for a in hits[0].split(",") if a.strip()}
+          assert axioms<={"propext","Classical.choice","Quot.sound"},axioms
+          print(json.dumps({"status":"PASS_CONDITIONAL_REAL_DATA_ROW_SOUNDNESS","name":name,"source_sha256":digest,"input_sha256":manifest["source_sha256"],"axioms":sorted(axioms),"generator_relation_hypothesis_retained":True,"unchecked_frequencies":421,"CR_ALP_admitted":False},sort_keys=True))
+          PY
+          done
+          echo PASS_DR003_CONDITIONAL_ROW_SOUNDNESS_NO_ADMISSION
