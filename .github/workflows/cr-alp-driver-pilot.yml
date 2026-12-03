@@ -502,3 +502,44 @@ jobs:
           PY
           done
           echo PASS_DR006A22_OFF_BANK_WEIGHTS_NO_ADMISSION
+      - name: Verify DR006-A2.2 original off-bank frequency and pole entry boxes
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C cr hash-object formalization/cr-alp/driver/tailfreq_gen.py)" = b8a10b09f697aa79d87b01ed73a8f128c8eb03c7
+          for s in 1 2; do
+            python3 -B cr/formalization/cr-alp/driver/tailfreq_gen.py "$RUNNER_TEMP/replay/out/data$s.json" "$RUNNER_TEMP/trial" "$RUNNER_TEMP/tailfreq"
+          done
+          cd wl
+          export LEAN_PATH="$PWD/cralp:${LEAN_PATH:-}"
+          for s in 1 2; do
+            j=$((850+s))
+            mod="S${s}TailFreq${j}"
+            cp "$RUNNER_TEMP/tailfreq/$mod.lean" cralp/
+            /usr/bin/time -f "%E %M KB" timeout 30m lake env lean -R cralp -o "cralp/$mod.olean" "cralp/$mod.lean" 2>&1 | tee "$RUNNER_TEMP/$mod.log"
+            python3 - "$s" "$j" "$RUNNER_TEMP/$mod.log" <<'PY'
+          import hashlib,json,re,sys
+          from pathlib import Path
+          s,j,log=sys.argv[1],int(sys.argv[2]),Path(sys.argv[3]).read_text()
+          src=Path("cralp")/f"S{s}TailFreq{j}.lean"
+          body=src.read_text()
+          names=[f"CRALP.Driver.S{s}TailFreq{j}{suffix}" for suffix in ("Check","Boxes","Entries")]
+          assert re.findall(r"(?m)^#print axioms ([\w.]+)$",body)==names
+          assert not re.search(r"\b(?:sorry|admit|sorryAx|axiom|native_decide)\b",body)
+          assert not re.search(r"(?m)^\s*(?:error:|.*: error:)",log)
+          generator=Path("..")/"cr"/"formalization"/"cr-alp"/"driver"/"tailfreq_gen.py"
+          for name in names:
+              hits=re.findall(r"(?m)^'"+re.escape(name)+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)\s*$",log)
+              assert len(hits)==1,(name,hits)
+              axioms={a.strip() for a in hits[0].split(",") if a.strip()}
+              assert axioms<={"propext","Classical.choice","Quot.sound"},axioms
+              if name.endswith("Check"): assert not axioms,axioms
+              print(json.dumps({"status":"PASS_OFF_BANK_FREQUENCY","name":name,
+                 "frequency":j,"sector":s,"axioms":sorted(axioms),
+                 "generator_sha256":hashlib.sha256(generator.read_bytes()).hexdigest(),
+                 "source_sha256":hashlib.sha256(src.read_bytes()).hexdigest(),
+                 "response_coefficients":0,"residual_coefficients":0,
+                 "CR_ALP_admitted":False},sort_keys=True))
+          PY
+          done
+          echo PASS_DR006A22_OFF_BANK_FREQUENCIES_NO_ADMISSION
