@@ -44,3 +44,11 @@ Generator repair `0cbbf02a5fc907f62ee0cab957b569829dde0e8b` makes the index boun
 Low-to-tail native [run 47154775512](https://github.com/monocap-tech/canonical-return/actions/runs/47154775512) passed 85 original `cE` and `rxl` pair enclosures. Its four declaration receipts are retained at commit `7c9596e07a67050ea8241718af30f1804e8554a4` in `custody/cr-alp-driver/DR006A22-low-run-47154775512/receipts.json`.
 
 The next source `formalization/cr-alp/driver/tailpole_gen.py` (blob `cd481c277cfbfbd14e882aca3124385a8c365af7`) attaches the certified off-bank `v` and pole-entry box to `cm_sound`, `Freq.encl_bm`, and `prow_sound`. Workflow source commit `c19e7446e490ea687631001ee53e1fad70da6ae2`; [native run 47176012925](https://github.com/monocap-tech/canonical-return/actions/runs/47176012925) queued at first readback. This does not certify correction columns, response coefficients, residual coefficients, or CR-ALP admission.
+
+## Off-bank correction contraction (2026-12-03 PST)
+
+Pole response [run 47176012925](https://github.com/monocap-tech/canonical-return/actions/runs/47176012925) passed both sectors; its six authenticated declaration receipts are retained at commit `ec94af3f085485b8a50c2ece021f3fff8cdcd674` in `custody/cr-alp-driver/DR006A22-pole-run-47176012925/receipts.json`.
+
+The separate `tailcorr_gen.py` (Git blob `c4ed7f96b19dc5c99f84d067033494ef24d1274e`) pins the closure manifest, frozen input, typed and low-physical sources, certified tail frequency and low pairs, and the original integer computation replicas. It constructs the full off-bank `contract` rows at 851/852 and submits them to `cmRow_sound`, with 43 and 42 proposed correction coefficients respectively. The workflow at commit `419c1d1cfe9e2339b3bd267f955e9bcda3373b23` checks kernel evaluation, original row enclosure, standard-axiom sets and receipt hashes. [Native run 47215767791](https://github.com/monocap-tech/canonical-return/actions/runs/47215767791) was pending at first readback. A superseded source-pin attempt, run 47215640368, is not evidence for this stage.
+
+Correction coefficients remain unverified until that run passes and its receipts are authenticated. Response coefficients (0/85), trial residual coefficients (0/2), overlapping bank-tail modes and CR-ALP admission remain open.
