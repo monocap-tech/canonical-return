@@ -423,7 +423,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C cr hash-object formalization/cr-alp/driver/trial_gen.py)" = b6626a78c8643a0ebdf52155d6f22eb798cafc44
+          test "$(git -C cr hash-object formalization/cr-alp/driver/trial_gen.py)" = e7f991b68a3d3cf67474c755e9d460970bf6b8ce
           for s in 1 2; do
             python3 -B cr/formalization/cr-alp/driver/trial_gen.py "$RUNNER_TEMP/replay/out/data$s.json" "$RUNNER_TEMP/closure/sector$s" "$RUNNER_TEMP/typed" "$RUNNER_TEMP/trial"
           done
