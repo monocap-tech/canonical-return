@@ -10,3 +10,11 @@ Classification: **OPEN / native verification running**. The claim scope is two i
 - The A2.1 generator and its frozen input hashes remain unchanged.
 
 **Remaining work:** authenticate the run and retain its exact receipts after completion; construct original `rxl` and pole entry enclosures, `cmRow_sound` correction columns, `zRow_sound` for 43 plus 42 response entries and `eVal_sound` for two trial residuals; cover bank-tail overlaps (first tail frequencies 87 and 86), then accumulate the complete tail list. There is no completed coefficient verification or admission claim here.
+
+## Update — original off-bank frequency source (2026-12-02 PST)
+
+The two inverse weights passed native run [47039701486](https://github.com/monocap-tech/canonical-return/actions/runs/47039701486); exact declaration receipts are retained in `custody/cr-alp-driver/DR006A22-run-47039701486/receipts.json` at commit `ed73196ac7c8e56522b3a4421bb8ac25fc2ae495`.
+
+A separate generator `formalization/cr-alp/driver/tailfreq_gen.py` now computes original frequency, diagonal, and pole boxes at 851 and 852 from pinned repository replicas. Generated Lean calls `Freq.allCheck` for each sector and projects `Freq.all_sound` into `Boxes` and four original entry enclosures. Source commit `deaec5d9250643d78577d49a0400e01105613c04` (generator blob `b8a10b09f697aa79d87b01ed73a8f128c8eb03c7`, workflow blob `a4307916413216b47691f32b173036a6e716c1d3`); [native run 47049224818](https://github.com/monocap-tech/canonical-return/actions/runs/47049224818) in progress at first readback. No frequency PASS is asserted until compilation and axiom receipts are inspected and retained.
+
+This new stage does not yet construct `rxl`, `cmRow`, `prow`, `zRow`, or `eVal` output enclosures. Consequently response coefficients verified: **0/85**; residuals verified: **0/2**. The next row proof must supply both low-to-tail entries for all low indices and the off-bank correction contraction before attaching the trial vector to `zRow_sound` and `eVal_sound`.
