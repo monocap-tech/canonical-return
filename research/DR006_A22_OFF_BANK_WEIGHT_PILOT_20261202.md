@@ -32,3 +32,9 @@ The corrected [frequency run 47056940536](https://github.com/monocap-tech/canoni
 Source commit `d15a7ecda6017ffca8160d45268c5309a29a674c` adds `formalization/cr-alp/driver/taillow_gen.py` (blob `2031d369096cee4c124fbb68a7658802809dd997`) and workflow step for 43 + 42 `lowOne` pairs. It pins the authenticated low-physical and off-bank frequency sources, checks every pair's Boolean result, and projects `lowOne_sound` into original `cE` and `rxl` entry enclosures. [Native run 47133757919](https://github.com/monocap-tech/canonical-return/actions/runs/47133757919) in progress at first readback. No low-pair PASS is asserted before native compilation, axiom audit, and receipt custody.
 
 The pair result is an input to the tail rows. Bank contraction, pole response and correction columns, 85 response coefficients, and two trial residuals remain open. CR-ALP admission is withheld.
+
+## Low-pair compiler repair (2026-12-03 PST)
+
+[Run 47133757919](https://github.com/monocap-tech/canonical-return/actions/runs/47133757919), job `144350165908`, failed in the low-to-tail step after generating both sector sources. Sector 1's `Ok` declaration printed standard axioms, but `Sound` reported `sorryAx` because Lean could not infer the numerical `evenFrame.n` bound under `omega` and `simp only` did not reduce `evenFrame.even` to the Boolean `true` in the `rx` to `rxl` identification. No low-pair PASS; sector 2 was not compiled.
+
+Generator repair `0cbbf02a5fc907f62ee0cab957b569829dde0e8b` makes the index bound explicit and changes the target definitionally to `Block.rx` before using `lowOne_sound`. Updated workflow at `e7f774acc07a93da682bafeeaabe83b2bde826ba` pins generator blob `ba44f520e36807562e39fab05a99d23ef991d62e`. [Native run 47154775512](https://github.com/monocap-tech/canonical-return/actions/runs/47154775512) queued at first readback. The low-pair stage remains open until two-sector native verification and receipt custody.
