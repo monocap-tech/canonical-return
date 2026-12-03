@@ -24,7 +24,7 @@ REPLICA = {
     "freq_replica.py": "8688e58b77ad0cde1c944e375a651090817acbe72755c366b45937bed1216f1b",
     "diag_replica.py": "6c5ebb8adb08bf22a4605784062d1ad16875653ebe16647682ef757d7cfbce22",
     "pole_replica.py": "4c4cc339a1e7ef831b6d6069d5f26083483a67fa20e3685754c09579d867c7dd",
-    "pilot_gen.py": "f07a3c23e2a1774359551247d09d051b58ab7c2e",
+    "pilot_gen.py": "585492cc2023eaa9fffacd948d37491590bc307be84fb2606c147cfa283f0110",
 }
 
 
