@@ -584,3 +584,38 @@ jobs:
           PY
           done
           echo PASS_DR006A22_LOW_TAIL_PAIRS_NO_ADMISSION
+      - name: Verify DR006-A2.2 original off-bank pole response
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C cr hash-object formalization/cr-alp/driver/tailpole_gen.py)" = cd481c277cfbfbd14e882aca3124385a8c365af7
+          for s in 1 2; do
+            python3 -B cr/formalization/cr-alp/driver/tailpole_gen.py "$RUNNER_TEMP/replay/out/data$s.json" "$RUNNER_TEMP/tailfreq" "$RUNNER_TEMP/tailpole"
+          done
+          cd wl
+          export LEAN_PATH="$PWD/cralp:${LEAN_PATH:-}"
+          for s in 1 2; do
+            j=$((850+s))
+            mod="S${s}TailPole${j}"
+            cp "$RUNNER_TEMP/tailpole/$mod.lean" cralp/
+            timeout 30m lake env lean -R cralp -o "cralp/$mod.olean" "cralp/$mod.lean" 2>&1 | tee "$RUNNER_TEMP/$mod.log"
+            python3 - "$s" "$j" "$RUNNER_TEMP/$mod.log" <<'PY'
+          import hashlib,json,re,sys
+          from pathlib import Path
+          s,j,log=sys.argv[1],int(sys.argv[2]),Path(sys.argv[3]).read_text()
+          src=Path("cralp")/f"S{s}TailPole{j}.lean"
+          names=[f"CRALP.Driver.S{s}TailPole{j}{k}" for k in ("CmOk","CmSound","ResponseSound")]
+          assert re.findall(r"(?m)^#print axioms ([\w.]+)$",src.read_text())==names
+          assert not re.search(r"\b(?:sorry|admit|sorryAx|axiom|native_decide)\b",src.read_text())
+          assert not re.search(r"(?m)^\s*(?:error:|.*: error:)",log)
+          for name in names:
+              hits=re.findall(r"(?m)^'"+re.escape(name)+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)\s*$",log)
+              assert len(hits)==1,(name,hits)
+              axioms={a.strip() for a in hits[0].split(",") if a.strip()}
+              assert axioms <= {"propext","Classical.choice","Quot.sound"}
+              print(json.dumps({"status":"PASS_OFF_BANK_POLE_RESPONSE","name":name,"sector":s,
+                "frequency":j,"axioms":sorted(axioms),"source_sha256":hashlib.sha256(src.read_bytes()).hexdigest(),
+                "response_coefficients":0,"residual_coefficients":0,"CR_ALP_admitted":False},sort_keys=True))
+          PY
+          done
+          echo PASS_DR006A22_POLE_RESPONSE_NO_ADMISSION
