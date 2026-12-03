@@ -1,0 +1,159 @@
+{
+  "stage": "DR006-A2.2 off-bank original frequency enclosures",
+  "run_id": 47056940536,
+  "job_id": 144082566053,
+  "head_sha": "bbf159705dfedbf458448b16b6296f09ab4c075b",
+  "generator_blob": "b8a10b09f697aa79d87b01ed73a8f128c8eb03c7",
+  "workflow_blob": "b10c33dbf54854dcbd0a97903a26683e1077ffc3",
+  "conclusion": "success",
+  "terminal_marker": "PASS_DR006A22_OFF_BANK_FREQUENCIES_NO_ADMISSION",
+  "frequency_targets": [
+    851,
+    852
+  ],
+  "response_coefficients": 0,
+  "residual_coefficients": 0,
+  "CR_ALP_admitted": false,
+  "sources": [
+    {
+      "CR_ALP_admitted": false,
+      "declarations": [
+        "S1TailFreq851Check",
+        "S1TailFreq851Boxes",
+        "S1TailFreq851Entries"
+      ],
+      "frequency": 851,
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "replica_sha256": {
+        "Comparator.lean": "959d1a5fa19deceb8267ce6b4a16dafbfd7d2905ed52245726c4b9861ea5aed0",
+        "diag_replica.py": "6c5ebb8adb08bf22a4605784062d1ad16875653ebe16647682ef757d7cfbce22",
+        "freq_replica.py": "8688e58b77ad0cde1c944e375a651090817acbe72755c366b45937bed1216f1b",
+        "pole_replica.py": "4c4cc339a1e7ef831b6d6069d5f26083483a67fa20e3685754c09579d867c7dd"
+      },
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "b7dc98216439294f97e5450d7f9af51a60cbb1d739dc600bad667474479bdbf6",
+      "stage": "DR006-A2.2",
+      "status": "SOURCE_ONLY",
+      "trial_sha256": "c9600bedf9870c3e7a31a3dc1f0d9164fe077874837b310bb80d1a040d66522c"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "declarations": [
+        "S2TailFreq852Check",
+        "S2TailFreq852Boxes",
+        "S2TailFreq852Entries"
+      ],
+      "frequency": 852,
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "replica_sha256": {
+        "Comparator.lean": "959d1a5fa19deceb8267ce6b4a16dafbfd7d2905ed52245726c4b9861ea5aed0",
+        "diag_replica.py": "6c5ebb8adb08bf22a4605784062d1ad16875653ebe16647682ef757d7cfbce22",
+        "freq_replica.py": "8688e58b77ad0cde1c944e375a651090817acbe72755c366b45937bed1216f1b",
+        "pole_replica.py": "4c4cc339a1e7ef831b6d6069d5f26083483a67fa20e3685754c09579d867c7dd"
+      },
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "83eab88a123f39ef78ec8b6bc557e2bbf25e1e3a364d428850023bb598d1b52b",
+      "stage": "DR006-A2.2",
+      "status": "SOURCE_ONLY",
+      "trial_sha256": "cf98e33aace7533f7412eeb3d9d95585eef98e6c988f3676cf749ca8ce998172"
+    }
+  ],
+  "receipts": [
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "propext"
+      ],
+      "frequency": 851,
+      "generator_sha256": "55762350249dc27d0987206045002d51acfbcb8ddc78819a2f42006e216a21cc",
+      "name": "CRALP.Driver.S1TailFreq851Check",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "b7dc98216439294f97e5450d7f9af51a60cbb1d739dc600bad667474479bdbf6",
+      "status": "PASS_OFF_BANK_FREQUENCY"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 851,
+      "generator_sha256": "55762350249dc27d0987206045002d51acfbcb8ddc78819a2f42006e216a21cc",
+      "name": "CRALP.Driver.S1TailFreq851Boxes",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "b7dc98216439294f97e5450d7f9af51a60cbb1d739dc600bad667474479bdbf6",
+      "status": "PASS_OFF_BANK_FREQUENCY"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 851,
+      "generator_sha256": "55762350249dc27d0987206045002d51acfbcb8ddc78819a2f42006e216a21cc",
+      "name": "CRALP.Driver.S1TailFreq851Entries",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "b7dc98216439294f97e5450d7f9af51a60cbb1d739dc600bad667474479bdbf6",
+      "status": "PASS_OFF_BANK_FREQUENCY"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "propext"
+      ],
+      "frequency": 852,
+      "generator_sha256": "55762350249dc27d0987206045002d51acfbcb8ddc78819a2f42006e216a21cc",
+      "name": "CRALP.Driver.S2TailFreq852Check",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "83eab88a123f39ef78ec8b6bc557e2bbf25e1e3a364d428850023bb598d1b52b",
+      "status": "PASS_OFF_BANK_FREQUENCY"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 852,
+      "generator_sha256": "55762350249dc27d0987206045002d51acfbcb8ddc78819a2f42006e216a21cc",
+      "name": "CRALP.Driver.S2TailFreq852Boxes",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "83eab88a123f39ef78ec8b6bc557e2bbf25e1e3a364d428850023bb598d1b52b",
+      "status": "PASS_OFF_BANK_FREQUENCY"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 852,
+      "generator_sha256": "55762350249dc27d0987206045002d51acfbcb8ddc78819a2f42006e216a21cc",
+      "name": "CRALP.Driver.S2TailFreq852Entries",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "83eab88a123f39ef78ec8b6bc557e2bbf25e1e3a364d428850023bb598d1b52b",
+      "status": "PASS_OFF_BANK_FREQUENCY"
+    }
+  ]
+}
