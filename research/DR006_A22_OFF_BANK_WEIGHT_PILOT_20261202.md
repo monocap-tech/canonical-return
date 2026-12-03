@@ -24,3 +24,11 @@ This new stage does not yet construct `rxl`, `cmRow`, `prow`, `zRow`, or `eVal` 
 [Run 47049224818](https://github.com/monocap-tech/canonical-return/actions/runs/47049224818), job `144056615459`, failed at the off-bank frequency step **after** sector 1 Lean compilation and its three `#print axioms` lines. The failure was the workflow's extra assertion that the `allCheck` theorem had no axioms; Lean reported `[propext]`. The `Boxes` and `Entries` projections reported only `[propext, Classical.choice, Quot.sound]`. No compiler error appears in the step excerpt; sector 2 was not compiled because the audit stopped early. This run is not a two-sector PASS.
 
 Workflow correction commit `bbf159705dfedbf458448b16b6296f09ab4c075b` limits the `Check` theorem's allowed axioms to `{propext}`, while retaining the three-standard-axiom bound for every declaration. The generator and source pins remain unchanged. Native rerun and receipt custody pending.
+
+## Low-to-tail pair pilot (2026-12-03 PST)
+
+The corrected [frequency run 47056940536](https://github.com/monocap-tech/canonical-return/actions/runs/47056940536) passed both sectors; six authenticated frequency declarations and their frozen source pins are retained at `custody/cr-alp-driver/DR006A22-freq-run-47056940536/receipts.json` (custody commit `07abb1d276019afc733e6793fda486bf8e491e3e`). Its `allCheck` theorems use standard `propext`.
+
+Source commit `d15a7ecda6017ffca8160d45268c5309a29a674c` adds `formalization/cr-alp/driver/taillow_gen.py` (blob `2031d369096cee4c124fbb68a7658802809dd997`) and workflow step for 43 + 42 `lowOne` pairs. It pins the authenticated low-physical and off-bank frequency sources, checks every pair's Boolean result, and projects `lowOne_sound` into original `cE` and `rxl` entry enclosures. [Native run 47133757919](https://github.com/monocap-tech/canonical-return/actions/runs/47133757919) in progress at first readback. No low-pair PASS is asserted before native compilation, axiom audit, and receipt custody.
+
+The pair result is an input to the tail rows. Bank contraction, pole response and correction columns, 85 response coefficients, and two trial residuals remain open. CR-ALP admission is withheld.
