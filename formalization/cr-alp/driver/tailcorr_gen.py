@@ -35,6 +35,12 @@ def generate(source, root, typed, lowphysical, tailfreq, taillow, out):
     j = 850 + s
     assert low == list(range(s, 2*n+s, 2))
     assert bank == list(range(2*n+s, 851, 2)) and j not in bank
+    manifest = json.loads((root / "manifest.json").read_bytes())
+    assert manifest["source_sha256"] == digest and manifest["sector"] == sector
+    assert manifest["slice"] == 1 and manifest["mode_row_jobs"] == [[s]]
+    assert manifest["computation"]["unchecked_frequencies"] == 0
+    for file in (f"S{s}Bank.lean", f"S{s}Values.lean", f"S{s}Row{s}.lean"):
+        assert sha(root / file) == manifest["files_sha256"][file]
     p, F, side = f"S{s}", "evenFrame" if s == 1 else "oddFrame", "even" if s == 1 else "odd"
     e, t = "true" if s == 1 else "false", f"S{s}TailFreq{j}"
     assert sha(typed / f"{p}Typed.lean") == TYPED[sector]
@@ -115,3 +121,4 @@ if __name__ == "__main__":
         ap.add_argument(arg,type=Path)
     a=ap.parse_args()
     generate(a.source,a.root,a.typed,a.lowphysical,a.tailfreq,a.taillow,a.out)
+2f1dcdaec60cc15281f3b058de08d43ad34d2825
