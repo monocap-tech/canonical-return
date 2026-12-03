@@ -1,0 +1,122 @@
+{
+  "stage": "DR006-A2.2 off-bank original pole response",
+  "run_id": 47176012925,
+  "job_id": 144501937578,
+  "head_sha": "c19e7446e490ea687631001ee53e1fad70da6ae2",
+  "generator_blob": "cd481c277cfbfbd14e882aca3124385a8c365af7",
+  "workflow_blob": "757e4b66231c54a0bbfc007adbc21afec8379641",
+  "conclusion": "success",
+  "terminal_marker": "PASS_DR006A22_POLE_RESPONSE_NO_ADMISSION",
+  "pole_responses": 2,
+  "response_coefficients": 0,
+  "residual_coefficients": 0,
+  "CR_ALP_admitted": false,
+  "sources": [
+    {
+      "CR_ALP_admitted": false,
+      "frequency": 851,
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "328ecb934dbf7fd01c575fc482d1a351f6ff86a1d27f9b06e32aab48fd7b4e43",
+      "status": "SOURCE_ONLY",
+      "tailfreq_sha256": "b7dc98216439294f97e5450d7f9af51a60cbb1d739dc600bad667474479bdbf6"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "frequency": 852,
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "d03bc073fb8f69ff06842dc5e5a636f2b853c49f7986015c40381ecfa3069e6c",
+      "status": "SOURCE_ONLY",
+      "tailfreq_sha256": "83eab88a123f39ef78ec8b6bc557e2bbf25e1e3a364d428850023bb598d1b52b"
+    }
+  ],
+  "receipts": [
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [],
+      "frequency": 851,
+      "name": "CRALP.Driver.S1TailPole851CmOk",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "328ecb934dbf7fd01c575fc482d1a351f6ff86a1d27f9b06e32aab48fd7b4e43",
+      "status": "PASS_OFF_BANK_POLE_RESPONSE"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 851,
+      "name": "CRALP.Driver.S1TailPole851CmSound",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "328ecb934dbf7fd01c575fc482d1a351f6ff86a1d27f9b06e32aab48fd7b4e43",
+      "status": "PASS_OFF_BANK_POLE_RESPONSE"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 851,
+      "name": "CRALP.Driver.S1TailPole851ResponseSound",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "328ecb934dbf7fd01c575fc482d1a351f6ff86a1d27f9b06e32aab48fd7b4e43",
+      "status": "PASS_OFF_BANK_POLE_RESPONSE"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [],
+      "frequency": 852,
+      "name": "CRALP.Driver.S2TailPole852CmOk",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "d03bc073fb8f69ff06842dc5e5a636f2b853c49f7986015c40381ecfa3069e6c",
+      "status": "PASS_OFF_BANK_POLE_RESPONSE"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 852,
+      "name": "CRALP.Driver.S2TailPole852CmSound",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "d03bc073fb8f69ff06842dc5e5a636f2b853c49f7986015c40381ecfa3069e6c",
+      "status": "PASS_OFF_BANK_POLE_RESPONSE"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 852,
+      "name": "CRALP.Driver.S2TailPole852ResponseSound",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "d03bc073fb8f69ff06842dc5e5a636f2b853c49f7986015c40381ecfa3069e6c",
+      "status": "PASS_OFF_BANK_POLE_RESPONSE"
+    }
+  ]
+}
