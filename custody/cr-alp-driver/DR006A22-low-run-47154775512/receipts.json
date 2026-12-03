@@ -1,0 +1,114 @@
+{
+  "stage": "DR006-A2.2 off-bank low-to-tail entries",
+  "run_id": 47154775512,
+  "job_id": 144425676854,
+  "head_sha": "e7f774acc07a93da682bafeeaabe83b2bde826ba",
+  "generator_blob": "ba44f520e36807562e39fab05a99d23ef991d62e",
+  "workflow_blob": "3efd65df233a78d669ec29c59bccc7cc4cf94bbd",
+  "conclusion": "success",
+  "terminal_marker": "PASS_DR006A22_LOW_TAIL_PAIRS_NO_ADMISSION",
+  "low_pairs": 85,
+  "response_coefficients": 0,
+  "residual_coefficients": 0,
+  "CR_ALP_admitted": false,
+  "sources": [
+    {
+      "CR_ALP_admitted": false,
+      "frequency": 851,
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "low_pairs": 43,
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "e2d4bf88ea0e3ef7f43f1c398e0915fb9981a07dc52afd188d9d56b3fc8940fc",
+      "stage": "DR006-A2.2",
+      "status": "SOURCE_ONLY",
+      "tailfreq_sha256": "b7dc98216439294f97e5450d7f9af51a60cbb1d739dc600bad667474479bdbf6"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "frequency": 852,
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "low_pairs": 42,
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "b9b31305531d045f3293056c5d1b22d6f742a53f9f9253ad6af4bb9e0333fba1",
+      "stage": "DR006-A2.2",
+      "status": "SOURCE_ONLY",
+      "tailfreq_sha256": "83eab88a123f39ef78ec8b6bc557e2bbf25e1e3a364d428850023bb598d1b52b"
+    }
+  ],
+  "receipts": [
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 851,
+      "generator_sha256": "110c973224224768dc7a4bbad7689546309da4b03e96bbd586b82bc68a623ade",
+      "low_pairs": 43,
+      "name": "CRALP.Driver.S1TailLow851Ok",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "e2d4bf88ea0e3ef7f43f1c398e0915fb9981a07dc52afd188d9d56b3fc8940fc",
+      "status": "PASS_LOW_TAIL_PAIRS"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 851,
+      "generator_sha256": "110c973224224768dc7a4bbad7689546309da4b03e96bbd586b82bc68a623ade",
+      "low_pairs": 43,
+      "name": "CRALP.Driver.S1TailLow851Sound",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "e2d4bf88ea0e3ef7f43f1c398e0915fb9981a07dc52afd188d9d56b3fc8940fc",
+      "status": "PASS_LOW_TAIL_PAIRS"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 852,
+      "generator_sha256": "110c973224224768dc7a4bbad7689546309da4b03e96bbd586b82bc68a623ade",
+      "low_pairs": 42,
+      "name": "CRALP.Driver.S2TailLow852Ok",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "b9b31305531d045f3293056c5d1b22d6f742a53f9f9253ad6af4bb9e0333fba1",
+      "status": "PASS_LOW_TAIL_PAIRS"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 852,
+      "generator_sha256": "110c973224224768dc7a4bbad7689546309da4b03e96bbd586b82bc68a623ade",
+      "low_pairs": 42,
+      "name": "CRALP.Driver.S2TailLow852Sound",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "b9b31305531d045f3293056c5d1b22d6f742a53f9f9253ad6af4bb9e0333fba1",
+      "status": "PASS_LOW_TAIL_PAIRS"
+    }
+  ]
+}
