@@ -1,0 +1,216 @@
+{
+  "stage": "DR006-A1",
+  "run_id": 46982039476,
+  "job_id": 143825504839,
+  "head_sha": "275d423b8c2b861a040c5e490198cadbf84e9b51",
+  "workflow_blob": "139df900d88174bbd6ef3a7ace4547c91d35e232",
+  "generator_blob": "dd0c3721cb44184c571315d807b58a6d4590e80e",
+  "conclusion": "success",
+  "terminal_marker": "PASS_DR006A1_PARTIAL_FINITE_SUMS_NO_ADMISSION",
+  "partial_matrix_entries": 7226,
+  "weighted_vector_coefficients": 170,
+  "complete_matrix": false,
+  "CR_ALP_admitted": false,
+  "sources": [
+    {
+      "sector": "1",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "source_sha256": "a30f483cf1659d9b31c8b5dbaf95b9a8fa8002425633f72b5fb57531d3463ae1",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0",
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "polephysical_sha256": "c3865ca73cc5542c21ce436e8c731c268e846de4c773ccf172dd426476ce7be5",
+      "low_modes": 1,
+      "pole_modes": 1,
+      "bank_modes": 0,
+      "columns": 43,
+      "declarations": [
+        "weightedB_sound",
+        "partialB_sound",
+        "weightedC_sound",
+        "partialC_sound"
+      ],
+      "status": "SOURCE_ONLY"
+    },
+    {
+      "sector": "2",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "source_sha256": "abd9c023c545151404d5fd56c26b42c6fe69a700472174053d257a5896633aab",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966",
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "polephysical_sha256": "e2ed407d4a586d84f0b30a55360d124589b512a93301936372da6ab52e9cbda2",
+      "low_modes": 1,
+      "pole_modes": 1,
+      "bank_modes": 0,
+      "columns": 42,
+      "declarations": [
+        "weightedB_sound",
+        "partialB_sound",
+        "weightedC_sound",
+        "partialC_sound"
+      ],
+      "status": "SOURCE_ONLY"
+    }
+  ],
+  "receipts": [
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bank_modes": 0,
+      "columns": 43,
+      "complete_matrix": false,
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "low_modes": 1,
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "name": "CRALP.Driver.S1weightedB_sound",
+      "pole_modes": 1,
+      "polephysical_sha256": "c3865ca73cc5542c21ce436e8c731c268e846de4c773ccf172dd426476ce7be5",
+      "source_sha256": "a30f483cf1659d9b31c8b5dbaf95b9a8fa8002425633f72b5fb57531d3463ae1",
+      "status": "PASS_PARTIAL_FINITE_SUM",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bank_modes": 0,
+      "columns": 43,
+      "complete_matrix": false,
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "low_modes": 1,
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "name": "CRALP.Driver.S1partialB_sound",
+      "pole_modes": 1,
+      "polephysical_sha256": "c3865ca73cc5542c21ce436e8c731c268e846de4c773ccf172dd426476ce7be5",
+      "source_sha256": "a30f483cf1659d9b31c8b5dbaf95b9a8fa8002425633f72b5fb57531d3463ae1",
+      "status": "PASS_PARTIAL_FINITE_SUM",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bank_modes": 0,
+      "columns": 43,
+      "complete_matrix": false,
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "low_modes": 1,
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "name": "CRALP.Driver.S1weightedC_sound",
+      "pole_modes": 1,
+      "polephysical_sha256": "c3865ca73cc5542c21ce436e8c731c268e846de4c773ccf172dd426476ce7be5",
+      "source_sha256": "a30f483cf1659d9b31c8b5dbaf95b9a8fa8002425633f72b5fb57531d3463ae1",
+      "status": "PASS_PARTIAL_FINITE_SUM",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bank_modes": 0,
+      "columns": 43,
+      "complete_matrix": false,
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "low_modes": 1,
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "name": "CRALP.Driver.S1partialC_sound",
+      "pole_modes": 1,
+      "polephysical_sha256": "c3865ca73cc5542c21ce436e8c731c268e846de4c773ccf172dd426476ce7be5",
+      "source_sha256": "a30f483cf1659d9b31c8b5dbaf95b9a8fa8002425633f72b5fb57531d3463ae1",
+      "status": "PASS_PARTIAL_FINITE_SUM",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bank_modes": 0,
+      "columns": 42,
+      "complete_matrix": false,
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "low_modes": 1,
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "name": "CRALP.Driver.S2weightedB_sound",
+      "pole_modes": 1,
+      "polephysical_sha256": "e2ed407d4a586d84f0b30a55360d124589b512a93301936372da6ab52e9cbda2",
+      "source_sha256": "abd9c023c545151404d5fd56c26b42c6fe69a700472174053d257a5896633aab",
+      "status": "PASS_PARTIAL_FINITE_SUM",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bank_modes": 0,
+      "columns": 42,
+      "complete_matrix": false,
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "low_modes": 1,
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "name": "CRALP.Driver.S2partialB_sound",
+      "pole_modes": 1,
+      "polephysical_sha256": "e2ed407d4a586d84f0b30a55360d124589b512a93301936372da6ab52e9cbda2",
+      "source_sha256": "abd9c023c545151404d5fd56c26b42c6fe69a700472174053d257a5896633aab",
+      "status": "PASS_PARTIAL_FINITE_SUM",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bank_modes": 0,
+      "columns": 42,
+      "complete_matrix": false,
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "low_modes": 1,
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "name": "CRALP.Driver.S2weightedC_sound",
+      "pole_modes": 1,
+      "polephysical_sha256": "e2ed407d4a586d84f0b30a55360d124589b512a93301936372da6ab52e9cbda2",
+      "source_sha256": "abd9c023c545151404d5fd56c26b42c6fe69a700472174053d257a5896633aab",
+      "status": "PASS_PARTIAL_FINITE_SUM",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bank_modes": 0,
+      "columns": 42,
+      "complete_matrix": false,
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "low_modes": 1,
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "name": "CRALP.Driver.S2partialC_sound",
+      "pole_modes": 1,
+      "polephysical_sha256": "e2ed407d4a586d84f0b30a55360d124589b512a93301936372da6ab52e9cbda2",
+      "source_sha256": "abd9c023c545151404d5fd56c26b42c6fe69a700472174053d257a5896633aab",
+      "status": "PASS_PARTIAL_FINITE_SUM",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    }
+  ]
+}
