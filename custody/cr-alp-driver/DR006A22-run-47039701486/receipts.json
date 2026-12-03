@@ -1,0 +1,80 @@
+{
+  "stage": "DR006-A2.2 off-bank inverse weights",
+  "run_id": 47039701486,
+  "job_id": 144024639669,
+  "head_sha": "ee7aba9c6d911a460f6b734a268554d406a9fbc6",
+  "generator_blob": "ea8b34b94cd40fd434cdd6d8117699e59e01a170",
+  "workflow_blob": "762bfe858c5fc44b80e368845cef23483dd34a3c",
+  "conclusion": "success",
+  "terminal_marker": "PASS_DR006A22_OFF_BANK_WEIGHTS_NO_ADMISSION",
+  "inverse_weights": 2,
+  "response_coefficients": 0,
+  "residual_coefficients": 0,
+  "CR_ALP_admitted": false,
+  "receipts": [
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [],
+      "frequency": 851,
+      "generator_sha256": "8afbe6faf69c2b8192f4e59537f55c9e9b387d83434a0dadd3e14c6db4fdcf0f",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "inverse_weights": 1,
+      "name": "CRALP.Driver.S1TailWeight851Ok",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "300c21285ba1b4db7f5e9cf4def1c38474390efe2ca20a2b75f476943028654c",
+      "status": "PASS_OFF_BANK_INVERSE_WEIGHT"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 851,
+      "generator_sha256": "8afbe6faf69c2b8192f4e59537f55c9e9b387d83434a0dadd3e14c6db4fdcf0f",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "inverse_weights": 1,
+      "name": "CRALP.Driver.S1TailWeight851Sound",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "300c21285ba1b4db7f5e9cf4def1c38474390efe2ca20a2b75f476943028654c",
+      "status": "PASS_OFF_BANK_INVERSE_WEIGHT"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [],
+      "frequency": 852,
+      "generator_sha256": "8afbe6faf69c2b8192f4e59537f55c9e9b387d83434a0dadd3e14c6db4fdcf0f",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "inverse_weights": 1,
+      "name": "CRALP.Driver.S2TailWeight852Ok",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "ca42a37bed3963396a0303dae34db73c3f9539c082c72b989c6cba99eb43185c",
+      "status": "PASS_OFF_BANK_INVERSE_WEIGHT"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 852,
+      "generator_sha256": "8afbe6faf69c2b8192f4e59537f55c9e9b387d83434a0dadd3e14c6db4fdcf0f",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "inverse_weights": 1,
+      "name": "CRALP.Driver.S2TailWeight852Sound",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "ca42a37bed3963396a0303dae34db73c3f9539c082c72b989c6cba99eb43185c",
+      "status": "PASS_OFF_BANK_INVERSE_WEIGHT"
+    }
+  ]
+}
