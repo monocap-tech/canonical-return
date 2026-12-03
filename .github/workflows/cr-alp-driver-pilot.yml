@@ -419,3 +419,43 @@ jobs:
           PY
           done
           echo PASS_DR006A1_PARTIAL_FINITE_SUMS_NO_ADMISSION
+      - name: Generate and verify exact frozen trial-vector attachments
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C cr hash-object formalization/cr-alp/driver/trial_gen.py)" = b6626a78c8643a0ebdf52155d6f22eb798cafc44
+          for s in 1 2; do
+            python3 -B cr/formalization/cr-alp/driver/trial_gen.py "$RUNNER_TEMP/replay/out/data$s.json" "$RUNNER_TEMP/closure/sector$s" "$RUNNER_TEMP/typed" "$RUNNER_TEMP/trial"
+          done
+          cd wl
+          export LEAN_PATH="$PWD/cralp:${LEAN_PATH:-}"
+          for s in 1 2; do
+            mod="S${s}Trial"
+            cp "$RUNNER_TEMP/trial/$mod.lean" cralp/
+            /usr/bin/time -f "%E %M KB" timeout 30m lake env lean -R cralp -o "cralp/$mod.olean" "cralp/$mod.lean" 2>&1 | tee "$RUNNER_TEMP/$mod.log"
+            python3 - "$s" "$RUNNER_TEMP/$mod.log" "$RUNNER_TEMP/closure/sector$s/manifest.json" <<'PY'
+          import hashlib,json,re,sys
+          from pathlib import Path
+          s=sys.argv[1]
+          root=Path("cralp")
+          src=root/f"S{s}Trial.lean"
+          names=[f"CRALP.Driver.S{s}trial"+key+suffix for key in ("q","d","lam","mu") for suffix in ("Length","Sound")]
+          body=src.read_text()
+          assert re.findall(r"(?m)^#print axioms ([\w.]+)$",body)==names
+          assert not re.search(r"\b(?:sorry|admit|sorryAx|axiom|native_decide)\b",body)
+          log=Path(sys.argv[2]).read_text()
+          assert not re.search(r"(?m)^\s*(?:error:|.*: error:)",log)
+          m=json.loads(Path(sys.argv[3]).read_bytes())
+          def sha(p):
+              return hashlib.sha256(p.read_bytes()).hexdigest()
+          assert sha(root/f"S{s}Vectors.lean")==m["files_sha256"][f"S{s}Vectors.lean"]
+          n,N=(43,382) if s=="1" else (42,383)
+          for name in names:
+              hits=re.findall(r"(?m)^'"+re.escape(name)+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)\s*$",log)
+              assert len(hits)==1,(name,hits)
+              axioms={a.strip() for a in hits[0].split(",") if a.strip()}
+              assert axioms<={"propext","Classical.choice","Quot.sound"},axioms
+              print(json.dumps({"status":"PASS_TRIAL_ATTACHMENT","name":name,"axioms":sorted(axioms),"source_sha256":sha(src),"input_sha256":m["source_sha256"],"typed_sha256":sha(root/f"S{s}Typed.lean"),"vectors_sha256":sha(root/f"S{s}Vectors.lean"),"q_length":N,"d_length":n,"lam_length":n,"mu_length":1,"tail_coefficients":0,"CR_ALP_admitted":False},sort_keys=True))
+          PY
+          done
+          echo PASS_DR006A21_TRIAL_ATTACHMENT_NO_ADMISSION
