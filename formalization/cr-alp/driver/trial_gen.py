@@ -32,7 +32,7 @@ def generate(source, root, typed, out):
         arr = a if key != "mu" else f"[{a}]"
         tag = f"{p}trial{key}"
         L += [f"def {tag}Int : List Int := {arr}",
-              f"def {tag}Real (i : Fin {count}) : ℝ := ({tag}Int.getD i.val 0 : ℝ) / gS",
+              f"noncomputable def {tag}Real (i : Fin {count}) : ℝ := ({tag}Int.getD i.val 0 : ℝ) / gS",
               f"def {tag}Box := points {tag}Int",
               f"theorem {tag}Length : {tag}Int.length = {count} := by decide +kernel",
               f"theorem {tag}Sound (i : Fin {count}) : Encl ({tag}Box.getD i.val ⟨0, 0⟩) ({tag}Real i) := by",
