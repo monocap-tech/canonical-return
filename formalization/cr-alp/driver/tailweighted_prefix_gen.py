@@ -37,7 +37,7 @@ def generate(source, weights, residuals, out):
         f"import {w}", f"import {r}", "import SumSound",
         "set_option maxRecDepth 200000", "set_option maxHeartbeats 0",
         "namespace CRALP.Driver",
-        "open CRALP.Pilot CRALP.Block CRALP.Rows CRALP.Reduce CRALP.Checks",
+        "open CRALP.Pilot CRALP.Freq CRALP.Block CRALP.Rows CRALP.Reduce CRALP.Checks",
         f"def {name} : Box := prefixBox [({w}, {r}E)]",
         f"theorem {name}Sound : Encl {name} ((wt {j})⁻¹ * {er} ^ 2) := by",
         f"  have h := encl_add encl_zero (encl_mul (encl_mul {w}Sound {r}Sound) {r}Sound)",
