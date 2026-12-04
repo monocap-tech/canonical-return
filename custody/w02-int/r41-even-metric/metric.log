@@ -1,0 +1,24 @@
+sampled even inverse 32 /291
+sampled even inverse 64 /291
+sampled even inverse 96 /291
+sampled even inverse 128 /291
+sampled even inverse 160 /291
+sampled even inverse 192 /291
+sampled even inverse 224 /291
+sampled even inverse 256 /291
+sampled even inverse 288 /291
+sampled even inverse 291 /291
+{
+  "name": "joint",
+  "delta": 0.32,
+  "t": 0.25,
+  "head_weight": 0.75,
+  "energy_young_eta": 0.25,
+  "proxy4": 0.0019631505942532095,
+  "proxy5": -0.0033361823078797903,
+  "proxy8": -0.0766349932805813,
+  "positive_count": 4,
+  "above_1e-4": 4,
+  "corrector_norm": 0.5228079039333509,
+  "constraint_metric_min": 0.1952057307118917
+}
