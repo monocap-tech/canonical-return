@@ -1,0 +1,50 @@
+name: W02 INT R3.0 joint signed-energy screen
+on:
+  push:
+    branches: [research/cr-int-t1d-ep-targeted-corrector-staged]
+    paths: [.github/workflows/t1d-w02-int-r30-screen.yml]
+permissions:
+  contents: write
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: "2"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits
+      - uses: actions/checkout@v4
+        with:
+          ref: 0fe64d7b30dcf369968c46a776c931127b6317f4
+          path: direct-evidence
+          sparse-checkout: |
+            custody/w02-int/direct-energy
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Full-head numerical proposal and exact finite energy brackets
+        run: |
+          python -m pip install numpy==2.3.5
+          mkdir -p custody/w02-int/r30-screen
+          set -o pipefail
+          python custody/w02-int/audits/w02_r30_screen.py direct-evidence/custody/w02-int/direct-energy custody/w02-int/r30-screen | tee custody/w02-int/r30-screen/screen.log
+      - name: Persist screen evidence including failed controls
+        if: always()
+        run: |
+          mkdir -p custody/w02-int/r30-screen
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="research/cr-int-w02-r30-screen-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git add --sparse -f custody/w02-int/r30-screen/
+          git commit -m "W02 INT R3.0 joint signed-energy screen evidence ${GITHUB_RUN_ID}"
+          git push origin "HEAD:refs/heads/$branch"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w02-int-r30-screen
+          path: custody/w02-int/r30-screen/
