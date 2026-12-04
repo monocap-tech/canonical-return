@@ -84,7 +84,7 @@ def generate(source, root, typed, lowphysical, overlaplow, out):
         f"theorem {name}Bank : BankIn {F} {n} {j} {p}typedY {p}typedFreq {name}Is := by",
         f"  apply bankIn_of_boxes {F} {n} {j} {p}typedY {p}typedFreq {name}Is {p}typedLength {p}typedBoxes",
         "  intro b hb",
-        f"  have hb0 : b.val ≠ 0 := (List.mem_filter.mp hb).2",
+        f"  have hb0 : b.val ≠ 0 := by simpa using (List.mem_filter.mp hb).2",
         "  have hlt := b.isLt",
         f"  change (b : ℕ) < {N} at hlt",
         f"  change 2 * ((b : ℕ) + {n}) + {s} ≠ {j}",
