@@ -1,0 +1,58 @@
+{
+  "status": "PASS_LIMIT_SCREEN",
+  "scope": "zero-transport sampled ceiling and frozen-subspace error budget diagnostics only",
+  "conditional_index": 203,
+  "frozen_spectrum_control": 2.8421709430404007e-13,
+  "zero_transport": {
+    "status": "PASS_SAMPLED_OPTIMUM",
+    "delta": 0.0,
+    "t": 0.0,
+    "charged_energy": true,
+    "constraint_min": 0.18779298920240775,
+    "equilibrated_hessian_min": 19.942280760513285,
+    "equilibrated_hessian_condition": 74.0979667884909,
+    "stationarity_relative": 3.3066778589709643e-16,
+    "square_completion_difference": 2.5605573407890325e-13,
+    "proxy4": 0.07038086915582831,
+    "proxy5": -1.6797537981433157e-05,
+    "proxy8": -0.0014745791142978968,
+    "positive_count": 4,
+    "above_1e-4": 4
+  },
+  "unbounded_error_free_center": {
+    "status": "PASS_SAMPLED_OPTIMUM",
+    "delta": 0.0,
+    "t": 0.0,
+    "charged_energy": false,
+    "constraint_min": 0.18779298920240775,
+    "equilibrated_hessian_min": 19.942280760513285,
+    "equilibrated_hessian_condition": 74.0979667884909,
+    "stationarity_relative": 3.3066778589709643e-16,
+    "square_completion_difference": 2.558245678253341e-13,
+    "proxy4": 0.0703809759436936,
+    "proxy5": -1.6690750123815095e-05,
+    "proxy8": -0.0014744723263642894,
+    "positive_count": 4,
+    "above_1e-4": 4
+  },
+  "limit_proposal_sha256": "018018d4ad60769977ecaf0a985e6ce51872cba06a1ac015047cca6e7dcc850f",
+  "fixed_fifth": {
+    "zero_limit_value": -1.679753798298908e-05,
+    "best_scalar_action_budget": 0.0001363394540412103,
+    "inverse_square_cost": 1.328521525832946e-06,
+    "optimistic_transport_loss": 0.00016325635575846294,
+    "optimistic_current_value": -0.00018005389374145203
+  },
+  "fixed_five_budget": {
+    "weights": [
+      0.8260625629876338,
+      0.16817520099633618,
+      0.005762236016030053
+    ],
+    "current_margin": -0.00026137343297831094,
+    "current_delta": 1.4533708137169936,
+    "zero_budget_margin": -1.6797537982893296e-05
+  },
+  "disposition": "TARGET_NEW_CORRECTORS: even the sampled zero-transport, zero-action-charge optimum has fewer than five strict positive directions; tail-only refinement at frozen centers cannot fix this model",
+  "budget_sha256": "a5f763fabd073d429d326e01d7b1cff23e9ebca59481205438d1ac1e83ee44a0"
+}
