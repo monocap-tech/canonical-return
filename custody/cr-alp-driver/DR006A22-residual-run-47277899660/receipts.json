@@ -1,0 +1,135 @@
+{
+  "stage": "DR006-A2.2 off-bank original trial residual",
+  "run_id": 47277899660,
+  "job_id": 144864241806,
+  "head_sha": "96b5168fb552a439eb53de4184b3b0b1a0f290a1",
+  "workflow_blob": "3272487a31e6a0eec07b85971bb065883f2f0873",
+  "conclusion": "success",
+  "CR_ALP_admitted": false,
+  "generator_blob": "781accb0bfa9f428774ef17735bdac9b99087cb3",
+  "terminal_marker": "PASS_DR006A22_TRIAL_RESIDUALS_NO_ADMISSION",
+  "response_coefficients": 0,
+  "residual_coefficients": 2,
+  "sources": [
+    {
+      "CR_ALP_admitted": false,
+      "frequency": 851,
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "residual_coefficients": 1,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "0ede43dacf017d2f91a4911aadda2d51f9a5bcf8419b836958e264303bf60f3c",
+      "status": "SOURCE_ONLY",
+      "taillow_sha256": "e2d4bf88ea0e3ef7f43f1c398e0915fb9981a07dc52afd188d9d56b3fc8940fc",
+      "tailpole_sha256": "328ecb934dbf7fd01c575fc482d1a351f6ff86a1d27f9b06e32aab48fd7b4e43",
+      "tailq_sha256": "03fb04a1147e7d97065ac710bea853db0f20217c8122d5d5a3ec18bb9c12364b",
+      "tailresponse_sha256": "f48005e1bb52748685aa102693c70e003e424044912e8d12bd485b3cad4c9adc",
+      "trial_sha256": "c9600bedf9870c3e7a31a3dc1f0d9164fe077874837b310bb80d1a040d66522c"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "frequency": 852,
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "residual_coefficients": 1,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "d5b970773d26dd74e2505e10674532b5425d527dc82e7eed0b8c3ff6fa8fde14",
+      "status": "SOURCE_ONLY",
+      "taillow_sha256": "b9b31305531d045f3293056c5d1b22d6f742a53f9f9253ad6af4bb9e0333fba1",
+      "tailpole_sha256": "d03bc073fb8f69ff06842dc5e5a636f2b853c49f7986015c40381ecfa3069e6c",
+      "tailq_sha256": "f769cf26c2f06614da1142a758c40213bc5b467542c7b9063835b14b3b397f3d",
+      "tailresponse_sha256": "8d63c2872a1f949c344f22cccbbfe2e3037975143d9824c3046b73b08dd2e2c6",
+      "trial_sha256": "cf98e33aace7533f7412eeb3d9d95585eef98e6c988f3676cf749ca8ce998172"
+    }
+  ],
+  "receipts": [
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 851,
+      "generator_sha256": "621136ff8dbf2a34b315c413fd594b454ccd1a8d9ff8e0a2e64ecfeaff659aba",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "name": "CRALP.Driver.S1TailResidual851XfpSound",
+      "residual_coefficients": 1,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "0ede43dacf017d2f91a4911aadda2d51f9a5bcf8419b836958e264303bf60f3c",
+      "status": "PASS_OFF_BANK_TRIAL_RESIDUAL",
+      "taillow_sha256": "e2d4bf88ea0e3ef7f43f1c398e0915fb9981a07dc52afd188d9d56b3fc8940fc",
+      "tailpole_sha256": "328ecb934dbf7fd01c575fc482d1a351f6ff86a1d27f9b06e32aab48fd7b4e43",
+      "tailq_sha256": "03fb04a1147e7d97065ac710bea853db0f20217c8122d5d5a3ec18bb9c12364b",
+      "tailresponse_sha256": "f48005e1bb52748685aa102693c70e003e424044912e8d12bd485b3cad4c9adc",
+      "trial_sha256": "c9600bedf9870c3e7a31a3dc1f0d9164fe077874837b310bb80d1a040d66522c"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 851,
+      "generator_sha256": "621136ff8dbf2a34b315c413fd594b454ccd1a8d9ff8e0a2e64ecfeaff659aba",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "name": "CRALP.Driver.S1TailResidual851Sound",
+      "residual_coefficients": 1,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "0ede43dacf017d2f91a4911aadda2d51f9a5bcf8419b836958e264303bf60f3c",
+      "status": "PASS_OFF_BANK_TRIAL_RESIDUAL",
+      "taillow_sha256": "e2d4bf88ea0e3ef7f43f1c398e0915fb9981a07dc52afd188d9d56b3fc8940fc",
+      "tailpole_sha256": "328ecb934dbf7fd01c575fc482d1a351f6ff86a1d27f9b06e32aab48fd7b4e43",
+      "tailq_sha256": "03fb04a1147e7d97065ac710bea853db0f20217c8122d5d5a3ec18bb9c12364b",
+      "tailresponse_sha256": "f48005e1bb52748685aa102693c70e003e424044912e8d12bd485b3cad4c9adc",
+      "trial_sha256": "c9600bedf9870c3e7a31a3dc1f0d9164fe077874837b310bb80d1a040d66522c"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 852,
+      "generator_sha256": "621136ff8dbf2a34b315c413fd594b454ccd1a8d9ff8e0a2e64ecfeaff659aba",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "name": "CRALP.Driver.S2TailResidual852XfpSound",
+      "residual_coefficients": 1,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "d5b970773d26dd74e2505e10674532b5425d527dc82e7eed0b8c3ff6fa8fde14",
+      "status": "PASS_OFF_BANK_TRIAL_RESIDUAL",
+      "taillow_sha256": "b9b31305531d045f3293056c5d1b22d6f742a53f9f9253ad6af4bb9e0333fba1",
+      "tailpole_sha256": "d03bc073fb8f69ff06842dc5e5a636f2b853c49f7986015c40381ecfa3069e6c",
+      "tailq_sha256": "f769cf26c2f06614da1142a758c40213bc5b467542c7b9063835b14b3b397f3d",
+      "tailresponse_sha256": "8d63c2872a1f949c344f22cccbbfe2e3037975143d9824c3046b73b08dd2e2c6",
+      "trial_sha256": "cf98e33aace7533f7412eeb3d9d95585eef98e6c988f3676cf749ca8ce998172"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 852,
+      "generator_sha256": "621136ff8dbf2a34b315c413fd594b454ccd1a8d9ff8e0a2e64ecfeaff659aba",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "name": "CRALP.Driver.S2TailResidual852Sound",
+      "residual_coefficients": 1,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "d5b970773d26dd74e2505e10674532b5425d527dc82e7eed0b8c3ff6fa8fde14",
+      "status": "PASS_OFF_BANK_TRIAL_RESIDUAL",
+      "taillow_sha256": "b9b31305531d045f3293056c5d1b22d6f742a53f9f9253ad6af4bb9e0333fba1",
+      "tailpole_sha256": "d03bc073fb8f69ff06842dc5e5a636f2b853c49f7986015c40381ecfa3069e6c",
+      "tailq_sha256": "f769cf26c2f06614da1142a758c40213bc5b467542c7b9063835b14b3b397f3d",
+      "tailresponse_sha256": "8d63c2872a1f949c344f22cccbbfe2e3037975143d9824c3046b73b08dd2e2c6",
+      "trial_sha256": "cf98e33aace7533f7412eeb3d9d95585eef98e6c988f3676cf749ca8ce998172"
+    }
+  ]
+}
