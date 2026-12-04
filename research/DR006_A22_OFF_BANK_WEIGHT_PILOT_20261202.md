@@ -70,3 +70,9 @@ The native job was dispatched by workflow commit `10ce4f625fcb8107a84208ce202d99
 ## Frozen q scalar correction candidate (2026-12-04 PST)
 
 While response [run 47235906544](https://github.com/monocap-tech/canonical-return/actions/runs/47235906544) was in upstream compilation, a separate `tailq_gen.py` (blob `6869cebac0749317ec8206fcf394c53725ca8541`) was added for the original frozen `q` contraction at 851/852. It checks the bank frequency boxes, integer `contract` output and one-column `cmRow_sound` receiver. The new workflow step is at commit `2bfd403e3870bbdf71dae3d8f70fd575488b881d`; [native run 47237089728](https://github.com/monocap-tech/canonical-return/actions/runs/47237089728) was pending at readback. No scalar PASS, residual coefficient or admission is claimed from source fabrication.
+
+## Response compiler repair (2026-12-03 PST)
+
+[Response run 47235906544](https://github.com/monocap-tech/canonical-return/actions/runs/47235906544) failed at the final response theorem in sector 1. The generated source referred to `zent` without opening its defining `CRALP.Checks` namespace. The preceding `Qcol`, `Tail`, `BmPos`, `PvSound` and `CorrSound` declarations printed only standard axiom sets; `Sound` had `sorryAx` from the compiler error. Sector 2 was generated but not compiled. No response coefficient is admitted.
+
+Generator commit `36d454c7384558a4a1d7be6edef9992828f20613` adds the missing namespace; workflow commit `e75d4bba99257f10793fb9e8423646970212de9c` pins blob `f9265deeff4e65b8da058a6823498142572bcfae` for a native rerun. The earlier frozen-q run 47237089728 uses the preceding response source and cannot close the response stage. New native verification and receipt custody remain pending.
