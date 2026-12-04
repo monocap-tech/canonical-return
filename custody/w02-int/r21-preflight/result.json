@@ -1,0 +1,17 @@
+{
+  "status": "PASS_PREFLIGHT",
+  "mode": "preflight",
+  "scope": "conditional BK/BS; no new rank or source admission",
+  "inputs": {
+    "receiver": "834d894be2bdac4bf7851d18862b203e7b234a68b6116f7d7d00a9c781929dac",
+    "response": "a065d42213b78847ee4dd7cc229fb08a809e6ddf598551dd2d2d31fd21263454",
+    "comparison": "22de4a0d48fa2d6a0899bbdd97189bd9d0b64c003334fbcb0d69222ab55367e6",
+    "primitive": "11f2e6aadec7f1997366b50a081bd49e80a4f368b478c41bbec740d629190efa"
+  },
+  "cells": 131072,
+  "columns": 32,
+  "shift_count": 48,
+  "surplus_count": 1882,
+  "old_lower": "143829187/100000000000000",
+  "production_evaluated": false
+}
