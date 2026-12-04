@@ -1,0 +1,54 @@
+new even inverse and inverse-square 1 /16
+new even inverse and inverse-square 2 /16
+new even inverse and inverse-square 3 /16
+new even inverse and inverse-square 4 /16
+new even inverse and inverse-square 5 /16
+new even inverse and inverse-square 6 /16
+new even inverse and inverse-square 7 /16
+new even inverse and inverse-square 8 /16
+new even inverse and inverse-square 9 /16
+new even inverse and inverse-square 10 /16
+new even inverse and inverse-square 11 /16
+new even inverse and inverse-square 12 /16
+new even inverse and inverse-square 13 /16
+new even inverse and inverse-square 14 /16
+new even inverse and inverse-square 15 /16
+new even inverse and inverse-square 16 /16
+{
+  "selected": {
+    "charged": true,
+    "delta": 0.64,
+    "t": 0.25,
+    "weights": [
+      0.75,
+      0.2,
+      0.05
+    ],
+    "energy_young_eta": 0.25,
+    "constraint_metric_min": 0.20261826972979013,
+    "proxy4": 0.04555576942454736,
+    "proxy5": -0.00038731493829003864,
+    "proxy8": -0.002086113917128354,
+    "positive_count": 4,
+    "above_1e-4": 4,
+    "corrector_norm": 0.5761063627346892
+  },
+  "ideal_diagnostic": {
+    "charged": false,
+    "delta": 0.005,
+    "t": 0.25,
+    "weights": [
+      0.55,
+      0.35,
+      0.1
+    ],
+    "energy_young_eta": 0.25,
+    "constraint_metric_min": 0.1879088150382583,
+    "proxy4": 0.07014592662604029,
+    "proxy5": -1.6805841227652684e-05,
+    "proxy8": -0.0014763939490818963,
+    "positive_count": 4,
+    "above_1e-4": 4,
+    "corrector_norm": 0.5801817807950694
+  }
+}
