@@ -1,0 +1,4 @@
+PASS exact shifted W02 transport, optimal gain, directed fixed-shift allowance: 3/100 7/8
+PASS exact shifted W02 transport, optimal gain, directed fixed-shift allowance: 1/10 2
+PASS exact shifted W02 transport, optimal gain, directed fixed-shift allowance: 1/100 1/3
+PASS R1 toy recheck; R2 three exact rational controls; no physical certificate
