@@ -60,3 +60,9 @@ Correction coefficients remain unverified until that run passes and its receipts
 Frozen inputs, typed/low-physical/frequency/low-pair source hashes, generated source hashes, generator SHA-256 and all eight axiom sets were checked. [Permanent receipts](https://github.com/monocap-tech/canonical-return/blob/e09690f37596aadb236bb2fcb5e50e5668b9d1a8/custody/cr-alp-driver/DR006A22-corr-run-47215767791/receipts.json) at custody commit `e09690f37596aadb236bb2fcb5e50e5668b9d1a8` passed exact remote readback.
 
 The correction receiver at the two off-bank pilot frequencies is certified. Full response coefficients (0/85), trial residual coefficients (0/2), and overlapping bank-tail frequencies remain open. CR-ALP admission remains withheld.
+
+## Full response-row pilot (2026-12-04 PST)
+
+The response generator `formalization/cr-alp/driver/tailresponse_gen.py` (blob `9fc29e68f072e3a64f0a1993c3ede0dcfa34fd65`) pins the frozen input and previously authenticated typed, low-physical, trial, low-to-tail, pole and correction sources. It defines a real matrix directly from the frozen integer `Q` entries, proves its column identity, verifies the off-bank tail membership and positive pole denominator, and supplies those hypotheses with the 85 computed boxes to `zRow_sound`.
+
+The native job was dispatched by workflow commit `10ce4f625fcb8107a84208ce202d99b514e4d375`; [run 47235906544](https://github.com/monocap-tech/canonical-return/actions/runs/47235906544) was queued at first readback. Six declarations per sector, 43 + 42 original response coefficients, source hashes and standard axiom sets are audited by the job. No response PASS or custody is claimed before its result. Trial residual coefficients (0/2), overlapping bank-tail frequencies, and CR-ALP admission remain open.
