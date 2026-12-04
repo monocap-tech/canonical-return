@@ -669,7 +669,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C cr hash-object formalization/cr-alp/driver/tailresponse_gen.py)" = 9fc29e68f072e3a64f0a1993c3ede0dcfa34fd65
+          test "$(git -C cr hash-object formalization/cr-alp/driver/tailresponse_gen.py)" = f9265deeff4e65b8da058a6823498142572bcfae
           for s in 1 2; do
             python3 -B cr/formalization/cr-alp/driver/tailresponse_gen.py "$RUNNER_TEMP/replay/out/data$s.json" "$RUNNER_TEMP/typed" "$RUNNER_TEMP/lowphysical" "$RUNNER_TEMP/trial" "$RUNNER_TEMP/taillow" "$RUNNER_TEMP/tailpole" "$RUNNER_TEMP/tailcorr" "$RUNNER_TEMP/tailresponse"
           done
