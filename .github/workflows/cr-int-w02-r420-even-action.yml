@@ -1,0 +1,70 @@
+name: CR-INT W02 R4.20 even action
+on:
+  push:
+    branches: [research/cr-int-w02-r420-even-action]
+    paths: ['.github/workflows/cr-int-w02-r420-even-action.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  action:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lo: 0
+            hi: 2048
+          - lo: 2050
+            hi: 6144
+          - lo: 6146
+            hi: 11264
+          - lo: 11266
+            hi: 16384
+    env:
+      LO: ${{ matrix.lo }}
+      HI: ${{ matrix.hi }}
+      OPENBLAS_NUM_THREADS: '2'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits/w02_r420_even_action.py
+            custody/ee/generated/sources/cr_int_t1d_ca/bq_action.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: fd8d4b63068a4e74bd1ccb9af0b77aac98aaeb17
+          path: corrector-evidence
+          sparse-checkout: custody/w02-int/r419-even-capacity
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Directed action and independent overlaps
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5
+          python -m py_compile custody/w02-int/audits/w02_r420_even_action.py
+          mkdir -p custody/w02-int/r420-even-action
+          python custody/w02-int/audits/w02_r420_even_action.py 2>&1 | tee custody/w02-int/r420-even-action/action-$LO.log
+      - name: Persist recovery evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f custody/w02-int/r420-even-action/$LO/result.json || exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="research/cr-int-w02-r420-even-action-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${LO}"
+          git switch -c "$branch"
+          git add --sparse -f custody/w02-int/r420-even-action/
+          git commit -m "W02 R4.20 new even action shard $LO-$HI"
+          git push origin "HEAD:refs/heads/$branch"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w02-int-r420-even-action-${{ matrix.lo }}
+          path: custody/w02-int/r420-even-action/
