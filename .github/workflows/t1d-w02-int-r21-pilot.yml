@@ -1,0 +1,83 @@
+name: W02 INT R2.1 bounded physical pole pilot
+on:
+  push:
+    branches: [research/cr-int-t1d-ep-targeted-corrector-staged]
+    paths: [.github/workflows/t1d-w02-int-r21-pilot.yml]
+permissions:
+  contents: write
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      OPENBLAS_NUM_THREADS: "2"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits
+      - uses: actions/checkout@v4
+        with:
+          ref: a65a91dee5b6b164eedfe660343a75a07e7c06da
+          path: preflight-evidence
+          sparse-checkout: |
+            custody/w02-int/r21-preflight
+      - uses: actions/checkout@v4
+        with:
+          ref: a4b63576f4a617c42975fdae85898fd1842739d6
+          path: receiver-evidence
+          sparse-checkout: |
+            custody/w02-int/frozen-receiver/500
+      - uses: actions/checkout@v4
+        with:
+          ref: 89d2a48fff8a7e34638c2cb25c13221a58d5766b
+          path: recovered-evidence
+          sparse-checkout: |
+            custody/w02-int/finer-recovered
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Verify accepted preflight and exact evaluator source
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          def blob(p):
+              b=Path(p).read_bytes()
+              return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          p=Path('preflight-evidence/custody/w02-int/r21-preflight')
+          assert blob(p/'result.json')=='4d132b056c395394a3e2f7304b8dde91d34ab20d'
+          assert blob(p/'preflight.log')=='26ecc58aaebb6015af9b38356e774cb6853422b2'
+          assert blob('custody/w02-int/audits/w02_r21_pole.py')=='8e588753f0a2723a697a9a5f724dac811d7586a5'
+          r=json.loads((p/'result.json').read_text())
+          assert r['status']=='PASS_PREFLIGHT' and r['production_evaluated'] is False
+          assert r['columns']==32 and r['cells']==131072 and r['shift_count']==48 and r['surplus_count']==1882
+          print('PASS immutable preflight and evaluator source')
+          PY
+      - name: Evaluate directed pole moments using saved response (no CG)
+        run: |
+          python -m pip install numpy==2.3.5 sympy==1.14.0
+          mkdir -p custody/w02-int/r21-pilot
+          set -o pipefail
+          python custody/w02-int/audits/w02_r21_pole.py --receiver receiver-evidence/custody/w02-int/frozen-receiver/500 --recovered recovered-evidence/custody/w02-int/finer-recovered --out custody/w02-int/r21-pilot --pilot | tee custody/w02-int/r21-pilot/pilot.log
+      - name: Independent exact assembly and margin replay
+        run: |
+          set -o pipefail
+          python custody/w02-int/audits/w02_r21_replay.py receiver-evidence/custody/w02-int/frozen-receiver/500/receiver.npz recovered-evidence/custody/w02-int/finer-recovered/comparison.npz custody/w02-int/r21-pilot | tee custody/w02-int/r21-pilot/replay.log
+      - name: Preserve pilot outputs including failed runs
+        if: always()
+        run: |
+          mkdir -p custody/w02-int/r21-pilot
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="research/cr-int-w02-r21-pilot-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git add --sparse -f custody/w02-int/r21-pilot/
+          git commit -m "W02 INT R2.1 physical pilot evidence ${GITHUB_RUN_ID}"
+          git push origin "HEAD:refs/heads/$branch"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w02-int-r21-pilot
+          path: custody/w02-int/r21-pilot/
