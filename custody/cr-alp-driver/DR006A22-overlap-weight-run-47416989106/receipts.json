@@ -1,0 +1,82 @@
+{
+  "stage": "DR006-A2.2",
+  "run_id": 47416989106,
+  "job_id": 145335220982,
+  "head_sha": "580d8881b855fbd63275e1f72c7b383d8c47d194",
+  "generator_path": "formalization/cr-alp/driver/tailoverlap_weight_gen.py",
+  "generator_blob_sha": "e81193b0959d821a5634615d279f1ae4e64ee9e0",
+  "terminal_marker": "PASS_DR006A22_FIRST_BANK_TAIL_WEIGHTS_NO_ADMISSION",
+  "declarations": 4,
+  "frequencies": [
+    87,
+    86
+  ],
+  "inverse_weights": 2,
+  "CR_ALP_admitted": false,
+  "receipts": [
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [],
+      "frequency": 87,
+      "generator_sha256": "5bdfa0e5d804f8dc0f3a18df4e2857956abf554ca5198f40e15ea2ace770985a",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "inverse_weights": 1,
+      "name": "CRALP.Driver.S1TailOverlapWeight87Ok",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "fa3c972ef440ac46b54e512b05db29fff385d0c989358808e22ad009f6747549",
+      "status": "PASS_BANK_TAIL_OVERLAP_INVERSE_WEIGHT"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 87,
+      "generator_sha256": "5bdfa0e5d804f8dc0f3a18df4e2857956abf554ca5198f40e15ea2ace770985a",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "inverse_weights": 1,
+      "name": "CRALP.Driver.S1TailOverlapWeight87Sound",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "fa3c972ef440ac46b54e512b05db29fff385d0c989358808e22ad009f6747549",
+      "status": "PASS_BANK_TAIL_OVERLAP_INVERSE_WEIGHT"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [],
+      "frequency": 86,
+      "generator_sha256": "5bdfa0e5d804f8dc0f3a18df4e2857956abf554ca5198f40e15ea2ace770985a",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "inverse_weights": 1,
+      "name": "CRALP.Driver.S2TailOverlapWeight86Ok",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "0d988aa96302b15ec948264a5fbb97295d846eba866ce9a8a6bd79947d84ae2a",
+      "status": "PASS_BANK_TAIL_OVERLAP_INVERSE_WEIGHT"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 86,
+      "generator_sha256": "5bdfa0e5d804f8dc0f3a18df4e2857956abf554ca5198f40e15ea2ace770985a",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "inverse_weights": 1,
+      "name": "CRALP.Driver.S2TailOverlapWeight86Sound",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "0d988aa96302b15ec948264a5fbb97295d846eba866ce9a8a6bd79947d84ae2a",
+      "status": "PASS_BANK_TAIL_OVERLAP_INVERSE_WEIGHT"
+    }
+  ]
+}
