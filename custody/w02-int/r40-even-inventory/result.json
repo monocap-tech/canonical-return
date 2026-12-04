@@ -1,0 +1,38 @@
+{
+  "status": "FAILED",
+  "scope": "archive authentication and even input recovery; no new physical certificate",
+  "archives": {
+    "BK": {
+      "sha256": "805fa6a91f0bdb9dbfffde06a9c8a774df744c0ef7b1df74690447e0454669ac",
+      "bytes": 2992441,
+      "members": 23,
+      "provenance": "RECONSTRUCTED_DIGEST_AGREES_BOTH"
+    },
+    "BO": {
+      "sha256": "de9ed042d12afda71513b8110d0cf10cab84451e20aa4e7546d9dde2dfb54fb4",
+      "bytes": 16449059,
+      "members": 36,
+      "provenance": "RECONSTRUCTED_DIGEST_AGREES_BOTH"
+    },
+    "BP": {
+      "sha256": "e82efaa2bd8360221d574e43d0fa5eb55f7de281f180d83eca6f1adc951624be",
+      "bytes": 8887439,
+      "members": 20,
+      "provenance": "ORIGINAL_PIN_MATCH_BOTH"
+    },
+    "BU": {
+      "sha256": "55ab94bd18a384b019fd66d0de0989076b0a1a726556469db1418fab93800bb2",
+      "bytes": 35864643,
+      "members": 77,
+      "provenance": "ORIGINAL_PIN_MATCH_BOTH"
+    },
+    "CA": {
+      "sha256": "08510d58bcdc3dac6923e60d7a8439d24f124de71460297490528c0a21181209",
+      "bytes": 45359073,
+      "members": 140,
+      "provenance": "ORIGINAL_PIN_MATCH_BOTH"
+    }
+  },
+  "conditional_index": 203,
+  "error": "AttributeError(\"module 'numpy.lib.format' has no attribute '_read_array_header'\")"
+}
