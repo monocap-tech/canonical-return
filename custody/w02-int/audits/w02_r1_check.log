@@ -1,0 +1,7 @@
+W02-R1 local exact rational toy control (2026-12-03 Pacific)
+Command: python w02_r1_check.py
+First setup rejected: M-I not PSD for diagonal (3,2,2); test correctly failed at initial assertion. Corrected toy diagonal (3,3,3); no production data affected.
+Final exit code 0:
+constraint-aware inverse identity and upper bound: PASS (exact rational toy, two columns)
+parity accounting: 117 + 87 = 204; historical odd lower margin > 0: PASS
+Scope: toy algebra and historical scalar accounting only. No directed physical computation, independent full physical-source review, or new mathematical certificate.
