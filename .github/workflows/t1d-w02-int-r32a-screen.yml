@@ -1,4 +1,4 @@
-name: W02 INT R3.2a joint action inventory and residual screen
+name: W02 INT R3.2a bounded final-batch repair
 on:
   push:
     branches: [research/cr-int-t1d-ep-targeted-corrector-staged]

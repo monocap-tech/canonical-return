@@ -68,6 +68,7 @@ try:
     # Canonical contiguous byte-order digest; raw matrix can be reconstructed
     # exactly from the immutable shards, no second 132MB repository copy.
     yhash=sha(np.ascontiguousarray(Y,dtype='<i8').tobytes())
+    assert yhash=='1f651dc8f79bf35dff06bd201a73143ef2cf8d8712fe66de5a007adfce40ef2f', 'authenticated action inventory drift'
     r.update(status='ACTION_INVENTORY_PASS',rows=32768,columns=503,cutoff=65536,scale='1000000000000',
              action_int64_little_endian_sha256=yhash,blocks=blocks)
     save();print('PASS 32768 x 503 action inventory',yhash,flush=True)
@@ -114,10 +115,17 @@ try:
         Z=np.empty((nc,120))
         phase=np.exp(1j*(-np.pi/2+np.pi/N)*j)
         # Original frequency enters phase; only DFT bin is folded.
+        covered=[]
         for l in range(0,119,8):
-            z=np.zeros((N,min(8,119-l)),complex)
-            np.add.at(z,j%N,coeff[:,l:l+8]*phase[:,None]/2)
-            Z[:,l:l+8]=(np.fft.ifft(z,axis=0)*N).imag[offset:offset+nc]
+            stop=min(l+8,119)
+            z=np.zeros((N,stop-l),complex)
+            np.add.at(z,j%N,coeff[:,l:stop]*phase[:,None]/2)
+            target=Z[:,l:stop]
+            values=(np.fft.ifft(z,axis=0)*N).imag[offset:offset+nc]
+            assert target.shape==values.shape==(nc,stop-l)
+            target[:]=values
+            covered.extend(range(l,stop))
+        assert covered==list(range(119))
         Z[:,-1]=np.sinh(x/2)
         # Cross-check literal sampled sine evaluation at a few cells.
         for i in (0,17,nc//2,nc-1):
