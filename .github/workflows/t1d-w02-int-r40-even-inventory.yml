@@ -1,4 +1,4 @@
-name: W02 INT R4.0 recover original even action bank
+name: W02 INT R4.0.1 public NPY schema inventory repair
 on:
   push:
     branches: [research/cr-int-t1d-ep-targeted-corrector-staged]

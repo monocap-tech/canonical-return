@@ -1,5 +1,5 @@
 """R4.0 even-sector recovery: immutable original archive inventory, no new action."""
-import csv,hashlib,io,json,zipfile,sys
+import ast,csv,hashlib,io,json,zipfile,sys,struct
 from pathlib import Path,PurePosixPath
 from fractions import Fraction as F
 import numpy as np
@@ -7,6 +7,22 @@ root=Path.cwd();out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
 def sha(b):return hashlib.sha256(b).hexdigest()
 def blob(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
 def save():(out/'result.json').write_text(json.dumps(r,indent=2)+'\n')
+def header(h):
+    # NPY format public versioned readers, with explicit v3 UTF-8 header.
+    version=np.lib.format.read_magic(h)
+    if version==(1,0):return np.lib.format.read_array_header_1_0(h)
+    if version==(2,0):return np.lib.format.read_array_header_2_0(h)
+    assert version==(3,0),version
+    size=struct.unpack('<I',h.read(4))[0];assert size<=1000000
+    raw=h.read(size);assert len(raw)==size
+    a=ast.literal_eval(raw.decode('utf-8'))
+    assert set(a)=={'descr','fortran_order','shape'} and isinstance(a['shape'],tuple) and isinstance(a['fortran_order'],bool)
+    return a['shape'],a['fortran_order'],np.dtype(a['descr'])
+def checkpoint(inventory):
+    dst=out/'inventory.json'
+    tmp=out/'inventory.tmp'
+    tmp.write_text(json.dumps(inventory,indent=2)+'\n');tmp.replace(dst)
+    r['inventory_sha256']=sha(dst.read_bytes());r['inventoried_members']=len(inventory);save()
 r={'status':'INCOMPLETE','scope':'archive authentication and even input recovery; no new physical certificate','archives':{},'conditional_index':203}
 save()
 try:
@@ -43,13 +59,15 @@ try:
                     for f in zz.namelist():
                         if not f.endswith('.npy'):continue
                         with zz.open(f) as h:
-                            version=np.lib.format.read_magic(h)
-                            shape,fortran,dtype=np.lib.format._read_array_header(h,version)
+                            shape,fortran,dtype=header(h)
                         fields[f[:-4]]={'shape':list(shape),'dtype':str(dtype)}
                     item['fields']=fields
             inventory.append(item)
-    (out/'inventory.json').write_text(json.dumps(inventory,indent=2)+'\n')
-    r['inventory_sha256']=sha((out/'inventory.json').read_bytes())
+        checkpoint(inventory)
+        print('schema inventory PASS',stage,len(inventory),flush=True)
+    r['status']='SCHEMA_INVENTORY_PASS';save()
+    # Validate the actual source identity rather than silently renaming
+    # unknown historical fields. Schema inventory survives any later gate.
     def select(stage,base,even_only=False):
         hits=[a for a in inventory if a['stage']==stage and PurePosixPath(a['member']).name==base and (not even_only or '/even/' in '/'+a['member'])]
         assert len(hits)==1,(stage,base,[a['member'] for a in hits])
@@ -89,8 +107,8 @@ try:
             for i in range(k+1,4):
                 for j in range(k+1,4):M[i][j]-=M[i][k]*M[k][j]/p
     r.update(status='PASS_INVENTORY',selected=selected,head_rows=8193,head_columns=121,corrector_columns=48,cutoff=16384,
-        head_action_error=str(head['error']),combined_head_error=str(comb['head_error']),combined_corrector_error=str(comb['U_error']),
-        corrector_coefficient_error=str(corr['coefficient_error']),cj_positive_records=len(positives),cj_lower=positives[0]['lower'],
+        scalar_fields={name:{k:str(v) for k,v in a.items() if np.ndim(v)==0} for name,a in [('head',head),('combined',comb),('corrector',corr),('tail',tail),('normalization',normal)]},
+        cj_positive_records=len(positives),cj_lower=positives[0]['lower'],
         disposition='authenticated recovery and old exact sign replay only; next even parity-specific full head/mixed energy and metric proposal, retain original even four')
     save();print('PASS even archive bank 8193 x 169; CJ exact 4-column replay',flush=True)
 except Exception as e:
