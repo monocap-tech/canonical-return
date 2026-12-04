@@ -134,3 +134,9 @@ The repaired [run 47374273920](https://github.com/monocap-tech/canonical-return/
 Generator blobs, frozen inputs, typed/low-physical/overlap-low dependencies, generated-source hashes and exact declaration sets were authenticated. [Correction receipts](https://github.com/monocap-tech/canonical-return/blob/0c75d4be915b248d4b452082a4a4d91a77087d62/custody/cr-alp-driver/DR006A22-overlap-corr-run-47374273920/receipts.json) and [pole receipts](https://github.com/monocap-tech/canonical-return/blob/e49728c2f2dad3ca538a0c3e6fa70b4135040663/custody/cr-alp-driver/DR006A22-overlap-pole-run-47374273920/receipts.json) passed exact remote readback.
 
 Next cursor: attach the frozen trial `Q` and `lam` to `zRow_sound` for the 43 + 42 overlapping response coefficients, then the frozen `q`, `d` and `mu` to the original residual receiver. Remaining tail modes and full CR-ALP admission remain open.
+
+## First overlap full response-row candidate (2026-12-04 PST)
+
+Source commit `7a28df60a28cad60c4f6ff98a9a042a9cf76ae49` adds the separate `tailoverlap_response_gen.py` (Git blob `6824acdffb628c9b5a1423b9cb188154a76ea1f2`). It pins frozen input, typed and low-physical modules, the authenticated trial vector, and the certified first-overlap low, pole and correction sources. It proposes the original `zRow_sound` attachment for 43 + 42 response coefficients at bank-tail frequencies 87/86.
+
+Workflow commit `8641590b58e17b58bb80d890cdb8329a4098d01f` dispatched [run 47386352101](https://github.com/monocap-tech/canonical-return/actions/runs/47386352101), in progress at first readback. The native step checks six declarations per sector, generated-source hashes and standard axiom sets. No overlapping response PASS or receipt custody is asserted before native verification. The overlapping frozen-`q` scalar, trial residuals, remaining tail modes and full CR-ALP admission remain open.
