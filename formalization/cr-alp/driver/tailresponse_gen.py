@@ -50,7 +50,7 @@ def generate(source, typed, lowphysical, trial, taillow, tailpole, tailcorr, out
         f"import {p}TailPole{j}", f"import {p}TailCorr{j}",
         "set_option maxRecDepth 200000", "set_option maxHeartbeats 0",
         "namespace CRALP.Driver",
-        "open CRALP.Pilot CRALP.Freq CRALP.Short CRALP.Rows CRALP.Block CRALP.Assemble CRALP.Represent",
+        "open CRALP.Pilot CRALP.Freq CRALP.Short CRALP.Rows CRALP.Block CRALP.Assemble CRALP.Represent CRALP.Checks",
         f"noncomputable def {name}Q : Matrix (Fin {F}.N) (Fin {F}.n) ℝ :=",
         f"  fun b i => (({p}typedY b).getD i.val 0 : ℝ) / gS",
         f"theorem {name}Qcol (i : Fin {F}.n) :",
