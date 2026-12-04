@@ -120,3 +120,9 @@ Workflow commit `28bbeb58f3940b41df18b754f7c503f5159e560c` dispatched [run 47293
 ## First overlap pole response source (2026-12-03 PST)
 
 While the correction [run 47293042721](https://github.com/monocap-tech/canonical-return/actions/runs/47293042721) replays upstream dependencies, source commit `aa6e6f595ebbd1f530c1ab9e93255ad9a17001a9` prepares `tailoverlap_pole_gen.py` (blob `97078dc8455dbc903e05c9b3f6053dc9a1f36e3d`). It pins the certified first-overlap low-pair source and proposes the original `cm_sound` and `prow_sound` attachments at 87/86. This source has not been dispatched for native verification and carries no pole-response PASS.
+
+## First overlap correction compiler repair and combined rerun (2026-12-04 PST)
+
+[Run 47293042721](https://github.com/monocap-tech/canonical-return/actions/runs/47293042721), job `144905806662`, completed with failure at the new correction step. Both generated sources passed source preflight (43/42 proposed coefficients; maximum ordinary pair widths 59962936/37825277). Sector 1's `Perm`, `Diagonal`, `Check`, `Contract` and `AbsSound` printed only standard axioms, but `Bank` failed because `List.mem_filter.mp` returned `decide (b.val ≠ 0) = true` rather than the proposition `b.val ≠ 0`; `Sound` inherited `sorryAx`. Sector 2 was not compiled. This run gives no correction PASS.
+
+Generator repair `e7f951a4106e702ed6314a29c50248c33dd9fce6` converts that Boolean proof with `simpa` (new blob `043642c873f6f136f74c4ee85cd1ec205b66eb92`). Workflow commit `124910aaa632cad81e1b4724d3d7f57064014554` pins the repaired source and adds a subsequent native audit of the separately prepared overlap pole response. [Combined rerun 47374273920](https://github.com/monocap-tech/canonical-return/actions/runs/47374273920) was in progress at first readback. Correction and pole PASS claims, their receipt custody, overlapping response/residual coefficients and full CR-ALP admission remain pending.
