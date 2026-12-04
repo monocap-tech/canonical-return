@@ -1,0 +1,9 @@
+{
+  "minimum_eigenvalue_diagnostic": 1.0512033565694095e-05,
+  "positive_count_diagnostic": 33,
+  "exact_ldl_positive": true,
+  "lower": "262800839/50000000000000",
+  "Q_gram_defect": "3260419844028770639450337/340282366920938463463374607431768211456",
+  "output_sha256": "4d79dc18fb05b0075318687844a3c67c34366bb5930d50278b37119b6e6ed23d",
+  "acceptance": "candidate only pending independent physical audit"
+}

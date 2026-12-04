@@ -1,5 +1,5 @@
 {
-  "status": "PASS_PRODUCER",
+  "status": "PASS",
   "source_commit": "967564608d3e2b799993ee87191b98070ef4ada4",
   "receiver_evidence": "07bf6e185d81561bea8502e33b3773519b3b8f0e",
   "scope": "directed continuous response to frozen 33-column joint receiver; conditional inherited source, metric and integer-dot identities",
@@ -50,5 +50,15 @@
     "integer_fft": "PASS",
     "alias_handling": "exact original frequency phase and sinc; modulo N DFT bins; additive collisions"
   },
-  "assembly_checkpoint_sha256": "8a2c243b180575ac0a9d59b489e23f09cf00b12a07b00bd45167e93c083a444d"
+  "assembly_checkpoint_sha256": "8a2c243b180575ac0a9d59b489e23f09cf00b12a07b00bd45167e93c083a444d",
+  "terminal_matrix_sha256": "b8d5001e23675da24e054505a4c6237c7b0fd1498f66c597c537bd931de06998",
+  "comparison": {
+    "minimum_eigenvalue_diagnostic": 1.0512033565694095e-05,
+    "positive_count_diagnostic": 33,
+    "exact_ldl_positive": true,
+    "lower": "262800839/50000000000000",
+    "Q_gram_defect": "3260419844028770639450337/340282366920938463463374607431768211456",
+    "output_sha256": "4d79dc18fb05b0075318687844a3c67c34366bb5930d50278b37119b6e6ed23d",
+    "acceptance": "candidate only pending independent physical audit"
+  }
 }
