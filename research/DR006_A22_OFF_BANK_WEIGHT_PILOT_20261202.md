@@ -90,3 +90,9 @@ The next off-bank pilot receiver is `eVal_sound`, requiring the frozen `d` and `
 The separate `tailresidual_gen.py` (blob `be19099cef60e0b6ba134c0a75b2cfd13d08857b`) pins the frozen input and the authenticated trial, low-to-tail, pole, full-response and frozen-`q` sources. It computes `xfp` from the frozen `d` boxes and original low moments using the checked positive pole denominator, then supplies `xfp`, `d`, `mu`, low response, pole response, frozen-`q` scalar and tail moment to `eVal_sound`.
 
 Workflow commit `bdffe9e347795c5e83258b2f81e762072428fc83` dispatched [native run 47271067576](https://github.com/monocap-tech/canonical-return/actions/runs/47271067576), in progress at first readback. It audits two declarations per sector, source hashes, terminal marker and standard axiom sets. Trial residuals (0/2) remain unverified until the run passes and receipts are retained; overlapping bank-tail modes and full CR-ALP admission remain open.
+
+## First bank-tail overlap low-pair candidate (2026-12-04 PST)
+
+The next bounded source `tailoverlap_low_gen.py` (blob `0aa86a257852584b4206a231b7ee80b3f751a0d6`) targets the first tail frequencies inside the bank, 87 and 86. It pins the full original frequency manifest, typed and low-physical modules, extracts the already certified bank frequency's diagonal and pole entry boxes, and checks 43 + 42 original low pairs with `lowOne_sound`. This stage supplies the diagonal inputs needed by the later coincident-bank `cmRow_sound` contraction; it does not perform that contraction or claim response/residual coefficients at the overlapping frequencies.
+
+[Native run 47272844622](https://github.com/monocap-tech/canonical-return/actions/runs/47272844622) was pending at first readback. The off-bank residual [run 47271067576](https://github.com/monocap-tech/canonical-return/actions/runs/47271067576) was still in progress. No new PASS or receipt custody is asserted for either.
