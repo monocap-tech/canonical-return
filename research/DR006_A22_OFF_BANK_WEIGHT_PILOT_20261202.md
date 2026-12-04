@@ -96,3 +96,9 @@ Workflow commit `bdffe9e347795c5e83258b2f81e762072428fc83` dispatched [native ru
 The next bounded source `tailoverlap_low_gen.py` (blob `0aa86a257852584b4206a231b7ee80b3f751a0d6`) targets the first tail frequencies inside the bank, 87 and 86. It pins the full original frequency manifest, typed and low-physical modules, extracts the already certified bank frequency's diagonal and pole entry boxes, and checks 43 + 42 original low pairs with `lowOne_sound`. This stage supplies the diagonal inputs needed by the later coincident-bank `cmRow_sound` contraction; it does not perform that contraction or claim response/residual coefficients at the overlapping frequencies.
 
 [Native run 47272844622](https://github.com/monocap-tech/canonical-return/actions/runs/47272844622) was pending at first readback. The off-bank residual [run 47271067576](https://github.com/monocap-tech/canonical-return/actions/runs/47271067576) was still in progress. No new PASS or receipt custody is asserted for either.
+
+## Residual sector-flag compiler repair (2026-12-04 PST)
+
+[Run 47271067576](https://github.com/monocap-tech/canonical-return/actions/runs/47271067576) failed in the sector-1 `XfpSound` proof: the target retained `Bm evenFrame.even` while the computed enclosure used `Bm true`. Both residual declarations printed `sorryAx` from that compiler error. Sector 2 was not compiled, and no residual PASS is claimed.
+
+Generator commit `121852c4420524b870d22e3061e52d8b41ebbe25` proves the fixed frame's Boolean flag explicitly and rewrites the target; workflow commit `96b5168fb552a439eb53de4184b3b0b1a0f290a1` pins blob `781accb0bfa9f428774ef17735bdac9b99087cb3`. [Rerun 47277899660](https://github.com/monocap-tech/canonical-return/actions/runs/47277899660) was pending at readback. The preceding overlap run 47272844622 still uses the failed residual source and cannot certify the overlap step if it stops there. Receipt custody remains pending.
