@@ -38,6 +38,13 @@ def replay(receiver,comparison,result,coordinates):
     assert r['receiver_evidence']=='07bf6e185d81561bea8502e33b3773519b3b8f0e'
     assert hashlib.sha256(Path(receiver).read_bytes()).hexdigest()=='c11d51ae60751ca7825a0c2f6623f4ea6d0b1a88499de27bdb59c2c18adb41fd'
     assert hashlib.sha256(Path(comparison).read_bytes()).hexdigest()==r['comparison']['output_sha256']
+    base=Path(comparison).parent
+    assert hashlib.sha256((base/'assembly-checkpoint.npz').read_bytes()).hexdigest()==r['assembly_checkpoint_sha256']
+    assert hashlib.sha256((base/'terminal-matrix.npz').read_bytes()).hexdigest()==r['terminal_matrix_sha256']
+    with np.load(base/'assembly-checkpoint.npz',allow_pickle=False) as c, np.load(comparison,allow_pickle=False) as z:
+        assert all(np.array_equal(c[k],z[k]) for k in ('Gu','Gz','Gs','Gr','Fup'))
+    with np.load(base/'terminal-matrix.npz',allow_pickle=False) as c, np.load(comparison,allow_pickle=False) as z:
+        assert all(np.array_equal(c[k],z[k]) for k in ('H','L','integer_comparison','scale','Q_gram_defect'))
     assert r['fft_impulse_control']==r['aliased_cell_integral_control']=='PASS'
     assert r['continuous']['exact_shift_overlay']==r['continuous']['integer_fft']=='PASS'
     v=np.load(receiver,allow_pickle=False); a=np.load(comparison,allow_pickle=False)

@@ -1,4 +1,4 @@
-name: W02 INT R3.3b continuous inverse acceptance 33
+name: W02 INT R3.3b.1 checkpointed continuous acceptance 33
 on:
   push:
     branches: [research/cr-int-t1d-ep-targeted-corrector-staged]
@@ -17,6 +17,7 @@ jobs:
         with:
           sparse-checkout: |
             custody/w02-int/audits/w02_r33b_replay.py
+            custody/w02-int/audits/w02_r33b1_terminal.py
       - uses: actions/checkout@v4
         with:
           ref: 07bf6e185d81561bea8502e33b3773519b3b8f0e
@@ -99,23 +100,23 @@ jobs:
           receipt={'status':'INCOMPLETE','source_commit':os.environ['GITHUB_SHA'],'receiver_evidence':'07bf6e185d81561bea8502e33b3773519b3b8f0e','scope':'directed continuous response to frozen 33-column joint receiver; conditional inherited source, metric and integer-dot identities'}
           def save():(out/'result.json').write_text(json.dumps(receipt,indent=2)+'\n')
           try:
-              a=json.loads(read(ev/'result.json','1aec7706d21519bf9b9be96fa673f6ce5ddcc9d0',True));assert a['status']=='PASS_RECEIVER'
-              assert a['columns']==n and a['sampled']['positive_count']==n and a['sampled']['minimum_eigenvalue']>0
-              assert a['receiver_sha256']=='c11d51ae60751ca7825a0c2f6623f4ea6d0b1a88499de27bdb59c2c18adb41fd'
-              v=npz(read(ev/'receiver.npz',a['receiver_sha256']))
-              assert a['sampled']['response_sha256']=='cdc1f9d2318796b3611f203dfeb60bade6103a1addd7389cbe160797f1059641'
-              b=read(ev/'inverse-proposal.npz',a['sampled']['response_sha256']);prop=npz(b)
+              receiver_receipt=json.loads(read(ev/'result.json','1aec7706d21519bf9b9be96fa673f6ce5ddcc9d0',True));assert receiver_receipt['status']=='PASS_RECEIVER'
+              assert receiver_receipt['columns']==n and receiver_receipt['sampled']['positive_count']==n and receiver_receipt['sampled']['minimum_eigenvalue']>0
+              assert receiver_receipt['receiver_sha256']=='c11d51ae60751ca7825a0c2f6623f4ea6d0b1a88499de27bdb59c2c18adb41fd'
+              v=npz(read(ev/'receiver.npz',receiver_receipt['receiver_sha256']))
+              assert receiver_receipt['sampled']['response_sha256']=='cdc1f9d2318796b3611f203dfeb60bade6103a1addd7389cbe160797f1059641'
+              b=read(ev/'inverse-proposal.npz',receiver_receipt['sampled']['response_sha256']);prop=npz(b)
               U=prop['step'];R=int(prop['step_scale']);nc=int(prop['cells'])
               assert U.dtype==np.int64 and U.shape==(131072,n) and nc==131072 and R==10**12
               assert max(abs(int(x)) for x in U.flat)<2**62
               assert v['neumann'].shape==(32768,n) and v['trig_center'].shape==(5143,n) and v['pole_coeff'].shape==(1,n)
               assert np.array_equal(v['ms'],np.arange(1,65536,2))
-              assert a['coordinates_sha256']=='4c6bf100e48b221bc070ad48d54ff9d65dc5ac62210b7ddc61057a57ac52d650'
-              coords=npz(read(ev/'trial-coordinates.npz',a['coordinates_sha256']))
+              assert receiver_receipt['coordinates_sha256']=='4c6bf100e48b221bc070ad48d54ff9d65dc5ac62210b7ddc61057a57ac52d650'
+              coords=npz(read(ev/'trial-coordinates.npz',receiver_receipt['coordinates_sha256']))
               q=obj(coords['Q']);den=int(coords['Qscale']);assert q.shape==(119,n)
-              qdef=rows(rat(q.T@q,den*den)-np.eye(n,dtype=object));assert 0<=qdef<1 and qdef==F(a['Q_gram_defect'])
-              receipt['sampled_proposal']={'cells':nc,'response_sha256':sha(b),'max_relative_residual':a['sampled']['max_relative_residual'],'scope':'exact frozen step proposal; no new sampled solve'}
-              receipt['coordinates_sha256']=a['coordinates_sha256'];receipt['columns']=n;save()
+              qdef=rows(rat(q.T@q,den*den)-np.eye(n,dtype=object));assert 0<=qdef<1 and qdef==F(receiver_receipt['Q_gram_defect'])
+              receipt['sampled_proposal']={'cells':nc,'response_sha256':sha(b),'max_relative_residual':receiver_receipt['sampled']['max_relative_residual'],'scope':'exact frozen step proposal; no new sampled solve'}
+              receipt['coordinates_sha256']=receiver_receipt['coordinates_sha256'];receipt['columns']=n;save()
               del b,prop
               # Double circle [-4,12), physical cells [-2,2). On this circle
               # all even and odd sine labels are integer Fourier frequencies.
@@ -267,6 +268,14 @@ jobs:
               assert PV.shape==PS.shape==(nc,n) and SC.shape==(len(rj),n)
               ePV=sqrtup(F(4*n))*pv_point;ePS=sqrtup(F(4*n))*sur_point
               Gu=h*rat(gram(U),R*R);nu=sqrtup(rows(Gu))
+              # Persist costly Fourier products before shift overlay. Each file
+              # is below the single-blob limit and has exact integer contents.
+              for name,arr in [('PV',PV),('PS',PS),('SC',np.array(SC,str))]:
+                  dst=out/f'averages-{name}.npz'
+                  np.savez_compressed(dst,values=arr,scale=str(G if name=='SC' else R))
+              receipt['averages_checkpoint']={'files':{f'averages-{k}.npz':sha((out/f'averages-{k}.npz').read_bytes()) for k in ('PV','PS','SC')},
+                  'ePV':str(ePV),'ePS':str(ePS),'coefficient_error':str(coeferr)}
+              save()
               # Exact shifted step operator on the physical interval:
               # (1+6/5*399/50)u - 6/5 sum kappa (u(x-a)+u(x+a)).
               # Shift breakpoints are rationally enclosed; no midpoint
@@ -290,11 +299,11 @@ jobs:
                       k=p
                       while k<=54:pp[k]=p;k*=p
               assert len(pp)==24
-              for a,p in pp.items():
-                  weight=-F(6,5)*logi(I(p))/sqrtint(a)
+              for prime_power,p in pp.items():
+                  weight=-F(6,5)*logi(I(p))/sqrtint(prime_power)
                   w,ew=grid(weight,W)
                   for s in (-1,1):
-                      v0=s*logi(I(a))/h
+                      v0=s*logi(I(prime_power))/h
                       k=v0.l//D;assert v0.h//D==k
                       th,eth=grid(v0-k,W);assert 0<=th<=W
                       left=i64(obj(shift(k+1))*w//W)
@@ -339,6 +348,11 @@ jobs:
               PR=i64(obj(PV)-obj(PS)-obj(Zbar));ePR=ePV+ePS+eZbar
               Gr=inflate(h*rat(gram(PR),R*R),ePR)+young(Gz,Gs)
               assert np.array_equal(Gr,Gr.T)
+              # Save directed residual and shift means before terminal algebra.
+              dst=out/'residual-checkpoint.npz'
+              np.savez_compressed(dst,Gu=np.array(Gu,str),Gz=np.array(Gz,str),Gs=np.array(Gs,str),Gr=np.array(Gr,str),
+                  Zbar=Zbar,scale=str(R),ePV=str(ePV),ePS=str(ePS),eZbar=str(eZbar),nu=str(nu),cell_width=str(h))
+              receipt['residual_checkpoint_sha256']=sha(dst.read_bytes())
               receipt['continuous']={'cell_count':nc,'cell_width':str(h),'fourier_size':N,'shift_breakpoints':len(shifts),'mean_residual_norm_upper':float(sqrtup(rows(inflate(h*rat(gram(PR),R*R),ePR)))),'shift_variance_norm_squared_upper':float(rows(Gz)),'smooth_variance_norm_squared_upper':float(rows(Gs)),'continuous_residual_gram_norm_upper':float(rows(Gr)),'projection_errors':{'v':str(ePV),'surplus':str(ePS),'shift':str(eZbar)},'exact_shift_overlay':'PASS','integer_fft':'PASS','alias_handling':'exact original frequency phase and sinc; modulo N DFT bins; additive collisions'}
               save()
               # M>=I inherited; for r=v-Mu,
@@ -347,35 +361,33 @@ jobs:
               # Representation transport uses the existing weighted D.
               cross=h*rat(gram(U,PV),R*R);mc=h*rat(gram(U,i64(obj(PS)+obj(Zbar))),R*R)
               Fup=2*sym(cross)-sym(mc)+nu*(2*ePV+ePS+eZbar)*np.eye(n,dtype=object)
-              delta=F(str(v['delta']));t=F(str(v['t']));mu=F(str(v['mu']));assert delta>0 and t>0 and mu==F(53,10000)
-              H=Fup+(1+delta*(1+1/t))*Gr+delta*(1+t)*Gu
-              E=fr(v['E']);pen=fr(v['penalty']);er=F(str(v['energy_error']))
-              L=E-pen-H/mu-er*np.eye(n,dtype=object);assert np.array_equal(L,L.T)
-              eig=np.linalg.eigvalsh(np.array(L,float))
-              # Exact lower comparison via symmetric integer flooring and
-              # diagonal subtraction, followed by exact rational LDL.
-              S=10**14
-              A=np.vectorize(lambda x:int(x*S//1),otypes=[object])(L)-n*np.eye(n,dtype=object)
-              def ldl(k):
-                  B=rat(A-k*np.eye(n,dtype=object),S)
-                  for i in range(n):
-                      a=B[i,i]
-                      if a<=0:return False
-                      for j in range(i+1,n):
-                          for l in range(j,n):B[l,j]=B[j,l]=B[l,j]-B[l,i]*B[j,i]/a
-                  return True
-              positive=ldl(0);lower=F(0)
-              if positive:
-                  k=max(0,int(eig[0]*S/2));assert ldl(k);lower=F(k,S)
-              # Verify rank of the actual frozen head coordinates.
-              assert qdef==F(a['Q_gram_defect'])
-              dest=out/'comparison.npz'
-              np.savez_compressed(dest,Gu=np.array(Gu,str),Gz=np.array(Gz,str),Gs=np.array(Gs,str),Gr=np.array(Gr,str),Fup=np.array(Fup,str),H=np.array(H,str),L=np.array(L,str),integer_comparison=np.array(A,str),scale=str(S),Q_gram_defect=str(qdef),lower=str(lower))
-              receipt['comparison']={'minimum_eigenvalue_diagnostic':float(eig[0]),'positive_count_diagnostic':int(sum(eig>0)),'exact_ldl_positive':positive,'lower':str(lower),'Q_gram_defect':str(qdef),'output_sha256':sha(dest.read_bytes()),'acceptance':'candidate only pending independent physical audit' if positive else 'insufficient upper bound; no negativity inference'}
-              receipt['status']='PASS';save()
+              # No terminal LDL or coordinate receipt assertion in this producer.
+              # Durable exact input for independently executable terminal stage.
+              dst=out/'assembly-checkpoint.npz'
+              np.savez_compressed(dst,Gu=np.array(Gu,str),Gz=np.array(Gz,str),Gs=np.array(Gs,str),Gr=np.array(Gr,str),
+                  cross=np.array(cross,str),mc=np.array(mc,str),Fup=np.array(Fup,str),
+                  ePV=str(ePV),ePS=str(ePS),eZbar=str(eZbar),nu=str(nu),Q_gram_defect=str(qdef))
+              receipt['assembly_checkpoint_sha256']=sha(dst.read_bytes())
+              receipt['status']='PASS_PRODUCER';save()
+              print('PASS_PRODUCER exact continuous checkpoint',receipt['assembly_checkpoint_sha256'],flush=True)
           except Exception as e:
               receipt['error']=repr(e);receipt['traceback']=traceback.format_exc();save();raise
           PY
+      - name: Persist pre-terminal checkpoint
+        if: always()
+        run: |
+          mkdir -p custody/w02-int/r33b-continuous
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="research/cr-int-w02-r33b-checkpoint-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git add --sparse -f custody/w02-int/r33b-continuous/
+          git commit -m "W02 R3.3b.1 pre-terminal continuous checkpoint ${GITHUB_RUN_ID}"
+          git push origin "HEAD:refs/heads/$branch"
+      - name: Exact terminal assembly and sign test
+        run: |
+          set -o pipefail
+          python custody/w02-int/audits/w02_r33b1_terminal.py receiver-evidence/custody/w02-int/r33a-receiver custody/w02-int/r33b-continuous | tee custody/w02-int/r33b-continuous/terminal.log
       - name: Independent exact terminal replay
         run: |
           set -o pipefail
