@@ -1,0 +1,222 @@
+{
+  "stage": "DR006-A2.2 off-bank correction contraction",
+  "run_id": 47215767791,
+  "job_id": 144674780608,
+  "head_sha": "419c1d1cfe9e2339b3bd267f955e9bcda3373b23",
+  "generator_blob": "c4ed7f96b19dc5c99f84d067033494ef24d1274e",
+  "workflow_blob": "44c086d1dcaf8ea1d94b5e688a74cbb12b6ab845",
+  "conclusion": "success",
+  "terminal_marker": "PASS_DR006A22_CORRECTION_ROWS_NO_ADMISSION",
+  "correction_coefficients": 85,
+  "response_coefficients": 0,
+  "residual_coefficients": 0,
+  "CR_ALP_admitted": false,
+  "sources": [
+    {
+      "CR_ALP_admitted": false,
+      "correction_coefficients": 43,
+      "frequency": 851,
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "max_entry_width": 550227561,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "dfd1b4dd372db9fd198fa546a3049a56006352d1faa7b575b910b8d6aeb50e7b",
+      "status": "SOURCE_ONLY",
+      "tailfreq_sha256": "b7dc98216439294f97e5450d7f9af51a60cbb1d739dc600bad667474479bdbf6",
+      "taillow_sha256": "e2d4bf88ea0e3ef7f43f1c398e0915fb9981a07dc52afd188d9d56b3fc8940fc",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "correction_coefficients": 42,
+      "frequency": 852,
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "max_entry_width": 402424583,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "438b21dba7dd8eed2ab4bef797ad1dfb5178c1f70f489113fe01218359932ae8",
+      "status": "SOURCE_ONLY",
+      "tailfreq_sha256": "83eab88a123f39ef78ec8b6bc557e2bbf25e1e3a364d428850023bb598d1b52b",
+      "taillow_sha256": "b9b31305531d045f3293056c5d1b22d6f742a53f9f9253ad6af4bb9e0333fba1",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    }
+  ],
+  "receipts": [
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "propext"
+      ],
+      "correction_coefficients": 43,
+      "frequency": 851,
+      "generator_sha256": "258e0f2cf32b40b0557314521f2f39cc46781cc351cd8871264bf95efa64ae97",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "name": "CRALP.Driver.S1TailCorr851Check",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "dfd1b4dd372db9fd198fa546a3049a56006352d1faa7b575b910b8d6aeb50e7b",
+      "status": "PASS_OFF_BANK_CORRECTION",
+      "tailfreq_sha256": "b7dc98216439294f97e5450d7f9af51a60cbb1d739dc600bad667474479bdbf6",
+      "taillow_sha256": "e2d4bf88ea0e3ef7f43f1c398e0915fb9981a07dc52afd188d9d56b3fc8940fc",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correction_coefficients": 43,
+      "frequency": 851,
+      "generator_sha256": "258e0f2cf32b40b0557314521f2f39cc46781cc351cd8871264bf95efa64ae97",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "name": "CRALP.Driver.S1TailCorr851Bank",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "dfd1b4dd372db9fd198fa546a3049a56006352d1faa7b575b910b8d6aeb50e7b",
+      "status": "PASS_OFF_BANK_CORRECTION",
+      "tailfreq_sha256": "b7dc98216439294f97e5450d7f9af51a60cbb1d739dc600bad667474479bdbf6",
+      "taillow_sha256": "e2d4bf88ea0e3ef7f43f1c398e0915fb9981a07dc52afd188d9d56b3fc8940fc",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correction_coefficients": 43,
+      "frequency": 851,
+      "generator_sha256": "258e0f2cf32b40b0557314521f2f39cc46781cc351cd8871264bf95efa64ae97",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "name": "CRALP.Driver.S1TailCorr851Contract",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "dfd1b4dd372db9fd198fa546a3049a56006352d1faa7b575b910b8d6aeb50e7b",
+      "status": "PASS_OFF_BANK_CORRECTION",
+      "tailfreq_sha256": "b7dc98216439294f97e5450d7f9af51a60cbb1d739dc600bad667474479bdbf6",
+      "taillow_sha256": "e2d4bf88ea0e3ef7f43f1c398e0915fb9981a07dc52afd188d9d56b3fc8940fc",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correction_coefficients": 43,
+      "frequency": 851,
+      "generator_sha256": "258e0f2cf32b40b0557314521f2f39cc46781cc351cd8871264bf95efa64ae97",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "name": "CRALP.Driver.S1TailCorr851Sound",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "dfd1b4dd372db9fd198fa546a3049a56006352d1faa7b575b910b8d6aeb50e7b",
+      "status": "PASS_OFF_BANK_CORRECTION",
+      "tailfreq_sha256": "b7dc98216439294f97e5450d7f9af51a60cbb1d739dc600bad667474479bdbf6",
+      "taillow_sha256": "e2d4bf88ea0e3ef7f43f1c398e0915fb9981a07dc52afd188d9d56b3fc8940fc",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "propext"
+      ],
+      "correction_coefficients": 42,
+      "frequency": 852,
+      "generator_sha256": "258e0f2cf32b40b0557314521f2f39cc46781cc351cd8871264bf95efa64ae97",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "name": "CRALP.Driver.S2TailCorr852Check",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "438b21dba7dd8eed2ab4bef797ad1dfb5178c1f70f489113fe01218359932ae8",
+      "status": "PASS_OFF_BANK_CORRECTION",
+      "tailfreq_sha256": "83eab88a123f39ef78ec8b6bc557e2bbf25e1e3a364d428850023bb598d1b52b",
+      "taillow_sha256": "b9b31305531d045f3293056c5d1b22d6f742a53f9f9253ad6af4bb9e0333fba1",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correction_coefficients": 42,
+      "frequency": 852,
+      "generator_sha256": "258e0f2cf32b40b0557314521f2f39cc46781cc351cd8871264bf95efa64ae97",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "name": "CRALP.Driver.S2TailCorr852Bank",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "438b21dba7dd8eed2ab4bef797ad1dfb5178c1f70f489113fe01218359932ae8",
+      "status": "PASS_OFF_BANK_CORRECTION",
+      "tailfreq_sha256": "83eab88a123f39ef78ec8b6bc557e2bbf25e1e3a364d428850023bb598d1b52b",
+      "taillow_sha256": "b9b31305531d045f3293056c5d1b22d6f742a53f9f9253ad6af4bb9e0333fba1",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correction_coefficients": 42,
+      "frequency": 852,
+      "generator_sha256": "258e0f2cf32b40b0557314521f2f39cc46781cc351cd8871264bf95efa64ae97",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "name": "CRALP.Driver.S2TailCorr852Contract",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "438b21dba7dd8eed2ab4bef797ad1dfb5178c1f70f489113fe01218359932ae8",
+      "status": "PASS_OFF_BANK_CORRECTION",
+      "tailfreq_sha256": "83eab88a123f39ef78ec8b6bc557e2bbf25e1e3a364d428850023bb598d1b52b",
+      "taillow_sha256": "b9b31305531d045f3293056c5d1b22d6f742a53f9f9253ad6af4bb9e0333fba1",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correction_coefficients": 42,
+      "frequency": 852,
+      "generator_sha256": "258e0f2cf32b40b0557314521f2f39cc46781cc351cd8871264bf95efa64ae97",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "name": "CRALP.Driver.S2TailCorr852Sound",
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "438b21dba7dd8eed2ab4bef797ad1dfb5178c1f70f489113fe01218359932ae8",
+      "status": "PASS_OFF_BANK_CORRECTION",
+      "tailfreq_sha256": "83eab88a123f39ef78ec8b6bc557e2bbf25e1e3a364d428850023bb598d1b52b",
+      "taillow_sha256": "b9b31305531d045f3293056c5d1b22d6f742a53f9f9253ad6af4bb9e0333fba1",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    }
+  ]
+}
