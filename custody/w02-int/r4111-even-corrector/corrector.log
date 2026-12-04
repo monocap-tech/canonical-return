@@ -1,0 +1,10 @@
+four sampled responses checkpointed
+retained DCT restriction and adjoint PASS 1.4738373282224826e-19 2.78567960528258e-19
+Traceback (most recent call last):
+  File "/home/runner/work/canonical-return/canonical-return/custody/w02-int/audits/w02_r4111_even_corrector.py", line 301, in <module>
+    hi=min(lo+32,len(cand));n=cand[lo:hi];C=R@constraint(n)
+                                              ~~~~~~~~~~^^^
+  File "/home/runner/work/canonical-return/canonical-return/custody/w02-int/audits/w02_r4111_even_corrector.py", line 243, in constraint
+    Hn=E.T@(overlap(n)-f0[:,None]*ref[ii])
+            ~~~~~~~^^^
+TypeError: 'numpy.ndarray' object is not callable
