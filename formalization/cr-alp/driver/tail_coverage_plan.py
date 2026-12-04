@@ -41,6 +41,11 @@ def plan(source: Path, chunk_size: int):
     assert off_bank[0] == (851 if s == 1 else 852)
     assert tail[-1] == (2047 if s == 1 else 2048)
     pilot = {"overlap": overlap[0], "off_bank": off_bank[0]}
+    pilot_batches = [
+        {"id": f"S{s}-pilot-{kind}", "kind": kind, "modes": [j],
+         "obligations": list(OBLIGATIONS), "status": "RECEIPTS_TO_CHECK"}
+        for kind, j in pilot.items()
+    ]
     batches = []
     for kind, items in (("overlap", overlap), ("off_bank", off_bank)):
         remaining = items[1:]
@@ -52,13 +57,17 @@ def plan(source: Path, chunk_size: int):
     assert len(scheduled) == len(set(scheduled))
     assert set(scheduled) == set(tail) - set(pilot.values())
     assert len(scheduled) == len(tail) - 2
+    all_scheduled = [j for batch in pilot_batches + batches for j in batch["modes"]]
+    assert len(all_scheduled) == len(set(all_scheduled)) == len(tail)
+    assert set(all_scheduled) == set(tail)
     return {
         "stage": "DR006-A2.2 full-tail coverage plan",
         "sector": sector, "input_sha256": digest, "chunk_size": chunk_size,
         "limit_exclusive": LIMIT, "low_count": len(low),
         "bank_count": len(bank), "tail_count": len(tail),
         "overlap_count": len(overlap), "off_bank_count": len(off_bank),
-        "pilot_modes": pilot, "remaining_count": len(scheduled),
+        "pilot_modes": pilot, "pilot_batches": pilot_batches,
+        "remaining_count": len(scheduled),
         "response_coefficients_required": len(tail) * n,
         "residual_coefficients_required": len(tail),
         "inverse_weights_required": len(tail),
@@ -78,5 +87,5 @@ if __name__ == "__main__":
         raise FileExistsError(args.out)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
-    print(json.dumps({k: v for k, v in result.items() if k != "batches"},
+    print(json.dumps({k: v for k, v in result.items() if k not in ("batches", "pilot_batches")},
                      sort_keys=True))
