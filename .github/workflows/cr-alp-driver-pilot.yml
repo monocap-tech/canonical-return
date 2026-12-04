@@ -664,3 +664,49 @@ jobs:
           PY
           done
           echo PASS_DR006A22_CORRECTION_ROWS_NO_ADMISSION
+
+      - name: Verify DR006-A2.2 off-bank full response rows
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C cr hash-object formalization/cr-alp/driver/tailresponse_gen.py)" = 9fc29e68f072e3a64f0a1993c3ede0dcfa34fd65
+          for s in 1 2; do
+            python3 -B cr/formalization/cr-alp/driver/tailresponse_gen.py "$RUNNER_TEMP/replay/out/data$s.json" "$RUNNER_TEMP/typed" "$RUNNER_TEMP/lowphysical" "$RUNNER_TEMP/trial" "$RUNNER_TEMP/taillow" "$RUNNER_TEMP/tailpole" "$RUNNER_TEMP/tailcorr" "$RUNNER_TEMP/tailresponse"
+          done
+          cd wl
+          export LEAN_PATH="$PWD/cralp:${LEAN_PATH:-}"
+          for s in 1 2; do
+            j=$((850+s))
+            mod="S$s""TailResponse$j"
+            cp "$RUNNER_TEMP/tailresponse/$mod.lean" cralp/
+            /usr/bin/time -f "%E %M KB" timeout 40m lake env lean -R cralp -o "cralp/$mod.olean" "cralp/$mod.lean" 2>&1 | tee "$RUNNER_TEMP/$mod.log"
+            python3 - "$s" "$j" "$RUNNER_TEMP/$mod.log" <<'PY'
+          import hashlib,json,os,re,sys
+          from pathlib import Path
+          s,j,log=sys.argv[1],int(sys.argv[2]),Path(sys.argv[3]).read_text()
+          src=Path("cralp")/f"S{s}TailResponse{j}.lean"
+          body=src.read_text()
+          names=[f"CRALP.Driver.S{s}TailResponse{j}{k}" for k in ("Qcol","Tail","BmPos","PvSound","CorrSound","Sound")]
+          assert re.findall(r"(?m)^#print axioms ([\w.]+)$",body)==names
+          assert not re.search(r"\b(?:sorry|admit|sorryAx|axiom|native_decide)\b",body)
+          assert not re.search(r"(?m)^\s*(?:error:|.*: error:)",log)
+          def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+          for name in names:
+              hits=re.findall(r"(?m)^'"+re.escape(name)+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)\s*$",log)
+              assert len(hits)==1,(name,hits)
+              axioms={a.strip() for a in hits[0].split(",") if a.strip()}
+              assert axioms<={"propext","Classical.choice","Quot.sound"},axioms
+              print(json.dumps({"status":"PASS_OFF_BANK_RESPONSE","name":name,"sector":s,
+                "frequency":j,"axioms":sorted(axioms),"generator_sha256":sha(Path("..")/"cr"/"formalization"/"cr-alp"/"driver"/"tailresponse_gen.py"),
+                "source_sha256":sha(src),"input_sha256":sha(Path(os.environ["RUNNER_TEMP"])/"replay"/"out"/f"data{s}.json"),
+                "typed_sha256":sha(Path("cralp")/f"S{s}Typed.lean"),
+                "lowphysical_sha256":sha(Path("cralp")/f"S{s}LowPhysical.lean"),
+                "trial_sha256":sha(Path("cralp")/f"S{s}Trial.lean"),
+                "taillow_sha256":sha(Path("cralp")/f"S{s}TailLow{j}.lean"),
+                "tailpole_sha256":sha(Path("cralp")/f"S{s}TailPole{j}.lean"),
+                "tailcorr_sha256":sha(Path("cralp")/f"S{s}TailCorr{j}.lean"),
+                "response_coefficients":43 if s=="1" else 42,
+                "residual_coefficients":0,"CR_ALP_admitted":False},sort_keys=True))
+          PY
+          done
+          echo PASS_DR006A22_RESPONSE_ROWS_NO_ADMISSION
