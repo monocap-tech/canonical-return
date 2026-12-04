@@ -1,0 +1,27 @@
+PASS 32768 x 503 action inventory 1f651dc8f79bf35dff06bd201a73143ef2cf8d8712fe66de5a007adfce40ef2f
+sampled projection complete; operator norm drift 0.0004144988768871528
+{
+  "selected": {
+    "positive_proxy_count": 37,
+    "proxy32": 4.904888756121423e-10,
+    "proxy33": 1.8287987824001695e-12,
+    "proxy48": -52.09550525417247,
+    "proxy87": -650.0731533971302,
+    "min": -1573.9747097112268,
+    "max": 0.9998513349047694,
+    "trace": -45261.55034495892,
+    "name": "galerkin",
+    "coarse": {
+      "positive_proxy_count": 37,
+      "proxy32": 4.908224055352374e-10,
+      "proxy33": 1.5235158498099179e-12,
+      "proxy48": -52.09527206838801,
+      "proxy87": -650.0731573877753,
+      "min": -1573.9748015810835,
+      "max": 0.9998513449668339,
+      "trace": -45261.5526512005
+    },
+    "corrector_frobenius": 2.3016744554651196
+  },
+  "sample_drift": 0.0004144988768871528
+}
