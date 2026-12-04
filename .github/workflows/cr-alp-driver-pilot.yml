@@ -848,7 +848,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C cr hash-object formalization/cr-alp/driver/tailoverlap_corr_gen.py)" = 3a0282a39473c568891dabb99067476af6d21999
+          test "$(git -C cr hash-object formalization/cr-alp/driver/tailoverlap_corr_gen.py)" = 043642c873f6f136f74c4ee85cd1ec205b66eb92
           for s in 1 2; do
             python3 -B cr/formalization/cr-alp/driver/tailoverlap_corr_gen.py "$RUNNER_TEMP/replay/out/data$s.json" "$RUNNER_TEMP/closure/sector$s" "$RUNNER_TEMP/typed" "$RUNNER_TEMP/lowphysical" "$RUNNER_TEMP/tailoverlaplow" "$RUNNER_TEMP/tailoverlapcorr"
           done
@@ -889,3 +889,47 @@ jobs:
           PY
           done
           echo PASS_DR006A22_FIRST_BANK_TAIL_CORRECTION_NO_ADMISSION
+
+      - name: Verify DR006-A2.2 first bank-tail overlap pole response
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C cr hash-object formalization/cr-alp/driver/tailoverlap_pole_gen.py)" = 97078dc8455dbc903e05c9b3f6053dc9a1f36e3d
+          for s in 1 2; do
+            j=$((2*(43-(s-1))+s))
+            python3 -B cr/formalization/cr-alp/driver/tailoverlap_pole_gen.py "$RUNNER_TEMP/replay/out/data$s.json" "$RUNNER_TEMP/tailoverlaplow" "$RUNNER_TEMP/tailoverlappole"
+          done
+          cd wl
+          export LEAN_PATH="$PWD/cralp:${LEAN_PATH:-}"
+          for s in 1 2; do
+            j=$((2*(43-(s-1))+s))
+            mod="S$s""TailOverlapPole$j"
+            cp "$RUNNER_TEMP/tailoverlappole/$mod.lean" cralp/
+            /usr/bin/time -f "%E %M KB" timeout 30m lake env lean -R cralp -o "cralp/$mod.olean" "cralp/$mod.lean" 2>&1 | tee "$RUNNER_TEMP/$mod.log"
+            python3 - "$s" "$j" "$RUNNER_TEMP/$mod.log" <<'PY'
+          import hashlib,json,os,re,sys
+          from pathlib import Path
+          s,j,log=sys.argv[1],int(sys.argv[2]),Path(sys.argv[3]).read_text()
+          src=Path("cralp")/f"S{s}TailOverlapPole{j}.lean"
+          body=src.read_text()
+          names=[f"CRALP.Driver.S{s}TailOverlapPole{j}{k}" for k in ("CmOk","CmSound","ResponseSound")]
+          assert re.findall(r"(?m)^#print axioms ([\w.]+)$",body)==names
+          assert not re.search(r"\b(?:sorry|admit|sorryAx|axiom|native_decide)\b",body)
+          assert not re.search(r"(?m)^\s*(?:error:|.*: error:)",log)
+          def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+          for name in names:
+              hits=re.findall(r"(?m)^'"+re.escape(name)+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)\s*$",log)
+              assert len(hits)==1,(name,hits)
+              axioms={a.strip() for a in hits[0].split(",") if a.strip()}
+              assert axioms<={"propext","Classical.choice","Quot.sound"},axioms
+              print(json.dumps({"status":"PASS_BANK_TAIL_OVERLAP_POLE","name":name,
+                "sector":s,"frequency":j,"axioms":sorted(axioms),
+                "generator_sha256":sha(Path("..")/"cr"/"formalization"/"cr-alp"/"driver"/"tailoverlap_pole_gen.py"),
+                "source_sha256":sha(src),
+                "input_sha256":sha(Path(os.environ["RUNNER_TEMP"])/"replay"/"out"/f"data{s}.json"),
+                "overlaplow_sha256":sha(Path("cralp")/f"S{s}TailOverlapLow{j}.lean"),
+                "response_coefficients":0,"residual_coefficients":0,
+                "CR_ALP_admitted":False},sort_keys=True))
+          PY
+          done
+          echo PASS_DR006A22_FIRST_BANK_TAIL_POLE_NO_ADMISSION
