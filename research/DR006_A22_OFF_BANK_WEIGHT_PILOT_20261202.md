@@ -84,3 +84,9 @@ The superseded [run 47237089728](https://github.com/monocap-tech/canonical-retur
 The frozen inputs, typed/low-physical/trial/low-tail/pole/correction source hashes, generated-source hashes and exact declaration sets were checked. [Response receipts](https://github.com/monocap-tech/canonical-return/blob/0b04648401c2bc72de4eb3a1dbc8fcb33189e96a/custody/cr-alp-driver/DR006A22-response-run-47246208137/receipts.json) and [frozen-q receipts](https://github.com/monocap-tech/canonical-return/blob/c0c6884592a854575ca942cc78edaae95857c950/custody/cr-alp-driver/DR006A22-q-run-47246208137/receipts.json) passed exact remote readback.
 
 The next off-bank pilot receiver is `eVal_sound`, requiring the frozen `d` and `mu`, the trial moment `xfp`, low responses, pole response, certified frozen-`q` scalar and tail moment. Trial residual coefficients (0/2) remain unverified. Overlapping bank-tail modes and full CR-ALP admission remain open.
+
+## Original trial residual pilot (2026-12-04 PST)
+
+The separate `tailresidual_gen.py` (blob `be19099cef60e0b6ba134c0a75b2cfd13d08857b`) pins the frozen input and the authenticated trial, low-to-tail, pole, full-response and frozen-`q` sources. It computes `xfp` from the frozen `d` boxes and original low moments using the checked positive pole denominator, then supplies `xfp`, `d`, `mu`, low response, pole response, frozen-`q` scalar and tail moment to `eVal_sound`.
+
+Workflow commit `bdffe9e347795c5e83258b2f81e762072428fc83` dispatched [native run 47271067576](https://github.com/monocap-tech/canonical-return/actions/runs/47271067576), in progress at first readback. It audits two declarations per sector, source hashes, terminal marker and standard axiom sets. Trial residuals (0/2) remain unverified until the run passes and receipts are retained; overlapping bank-tail modes and full CR-ALP admission remain open.
