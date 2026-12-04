@@ -1113,7 +1113,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C cr hash-object formalization/cr-alp/driver/tailweighted_prefix_gen.py)" = d67091a1aeac0b0e4f4d903783d79c1f7c61f1c3
+          test "$(git -C cr hash-object formalization/cr-alp/driver/tailweighted_prefix_gen.py)" = bbd9e9caa6a56567f02787ebc860d3179f5cd839
           for s in 1 2; do
             python3 -B cr/formalization/cr-alp/driver/tailweighted_prefix_gen.py "$RUNNER_TEMP/replay/out/data$s.json" "$RUNNER_TEMP/tailweight" "$RUNNER_TEMP/tailresidual" "$RUNNER_TEMP/tailweightedprefix"
           done
