@@ -1,0 +1,79 @@
+fourth batch inverse and inverse-square 1 /16
+fourth batch inverse and inverse-square 2 /16
+fourth batch inverse and inverse-square 3 /16
+fourth batch inverse and inverse-square 4 /16
+fourth batch inverse and inverse-square 5 /16
+fourth batch inverse and inverse-square 6 /16
+fourth batch inverse and inverse-square 7 /16
+fourth batch inverse and inverse-square 8 /16
+fourth batch inverse and inverse-square 9 /16
+fourth batch inverse and inverse-square 10 /16
+fourth batch inverse and inverse-square 11 /16
+fourth batch inverse and inverse-square 12 /16
+fourth batch inverse and inverse-square 13 /16
+fourth batch inverse and inverse-square 14 /16
+fourth batch inverse and inverse-square 15 /16
+fourth batch inverse and inverse-square 16 /16
+{
+  "selected": {
+    "status": "PASS_SAMPLED_OPTIMUM",
+    "delta": 5.12,
+    "t": 0.125,
+    "weights": [
+      0.68,
+      0.17,
+      0.02,
+      0.02,
+      0.08,
+      0.03
+    ],
+    "charged_energy": true,
+    "energy_young_eta": 0.25,
+    "constraint_metric_min": 0.29452474192536415,
+    "hessian_min": 21.89070672528354,
+    "stationarity_relative": 3.9795947215359215e-16,
+    "square_completion_difference": 5.68571070541831e-13,
+    "proxy4": 0.1619807501126616,
+    "proxy5": -0.0001870223418528596,
+    "proxy8": -0.00026788383685111576,
+    "positive_count": 4,
+    "above_1e-4": 4,
+    "corrector_norm": 1.0294885493009234
+  },
+  "zero_transport": {
+    "status": "PASS_SAMPLED_OPTIMUM",
+    "delta": 0.0,
+    "t": 0.0,
+    "weights": null,
+    "charged_energy": true,
+    "energy_young_eta": 0.25,
+    "constraint_metric_min": 0.18779298920240775,
+    "hessian_min": 12.444133566548967,
+    "stationarity_relative": 4.3920039719342607e-16,
+    "square_completion_difference": 3.981375438215108e-13,
+    "proxy4": 0.31048920060641894,
+    "proxy5": -1.2175300142100932e-06,
+    "proxy8": -4.188451105147986e-05,
+    "positive_count": 4,
+    "above_1e-4": 4,
+    "corrector_norm": 1.0833814095710266
+  },
+  "unbounded_error_free_center": {
+    "status": "PASS_SAMPLED_OPTIMUM",
+    "delta": 0.0,
+    "t": 0.0,
+    "weights": null,
+    "charged_energy": false,
+    "energy_young_eta": 0.25,
+    "constraint_metric_min": 0.18779298920240775,
+    "hessian_min": 12.444133566548967,
+    "stationarity_relative": 4.3920039719342607e-16,
+    "square_completion_difference": 3.981426057902262e-13,
+    "proxy4": 0.3104893073943691,
+    "proxy5": -1.1107420642320702e-06,
+    "proxy8": -4.1777723115444087e-05,
+    "positive_count": 4,
+    "above_1e-4": 4,
+    "corrector_norm": 1.0833814095710266
+  }
+}
