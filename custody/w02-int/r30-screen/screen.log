@@ -1,0 +1,12 @@
+{
+  "selected": {
+    "relative_cutoff": 1e-06,
+    "proposal_rank": 384,
+    "cutoff": 2.167320562447462e-05,
+    "min": -9.446138015513288e-16,
+    "max": 0.9999999999999969,
+    "trace": 82.4744694420764,
+    "negative_diagnostic": 6
+  },
+  "negative_upper_candidates": []
+}
