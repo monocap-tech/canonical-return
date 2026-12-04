@@ -1,0 +1,3889 @@
+[
+  {
+    "stage": "BK",
+    "member": "even/bk_basis.py",
+    "bytes": 3385,
+    "sha256": "603d1d958b88ee2afd6047e6fb659cd797885132a2d2a96286a0451446d792df"
+  },
+  {
+    "stage": "BK",
+    "member": "even/exceptional.npz",
+    "bytes": 1335567,
+    "sha256": "4c5c5b984027b93748450b03b04fdeeab27762a71844554d8d963e992008e7f9",
+    "fields": {
+      "E": {
+        "shape": [
+          5081,
+          121
+        ],
+        "dtype": "int32"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "parity": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "k": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "beta": {
+        "shape": [],
+        "dtype": "<U255"
+      },
+      "rho": {
+        "shape": [],
+        "dtype": "<U51"
+      },
+      "delta": {
+        "shape": [],
+        "dtype": "<U25"
+      },
+      "dE": {
+        "shape": [],
+        "dtype": "<U23"
+      },
+      "cross": {
+        "shape": [],
+        "dtype": "<U25"
+      },
+      "eps": {
+        "shape": [],
+        "dtype": "<U27"
+      },
+      "central_norm": {
+        "shape": [],
+        "dtype": "<U19"
+      },
+      "eta": {
+        "shape": [],
+        "dtype": "<U149"
+      }
+    }
+  },
+  {
+    "stage": "BK",
+    "member": "even/physical_dictionary.npz",
+    "bytes": 33555,
+    "sha256": "bf606cf0cd9f9c64ca8d8148a468f77706c7e9c866c128775627cefba019749b",
+    "fields": {
+      "indices": {
+        "shape": [
+          5081
+        ],
+        "dtype": "int64"
+      },
+      "weights": {
+        "shape": [
+          5081
+        ],
+        "dtype": "int64"
+      },
+      "weight_scale": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "parity": {
+        "shape": [],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "BK",
+    "member": "even/physical_gram.npz",
+    "bytes": 53876,
+    "sha256": "fbca4c4f9fcb7b3247c2d54a4b1a5bb7939b685ae1a4885db09e68ccb9bb71e6",
+    "fields": {
+      "K": {
+        "shape": [
+          121,
+          121
+        ],
+        "dtype": "int64"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "error": {
+        "shape": [],
+        "dtype": "<U127"
+      },
+      "lower": {
+        "shape": [],
+        "dtype": "<U155"
+      },
+      "upper": {
+        "shape": [],
+        "dtype": "<U158"
+      },
+      "pole_compressed": {
+        "shape": [
+          121
+        ],
+        "dtype": "int64"
+      },
+      "pole_error": {
+        "shape": [],
+        "dtype": "<U57"
+      }
+    }
+  },
+  {
+    "stage": "BK",
+    "member": "even/pole.npz",
+    "bytes": 304250,
+    "sha256": "b890700e1ed8103df55ab857562843c64b4f05fbd565ecb113497b75abb4acb2",
+    "fields": {
+      "poleT": {
+        "shape": [
+          5080
+        ],
+        "dtype": "int64"
+      },
+      "poleTerr": {
+        "shape": [],
+        "dtype": "<U9"
+      },
+      "poleR": {
+        "shape": [
+          12619
+        ],
+        "dtype": "int64"
+      },
+      "poleRerr": {
+        "shape": [],
+        "dtype": "<U12"
+      },
+      "poleP": {
+        "shape": [
+          960
+        ],
+        "dtype": "int64"
+      },
+      "polePerr": {
+        "shape": [],
+        "dtype": "<U9"
+      },
+      "constT": {
+        "shape": [
+          5080
+        ],
+        "dtype": "int64"
+      },
+      "constTerr": {
+        "shape": [],
+        "dtype": "<U11"
+      },
+      "constR": {
+        "shape": [
+          12619
+        ],
+        "dtype": "int64"
+      },
+      "constRerr": {
+        "shape": [],
+        "dtype": "<U11"
+      },
+      "constP": {
+        "shape": [
+          960
+        ],
+        "dtype": "int64"
+      },
+      "constPerr": {
+        "shape": [],
+        "dtype": "<U9"
+      },
+      "gnormlo": {
+        "shape": [],
+        "dtype": "<U31"
+      },
+      "gnormhi": {
+        "shape": [],
+        "dtype": "<U31"
+      },
+      "a0lo": {
+        "shape": [],
+        "dtype": "<U28"
+      },
+      "a0hi": {
+        "shape": [],
+        "dtype": "<U31"
+      },
+      "s0lo": {
+        "shape": [],
+        "dtype": "<U30"
+      },
+      "s0hi": {
+        "shape": [],
+        "dtype": "<U30"
+      },
+      "b0": {
+        "shape": [],
+        "dtype": "<U19"
+      }
+    }
+  },
+  {
+    "stage": "BK",
+    "member": "even/pole_correction_1024.npz",
+    "bytes": 84892,
+    "sha256": "2928bd134645a83c178668332073c79cf642e9b5eeacd16764e577279088992a",
+    "fields": {
+      "pg": {
+        "shape": [
+          5081
+        ],
+        "dtype": "int64"
+      },
+      "eg": {
+        "shape": [],
+        "dtype": "<U57"
+      },
+      "coef": {
+        "shape": [],
+        "dtype": "<U15"
+      },
+      "pe": {
+        "shape": [],
+        "dtype": "<U116"
+      },
+      "eta": {
+        "shape": [],
+        "dtype": "<U149"
+      },
+      "const_cross": {
+        "shape": [
+          5080
+        ],
+        "dtype": "int64"
+      },
+      "const_cross_error": {
+        "shape": [],
+        "dtype": "<U67"
+      },
+      "const_diag": {
+        "shape": [],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "BO",
+    "member": "cr_int_t1d_bo/bo_normalize.py",
+    "bytes": 2333,
+    "sha256": "bbe0f3725bb9b6e54772a948ea2a3ede7efd52d81773c87397232f306593e86e"
+  },
+  {
+    "stage": "BO",
+    "member": "cr_int_t1d_bo/even_head.npz",
+    "bytes": 1641555,
+    "sha256": "3a63a0d21a3064555c8eee9f6c032ee44d97c54e09105f5100ef3eeb525b8634",
+    "fields": {
+      "cutoff": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "indices": {
+        "shape": [
+          129
+        ],
+        "dtype": "int64"
+      },
+      "action": {
+        "shape": [
+          129,
+          141
+        ],
+        "dtype": "<U77"
+      },
+      "action_error": {
+        "shape": [],
+        "dtype": "<U79"
+      },
+      "overlap": {
+        "shape": [
+          121,
+          129
+        ],
+        "dtype": "<U14"
+      },
+      "overlap_scale": {
+        "shape": [],
+        "dtype": "<U13"
+      },
+      "overlap_error": {
+        "shape": [],
+        "dtype": "<U19"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "<U76"
+      },
+      "projection_trial": {
+        "shape": [
+          121,
+          121
+        ],
+        "dtype": "<U76"
+      },
+      "upper": {
+        "shape": [],
+        "dtype": "<U2514"
+      },
+      "rawupper": {
+        "shape": [],
+        "dtype": "<U2518"
+      },
+      "central_norm": {
+        "shape": [],
+        "dtype": "<U692"
+      },
+      "central_projection_upper": {
+        "shape": [],
+        "dtype": "<U102"
+      },
+      "lift_error": {
+        "shape": [],
+        "dtype": "<U2477"
+      }
+    }
+  },
+  {
+    "stage": "BO",
+    "member": "cr_int_t1d_bo/even_tail.npz",
+    "bytes": 126025,
+    "sha256": "b86c2da00625fff15633a722bfd104322c9cd10114bf537b9562ddac846671b7",
+    "fields": {
+      "M": {
+        "shape": [
+          38
+        ],
+        "dtype": "<U2516"
+      },
+      "H": {
+        "shape": [
+          38
+        ],
+        "dtype": "<U2517"
+      },
+      "A": {
+        "shape": [],
+        "dtype": "<U2614"
+      },
+      "cutoff": {
+        "shape": [
+          5
+        ],
+        "dtype": "int64"
+      },
+      "tail": {
+        "shape": [
+          5
+        ],
+        "dtype": "<U6264"
+      },
+      "order": {
+        "shape": [],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "BO",
+    "member": "cr_int_t1d_bo/bn_energy.py",
+    "bytes": 7714,
+    "sha256": "11f2e6aadec7f1997366b50a081bd49e80a4f368b478c41bbec740d629190efa"
+  },
+  {
+    "stage": "BO",
+    "member": "cr_int_t1d_bo/bo_tail.py",
+    "bytes": 3281,
+    "sha256": "8fa4ac10518a2fa24b6c3a57a048274e3f899c4e80503335d98445b77dd2685c"
+  },
+  {
+    "stage": "BO",
+    "member": "cr_int_t1d_bo/even_overlap.npz",
+    "bytes": 843152,
+    "sha256": "020caacca353836b43982504fa9bf253e1271921e209146bb9b28b0fb71da544",
+    "fields": {
+      "H": {
+        "shape": [
+          121,
+          141
+        ],
+        "dtype": "<U77"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "<U76"
+      },
+      "error": {
+        "shape": [],
+        "dtype": "<U92"
+      },
+      "indices": {
+        "shape": [
+          141
+        ],
+        "dtype": "int64"
+      },
+      "entry_error": {
+        "shape": [],
+        "dtype": "<U90"
+      }
+    }
+  },
+  {
+    "stage": "BO",
+    "member": "cr_int_t1d_bo/even_joint.npz",
+    "bytes": 2345730,
+    "sha256": "4897f63d421b3b13ca86bfdd2400ab8c0cb03c8024da24c3f8b821e0af2fde98",
+    "fields": {
+      "indices": {
+        "shape": [
+          141
+        ],
+        "dtype": "int64"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "<U81"
+      },
+      "C": {
+        "shape": [
+          121,
+          20
+        ],
+        "dtype": "<U82"
+      },
+      "Cerror": {
+        "shape": [],
+        "dtype": "<U421"
+      },
+      "M": {
+        "shape": [
+          4,
+          141
+        ],
+        "dtype": "<U82"
+      },
+      "Merror": {
+        "shape": [],
+        "dtype": "<U90"
+      },
+      "K": {
+        "shape": [
+          4,
+          20
+        ],
+        "dtype": "<U82"
+      },
+      "Kerror": {
+        "shape": [],
+        "dtype": "<U583"
+      },
+      "D": {
+        "shape": [
+          20,
+          20
+        ],
+        "dtype": "<U82"
+      },
+      "Derror": {
+        "shape": [],
+        "dtype": "<U1272"
+      },
+      "J": {
+        "shape": [
+          20,
+          121
+        ],
+        "dtype": "<U83"
+      },
+      "Jerror": {
+        "shape": [],
+        "dtype": "<U793"
+      },
+      "P": {
+        "shape": [
+          24,
+          24
+        ],
+        "dtype": "<U82"
+      },
+      "rhs": {
+        "shape": [
+          24,
+          121
+        ],
+        "dtype": "<U83"
+      },
+      "Y": {
+        "shape": [
+          24,
+          24
+        ],
+        "dtype": "<U81"
+      },
+      "X": {
+        "shape": [
+          24,
+          121
+        ],
+        "dtype": "<U81"
+      },
+      "rho": {
+        "shape": [],
+        "dtype": "<U1430"
+      },
+      "delta": {
+        "shape": [],
+        "dtype": "<U1590"
+      },
+      "a1bound": {
+        "shape": [],
+        "dtype": "<U2367"
+      },
+      "coefficient": {
+        "shape": [
+          141,
+          121
+        ],
+        "dtype": "<U161"
+      },
+      "coefficient_error": {
+        "shape": [],
+        "dtype": "<U2079"
+      }
+    }
+  },
+  {
+    "stage": "BO",
+    "member": "cr_int_t1d_bo/even_normalization.npz",
+    "bytes": 3586914,
+    "sha256": "387c5cb78c3a0f4ed93712f937a8131bb70473ef079a86ac95b2e4d5ff016adb",
+    "fields": {
+      "Z": {
+        "shape": [
+          121,
+          121
+        ],
+        "dtype": "<U139"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "<U111"
+      },
+      "energy_error": {
+        "shape": [],
+        "dtype": "<U4665"
+      },
+      "relative_error": {
+        "shape": [],
+        "dtype": "<U5161"
+      },
+      "coefficient": {
+        "shape": [
+          141,
+          121
+        ],
+        "dtype": "<U299"
+      },
+      "coefficient_scale": {
+        "shape": [],
+        "dtype": "<U271"
+      },
+      "coefficient_error": {
+        "shape": [],
+        "dtype": "<U2326"
+      }
+    }
+  },
+  {
+    "stage": "BP",
+    "member": "bn_energy.py",
+    "bytes": 7714,
+    "sha256": "11f2e6aadec7f1997366b50a081bd49e80a4f368b478c41bbec740d629190efa"
+  },
+  {
+    "stage": "BP",
+    "member": "bp_head.py",
+    "bytes": 5991,
+    "sha256": "bfe0ea71b464b2ea6393579e739e5f4a42670c6f1cc1dc62af50ea4a70923a83"
+  },
+  {
+    "stage": "BP",
+    "member": "even_projected.npz",
+    "bytes": 404141,
+    "sha256": "4e62a72c3e7a3636643085131c61aeb7e9d0f23902febe4064ce86f7ebd665ad",
+    "fields": {
+      "P": {
+        "shape": [
+          121,
+          121
+        ],
+        "dtype": "<U34"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "<U32"
+      },
+      "eta": {
+        "shape": [],
+        "dtype": "<U81"
+      },
+      "head_error": {
+        "shape": [],
+        "dtype": "<U86"
+      },
+      "tail": {
+        "shape": [],
+        "dtype": "<U5322"
+      },
+      "F_error": {
+        "shape": [],
+        "dtype": "<U77"
+      },
+      "trial": {
+        "shape": [
+          121,
+          121
+        ],
+        "dtype": "int64"
+      },
+      "trial_scale": {
+        "shape": [],
+        "dtype": "<U13"
+      },
+      "subspace": {
+        "shape": [
+          121,
+          0
+        ],
+        "dtype": "<U1"
+      },
+      "subspace_scale": {
+        "shape": [],
+        "dtype": "<U13"
+      },
+      "absorbed": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "trace": {
+        "shape": [],
+        "dtype": "<U68"
+      },
+      "mu": {
+        "shape": [],
+        "dtype": "<U8"
+      },
+      "eps": {
+        "shape": [],
+        "dtype": "<U5161"
+      }
+    }
+  },
+  {
+    "stage": "BP",
+    "member": "even_head_full.npz",
+    "bytes": 4106623,
+    "sha256": "27a5d6fd8bb32c5ac0a5e1c3fdc20e1f4fe42d597567648d6626636b67aba6e2",
+    "fields": {
+      "Y": {
+        "shape": [
+          8193,
+          121
+        ],
+        "dtype": "int64"
+      },
+      "indices": {
+        "shape": [
+          8193
+        ],
+        "dtype": "int64"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "error": {
+        "shape": [],
+        "dtype": "<U86"
+      },
+      "tile_errors": {
+        "shape": [
+          33
+        ],
+        "dtype": "<U85"
+      }
+    }
+  },
+  {
+    "stage": "BU",
+    "member": "bn_energy.py",
+    "bytes": 7714,
+    "sha256": "11f2e6aadec7f1997366b50a081bd49e80a4f368b478c41bbec740d629190efa"
+  },
+  {
+    "stage": "BU",
+    "member": "bq_action.py",
+    "bytes": 5661,
+    "sha256": "8d5442f03fb67a51f968925110d64ffa365b9a56ba2b3136e2be9467a2705d75"
+  },
+  {
+    "stage": "BU",
+    "member": "bq_corrector.py",
+    "bytes": 5167,
+    "sha256": "9be2dd851cf9821c4381c8d79790bf8813d8f72d0a2ba1c3ef24419c2a6349a8"
+  },
+  {
+    "stage": "BU",
+    "member": "bq_project.py",
+    "bytes": 5487,
+    "sha256": "f871922ecfb014b63610a4a753f6a03a2149d26d8c4c257c5679e4c14df0f949"
+  },
+  {
+    "stage": "BU",
+    "member": "bq_schur.py",
+    "bytes": 5266,
+    "sha256": "bdee08057dc496dfc1b06713364441135ded2737b0d6102bd4bfafcbddf66cf8"
+  },
+  {
+    "stage": "BU",
+    "member": "bq_tail.py",
+    "bytes": 3248,
+    "sha256": "4bd131e9a81210db78786aa613d2e866ecbc60be4b915b91fd81ebfdaca23199"
+  },
+  {
+    "stage": "BU",
+    "member": "bu_accepted.npz",
+    "bytes": 2853,
+    "sha256": "51fcbef4eef6f92a0512b02e56f6b60558f574aad0c4c489cc04a3fa12d9cb0b",
+    "fields": {
+      "Q": {
+        "shape": [
+          121,
+          1
+        ],
+        "dtype": "<U13"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "tag": {
+        "shape": [],
+        "dtype": "<U3"
+      },
+      "a": {
+        "shape": [],
+        "dtype": "<U2"
+      },
+      "lower": {
+        "shape": [],
+        "dtype": "<U1092"
+      },
+      "absorbed": {
+        "shape": [],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "BU",
+    "member": "bu_action_check.py",
+    "bytes": 2157,
+    "sha256": "c5964bf90374de86a17dc5efc47a7fdf2b657200d8a56aed8ad4b17f4fe4ee01"
+  },
+  {
+    "stage": "BU",
+    "member": "bu_cert.py",
+    "bytes": 4258,
+    "sha256": "9a5fa9fdb7a4241e53543cccc28e2150f094bf94a8dd6bcbd128d16650c9aa13"
+  },
+  {
+    "stage": "BU",
+    "member": "bu_check.py",
+    "bytes": 2948,
+    "sha256": "7141b551bb897def06d0d3d826cae733ae6b4bfe77347cee3967279d6487b87c"
+  },
+  {
+    "stage": "BU",
+    "member": "bu_circle.py",
+    "bytes": 2686,
+    "sha256": "0087a43b6fc61e4fefcbd389705436917905b94e3cd87ba1c49dabc21df8bf7f"
+  },
+  {
+    "stage": "BU",
+    "member": "bu_outside.py",
+    "bytes": 1661,
+    "sha256": "78ae54e0891486204254f7a0e77f79a88d47658404ca7a260f03b1b1b0ba7d46"
+  },
+  {
+    "stage": "BU",
+    "member": "bu_prepare.py",
+    "bytes": 3716,
+    "sha256": "de5f92a3c8ebc6fb10bd306bc01c2033cabb5a859ac69b64f8865c567740207c"
+  },
+  {
+    "stage": "BU",
+    "member": "bu_sha256.txt",
+    "bytes": 6334,
+    "sha256": "475baea3b6d4b726159a615a2ff5053689e89feacdf3f50a124385f13756a59f"
+  },
+  {
+    "stage": "BU",
+    "member": "bu_surplus.py",
+    "bytes": 3583,
+    "sha256": "81884d09737da456b924f9c14c2b8dc9a73d3419385ae642db9d0af2ba4493b7"
+  },
+  {
+    "stage": "BU",
+    "member": "bu_symbol.npz",
+    "bytes": 282974,
+    "sha256": "99b4f6ff92fbfd9aafaee3cab63b0abd36b0cd79d422108aa48a9befb7d9753e",
+    "fields": {
+      "ids": {
+        "shape": [
+          16384
+        ],
+        "dtype": "int64"
+      },
+      "w": {
+        "shape": [
+          16384
+        ],
+        "dtype": "int64"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "bmin": {
+        "shape": [],
+        "dtype": "<U23"
+      },
+      "sumupper": {
+        "shape": [],
+        "dtype": "<U21"
+      },
+      "al": {
+        "shape": [
+          16384
+        ],
+        "dtype": "int64"
+      },
+      "au": {
+        "shape": [
+          16384
+        ],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "BU",
+    "member": "bu_symbol.py",
+    "bytes": 1098,
+    "sha256": "b7c56042f7bef9cecc0f08b7614160050aea2e81bc48416689034d806f7a0964"
+  },
+  {
+    "stage": "BU",
+    "member": "bu_trial.npz",
+    "bytes": 429697,
+    "sha256": "ee57ba19fca4c7c679ab9e5a2a1fecba0d733218bcba0893169db9f961dd1887",
+    "fields": {
+      "Q": {
+        "shape": [
+          121,
+          8
+        ],
+        "dtype": "int64"
+      },
+      "X": {
+        "shape": [
+          16,
+          121
+        ],
+        "dtype": "int64"
+      },
+      "x": {
+        "shape": [
+          16,
+          8
+        ],
+        "dtype": "<U25"
+      },
+      "js": {
+        "shape": [
+          11560
+        ],
+        "dtype": "int64"
+      },
+      "c": {
+        "shape": [
+          11560,
+          8
+        ],
+        "dtype": "int64"
+      },
+      "gc": {
+        "shape": [
+          1,
+          8
+        ],
+        "dtype": "int64"
+      },
+      "errors": {
+        "shape": [
+          8
+        ],
+        "dtype": "<U169"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "eps": {
+        "shape": [],
+        "dtype": "<U5161"
+      },
+      "mu": {
+        "shape": [],
+        "dtype": "<U8"
+      },
+      "tail": {
+        "shape": [],
+        "dtype": "<U5322"
+      },
+      "head_error": {
+        "shape": [],
+        "dtype": "<U86"
+      },
+      "Uerror": {
+        "shape": [],
+        "dtype": "<U86"
+      },
+      "Utail": {
+        "shape": [],
+        "dtype": "<U2040"
+      }
+    }
+  },
+  {
+    "stage": "BU",
+    "member": "combine.py",
+    "bytes": 768,
+    "sha256": "fa284f63d26d854ef4c01721236c8e17e81342ed4190ac12ba206aba6afdc773"
+  },
+  {
+    "stage": "BU",
+    "member": "even_BQ_energy.npz",
+    "bytes": 372559,
+    "sha256": "e1eb382a952857de2a058ef7bbb243c8fdb71e142abfb0d585004d1c2c7b5e87",
+    "fields": {
+      "K": {
+        "shape": [
+          16,
+          121
+        ],
+        "dtype": "<U134"
+      },
+      "D": {
+        "shape": [
+          16,
+          16
+        ],
+        "dtype": "<U134"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "<U133"
+      },
+      "Kerror": {
+        "shape": [],
+        "dtype": "<U974"
+      },
+      "Derror": {
+        "shape": [],
+        "dtype": "<U973"
+      },
+      "Uphys": {
+        "shape": [
+          158,
+          16
+        ],
+        "dtype": "<U122"
+      },
+      "Uphys_scale": {
+        "shape": [],
+        "dtype": "<U121"
+      },
+      "Uphys_error": {
+        "shape": [],
+        "dtype": "<U836"
+      },
+      "indices": {
+        "shape": [
+          158
+        ],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "BU",
+    "member": "even_U_0_2048.npz",
+    "bytes": 93556,
+    "sha256": "c9c046d0bc9b94290592f9abcb9a4706fe5bf4dd17fa24bf3b63f174a818c0aa",
+    "fields": {
+      "Y": {
+        "shape": [
+          1025,
+          16
+        ],
+        "dtype": "int64"
+      },
+      "indices": {
+        "shape": [
+          1025
+        ],
+        "dtype": "int64"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "error": {
+        "shape": [],
+        "dtype": "<U85"
+      },
+      "tile_errors": {
+        "shape": [
+          5
+        ],
+        "dtype": "<U84"
+      }
+    }
+  },
+  {
+    "stage": "BU",
+    "member": "even_U_11266_16384.npz",
+    "bytes": 145127,
+    "sha256": "ccdee255e68b2effe0e1f2c2696620b128384a4c5377bdc51efbf9565e82a471",
+    "fields": {
+      "Y": {
+        "shape": [
+          2560,
+          16
+        ],
+        "dtype": "int64"
+      },
+      "indices": {
+        "shape": [
+          2560
+        ],
+        "dtype": "int64"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "error": {
+        "shape": [],
+        "dtype": "<U83"
+      },
+      "tile_errors": {
+        "shape": [
+          10
+        ],
+        "dtype": "<U84"
+      }
+    }
+  },
+  {
+    "stage": "BU",
+    "member": "even_U_2050_6144.npz",
+    "bytes": 169360,
+    "sha256": "85725becff9a4ba14c16a8aa0f4a182e38dbf12094120c3feae13a64c007cb90",
+    "fields": {
+      "Y": {
+        "shape": [
+          2048,
+          16
+        ],
+        "dtype": "int64"
+      },
+      "indices": {
+        "shape": [
+          2048
+        ],
+        "dtype": "int64"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "error": {
+        "shape": [],
+        "dtype": "<U84"
+      },
+      "tile_errors": {
+        "shape": [
+          8
+        ],
+        "dtype": "<U84"
+      }
+    }
+  },
+  {
+    "stage": "BU",
+    "member": "even_U_6146_11264.npz",
+    "bytes": 168544,
+    "sha256": "a41d8f05aa36ca1f1edea3c5ef5ca56cf4db8d98d2d7f4c4e189ea4abb1a8441",
+    "fields": {
+      "Y": {
+        "shape": [
+          2560,
+          16
+        ],
+        "dtype": "int64"
+      },
+      "indices": {
+        "shape": [
+          2560
+        ],
+        "dtype": "int64"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "error": {
+        "shape": [],
+        "dtype": "<U83"
+      },
+      "tile_errors": {
+        "shape": [
+          10
+        ],
+        "dtype": "<U84"
+      }
+    }
+  },
+  {
+    "stage": "BU",
+    "member": "even_U_full.npz",
+    "bytes": 572477,
+    "sha256": "1dbd25715a1bddc8d6b91de5d2a2a1760bd68412153cc90295548c833b529cd8",
+    "fields": {
+      "Y": {
+        "shape": [
+          8193,
+          16
+        ],
+        "dtype": "int64"
+      },
+      "indices": {
+        "shape": [
+          8193
+        ],
+        "dtype": "int64"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "error": {
+        "shape": [],
+        "dtype": "<U86"
+      },
+      "tile_errors": {
+        "shape": [
+          33
+        ],
+        "dtype": "<U84"
+      }
+    }
+  },
+  {
+    "stage": "BU",
+    "member": "even_U_tail.npz",
+    "bytes": 18597,
+    "sha256": "53dbbac6236e6a7f02cb5cfe569d39cedda90a01bb41a4084a707248be85b85a",
+    "fields": {
+      "M": {
+        "shape": [
+          14
+        ],
+        "dtype": "<U919"
+      },
+      "H": {
+        "shape": [
+          14
+        ],
+        "dtype": "<U919"
+      },
+      "A": {
+        "shape": [],
+        "dtype": "<U991"
+      },
+      "cutoff": {
+        "shape": [
+          5
+        ],
+        "dtype": "int64"
+      },
+      "tail": {
+        "shape": [
+          5
+        ],
+        "dtype": "<U2405"
+      },
+      "order": {
+        "shape": [],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "BU",
+    "member": "even_combined_projection.npz",
+    "bytes": 5160611,
+    "sha256": "cbe39a6da29e4426ca61d5189a1f54e67e57c17d816aacb9328222e5cd1cfe57",
+    "fields": {
+      "P": {
+        "shape": [
+          137,
+          137
+        ],
+        "dtype": "<U34"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "<U32"
+      },
+      "F_error": {
+        "shape": [],
+        "dtype": "<U77"
+      },
+      "G_error": {
+        "shape": [],
+        "dtype": "<U127"
+      },
+      "g_error": {
+        "shape": [],
+        "dtype": "<U236"
+      },
+      "gn_error": {
+        "shape": [],
+        "dtype": "<U29"
+      },
+      "trial": {
+        "shape": [
+          121,
+          137
+        ],
+        "dtype": "int64"
+      },
+      "pole_trial": {
+        "shape": [
+          1,
+          137
+        ],
+        "dtype": "<U12"
+      },
+      "trial_scale": {
+        "shape": [],
+        "dtype": "<U13"
+      },
+      "Y": {
+        "shape": [
+          8193,
+          137
+        ],
+        "dtype": "int64"
+      },
+      "Yscale": {
+        "shape": [],
+        "dtype": "<U13"
+      },
+      "head_error": {
+        "shape": [],
+        "dtype": "<U86"
+      },
+      "U_error": {
+        "shape": [],
+        "dtype": "<U86"
+      },
+      "d0": {
+        "shape": [],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "BU",
+    "member": "even_corrector.npz",
+    "bytes": 2335834,
+    "sha256": "6c524bf3c5f36bc8b41815e4ab3c5fbeefeb34a34525e0097234ac02c705ff10",
+    "fields": {
+      "indices": {
+        "shape": [
+          157
+        ],
+        "dtype": "int64"
+      },
+      "new": {
+        "shape": [
+          16
+        ],
+        "dtype": "int64"
+      },
+      "coefficient": {
+        "shape": [
+          157,
+          16
+        ],
+        "dtype": "<U61"
+      },
+      "coefficient_scale": {
+        "shape": [],
+        "dtype": "<U61"
+      },
+      "coefficient_error": {
+        "shape": [],
+        "dtype": "<U715"
+      },
+      "roundC": {
+        "shape": [],
+        "dtype": "<U304"
+      },
+      "P": {
+        "shape": [
+          125,
+          141
+        ],
+        "dtype": "<U62"
+      },
+      "Pn": {
+        "shape": [
+          125,
+          16
+        ],
+        "dtype": "<U62"
+      },
+      "Perror": {
+        "shape": [],
+        "dtype": "<U116"
+      },
+      "Pnerror": {
+        "shape": [],
+        "dtype": "<U79"
+      },
+      "Z": {
+        "shape": [
+          141,
+          125
+        ],
+        "dtype": "<U121"
+      },
+      "Zscale": {
+        "shape": [],
+        "dtype": "<U121"
+      },
+      "rho": {
+        "shape": [],
+        "dtype": "<U356"
+      },
+      "C": {
+        "shape": [
+          141,
+          16
+        ],
+        "dtype": "<U61"
+      },
+      "error": {
+        "shape": [],
+        "dtype": "<U715"
+      }
+    }
+  },
+  {
+    "stage": "BU",
+    "member": "input_sha256.txt",
+    "bytes": 4266,
+    "sha256": "c1d2b9964c30c1ffcc125ad091e097fbca256a7b00d98992512a38780f6d5056"
+  },
+  {
+    "stage": "BU",
+    "member": "raw_circle.npz",
+    "bytes": 2479889,
+    "sha256": "6168379d1bee7452932356e3f8faedfe584d5bc2483439aae752a1a5de10fea2",
+    "fields": {
+      "ids": {
+        "shape": [
+          16384
+        ],
+        "dtype": "int64"
+      },
+      "Z": {
+        "shape": [
+          16384,
+          8
+        ],
+        "dtype": "<U25"
+      },
+      "Zerr": {
+        "shape": [
+          16384,
+          8
+        ],
+        "dtype": "<U14"
+      },
+      "Zscale": {
+        "shape": [],
+        "dtype": "<U25"
+      },
+      "G": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U36"
+      },
+      "Gerr": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U27"
+      },
+      "Gscale": {
+        "shape": [],
+        "dtype": "<U37"
+      },
+      "reprerr": {
+        "shape": [
+          8
+        ],
+        "dtype": "<U169"
+      },
+      "t": {
+        "shape": [
+          0,
+          8
+        ],
+        "dtype": "int64"
+      },
+      "alpha": {
+        "shape": [
+          0
+        ],
+        "dtype": "int64"
+      },
+      "C": {
+        "shape": [
+          11560,
+          8
+        ],
+        "dtype": "int64"
+      },
+      "js": {
+        "shape": [
+          11560
+        ],
+        "dtype": "int64"
+      },
+      "gc": {
+        "shape": [
+          1,
+          8
+        ],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "BU",
+    "member": "raw_outside.npz",
+    "bytes": 2995793,
+    "sha256": "982de56ccefcf183da46854d7977f1f8844b9ccb9cbe67ac2e97e4884111a4b8",
+    "fields": {
+      "idx": {
+        "shape": [
+          512
+        ],
+        "dtype": "int64"
+      },
+      "T": {
+        "shape": [
+          512,
+          8
+        ],
+        "dtype": "int64"
+      },
+      "Y": {
+        "shape": [
+          16384,
+          8
+        ],
+        "dtype": "<U25"
+      },
+      "YE": {
+        "shape": [
+          16384,
+          8
+        ],
+        "dtype": "<U14"
+      },
+      "HG": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U37"
+      },
+      "HGE": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U28"
+      },
+      "C": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U37"
+      },
+      "CE": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U30"
+      },
+      "Y2": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U49"
+      },
+      "Y2E": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U40"
+      },
+      "Z2": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U48"
+      },
+      "Z2E": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U39"
+      },
+      "A": {
+        "shape": [
+          16384,
+          8
+        ],
+        "dtype": "int64"
+      },
+      "AE": {
+        "shape": [
+          16384,
+          8
+        ],
+        "dtype": "<U5"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "BU",
+    "member": "raw_part0.npz",
+    "bytes": 1098549,
+    "sha256": "f15b13496d08722ec7d93b77d03fcd5ae02adc9307ea98a844e9e9bfbf116959",
+    "fields": {
+      "ids": {
+        "shape": [
+          8192
+        ],
+        "dtype": "int64"
+      },
+      "Z": {
+        "shape": [
+          8192,
+          8
+        ],
+        "dtype": "<U25"
+      },
+      "Zerr": {
+        "shape": [
+          8192,
+          8
+        ],
+        "dtype": "<U14"
+      },
+      "gr": {
+        "shape": [
+          8192,
+          2
+        ],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "BU",
+    "member": "raw_part1.npz",
+    "bytes": 1016608,
+    "sha256": "1fee38feba56ef7e03e9b7f9d4a029a7b409d1a6aae3b35f1890323607b6e3f8",
+    "fields": {
+      "ids": {
+        "shape": [
+          8192
+        ],
+        "dtype": "int64"
+      },
+      "Z": {
+        "shape": [
+          8192,
+          8
+        ],
+        "dtype": "<U22"
+      },
+      "Zerr": {
+        "shape": [
+          8192,
+          8
+        ],
+        "dtype": "<U14"
+      },
+      "gr": {
+        "shape": [
+          8192,
+          2
+        ],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "BU",
+    "member": "raw_part2.npz",
+    "bytes": 199106,
+    "sha256": "459ece36cbf47cb5ab0484f263c5485d3b5fcf3963d8adc7975097425faff84e",
+    "fields": {
+      "ids": {
+        "shape": [
+          1605
+        ],
+        "dtype": "int64"
+      },
+      "Z": {
+        "shape": [
+          1605,
+          8
+        ],
+        "dtype": "<U22"
+      },
+      "Zerr": {
+        "shape": [
+          1605,
+          8
+        ],
+        "dtype": "<U14"
+      },
+      "gr": {
+        "shape": [
+          1605,
+          2
+        ],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "BU",
+    "member": "select.py",
+    "bytes": 1779,
+    "sha256": "072b93701cdc0a6c29d4acff388bb00bf90bff813b4283f2ab43d9cccdf5457d"
+  },
+  {
+    "stage": "BU",
+    "member": "surplus_circle.npz",
+    "bytes": 2602115,
+    "sha256": "638133972a3cd87e4e382f488029ba6b487e446df28320b37adfab073c439dd6",
+    "fields": {
+      "ids": {
+        "shape": [
+          16384
+        ],
+        "dtype": "int64"
+      },
+      "Z": {
+        "shape": [
+          16384,
+          8
+        ],
+        "dtype": "<U25"
+      },
+      "Zerr": {
+        "shape": [
+          16384,
+          8
+        ],
+        "dtype": "<U14"
+      },
+      "Zscale": {
+        "shape": [],
+        "dtype": "<U25"
+      },
+      "G": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U36"
+      },
+      "Gerr": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U27"
+      },
+      "Gscale": {
+        "shape": [],
+        "dtype": "<U37"
+      },
+      "reprerr": {
+        "shape": [
+          8
+        ],
+        "dtype": "<U169"
+      },
+      "t": {
+        "shape": [
+          1890,
+          8
+        ],
+        "dtype": "int64"
+      },
+      "alpha": {
+        "shape": [
+          1890
+        ],
+        "dtype": "int64"
+      },
+      "C": {
+        "shape": [
+          12495,
+          8
+        ],
+        "dtype": "int64"
+      },
+      "js": {
+        "shape": [
+          12495
+        ],
+        "dtype": "int64"
+      },
+      "gc": {
+        "shape": [
+          1,
+          8
+        ],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "BU",
+    "member": "surplus_outside.npz",
+    "bytes": 2989004,
+    "sha256": "f0b7637d9c071beb5d0eb75bbdc92ff14bb5a066016b112756a6ada3e92b4c27",
+    "fields": {
+      "idx": {
+        "shape": [
+          512
+        ],
+        "dtype": "int64"
+      },
+      "T": {
+        "shape": [
+          512,
+          8
+        ],
+        "dtype": "int64"
+      },
+      "Y": {
+        "shape": [
+          16384,
+          8
+        ],
+        "dtype": "<U25"
+      },
+      "YE": {
+        "shape": [
+          16384,
+          8
+        ],
+        "dtype": "<U14"
+      },
+      "HG": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U37"
+      },
+      "HGE": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U28"
+      },
+      "C": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U37"
+      },
+      "CE": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U30"
+      },
+      "Y2": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U49"
+      },
+      "Y2E": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U40"
+      },
+      "Z2": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U48"
+      },
+      "Z2E": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U39"
+      },
+      "A": {
+        "shape": [
+          16384,
+          8
+        ],
+        "dtype": "int64"
+      },
+      "AE": {
+        "shape": [
+          16384,
+          8
+        ],
+        "dtype": "<U5"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "BU",
+    "member": "uncorrected/bu_cert.py",
+    "bytes": 3355,
+    "sha256": "4cf2c02ea8533d50f86d64f73f86ae0b621154f3b779d00613cfce273be71361"
+  },
+  {
+    "stage": "BU",
+    "member": "uncorrected/bu_prepare.py",
+    "bytes": 3660,
+    "sha256": "9d664fa93fa4aad9e65bf4ec50b8189fb8d83cfff1c1f0bf898fee67c4434368"
+  },
+  {
+    "stage": "BU",
+    "member": "uncorrected/bu_trial.npz",
+    "bytes": 420645,
+    "sha256": "a02f0f385e9267ee460749d924aa51879b59fdddcc986abe6731d171bea817cb",
+    "fields": {
+      "Q": {
+        "shape": [
+          121,
+          8
+        ],
+        "dtype": "int64"
+      },
+      "js": {
+        "shape": [
+          11560
+        ],
+        "dtype": "int64"
+      },
+      "c": {
+        "shape": [
+          11560,
+          8
+        ],
+        "dtype": "int64"
+      },
+      "gc": {
+        "shape": [
+          1,
+          8
+        ],
+        "dtype": "int64"
+      },
+      "errors": {
+        "shape": [
+          8
+        ],
+        "dtype": "<U153"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "eps": {
+        "shape": [],
+        "dtype": "<U5161"
+      },
+      "mu": {
+        "shape": [],
+        "dtype": "<U8"
+      },
+      "tail": {
+        "shape": [],
+        "dtype": "<U5322"
+      },
+      "head_error": {
+        "shape": [],
+        "dtype": "<U86"
+      }
+    }
+  },
+  {
+    "stage": "BU",
+    "member": "uncorrected/input_sha256.txt",
+    "bytes": 4266,
+    "sha256": "c1d2b9964c30c1ffcc125ad091e097fbca256a7b00d98992512a38780f6d5056"
+  },
+  {
+    "stage": "BU",
+    "member": "uncorrected/raw_circle.npz",
+    "bytes": 2486830,
+    "sha256": "8f2c7755e0f406932a88d2706ab450bc31e606e09b97fff4081a4a868beb170e",
+    "fields": {
+      "ids": {
+        "shape": [
+          16384
+        ],
+        "dtype": "int64"
+      },
+      "Z": {
+        "shape": [
+          16384,
+          8
+        ],
+        "dtype": "<U25"
+      },
+      "Zerr": {
+        "shape": [
+          16384,
+          8
+        ],
+        "dtype": "<U14"
+      },
+      "Zscale": {
+        "shape": [],
+        "dtype": "<U25"
+      },
+      "G": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U36"
+      },
+      "Gerr": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U27"
+      },
+      "Gscale": {
+        "shape": [],
+        "dtype": "<U37"
+      },
+      "reprerr": {
+        "shape": [
+          8
+        ],
+        "dtype": "<U153"
+      },
+      "t": {
+        "shape": [
+          0,
+          8
+        ],
+        "dtype": "int64"
+      },
+      "alpha": {
+        "shape": [
+          0
+        ],
+        "dtype": "int64"
+      },
+      "C": {
+        "shape": [
+          11560,
+          8
+        ],
+        "dtype": "int64"
+      },
+      "js": {
+        "shape": [
+          11560
+        ],
+        "dtype": "int64"
+      },
+      "gc": {
+        "shape": [
+          1,
+          8
+        ],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "BU",
+    "member": "uncorrected/raw_outside.npz",
+    "bytes": 3021773,
+    "sha256": "558703fc855d42740a4d220872ac908ef9e186de14eba8591b96368b67bbc332",
+    "fields": {
+      "idx": {
+        "shape": [
+          512
+        ],
+        "dtype": "int64"
+      },
+      "T": {
+        "shape": [
+          512,
+          8
+        ],
+        "dtype": "int64"
+      },
+      "Y": {
+        "shape": [
+          16384,
+          8
+        ],
+        "dtype": "<U26"
+      },
+      "YE": {
+        "shape": [
+          16384,
+          8
+        ],
+        "dtype": "<U14"
+      },
+      "HG": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U38"
+      },
+      "HGE": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U28"
+      },
+      "C": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U38"
+      },
+      "CE": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U30"
+      },
+      "Y2": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U50"
+      },
+      "Y2E": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U40"
+      },
+      "Z2": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U48"
+      },
+      "Z2E": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U39"
+      },
+      "A": {
+        "shape": [
+          16384,
+          8
+        ],
+        "dtype": "int64"
+      },
+      "AE": {
+        "shape": [
+          16384,
+          8
+        ],
+        "dtype": "<U5"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "BU",
+    "member": "uncorrected/raw_part0.npz",
+    "bytes": 1099460,
+    "sha256": "3ec7d86957aef36cc2ef26b83460e49b8307634ddd21048b849537329117c6d8",
+    "fields": {
+      "ids": {
+        "shape": [
+          8192
+        ],
+        "dtype": "int64"
+      },
+      "Z": {
+        "shape": [
+          8192,
+          8
+        ],
+        "dtype": "<U25"
+      },
+      "Zerr": {
+        "shape": [
+          8192,
+          8
+        ],
+        "dtype": "<U14"
+      },
+      "gr": {
+        "shape": [
+          8192,
+          2
+        ],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "BU",
+    "member": "uncorrected/raw_part1.npz",
+    "bytes": 1012593,
+    "sha256": "c46a40254ccbe62840baa0f524b51915417031ba16d9f7161ebdc74588cc1105",
+    "fields": {
+      "ids": {
+        "shape": [
+          8192
+        ],
+        "dtype": "int64"
+      },
+      "Z": {
+        "shape": [
+          8192,
+          8
+        ],
+        "dtype": "<U22"
+      },
+      "Zerr": {
+        "shape": [
+          8192,
+          8
+        ],
+        "dtype": "<U14"
+      },
+      "gr": {
+        "shape": [
+          8192,
+          2
+        ],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "BU",
+    "member": "uncorrected/raw_part2.npz",
+    "bytes": 199288,
+    "sha256": "5b37dbe7a801dc67a47cedddd7d84939dd7e9699659df3b81db50c2c451e5d29",
+    "fields": {
+      "ids": {
+        "shape": [
+          1605
+        ],
+        "dtype": "int64"
+      },
+      "Z": {
+        "shape": [
+          1605,
+          8
+        ],
+        "dtype": "<U22"
+      },
+      "Zerr": {
+        "shape": [
+          1605,
+          8
+        ],
+        "dtype": "<U14"
+      },
+      "gr": {
+        "shape": [
+          1605,
+          2
+        ],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "BU",
+    "member": "uncorrected/surplus_circle.npz",
+    "bytes": 2605574,
+    "sha256": "8832a88c095a49a5e1e9a5510a8714ab892ed634b6c6f57509bfd7d290fd99e7",
+    "fields": {
+      "ids": {
+        "shape": [
+          16384
+        ],
+        "dtype": "int64"
+      },
+      "Z": {
+        "shape": [
+          16384,
+          8
+        ],
+        "dtype": "<U25"
+      },
+      "Zerr": {
+        "shape": [
+          16384,
+          8
+        ],
+        "dtype": "<U14"
+      },
+      "Zscale": {
+        "shape": [],
+        "dtype": "<U25"
+      },
+      "G": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U36"
+      },
+      "Gerr": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U27"
+      },
+      "Gscale": {
+        "shape": [],
+        "dtype": "<U37"
+      },
+      "reprerr": {
+        "shape": [
+          8
+        ],
+        "dtype": "<U153"
+      },
+      "t": {
+        "shape": [
+          1890,
+          8
+        ],
+        "dtype": "int64"
+      },
+      "alpha": {
+        "shape": [
+          1890
+        ],
+        "dtype": "int64"
+      },
+      "C": {
+        "shape": [
+          12495,
+          8
+        ],
+        "dtype": "int64"
+      },
+      "js": {
+        "shape": [
+          12495
+        ],
+        "dtype": "int64"
+      },
+      "gc": {
+        "shape": [
+          1,
+          8
+        ],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "BU",
+    "member": "uncorrected/surplus_outside.npz",
+    "bytes": 3021919,
+    "sha256": "39161f75d07dd00af8887238766d5310c1c5339dd6dc5536a2dc9e0e1444757c",
+    "fields": {
+      "idx": {
+        "shape": [
+          512
+        ],
+        "dtype": "int64"
+      },
+      "T": {
+        "shape": [
+          512,
+          8
+        ],
+        "dtype": "int64"
+      },
+      "Y": {
+        "shape": [
+          16384,
+          8
+        ],
+        "dtype": "<U26"
+      },
+      "YE": {
+        "shape": [
+          16384,
+          8
+        ],
+        "dtype": "<U14"
+      },
+      "HG": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U38"
+      },
+      "HGE": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U28"
+      },
+      "C": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U38"
+      },
+      "CE": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U30"
+      },
+      "Y2": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U50"
+      },
+      "Y2E": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U40"
+      },
+      "Z2": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U48"
+      },
+      "Z2E": {
+        "shape": [
+          8,
+          8
+        ],
+        "dtype": "<U39"
+      },
+      "A": {
+        "shape": [
+          16384,
+          8
+        ],
+        "dtype": "int64"
+      },
+      "AE": {
+        "shape": [
+          16384,
+          8
+        ],
+        "dtype": "<U5"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/bn_energy.py",
+    "bytes": 7714,
+    "sha256": "11f2e6aadec7f1997366b50a081bd49e80a4f368b478c41bbec740d629190efa"
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/bq_action.py",
+    "bytes": 5661,
+    "sha256": "8d5442f03fb67a51f968925110d64ffa365b9a56ba2b3136e2be9467a2705d75"
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/bq_corrector.py",
+    "bytes": 5167,
+    "sha256": "9be2dd851cf9821c4381c8d79790bf8813d8f72d0a2ba1c3ef24419c2a6349a8"
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/bq_tail.py",
+    "bytes": 3248,
+    "sha256": "4bd131e9a81210db78786aa613d2e866ecbc60be4b915b91fd81ebfdaca23199"
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/bu_action_check.py",
+    "bytes": 2157,
+    "sha256": "c5964bf90374de86a17dc5efc47a7fdf2b657200d8a56aed8ad4b17f4fe4ee01"
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/bu_circle.py",
+    "bytes": 2686,
+    "sha256": "0087a43b6fc61e4fefcbd389705436917905b94e3cd87ba1c49dabc21df8bf7f"
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/bu_trial.npz",
+    "bytes": 251825,
+    "sha256": "2ff8cd9545743932065a6fba9c16925c145029e8143e9a556efee141a3e7d5de",
+    "fields": {
+      "Q": {
+        "shape": [
+          121,
+          3
+        ],
+        "dtype": "int64"
+      },
+      "X": {
+        "shape": [
+          48,
+          121
+        ],
+        "dtype": "int64"
+      },
+      "t": {
+        "shape": [
+          1890,
+          3
+        ],
+        "dtype": "int64"
+      },
+      "alpha": {
+        "shape": [
+          1890
+        ],
+        "dtype": "int64"
+      },
+      "js": {
+        "shape": [
+          12495
+        ],
+        "dtype": "int64"
+      },
+      "c": {
+        "shape": [
+          12495,
+          3
+        ],
+        "dtype": "int64"
+      },
+      "gc": {
+        "shape": [
+          1,
+          3
+        ],
+        "dtype": "int64"
+      },
+      "errors": {
+        "shape": [
+          3
+        ],
+        "dtype": "<U73"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "eps": {
+        "shape": [],
+        "dtype": "<U5161"
+      },
+      "mu": {
+        "shape": [],
+        "dtype": "<U8"
+      },
+      "tail": {
+        "shape": [],
+        "dtype": "<U5322"
+      },
+      "head_error": {
+        "shape": [],
+        "dtype": "<U86"
+      },
+      "Uerror": {
+        "shape": [],
+        "dtype": "<U85"
+      },
+      "Utail": {
+        "shape": [],
+        "dtype": "<U2038"
+      }
+    }
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/bv_joint_action.py",
+    "bytes": 2805,
+    "sha256": "05f976751babe61da2e7f013f4fa6bce213ee1e540daa19f34ac148155272cde"
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/bv_joint_trial.py",
+    "bytes": 4043,
+    "sha256": "da4638bb91e2d45498fc79046433ae01762824af8be3ede3901cf4b23a311b0a"
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/bv_response.py",
+    "bytes": 4371,
+    "sha256": "3ba994c0e0f865decc0b0d306b6511cd4264e1d99c6e694e5f6985240947a03b"
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/bx_combine.py",
+    "bytes": 1772,
+    "sha256": "43139184ab3c9b95d6ff79626ad81b99da7b8a7b63906dcd837d4fc37c217b15"
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/bx_full_proposal.npz",
+    "bytes": 930909,
+    "sha256": "d4977c28ef08c736f4fc730599b3c237bbd2174dfc5a4f530880940d784888b2",
+    "fields": {
+      "Q": {
+        "shape": [
+          121,
+          8
+        ],
+        "dtype": "int64"
+      },
+      "X": {
+        "shape": [
+          48,
+          121
+        ],
+        "dtype": "int64"
+      },
+      "v0": {
+        "shape": [
+          121,
+          8
+        ],
+        "dtype": "int64"
+      },
+      "g0": {
+        "shape": [
+          1,
+          8
+        ],
+        "dtype": "int64"
+      },
+      "t": {
+        "shape": [
+          1890,
+          8
+        ],
+        "dtype": "int64"
+      },
+      "alpha": {
+        "shape": [
+          1890
+        ],
+        "dtype": "int64"
+      },
+      "rj": {
+        "shape": [
+          1890
+        ],
+        "dtype": "int64"
+      },
+      "j": {
+        "shape": [
+          2048
+        ],
+        "dtype": "int64"
+      },
+      "T": {
+        "shape": [
+          2048,
+          8
+        ],
+        "dtype": "int64"
+      },
+      "G": {
+        "shape": [
+          291,
+          291
+        ],
+        "dtype": "float64"
+      },
+      "central": {
+        "shape": [
+          121,
+          121
+        ],
+        "dtype": "float64"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/bx_prepare.py",
+    "bytes": 2040,
+    "sha256": "77c59d42fd2ebcb64ff0109432490faadf50b433835345d1d2ac224e14b17ce4"
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/bx_propose.py",
+    "bytes": 4154,
+    "sha256": "c2fd629b954c49bfbfcbe6b26c31a48ad22195c04fb9083bf9c49d8ca99a53c2"
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/bx_restrict.py",
+    "bytes": 1440,
+    "sha256": "c45588370f4740733bd99fccf58b75e2aa31ce6d714fd92fced7902a712c4031"
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/by_energy.py",
+    "bytes": 2401,
+    "sha256": "dfa4e2aba3807a5c25e3387730f09c728b4519ab5eff6619c9132bf133e1bd46"
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/by_merge.py",
+    "bytes": 1595,
+    "sha256": "55f3a32af3fca29382a03d8f0a66cba0bb0bf466a24261893a4e1313fa280497"
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/bz_check.py",
+    "bytes": 3996,
+    "sha256": "cdccad0e972ade69183d31a89e04e1a7d1bcba6119556858266902682bf5a2f8"
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/bz_merge.py",
+    "bytes": 1606,
+    "sha256": "06e7847cdc3b55740051eee5b521c7aa056027fc89742193ca46adbd137c8c71"
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/bz_propose.py",
+    "bytes": 4122,
+    "sha256": "4f2bc3d41ce23b24641865761568ce94c1a47481aa263489e1aebed1cb591b35"
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/bz_select.py",
+    "bytes": 3896,
+    "sha256": "79dda90a43badad7ea2a132e0621f8279f0b2962ae7338acf63bf086775473a7"
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/bz_selection.npz",
+    "bytes": 17979,
+    "sha256": "71cce9408c3e61e35e5ca4aa21cb16cf861c93609bb9e2c22b00190a5d83bbf0",
+    "fields": {
+      "cand": {
+        "shape": [
+          1882
+        ],
+        "dtype": "int64"
+      },
+      "score": {
+        "shape": [
+          1882
+        ],
+        "dtype": "float64"
+      },
+      "eig": {
+        "shape": [
+          2
+        ],
+        "dtype": "float64"
+      },
+      "new": {
+        "shape": [
+          16
+        ],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/ca_sha256.txt",
+    "bytes": 5696,
+    "sha256": "9b295340cb72f0f09cf2e69c1856f5f3194dfe4af6996375c54cf256ce3841d2"
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/combine.py",
+    "bytes": 768,
+    "sha256": "fa284f63d26d854ef4c01721236c8e17e81342ed4190ac12ba206aba6afdc773"
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/even_BQ_energy.npz",
+    "bytes": 1254019,
+    "sha256": "2a5e73b8ad45440f4d0e571d1b095fe08e53c4811d0a4a5ff49aa29e82bf7829",
+    "fields": {
+      "K": {
+        "shape": [
+          48,
+          121
+        ],
+        "dtype": "<U134"
+      },
+      "D": {
+        "shape": [
+          48,
+          48
+        ],
+        "dtype": "<U134"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "<U133"
+      },
+      "Kerror": {
+        "shape": [],
+        "dtype": "<U974"
+      },
+      "Derror": {
+        "shape": [],
+        "dtype": "<U974"
+      },
+      "Uphys": {
+        "shape": [
+          190,
+          48
+        ],
+        "dtype": "<U122"
+      },
+      "Uphys_scale": {
+        "shape": [],
+        "dtype": "<U121"
+      },
+      "Uphys_error": {
+        "shape": [],
+        "dtype": "<U837"
+      },
+      "indices": {
+        "shape": [
+          190
+        ],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/even_U_0_2048.npz",
+    "bytes": 91259,
+    "sha256": "1b9e379f5dafe54f6761db3c18154c256af3e42a706be55e1b3f16851a78e112",
+    "fields": {
+      "Y": {
+        "shape": [
+          1025,
+          16
+        ],
+        "dtype": "int64"
+      },
+      "indices": {
+        "shape": [
+          1025
+        ],
+        "dtype": "int64"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "error": {
+        "shape": [],
+        "dtype": "<U83"
+      },
+      "tile_errors": {
+        "shape": [
+          5
+        ],
+        "dtype": "<U84"
+      }
+    }
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/even_U_0_2048_partial.npz",
+    "bytes": 91056,
+    "sha256": "97d6e6db59315b68b9e6f39037ab7cd355f7b4e22cc0752561bceb7c3f20b908",
+    "fields": {
+      "Y": {
+        "shape": [
+          1025,
+          16
+        ],
+        "dtype": "int64"
+      },
+      "indices": {
+        "shape": [
+          1025
+        ],
+        "dtype": "int64"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "tile_errors": {
+        "shape": [
+          5
+        ],
+        "dtype": "<U84"
+      }
+    }
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/even_U_11266_16384.npz",
+    "bytes": 137087,
+    "sha256": "39fb228fd98965292f5af567f243f0ac0fec71b056cd606115cf88a0dfc28c76",
+    "fields": {
+      "Y": {
+        "shape": [
+          2560,
+          16
+        ],
+        "dtype": "int64"
+      },
+      "indices": {
+        "shape": [
+          2560
+        ],
+        "dtype": "int64"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "error": {
+        "shape": [],
+        "dtype": "<U83"
+      },
+      "tile_errors": {
+        "shape": [
+          10
+        ],
+        "dtype": "<U84"
+      }
+    }
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/even_U_11266_16384_partial.npz",
+    "bytes": 136882,
+    "sha256": "123f278d78b521c45f0f8809868ae3bdafd49d0866df7ef94560055d14c1f9f3",
+    "fields": {
+      "Y": {
+        "shape": [
+          2560,
+          16
+        ],
+        "dtype": "int64"
+      },
+      "indices": {
+        "shape": [
+          2560
+        ],
+        "dtype": "int64"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "tile_errors": {
+        "shape": [
+          10
+        ],
+        "dtype": "<U84"
+      }
+    }
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/even_U_2050_6144.npz",
+    "bytes": 163923,
+    "sha256": "0bee1c1a7199748e6350630c8c6ac15af524e059a32be1b3995d71afbb4b1b11",
+    "fields": {
+      "Y": {
+        "shape": [
+          2048,
+          16
+        ],
+        "dtype": "int64"
+      },
+      "indices": {
+        "shape": [
+          2048
+        ],
+        "dtype": "int64"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "error": {
+        "shape": [],
+        "dtype": "<U84"
+      },
+      "tile_errors": {
+        "shape": [
+          8
+        ],
+        "dtype": "<U84"
+      }
+    }
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/even_U_2050_6144_partial.npz",
+    "bytes": 163713,
+    "sha256": "4c5a1cf39c03f14c5e4d95b03eebaf347662fcdcd0b8ce244eb7a5342806c1d9",
+    "fields": {
+      "Y": {
+        "shape": [
+          2048,
+          16
+        ],
+        "dtype": "int64"
+      },
+      "indices": {
+        "shape": [
+          2048
+        ],
+        "dtype": "int64"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "tile_errors": {
+        "shape": [
+          8
+        ],
+        "dtype": "<U84"
+      }
+    }
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/even_U_6146_11264.npz",
+    "bytes": 160664,
+    "sha256": "964093927ae524a5310f68f1fb80d44edf00f29038fc756067be6e467179379e",
+    "fields": {
+      "Y": {
+        "shape": [
+          2560,
+          16
+        ],
+        "dtype": "int64"
+      },
+      "indices": {
+        "shape": [
+          2560
+        ],
+        "dtype": "int64"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "error": {
+        "shape": [],
+        "dtype": "<U83"
+      },
+      "tile_errors": {
+        "shape": [
+          10
+        ],
+        "dtype": "<U84"
+      }
+    }
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/even_U_6146_11264_partial.npz",
+    "bytes": 160459,
+    "sha256": "be128fadd59e785816cbcdbed308a2d2b35c27be08835b35cbf34fe6a22dc0b3",
+    "fields": {
+      "Y": {
+        "shape": [
+          2560,
+          16
+        ],
+        "dtype": "int64"
+      },
+      "indices": {
+        "shape": [
+          2560
+        ],
+        "dtype": "int64"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "tile_errors": {
+        "shape": [
+          10
+        ],
+        "dtype": "<U84"
+      }
+    }
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/even_U_full.npz",
+    "bytes": 549147,
+    "sha256": "4a2d4e2a31b0b3fa94212c3725435a200a7473c72a5a3cc08907dc8b6d38efd0",
+    "fields": {
+      "Y": {
+        "shape": [
+          8193,
+          16
+        ],
+        "dtype": "int64"
+      },
+      "indices": {
+        "shape": [
+          8193
+        ],
+        "dtype": "int64"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "error": {
+        "shape": [],
+        "dtype": "<U82"
+      },
+      "tile_errors": {
+        "shape": [
+          33
+        ],
+        "dtype": "<U84"
+      }
+    }
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/even_U_tail.npz",
+    "bytes": 18390,
+    "sha256": "5bf087d2fe2747a2279cece1045e250e863fdcf6c4bcfdab180325ade61bd668",
+    "fields": {
+      "M": {
+        "shape": [
+          14
+        ],
+        "dtype": "<U918"
+      },
+      "H": {
+        "shape": [
+          14
+        ],
+        "dtype": "<U919"
+      },
+      "A": {
+        "shape": [],
+        "dtype": "<U991"
+      },
+      "cutoff": {
+        "shape": [
+          5
+        ],
+        "dtype": "int64"
+      },
+      "tail": {
+        "shape": [
+          5
+        ],
+        "dtype": "<U2402"
+      },
+      "order": {
+        "shape": [],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/even_combined_projection.npz",
+    "bytes": 5738670,
+    "sha256": "340282147518ae1209ffcb244e53a7098c6501e731335810ea854436f591e6f5",
+    "fields": {
+      "Y": {
+        "shape": [
+          8193,
+          169
+        ],
+        "dtype": "int64"
+      },
+      "Yscale": {
+        "shape": [],
+        "dtype": "<U13"
+      },
+      "head_error": {
+        "shape": [],
+        "dtype": "<U86"
+      },
+      "U_error": {
+        "shape": [],
+        "dtype": "<U85"
+      },
+      "d0": {
+        "shape": [],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/even_corrector.npz",
+    "bytes": 2335697,
+    "sha256": "d4394c5f9b369ecfd8fb0ee2f8151fe16747042db26746ba04c08c29fc401c07",
+    "fields": {
+      "indices": {
+        "shape": [
+          157
+        ],
+        "dtype": "int64"
+      },
+      "new": {
+        "shape": [
+          16
+        ],
+        "dtype": "int64"
+      },
+      "coefficient": {
+        "shape": [
+          157,
+          16
+        ],
+        "dtype": "<U61"
+      },
+      "coefficient_scale": {
+        "shape": [],
+        "dtype": "<U61"
+      },
+      "coefficient_error": {
+        "shape": [],
+        "dtype": "<U715"
+      },
+      "roundC": {
+        "shape": [],
+        "dtype": "<U302"
+      },
+      "P": {
+        "shape": [
+          125,
+          141
+        ],
+        "dtype": "<U62"
+      },
+      "Pn": {
+        "shape": [
+          125,
+          16
+        ],
+        "dtype": "<U62"
+      },
+      "Perror": {
+        "shape": [],
+        "dtype": "<U116"
+      },
+      "Pnerror": {
+        "shape": [],
+        "dtype": "<U79"
+      },
+      "Z": {
+        "shape": [
+          141,
+          125
+        ],
+        "dtype": "<U121"
+      },
+      "Zscale": {
+        "shape": [],
+        "dtype": "<U121"
+      },
+      "rho": {
+        "shape": [],
+        "dtype": "<U356"
+      },
+      "C": {
+        "shape": [
+          141,
+          16
+        ],
+        "dtype": "<U61"
+      },
+      "error": {
+        "shape": [],
+        "dtype": "<U715"
+      }
+    }
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/even_joint_Uaction.npz",
+    "bytes": 1731153,
+    "sha256": "5488ee66488ff8113e13881e7e89b237610ab3e3d978206e896e9cb4d3a7f882",
+    "fields": {
+      "ids": {
+        "shape": [
+          16384
+        ],
+        "dtype": "int64"
+      },
+      "j": {
+        "shape": [
+          2048
+        ],
+        "dtype": "int64"
+      },
+      "T": {
+        "shape": [
+          2048,
+          3
+        ],
+        "dtype": "int64"
+      },
+      "U": {
+        "shape": [
+          16384,
+          3
+        ],
+        "dtype": "<U23"
+      },
+      "Ue": {
+        "shape": [
+          16384,
+          3
+        ],
+        "dtype": "<U12"
+      },
+      "G": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "<U32"
+      },
+      "Ge": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "<U23"
+      },
+      "A": {
+        "shape": [
+          16384,
+          3
+        ],
+        "dtype": "int64"
+      },
+      "AE": {
+        "shape": [
+          16384,
+          3
+        ],
+        "dtype": "<U3"
+      },
+      "idx": {
+        "shape": [
+          2048
+        ],
+        "dtype": "int64"
+      },
+      "V": {
+        "shape": [
+          2048,
+          3
+        ],
+        "dtype": "int64"
+      },
+      "Y": {
+        "shape": [
+          16384,
+          3
+        ],
+        "dtype": "<U23"
+      },
+      "YE": {
+        "shape": [
+          16384,
+          3
+        ],
+        "dtype": "<U13"
+      },
+      "HG": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "<U34"
+      },
+      "HGE": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "<U25"
+      },
+      "CX": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "<U34"
+      },
+      "CE": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "<U26"
+      },
+      "Z2": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "<U44"
+      },
+      "Z2e": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "<U35"
+      },
+      "Y2": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "<U46"
+      },
+      "Y2e": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "<U37"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/even_joint_proposal.npz",
+    "bytes": 31904,
+    "sha256": "b8bd1c0586f59e71d33e8c8fd13cda049783f6cf03ebb05f81ee0650d4083d59",
+    "fields": {
+      "j": {
+        "shape": [
+          2048
+        ],
+        "dtype": "int64"
+      },
+      "T": {
+        "shape": [
+          2048,
+          3
+        ],
+        "dtype": "int64"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/even_merged_corrector.npz",
+    "bytes": 275746,
+    "sha256": "cd3d108e9b3a598a6d934f627112ce0643ca082109d0d7bd16b92f6e2a445a39",
+    "fields": {
+      "indices": {
+        "shape": [
+          189
+        ],
+        "dtype": "int64"
+      },
+      "coefficient": {
+        "shape": [
+          189,
+          48
+        ],
+        "dtype": "<U61"
+      },
+      "coefficient_scale": {
+        "shape": [],
+        "dtype": "<U61"
+      },
+      "coefficient_error": {
+        "shape": [],
+        "dtype": "<U715"
+      }
+    }
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/even_merged_tail.npz",
+    "bytes": 6094,
+    "sha256": "688d2fa06b1b05ebb35e06d77152acfaf14b9007701838c435735f48fe49f240",
+    "fields": {
+      "cutoff": {
+        "shape": [
+          5
+        ],
+        "dtype": "int64"
+      },
+      "tail": {
+        "shape": [
+          5
+        ],
+        "dtype": "<U2403"
+      }
+    }
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/even_restricted_1.npz",
+    "bytes": 5175,
+    "sha256": "eacf0c3a7f0cc5fa09edce7125e6f8f7a0060fff585e0a9c5d28c17aabcf1175",
+    "fields": {
+      "C": {
+        "shape": [
+          1,
+          1
+        ],
+        "dtype": "int64"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "lower": {
+        "shape": [],
+        "dtype": "<U1099"
+      },
+      "allow": {
+        "shape": [],
+        "dtype": "<U1097"
+      },
+      "L": {
+        "shape": [
+          1,
+          1
+        ],
+        "dtype": "<U5217"
+      }
+    }
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/even_restricted_2.npz",
+    "bytes": 13935,
+    "sha256": "73a9d92979c318212e85b8234554ce814a4633d826bfdaae9fec7acc2b8f33fe",
+    "fields": {
+      "C": {
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "int64"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "lower": {
+        "shape": [],
+        "dtype": "<U1095"
+      },
+      "allow": {
+        "shape": [],
+        "dtype": "<U1093"
+      },
+      "L": {
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "<U5217"
+      }
+    }
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/even_restricted_3.npz",
+    "bytes": 28314,
+    "sha256": "1ac0cf8fef10bdafb72740848c06a99a80903dd65b8efc8898fa36ca849fa8dd",
+    "fields": {
+      "C": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "int64"
+      },
+      "scale": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "lower": {
+        "shape": [],
+        "dtype": "<U1095"
+      },
+      "allow": {
+        "shape": [],
+        "dtype": "<U1096"
+      },
+      "L": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "<U5217"
+      }
+    }
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/joint_circle.npz",
+    "bytes": 982115,
+    "sha256": "10c7aec870f47ef1f1fa89f53c7f2516fb772011e2879c75e26eaab80c47932d",
+    "fields": {
+      "ids": {
+        "shape": [
+          16384
+        ],
+        "dtype": "int64"
+      },
+      "Z": {
+        "shape": [
+          16384,
+          3
+        ],
+        "dtype": "<U24"
+      },
+      "Zerr": {
+        "shape": [
+          16384,
+          3
+        ],
+        "dtype": "<U14"
+      },
+      "Zscale": {
+        "shape": [],
+        "dtype": "<U25"
+      },
+      "G": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "<U34"
+      },
+      "Gerr": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "<U27"
+      },
+      "Gscale": {
+        "shape": [],
+        "dtype": "<U37"
+      },
+      "reprerr": {
+        "shape": [
+          3
+        ],
+        "dtype": "<U73"
+      },
+      "t": {
+        "shape": [
+          1890,
+          3
+        ],
+        "dtype": "int64"
+      },
+      "alpha": {
+        "shape": [
+          1890
+        ],
+        "dtype": "int64"
+      },
+      "C": {
+        "shape": [
+          12495,
+          3
+        ],
+        "dtype": "int64"
+      },
+      "js": {
+        "shape": [
+          12495
+        ],
+        "dtype": "int64"
+      },
+      "gc": {
+        "shape": [
+          1,
+          3
+        ],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/raw_part0.npz",
+    "bytes": 435488,
+    "sha256": "254ef18ae8335ab6562b2c4dcfe4dc3a4ff4f80bc3e016174d0f95d0f61ad948",
+    "fields": {
+      "ids": {
+        "shape": [
+          8192
+        ],
+        "dtype": "int64"
+      },
+      "Z": {
+        "shape": [
+          8192,
+          3
+        ],
+        "dtype": "<U24"
+      },
+      "Zerr": {
+        "shape": [
+          8192,
+          3
+        ],
+        "dtype": "<U14"
+      },
+      "gr": {
+        "shape": [
+          8192,
+          2
+        ],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/raw_part1.npz",
+    "bytes": 410979,
+    "sha256": "070aeae29b6136ed9734e568b4f45c2041f732c70d8aaff52a21100b891a21e1",
+    "fields": {
+      "ids": {
+        "shape": [
+          8192
+        ],
+        "dtype": "int64"
+      },
+      "Z": {
+        "shape": [
+          8192,
+          3
+        ],
+        "dtype": "<U22"
+      },
+      "Zerr": {
+        "shape": [
+          8192,
+          3
+        ],
+        "dtype": "<U13"
+      },
+      "gr": {
+        "shape": [
+          8192,
+          2
+        ],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/raw_part2.npz",
+    "bytes": 80631,
+    "sha256": "c26b752f8ad474e66a6d38dd6819fbdc7914aa72e06b8004f884d154e90eadea",
+    "fields": {
+      "ids": {
+        "shape": [
+          1605
+        ],
+        "dtype": "int64"
+      },
+      "Z": {
+        "shape": [
+          1605,
+          3
+        ],
+        "dtype": "<U21"
+      },
+      "Zerr": {
+        "shape": [
+          1605,
+          3
+        ],
+        "dtype": "<U13"
+      },
+      "gr": {
+        "shape": [
+          1605,
+          2
+        ],
+        "dtype": "int64"
+      }
+    }
+  },
+  {
+    "stage": "CA",
+    "member": "cr_int_t1d_ca/verified_input_sha256.txt",
+    "bytes": 56300,
+    "sha256": "c3a3a26fdb10e7f8be7582ea3c733308e6fd10f2d66d595efb3502a347323c5a"
+  }
+]

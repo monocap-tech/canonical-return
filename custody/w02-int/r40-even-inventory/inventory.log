@@ -1,0 +1,11 @@
+archive PASS BK
+archive PASS BO
+archive PASS BP
+archive PASS BU
+archive PASS CA
+schema inventory PASS BK 6
+schema inventory PASS BO 14
+schema inventory PASS BP 18
+schema inventory PASS BU 66
+schema inventory PASS CA 115
+PASS even archive bank 8193 x 169; CJ exact 4-column replay
