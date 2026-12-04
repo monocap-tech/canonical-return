@@ -755,3 +755,48 @@ jobs:
           PY
           done
           echo PASS_DR006A22_Q_SCALARS_NO_ADMISSION
+
+      - name: Verify DR006-A2.2 original off-bank trial residuals
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C cr hash-object formalization/cr-alp/driver/tailresidual_gen.py)" = be19099cef60e0b6ba134c0a75b2cfd13d08857b
+          for s in 1 2; do
+            j=$((850+s))
+            python3 -B cr/formalization/cr-alp/driver/tailresidual_gen.py "$RUNNER_TEMP/replay/out/data$s.json" "$RUNNER_TEMP/trial" "$RUNNER_TEMP/taillow" "$RUNNER_TEMP/tailpole" "$RUNNER_TEMP/tailresponse" "$RUNNER_TEMP/tailq" "$RUNNER_TEMP/tailresidual"
+          done
+          cd wl
+          export LEAN_PATH="$PWD/cralp:${LEAN_PATH:-}"
+          for s in 1 2; do
+            j=$((850+s))
+            mod="S$s""TailResidual$j"
+            cp "$RUNNER_TEMP/tailresidual/$mod.lean" cralp/
+            /usr/bin/time -f "%E %M KB" timeout 30m lake env lean -R cralp -o "cralp/$mod.olean" "cralp/$mod.lean" 2>&1 | tee "$RUNNER_TEMP/$mod.log"
+            python3 - "$s" "$j" "$RUNNER_TEMP/$mod.log" <<'PY'
+          import hashlib,json,os,re,sys
+          from pathlib import Path
+          s,j,log=sys.argv[1],int(sys.argv[2]),Path(sys.argv[3]).read_text()
+          src=Path("cralp")/f"S{s}TailResidual{j}.lean"
+          body=src.read_text()
+          names=[f"CRALP.Driver.S{s}TailResidual{j}{k}" for k in ("XfpSound","Sound")]
+          assert re.findall(r"(?m)^#print axioms ([\w.]+)$",body)==names
+          assert not re.search(r"\b(?:sorry|admit|sorryAx|axiom|native_decide)\b",body)
+          assert not re.search(r"(?m)^\s*(?:error:|.*: error:)",log)
+          def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+          for name in names:
+              hits=re.findall(r"(?m)^'"+re.escape(name)+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)\s*$",log)
+              assert len(hits)==1,(name,hits)
+              axioms={a.strip() for a in hits[0].split(",") if a.strip()}
+              assert axioms<={"propext","Classical.choice","Quot.sound"},axioms
+              print(json.dumps({"status":"PASS_OFF_BANK_TRIAL_RESIDUAL","name":name,"sector":s,
+                "frequency":j,"axioms":sorted(axioms),"generator_sha256":sha(Path("..")/"cr"/"formalization"/"cr-alp"/"driver"/"tailresidual_gen.py"),
+                "source_sha256":sha(src),"input_sha256":sha(Path(os.environ["RUNNER_TEMP"])/"replay"/"out"/f"data{s}.json"),
+                "trial_sha256":sha(Path("cralp")/f"S{s}Trial.lean"),
+                "taillow_sha256":sha(Path("cralp")/f"S{s}TailLow{j}.lean"),
+                "tailpole_sha256":sha(Path("cralp")/f"S{s}TailPole{j}.lean"),
+                "tailresponse_sha256":sha(Path("cralp")/f"S{s}TailResponse{j}.lean"),
+                "tailq_sha256":sha(Path("cralp")/f"S{s}TailQ{j}.lean"),
+                "response_coefficients":0,"residual_coefficients":1,"CR_ALP_admitted":False},sort_keys=True))
+          PY
+          done
+          echo PASS_DR006A22_TRIAL_RESIDUALS_NO_ADMISSION
