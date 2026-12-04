@@ -1,0 +1,3 @@
+PASS independently replayed moment transport, fixed shift, both exact grid margins
+old 143829171/50000000000000 new 143829171/50000000000000 improved False
+No regeneration of primitive intervals or new rank; inherited source hypotheses remain.
