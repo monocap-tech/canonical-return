@@ -1,0 +1,63 @@
+name: CR-INT W02 R4.24 even continuous producer
+on:
+  push:
+    branches: [research/cr-int-w02-r424-even-continuous]
+    paths: ['.github/workflows/cr-int-w02-r424-even-continuous.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  continuous:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: custody/w02-int/audits
+      - uses: actions/checkout@v4
+        with:
+          ref: 8c40f199da27b62f2bf3dad62374d66b3a50df44
+          path: receiver-evidence
+          sparse-checkout: custody/w02-int/r423-even-receiver
+      - uses: actions/checkout@v4
+        with:
+          ref: 121e6d329e2d4ca623b57eb7cacf1fc510e7e996
+          path: kernel-evidence
+          sparse-checkout: custody/w02-int/kernel-pilot/bn_energy.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Directed continuous even inverse residual producer
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5
+          python -m py_compile custody/w02-int/audits/w02_r424_even_continuous.py
+          mkdir -p custody/w02-int/r424-even-continuous
+          python custody/w02-int/audits/w02_r424_even_continuous.py 2>&1 | tee custody/w02-int/r424-even-continuous/producer.log
+      - name: Persist exact continuous checkpoint
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f custody/w02-int/r424-even-continuous/result.json || exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="research/cr-int-w02-r424-even-continuous-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git add --sparse -f custody/w02-int/r424-even-continuous/
+          git commit -m "W02 R4.24 directed even continuous checkpoint ${GITHUB_RUN_ID}"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w02-int-r424-even-continuous
+          path: custody/w02-int/r424-even-continuous/
