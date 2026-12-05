@@ -1,0 +1,71 @@
+name: CR-INT W02 R4.23 even receiver
+on:
+  push:
+    branches: [research/cr-int-w02-r423-even-receiver]
+    paths: ['.github/workflows/cr-int-w02-r423-even-receiver.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  receiver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits
+            custody/T1D-archives/parts/CR-INT-T1D-BK-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-CA-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BU-reproducibility.zip
+      - uses: actions/checkout@v4
+        with:
+          ref: 2e3c88ad281ee08f02e5ad43641c6f4e58553543
+          path: inventory-evidence
+          sparse-checkout: custody/w02-int/r40-even-inventory
+      - uses: actions/checkout@v4
+        with:
+          ref: ae0257c67b91d71d734313a9003b912c980d1c52
+          path: metric-evidence
+          sparse-checkout: custody/w02-int/r422-even-metric
+      - uses: actions/checkout@v4
+        with:
+          ref: 3a3b96344b7f63c4996e7d31e52c193f31ee02dd
+          path: energy-evidence
+          sparse-checkout: custody/w02-int/r421-even-energy
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Freeze rational receiver and refined sampled inverse
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.16.3
+          python -m py_compile custody/w02-int/audits/w02_r423_even_receiver.py
+          mkdir -p custody/w02-int/r423-even-receiver
+          python custody/w02-int/audits/w02_r423_even_receiver.py custody/w02-int/r423-even-receiver 2>&1 | tee custody/w02-int/r423-even-receiver/receiver.log
+      - name: Persist recovery evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f custody/w02-int/r423-even-receiver/result.json || exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="research/cr-int-w02-r423-even-receiver-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git add --sparse -f custody/w02-int/r423-even-receiver/
+          git commit -m "W02 R4.23 exact five-direction even receiver ${GITHUB_RUN_ID}"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w02-int-r423-even-receiver
+          path: custody/w02-int/r423-even-receiver/
