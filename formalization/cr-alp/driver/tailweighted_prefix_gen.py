@@ -41,7 +41,7 @@ def generate(source, weights, residuals, out):
         f"def {name} : Box := prefixBox [({w}, {r}E)]",
         f"theorem {name}Sound : Encl {name} ((wt {j})⁻¹ * {er} ^ 2) := by",
         f"  have h := encl_add encl_zero (encl_mul (encl_mul {w}Sound {r}Sound) {r}Sound)",
-        f"  simpa [{name}, prefixBox, dotBB, forceB_eq, sq] using h",
+        f"  simpa [{name}, prefixBox, dotBB, forceB_eq, sq, mul_assoc] using h",
         "end CRALP.Driver",
         f"#print axioms CRALP.Driver.{name}Sound",
     ]
