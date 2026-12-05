@@ -1,0 +1,29 @@
+{
+  "status": "PASS_PHYSICAL_INPUT_REPLAY",
+  "scope": "exact frozen-coordinate source attachment and terminal sign replay; inherited analytic hypotheses not discharged",
+  "conditional_index": 203,
+  "columns": 5,
+  "action_rows": 8193,
+  "action_columns": 249,
+  "tn_modes": 5081,
+  "surplus_modes": 1890,
+  "energy_radius": "106787942245070274038673267872024496890696876030238085897243435559997324800758806843757265778293986709390086487782972095259327528855733702554813/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "representation_radius": "2030000000000000000000001/10000000000000000000000000000000000000000",
+  "Q_gram_defect": "1829629358805868063249155/1361129467683753853853498429727072845824",
+  "source_replay": {
+    "action": "PASS",
+    "TN": "PASS",
+    "pole": "PASS",
+    "surplus": "PASS",
+    "energy": "PASS",
+    "transport": "PASS"
+  },
+  "terminal_lower": "1853597699/5000000000000",
+  "exact_pivots_positive": 5,
+  "terminal_reassembly": "PASS",
+  "remaining": [
+    "inherited BK/BS analytic source and metric hypotheses",
+    "global rank accounting and admission review"
+  ],
+  "disposition": "five-column candidate attached to authenticated physical input bank; no rank admission"
+}
