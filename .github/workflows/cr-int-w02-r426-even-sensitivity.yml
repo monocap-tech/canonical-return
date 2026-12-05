@@ -1,0 +1,61 @@
+name: CR-INT W02 R4.26 even sensitivity
+on:
+  push:
+    branches: [research/cr-int-w02-r426-even-sensitivity]
+    paths: ['.github/workflows/cr-int-w02-r426-even-sensitivity.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sensitivity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits
+            custody/w02-int/r425-even-terminal
+      - uses: actions/checkout@v4
+        with:
+          ref: 8c40f199da27b62f2bf3dad62374d66b3a50df44
+          path: receiver-evidence
+          sparse-checkout: custody/w02-int/r423-even-receiver
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Replay and optimize residual allowances
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5
+          out=custody/w02-int/r426-even-sensitivity
+          mkdir -p "$out"
+          python custody/w02-int/audits/w02_r426_even_sensitivity.py receiver-evidence/custody/w02-int/r423-even-receiver custody/w02-int/r425-even-terminal "$out" 2>&1 | tee "$out/sensitivity.log"
+      - name: Persist sensitivity evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=custody/w02-int/r426-even-sensitivity
+          test -f "$out/result.json" || exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="research/cr-int-w02-r426-even-sensitivity-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git add --sparse -f "$out/"
+          git commit -m "W02 R4.26 even sensitivity evidence ${GITHUB_RUN_ID}"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w02-int-r426-even-sensitivity
+          path: custody/w02-int/r426-even-sensitivity/
