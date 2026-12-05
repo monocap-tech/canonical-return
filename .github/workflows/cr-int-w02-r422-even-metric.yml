@@ -1,0 +1,74 @@
+name: CR-INT W02 R4.22 even metric
+on:
+  push:
+    branches: [research/cr-int-w02-r422-even-metric]
+    paths: ['.github/workflows/cr-int-w02-r422-even-metric.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  metric:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits/w02_r422_even_metric.py
+            custody/T1D-archives/parts/CR-INT-T1D-BK-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BO-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BP-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BU-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-CA-reproducibility.zip
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 2e3c88ad281ee08f02e5ad43641c6f4e58553543
+          path: inventory-evidence
+          sparse-checkout: custody/w02-int/r40-even-inventory
+      - uses: actions/checkout@v4
+        with:
+          ref: f80596cdf18e0d5e6f1b0abf3bc9675b95baf8d8
+          path: metric-evidence
+          sparse-checkout: custody/w02-int/r418-even-metric
+      - uses: actions/checkout@v4
+        with:
+          ref: 3a3b96344b7f63c4996e7d31e52c193f31ee02dd
+          path: energy-evidence
+          sparse-checkout: custody/w02-int/r421-even-energy
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Evaluate expanded sampled metric and sign gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.16.3
+          python -m py_compile custody/w02-int/audits/w02_r422_even_metric.py
+          mkdir -p custody/w02-int/r422-even-metric
+          python custody/w02-int/audits/w02_r422_even_metric.py custody/w02-int/r422-even-metric 2>&1 | tee custody/w02-int/r422-even-metric/metric.log
+      - name: Persist recovery evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f custody/w02-int/r422-even-metric/result.json || exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="research/cr-int-w02-r422-even-metric-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git add --sparse -f custody/w02-int/r422-even-metric/
+          git commit -m "W02 R4.22 expanded even metric ${GITHUB_RUN_ID}"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w02-int-r422-even-metric
+          path: custody/w02-int/r422-even-metric/
