@@ -1,0 +1,663 @@
+{
+  "stage": "DR006-A2.2 first pending 16-mode inverse-weight batches",
+  "run_id": 47565142751,
+  "job_id": 145815084215,
+  "head_sha": "5c43c6ffb5370a060c3aedd84072dfa59aae9dcf",
+  "workflow_blob": "2a3e7cf079bc11fda50931b9923258c4970de7ef",
+  "generator_blob": "b3f149f02573caf96b6089f9f667937dbf3eaae4",
+  "conclusion": "success",
+  "terminal_marker": "PASS_DR006A22_FIRST_PENDING_WEIGHT_BATCHES_NO_ADMISSION",
+  "inverse_weights": 64,
+  "declarations": 128,
+  "CR_ALP_admitted": false,
+  "batches": [
+    {
+      "CR_ALP_admitted": false,
+      "axioms": {
+        "CRALP.Driver.S1TailBatchOverlap000Weight101Ok": [],
+        "CRALP.Driver.S1TailBatchOverlap000Weight101Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOverlap000Weight103Ok": [],
+        "CRALP.Driver.S1TailBatchOverlap000Weight103Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOverlap000Weight105Ok": [],
+        "CRALP.Driver.S1TailBatchOverlap000Weight105Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOverlap000Weight107Ok": [],
+        "CRALP.Driver.S1TailBatchOverlap000Weight107Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOverlap000Weight109Ok": [],
+        "CRALP.Driver.S1TailBatchOverlap000Weight109Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOverlap000Weight111Ok": [],
+        "CRALP.Driver.S1TailBatchOverlap000Weight111Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOverlap000Weight113Ok": [],
+        "CRALP.Driver.S1TailBatchOverlap000Weight113Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOverlap000Weight115Ok": [],
+        "CRALP.Driver.S1TailBatchOverlap000Weight115Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOverlap000Weight117Ok": [],
+        "CRALP.Driver.S1TailBatchOverlap000Weight117Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOverlap000Weight119Ok": [],
+        "CRALP.Driver.S1TailBatchOverlap000Weight119Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOverlap000Weight89Ok": [],
+        "CRALP.Driver.S1TailBatchOverlap000Weight89Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOverlap000Weight91Ok": [],
+        "CRALP.Driver.S1TailBatchOverlap000Weight91Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOverlap000Weight93Ok": [],
+        "CRALP.Driver.S1TailBatchOverlap000Weight93Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOverlap000Weight95Ok": [],
+        "CRALP.Driver.S1TailBatchOverlap000Weight95Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOverlap000Weight97Ok": [],
+        "CRALP.Driver.S1TailBatchOverlap000Weight97Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOverlap000Weight99Ok": [],
+        "CRALP.Driver.S1TailBatchOverlap000Weight99Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "batch_id": "S1-overlap-000",
+      "generator_sha256": "593419df3ab8d07c01c86693a955dfe311278a7922161ae6f9781662d6c6e4af",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "inverse_weights": 16,
+      "kind": "overlap",
+      "modes": [
+        89,
+        91,
+        93,
+        95,
+        97,
+        99,
+        101,
+        103,
+        105,
+        107,
+        109,
+        111,
+        113,
+        115,
+        117,
+        119
+      ],
+      "names": [
+        "CRALP.Driver.S1TailBatchOverlap000Weight89Ok",
+        "CRALP.Driver.S1TailBatchOverlap000Weight89Sound",
+        "CRALP.Driver.S1TailBatchOverlap000Weight91Ok",
+        "CRALP.Driver.S1TailBatchOverlap000Weight91Sound",
+        "CRALP.Driver.S1TailBatchOverlap000Weight93Ok",
+        "CRALP.Driver.S1TailBatchOverlap000Weight93Sound",
+        "CRALP.Driver.S1TailBatchOverlap000Weight95Ok",
+        "CRALP.Driver.S1TailBatchOverlap000Weight95Sound",
+        "CRALP.Driver.S1TailBatchOverlap000Weight97Ok",
+        "CRALP.Driver.S1TailBatchOverlap000Weight97Sound",
+        "CRALP.Driver.S1TailBatchOverlap000Weight99Ok",
+        "CRALP.Driver.S1TailBatchOverlap000Weight99Sound",
+        "CRALP.Driver.S1TailBatchOverlap000Weight101Ok",
+        "CRALP.Driver.S1TailBatchOverlap000Weight101Sound",
+        "CRALP.Driver.S1TailBatchOverlap000Weight103Ok",
+        "CRALP.Driver.S1TailBatchOverlap000Weight103Sound",
+        "CRALP.Driver.S1TailBatchOverlap000Weight105Ok",
+        "CRALP.Driver.S1TailBatchOverlap000Weight105Sound",
+        "CRALP.Driver.S1TailBatchOverlap000Weight107Ok",
+        "CRALP.Driver.S1TailBatchOverlap000Weight107Sound",
+        "CRALP.Driver.S1TailBatchOverlap000Weight109Ok",
+        "CRALP.Driver.S1TailBatchOverlap000Weight109Sound",
+        "CRALP.Driver.S1TailBatchOverlap000Weight111Ok",
+        "CRALP.Driver.S1TailBatchOverlap000Weight111Sound",
+        "CRALP.Driver.S1TailBatchOverlap000Weight113Ok",
+        "CRALP.Driver.S1TailBatchOverlap000Weight113Sound",
+        "CRALP.Driver.S1TailBatchOverlap000Weight115Ok",
+        "CRALP.Driver.S1TailBatchOverlap000Weight115Sound",
+        "CRALP.Driver.S1TailBatchOverlap000Weight117Ok",
+        "CRALP.Driver.S1TailBatchOverlap000Weight117Sound",
+        "CRALP.Driver.S1TailBatchOverlap000Weight119Ok",
+        "CRALP.Driver.S1TailBatchOverlap000Weight119Sound"
+      ],
+      "plan_sha256": "2984e83a318f761cb86907235590af0fa4e69289507e3019b06075cd3ade9dff",
+      "sector": 1,
+      "source_sha256": "a449d4333772ed20a8f9205924682e01f24467987ad158b4ef86543d7b3ce43a",
+      "status": "PASS_PENDING_TAIL_WEIGHT_BATCH"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": {
+        "CRALP.Driver.S1TailBatchOffBank000Weight853Ok": [],
+        "CRALP.Driver.S1TailBatchOffBank000Weight853Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOffBank000Weight855Ok": [],
+        "CRALP.Driver.S1TailBatchOffBank000Weight855Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOffBank000Weight857Ok": [],
+        "CRALP.Driver.S1TailBatchOffBank000Weight857Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOffBank000Weight859Ok": [],
+        "CRALP.Driver.S1TailBatchOffBank000Weight859Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOffBank000Weight861Ok": [],
+        "CRALP.Driver.S1TailBatchOffBank000Weight861Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOffBank000Weight863Ok": [],
+        "CRALP.Driver.S1TailBatchOffBank000Weight863Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOffBank000Weight865Ok": [],
+        "CRALP.Driver.S1TailBatchOffBank000Weight865Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOffBank000Weight867Ok": [],
+        "CRALP.Driver.S1TailBatchOffBank000Weight867Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOffBank000Weight869Ok": [],
+        "CRALP.Driver.S1TailBatchOffBank000Weight869Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOffBank000Weight871Ok": [],
+        "CRALP.Driver.S1TailBatchOffBank000Weight871Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOffBank000Weight873Ok": [],
+        "CRALP.Driver.S1TailBatchOffBank000Weight873Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOffBank000Weight875Ok": [],
+        "CRALP.Driver.S1TailBatchOffBank000Weight875Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOffBank000Weight877Ok": [],
+        "CRALP.Driver.S1TailBatchOffBank000Weight877Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOffBank000Weight879Ok": [],
+        "CRALP.Driver.S1TailBatchOffBank000Weight879Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOffBank000Weight881Ok": [],
+        "CRALP.Driver.S1TailBatchOffBank000Weight881Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S1TailBatchOffBank000Weight883Ok": [],
+        "CRALP.Driver.S1TailBatchOffBank000Weight883Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "batch_id": "S1-off_bank-000",
+      "generator_sha256": "593419df3ab8d07c01c86693a955dfe311278a7922161ae6f9781662d6c6e4af",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "inverse_weights": 16,
+      "kind": "off_bank",
+      "modes": [
+        853,
+        855,
+        857,
+        859,
+        861,
+        863,
+        865,
+        867,
+        869,
+        871,
+        873,
+        875,
+        877,
+        879,
+        881,
+        883
+      ],
+      "names": [
+        "CRALP.Driver.S1TailBatchOffBank000Weight853Ok",
+        "CRALP.Driver.S1TailBatchOffBank000Weight853Sound",
+        "CRALP.Driver.S1TailBatchOffBank000Weight855Ok",
+        "CRALP.Driver.S1TailBatchOffBank000Weight855Sound",
+        "CRALP.Driver.S1TailBatchOffBank000Weight857Ok",
+        "CRALP.Driver.S1TailBatchOffBank000Weight857Sound",
+        "CRALP.Driver.S1TailBatchOffBank000Weight859Ok",
+        "CRALP.Driver.S1TailBatchOffBank000Weight859Sound",
+        "CRALP.Driver.S1TailBatchOffBank000Weight861Ok",
+        "CRALP.Driver.S1TailBatchOffBank000Weight861Sound",
+        "CRALP.Driver.S1TailBatchOffBank000Weight863Ok",
+        "CRALP.Driver.S1TailBatchOffBank000Weight863Sound",
+        "CRALP.Driver.S1TailBatchOffBank000Weight865Ok",
+        "CRALP.Driver.S1TailBatchOffBank000Weight865Sound",
+        "CRALP.Driver.S1TailBatchOffBank000Weight867Ok",
+        "CRALP.Driver.S1TailBatchOffBank000Weight867Sound",
+        "CRALP.Driver.S1TailBatchOffBank000Weight869Ok",
+        "CRALP.Driver.S1TailBatchOffBank000Weight869Sound",
+        "CRALP.Driver.S1TailBatchOffBank000Weight871Ok",
+        "CRALP.Driver.S1TailBatchOffBank000Weight871Sound",
+        "CRALP.Driver.S1TailBatchOffBank000Weight873Ok",
+        "CRALP.Driver.S1TailBatchOffBank000Weight873Sound",
+        "CRALP.Driver.S1TailBatchOffBank000Weight875Ok",
+        "CRALP.Driver.S1TailBatchOffBank000Weight875Sound",
+        "CRALP.Driver.S1TailBatchOffBank000Weight877Ok",
+        "CRALP.Driver.S1TailBatchOffBank000Weight877Sound",
+        "CRALP.Driver.S1TailBatchOffBank000Weight879Ok",
+        "CRALP.Driver.S1TailBatchOffBank000Weight879Sound",
+        "CRALP.Driver.S1TailBatchOffBank000Weight881Ok",
+        "CRALP.Driver.S1TailBatchOffBank000Weight881Sound",
+        "CRALP.Driver.S1TailBatchOffBank000Weight883Ok",
+        "CRALP.Driver.S1TailBatchOffBank000Weight883Sound"
+      ],
+      "plan_sha256": "2984e83a318f761cb86907235590af0fa4e69289507e3019b06075cd3ade9dff",
+      "sector": 1,
+      "source_sha256": "ccff5eb59c7c026a60cb4b1245f1195f6cda2a40dd952820c8457f2d8bf76fe6",
+      "status": "PASS_PENDING_TAIL_WEIGHT_BATCH"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": {
+        "CRALP.Driver.S2TailBatchOverlap000Weight100Ok": [],
+        "CRALP.Driver.S2TailBatchOverlap000Weight100Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOverlap000Weight102Ok": [],
+        "CRALP.Driver.S2TailBatchOverlap000Weight102Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOverlap000Weight104Ok": [],
+        "CRALP.Driver.S2TailBatchOverlap000Weight104Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOverlap000Weight106Ok": [],
+        "CRALP.Driver.S2TailBatchOverlap000Weight106Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOverlap000Weight108Ok": [],
+        "CRALP.Driver.S2TailBatchOverlap000Weight108Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOverlap000Weight110Ok": [],
+        "CRALP.Driver.S2TailBatchOverlap000Weight110Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOverlap000Weight112Ok": [],
+        "CRALP.Driver.S2TailBatchOverlap000Weight112Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOverlap000Weight114Ok": [],
+        "CRALP.Driver.S2TailBatchOverlap000Weight114Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOverlap000Weight116Ok": [],
+        "CRALP.Driver.S2TailBatchOverlap000Weight116Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOverlap000Weight118Ok": [],
+        "CRALP.Driver.S2TailBatchOverlap000Weight118Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOverlap000Weight88Ok": [],
+        "CRALP.Driver.S2TailBatchOverlap000Weight88Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOverlap000Weight90Ok": [],
+        "CRALP.Driver.S2TailBatchOverlap000Weight90Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOverlap000Weight92Ok": [],
+        "CRALP.Driver.S2TailBatchOverlap000Weight92Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOverlap000Weight94Ok": [],
+        "CRALP.Driver.S2TailBatchOverlap000Weight94Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOverlap000Weight96Ok": [],
+        "CRALP.Driver.S2TailBatchOverlap000Weight96Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOverlap000Weight98Ok": [],
+        "CRALP.Driver.S2TailBatchOverlap000Weight98Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "batch_id": "S2-overlap-000",
+      "generator_sha256": "593419df3ab8d07c01c86693a955dfe311278a7922161ae6f9781662d6c6e4af",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "inverse_weights": 16,
+      "kind": "overlap",
+      "modes": [
+        88,
+        90,
+        92,
+        94,
+        96,
+        98,
+        100,
+        102,
+        104,
+        106,
+        108,
+        110,
+        112,
+        114,
+        116,
+        118
+      ],
+      "names": [
+        "CRALP.Driver.S2TailBatchOverlap000Weight88Ok",
+        "CRALP.Driver.S2TailBatchOverlap000Weight88Sound",
+        "CRALP.Driver.S2TailBatchOverlap000Weight90Ok",
+        "CRALP.Driver.S2TailBatchOverlap000Weight90Sound",
+        "CRALP.Driver.S2TailBatchOverlap000Weight92Ok",
+        "CRALP.Driver.S2TailBatchOverlap000Weight92Sound",
+        "CRALP.Driver.S2TailBatchOverlap000Weight94Ok",
+        "CRALP.Driver.S2TailBatchOverlap000Weight94Sound",
+        "CRALP.Driver.S2TailBatchOverlap000Weight96Ok",
+        "CRALP.Driver.S2TailBatchOverlap000Weight96Sound",
+        "CRALP.Driver.S2TailBatchOverlap000Weight98Ok",
+        "CRALP.Driver.S2TailBatchOverlap000Weight98Sound",
+        "CRALP.Driver.S2TailBatchOverlap000Weight100Ok",
+        "CRALP.Driver.S2TailBatchOverlap000Weight100Sound",
+        "CRALP.Driver.S2TailBatchOverlap000Weight102Ok",
+        "CRALP.Driver.S2TailBatchOverlap000Weight102Sound",
+        "CRALP.Driver.S2TailBatchOverlap000Weight104Ok",
+        "CRALP.Driver.S2TailBatchOverlap000Weight104Sound",
+        "CRALP.Driver.S2TailBatchOverlap000Weight106Ok",
+        "CRALP.Driver.S2TailBatchOverlap000Weight106Sound",
+        "CRALP.Driver.S2TailBatchOverlap000Weight108Ok",
+        "CRALP.Driver.S2TailBatchOverlap000Weight108Sound",
+        "CRALP.Driver.S2TailBatchOverlap000Weight110Ok",
+        "CRALP.Driver.S2TailBatchOverlap000Weight110Sound",
+        "CRALP.Driver.S2TailBatchOverlap000Weight112Ok",
+        "CRALP.Driver.S2TailBatchOverlap000Weight112Sound",
+        "CRALP.Driver.S2TailBatchOverlap000Weight114Ok",
+        "CRALP.Driver.S2TailBatchOverlap000Weight114Sound",
+        "CRALP.Driver.S2TailBatchOverlap000Weight116Ok",
+        "CRALP.Driver.S2TailBatchOverlap000Weight116Sound",
+        "CRALP.Driver.S2TailBatchOverlap000Weight118Ok",
+        "CRALP.Driver.S2TailBatchOverlap000Weight118Sound"
+      ],
+      "plan_sha256": "5c3ec1273bf8c91000e00ddbeca81dc4e0aae9f35800ffece136b6321e36c4cf",
+      "sector": 2,
+      "source_sha256": "57d3416b7e3a95efede450f60460a588f59a18205f8f6ff14a17ce519a1f1993",
+      "status": "PASS_PENDING_TAIL_WEIGHT_BATCH"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": {
+        "CRALP.Driver.S2TailBatchOffBank000Weight854Ok": [],
+        "CRALP.Driver.S2TailBatchOffBank000Weight854Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOffBank000Weight856Ok": [],
+        "CRALP.Driver.S2TailBatchOffBank000Weight856Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOffBank000Weight858Ok": [],
+        "CRALP.Driver.S2TailBatchOffBank000Weight858Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOffBank000Weight860Ok": [],
+        "CRALP.Driver.S2TailBatchOffBank000Weight860Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOffBank000Weight862Ok": [],
+        "CRALP.Driver.S2TailBatchOffBank000Weight862Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOffBank000Weight864Ok": [],
+        "CRALP.Driver.S2TailBatchOffBank000Weight864Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOffBank000Weight866Ok": [],
+        "CRALP.Driver.S2TailBatchOffBank000Weight866Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOffBank000Weight868Ok": [],
+        "CRALP.Driver.S2TailBatchOffBank000Weight868Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOffBank000Weight870Ok": [],
+        "CRALP.Driver.S2TailBatchOffBank000Weight870Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOffBank000Weight872Ok": [],
+        "CRALP.Driver.S2TailBatchOffBank000Weight872Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOffBank000Weight874Ok": [],
+        "CRALP.Driver.S2TailBatchOffBank000Weight874Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOffBank000Weight876Ok": [],
+        "CRALP.Driver.S2TailBatchOffBank000Weight876Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOffBank000Weight878Ok": [],
+        "CRALP.Driver.S2TailBatchOffBank000Weight878Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOffBank000Weight880Ok": [],
+        "CRALP.Driver.S2TailBatchOffBank000Weight880Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOffBank000Weight882Ok": [],
+        "CRALP.Driver.S2TailBatchOffBank000Weight882Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CRALP.Driver.S2TailBatchOffBank000Weight884Ok": [],
+        "CRALP.Driver.S2TailBatchOffBank000Weight884Sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "batch_id": "S2-off_bank-000",
+      "generator_sha256": "593419df3ab8d07c01c86693a955dfe311278a7922161ae6f9781662d6c6e4af",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "inverse_weights": 16,
+      "kind": "off_bank",
+      "modes": [
+        854,
+        856,
+        858,
+        860,
+        862,
+        864,
+        866,
+        868,
+        870,
+        872,
+        874,
+        876,
+        878,
+        880,
+        882,
+        884
+      ],
+      "names": [
+        "CRALP.Driver.S2TailBatchOffBank000Weight854Ok",
+        "CRALP.Driver.S2TailBatchOffBank000Weight854Sound",
+        "CRALP.Driver.S2TailBatchOffBank000Weight856Ok",
+        "CRALP.Driver.S2TailBatchOffBank000Weight856Sound",
+        "CRALP.Driver.S2TailBatchOffBank000Weight858Ok",
+        "CRALP.Driver.S2TailBatchOffBank000Weight858Sound",
+        "CRALP.Driver.S2TailBatchOffBank000Weight860Ok",
+        "CRALP.Driver.S2TailBatchOffBank000Weight860Sound",
+        "CRALP.Driver.S2TailBatchOffBank000Weight862Ok",
+        "CRALP.Driver.S2TailBatchOffBank000Weight862Sound",
+        "CRALP.Driver.S2TailBatchOffBank000Weight864Ok",
+        "CRALP.Driver.S2TailBatchOffBank000Weight864Sound",
+        "CRALP.Driver.S2TailBatchOffBank000Weight866Ok",
+        "CRALP.Driver.S2TailBatchOffBank000Weight866Sound",
+        "CRALP.Driver.S2TailBatchOffBank000Weight868Ok",
+        "CRALP.Driver.S2TailBatchOffBank000Weight868Sound",
+        "CRALP.Driver.S2TailBatchOffBank000Weight870Ok",
+        "CRALP.Driver.S2TailBatchOffBank000Weight870Sound",
+        "CRALP.Driver.S2TailBatchOffBank000Weight872Ok",
+        "CRALP.Driver.S2TailBatchOffBank000Weight872Sound",
+        "CRALP.Driver.S2TailBatchOffBank000Weight874Ok",
+        "CRALP.Driver.S2TailBatchOffBank000Weight874Sound",
+        "CRALP.Driver.S2TailBatchOffBank000Weight876Ok",
+        "CRALP.Driver.S2TailBatchOffBank000Weight876Sound",
+        "CRALP.Driver.S2TailBatchOffBank000Weight878Ok",
+        "CRALP.Driver.S2TailBatchOffBank000Weight878Sound",
+        "CRALP.Driver.S2TailBatchOffBank000Weight880Ok",
+        "CRALP.Driver.S2TailBatchOffBank000Weight880Sound",
+        "CRALP.Driver.S2TailBatchOffBank000Weight882Ok",
+        "CRALP.Driver.S2TailBatchOffBank000Weight882Sound",
+        "CRALP.Driver.S2TailBatchOffBank000Weight884Ok",
+        "CRALP.Driver.S2TailBatchOffBank000Weight884Sound"
+      ],
+      "plan_sha256": "5c3ec1273bf8c91000e00ddbeca81dc4e0aae9f35800ffece136b6321e36c4cf",
+      "sector": 2,
+      "source_sha256": "5d40a43bd4e94fb27c22e6ee82635d598ed1e2e1ec1508117e163b7d6e749dd3",
+      "status": "PASS_PENDING_TAIL_WEIGHT_BATCH"
+    }
+  ]
+}
