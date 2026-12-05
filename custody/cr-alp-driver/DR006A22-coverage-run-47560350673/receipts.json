@@ -1,0 +1,60 @@
+{
+  "stage": "DR006-A2.2 pilot receipt-aware full-tail coverage",
+  "run_id": 47560350673,
+  "job_id": 145799940342,
+  "head_sha": "c20526f0b3aec1d71d42f3a90ea0fa9deb20608f",
+  "workflow_blob": "674cee24d2d972480e067c354b9140c471a08bcb",
+  "planner_blob": "bf875c373ff187d4db96844c6bb60868b5b8b167",
+  "audit_blob": "ade808335481c58c44288c93d1415f9e427900e7",
+  "conclusion": "success",
+  "terminal_marker": "PASS_DR006A22_PILOT_COVERAGE_NO_ADMISSION",
+  "CR_ALP_admitted": false,
+  "summaries": [
+    {
+      "CR_ALP_admitted": false,
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "pending_modes": 979,
+      "pilot_declarations": [
+        "CRALP.Driver.S1TailOverlapWeightedPrefix87Sound",
+        "CRALP.Driver.S1TailOverlapGram87Vector",
+        "CRALP.Driver.S1TailOverlapGram87Sound",
+        "CRALP.Driver.S1TailWeightedPrefix851Sound",
+        "CRALP.Driver.S1TailGram851Vector",
+        "CRALP.Driver.S1TailGram851Sound"
+      ],
+      "receipt_sha256": {
+        "off_bank_gram": "2197962da83395919e1822f774be9a86c82edf0b466c48dc13e08a35ec7b6279",
+        "off_bank_prefix": "cbcef011f9162ecc51e10803b54104b5f5f8a6d5293e6bace6c86aaa75fe338e",
+        "overlap_gram": "d030863b567f6b5bf990b22b910aa322123fbb78c9a1feea10f61139d9534280",
+        "overlap_prefix": "965b379200b36c04a47a1dec0ab68680f8fd0afafcfff37bd71821b3bdddb875"
+      },
+      "sector": 1,
+      "status": "PASS_PILOT_RECEIPT_COVERAGE_ONLY",
+      "tail_modes": 981,
+      "verified_pilot_modes": 2
+    },
+    {
+      "CR_ALP_admitted": false,
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "pending_modes": 980,
+      "pilot_declarations": [
+        "CRALP.Driver.S2TailOverlapWeightedPrefix86Sound",
+        "CRALP.Driver.S2TailOverlapGram86Vector",
+        "CRALP.Driver.S2TailOverlapGram86Sound",
+        "CRALP.Driver.S2TailWeightedPrefix852Sound",
+        "CRALP.Driver.S2TailGram852Vector",
+        "CRALP.Driver.S2TailGram852Sound"
+      ],
+      "receipt_sha256": {
+        "off_bank_gram": "2197962da83395919e1822f774be9a86c82edf0b466c48dc13e08a35ec7b6279",
+        "off_bank_prefix": "cbcef011f9162ecc51e10803b54104b5f5f8a6d5293e6bace6c86aaa75fe338e",
+        "overlap_gram": "d030863b567f6b5bf990b22b910aa322123fbb78c9a1feea10f61139d9534280",
+        "overlap_prefix": "965b379200b36c04a47a1dec0ab68680f8fd0afafcfff37bd71821b3bdddb875"
+      },
+      "sector": 2,
+      "status": "PASS_PILOT_RECEIPT_COVERAGE_ONLY",
+      "tail_modes": 982,
+      "verified_pilot_modes": 2
+    }
+  ]
+}
