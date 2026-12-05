@@ -1,0 +1,53 @@
+{
+  "stage": "DR006-A2.2 first-overlap weighted-prefix",
+  "run_id": 47541968361,
+  "job_id": 145742016891,
+  "head_sha": "326ba9797e24d1d5362fd30fdc4b70d554eaa94e",
+  "workflow_blob": "5feaa27bbe546056019e99e7178e0c9f1a0f3b93",
+  "generator_blob": "8326d84e26e23bd744ff542fc174542892f9492d",
+  "conclusion": "success",
+  "terminal_marker": "PASS_DR006A22_OVERLAP_WEIGHTED_PREFIX_NO_ADMISSION",
+  "modes": [
+    87,
+    86
+  ],
+  "CR_ALP_admitted": false,
+  "receipts": [
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 87,
+      "generator_sha256": "6234c95cf5a4d234feed1ff5e064167f7c53082959c767e9b3b1badf15debff6",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "name": "CRALP.Driver.S1TailOverlapWeightedPrefix87Sound",
+      "residual_sha256": "20237abb1e053e92a68f65e049b94a72b76e74aef6ce499a85d3325406e48f81",
+      "sector": "1",
+      "source_sha256": "d346d0020a041ecd586bd5367da6aef7b6fe22e88eac6bf3a00b1429a3697e62",
+      "status": "PASS_OVERLAP_WEIGHTED_PREFIX_TERM",
+      "weight_sha256": "fa3c972ef440ac46b54e512b05db29fff385d0c989358808e22ad009f6747549",
+      "weighted_prefix_terms": 1
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 86,
+      "generator_sha256": "6234c95cf5a4d234feed1ff5e064167f7c53082959c767e9b3b1badf15debff6",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "name": "CRALP.Driver.S2TailOverlapWeightedPrefix86Sound",
+      "residual_sha256": "191f4ce25235010bedb21fe75560000ad5b55f4bf0a5594a9bd51ba40735b843",
+      "sector": "2",
+      "source_sha256": "77b80758fb86467382f7e7eb827cb4659ab5c689641107ba3fd161653373ff04",
+      "status": "PASS_OVERLAP_WEIGHTED_PREFIX_TERM",
+      "weight_sha256": "0d988aa96302b15ec948264a5fbb97295d846eba866ce9a8a6bd79947d84ae2a",
+      "weighted_prefix_terms": 1
+    }
+  ]
+}
