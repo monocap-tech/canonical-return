@@ -1,0 +1,17 @@
+{
+  "status": "PASS_REFINED_PROPOSAL",
+  "scope": "refined sampled inverse proposal for unchanged R4.23 receiver; no continuous acceptance",
+  "conditional_index": 203,
+  "receiver_sha256": "bda3b374da5258668f4403f12729810332812c24f6275c691c4e6c1a76427e3d",
+  "coordinates_sha256": "592597da454f68eab1116361f89f02a79f53c5fe2b0290fd2dff30ca583bdf1b",
+  "source_receiver_commit": "8c40f199da27b62f2bf3dad62374d66b3a50df44",
+  "columns": 5,
+  "sampled": {
+    "cells": 262144,
+    "minimum_eigenvalue": 0.0016773757745468085,
+    "positive_count": 5,
+    "max_relative_residual": 2.972816157092357e-11,
+    "response_sha256": "051ab60ebd917df2738d8cda480b258ea6a21169a46cc0711c85ac5a67abf5ff"
+  },
+  "disposition": "directed continuous refinement required"
+}

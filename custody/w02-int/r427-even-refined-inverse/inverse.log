@@ -1,0 +1,12 @@
+restricted inverse 1 / 5
+restricted inverse 2 / 5
+restricted inverse 3 / 5
+restricted inverse 4 / 5
+restricted inverse 5 / 5
+{
+  "cells": 262144,
+  "minimum_eigenvalue": 0.0016773757745468085,
+  "positive_count": 5,
+  "max_relative_residual": 2.972816157092357e-11,
+  "response_sha256": "051ab60ebd917df2738d8cda480b258ea6a21169a46cc0711c85ac5a67abf5ff"
+}
