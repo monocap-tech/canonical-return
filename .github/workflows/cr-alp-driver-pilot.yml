@@ -1277,3 +1277,15 @@ jobs:
           PY
           done
           echo PASS_DR006A22_OVERLAP_GRAM_PILOT_NO_ADMISSION
+
+      - name: Audit DR006-A2.2 full-tail plan and pilot receipts
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C cr hash-object formalization/cr-alp/driver/tail_coverage_plan.py)" = bf875c373ff187d4db96844c6bb60868b5b8b167
+          test "$(git -C cr hash-object formalization/cr-alp/driver/tail_coverage_audit.py)" = ade808335481c58c44288c93d1415f9e427900e7
+          for s in 1 2; do
+            python3 -B cr/formalization/cr-alp/driver/tail_coverage_plan.py "$RUNNER_TEMP/replay/out/data$s.json" "$RUNNER_TEMP/tail-plan$s.json" --chunk-size 16
+          done
+          python3 -B cr/formalization/cr-alp/driver/tail_coverage_audit.py "$RUNNER_TEMP/tail-plan1.json" "$RUNNER_TEMP/tail-plan2.json" cr/custody/cr-alp-driver | tee "$RUNNER_TEMP/tail-coverage-audit.log"
+          grep -Fx PASS_DR006A22_PILOT_COVERAGE_NO_ADMISSION "$RUNNER_TEMP/tail-coverage-audit.log"
