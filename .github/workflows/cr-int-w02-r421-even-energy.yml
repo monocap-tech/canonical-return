@@ -1,0 +1,88 @@
+name: CR-INT W02 R4.21 even energy
+on:
+  push:
+    branches: [research/cr-int-w02-r421-even-energy]
+    paths: ['.github/workflows/cr-int-w02-r421-even-energy.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  energy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits/w02_r421_even_energy.py
+            custody/T1D-archives/parts/CR-INT-T1D-BO-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BP-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-CA-reproducibility.zip
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 2e3c88ad281ee08f02e5ad43641c6f4e58553543
+          path: inventory-evidence
+          sparse-checkout: custody/w02-int/r40-even-inventory
+      - uses: actions/checkout@v4
+        with:
+          ref: fd8d4b63068a4e74bd1ccb9af0b77aac98aaeb17
+          path: corrector-evidence
+          sparse-checkout: custody/w02-int/r419-even-capacity
+      - uses: actions/checkout@v4
+        with:
+          ref: df2d4df56894b325cd7e0a3f659fbc0765fce8e3
+          path: action-0
+          sparse-checkout: custody/w02-int/r420-even-action/0
+      - uses: actions/checkout@v4
+        with:
+          ref: e96d2a90b1b0aab6a1d6a96baa09550d4d29138f
+          path: action-2050
+          sparse-checkout: custody/w02-int/r420-even-action/2050
+      - uses: actions/checkout@v4
+        with:
+          ref: e87bf0fd1e3404ff6c2ac9bb1b8dad4b0566cebb
+          path: action-6146
+          sparse-checkout: custody/w02-int/r420-even-action/6146
+      - uses: actions/checkout@v4
+        with:
+          ref: ece81ea7940ccdc5d6c767bb2ea33e6363206373
+          path: action-11266
+          sparse-checkout: custody/w02-int/r420-even-action/11266
+      - uses: actions/checkout@v4
+        with:
+          ref: 19f3a63025613d2a487ae0c48e02d2c23f8fe7ea
+          path: energy-evidence
+          sparse-checkout: custody/w02-int/r417-even-energy
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Assemble action and attach incremental signed energy
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5
+          python -m py_compile custody/w02-int/audits/w02_r421_even_energy.py
+          mkdir -p custody/w02-int/r421-even-energy
+          python custody/w02-int/audits/w02_r421_even_energy.py 2>&1 | tee custody/w02-int/r421-even-energy/energy.log
+      - name: Persist recovery evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f custody/w02-int/r421-even-energy/result.json || exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="research/cr-int-w02-r421-even-energy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git add --sparse -f custody/w02-int/r421-even-energy/
+          git commit -m "W02 R4.21 fifth batch expanded even energy ${GITHUB_RUN_ID}"
+          git push origin "HEAD:refs/heads/$branch"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w02-int-r421-even-energy
+          path: custody/w02-int/r421-even-energy/
