@@ -1,0 +1,86 @@
+{
+  "stage": "DR006-A2.2 one-mode off-bank Gram attachment",
+  "run_id": 47461027179,
+  "job_id": 145498502435,
+  "head_sha": "2e626931d4352e88dea4d8e1344a7612c410d0ea",
+  "workflow_blob": "06bab1ba9283248ebb4394f58ca2a9af7a609548",
+  "generator_blob": "8294d40279f2cd0c9148207e02f09ab70f23d758",
+  "conclusion": "success",
+  "terminal_marker": "PASS_DR006A22_OFF_BANK_GRAM_PILOT_NO_ADMISSION",
+  "gram_modes": 2,
+  "CR_ALP_admitted": false,
+  "receipts": [
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 851,
+      "generator_sha256": "240484b4228c48e8a11ba3299fd46309a6787d3c7522144f4f6c8d5ca43503b4",
+      "gram_modes": 1,
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "name": "CRALP.Driver.S1TailGram851Vector",
+      "response_sha256": "f48005e1bb52748685aa102693c70e003e424044912e8d12bd485b3cad4c9adc",
+      "sector": "1",
+      "source_sha256": "52accc4e7e12dec88890f17120052b2cf5417cb5ead16a71ea60ad688bee15b7",
+      "status": "PASS_OFF_BANK_ONE_MODE_GRAM",
+      "weight_sha256": "300c21285ba1b4db7f5e9cf4def1c38474390efe2ca20a2b75f476943028654c"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 851,
+      "generator_sha256": "240484b4228c48e8a11ba3299fd46309a6787d3c7522144f4f6c8d5ca43503b4",
+      "gram_modes": 1,
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "name": "CRALP.Driver.S1TailGram851Sound",
+      "response_sha256": "f48005e1bb52748685aa102693c70e003e424044912e8d12bd485b3cad4c9adc",
+      "sector": "1",
+      "source_sha256": "52accc4e7e12dec88890f17120052b2cf5417cb5ead16a71ea60ad688bee15b7",
+      "status": "PASS_OFF_BANK_ONE_MODE_GRAM",
+      "weight_sha256": "300c21285ba1b4db7f5e9cf4def1c38474390efe2ca20a2b75f476943028654c"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 852,
+      "generator_sha256": "240484b4228c48e8a11ba3299fd46309a6787d3c7522144f4f6c8d5ca43503b4",
+      "gram_modes": 1,
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "name": "CRALP.Driver.S2TailGram852Vector",
+      "response_sha256": "8d63c2872a1f949c344f22cccbbfe2e3037975143d9824c3046b73b08dd2e2c6",
+      "sector": "2",
+      "source_sha256": "6ce7e941a76f479836f3cc4f43755fff4faeaeaaff6e3da3987ed235d7a8f26c",
+      "status": "PASS_OFF_BANK_ONE_MODE_GRAM",
+      "weight_sha256": "ca42a37bed3963396a0303dae34db73c3f9539c082c72b989c6cba99eb43185c"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 852,
+      "generator_sha256": "240484b4228c48e8a11ba3299fd46309a6787d3c7522144f4f6c8d5ca43503b4",
+      "gram_modes": 1,
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "name": "CRALP.Driver.S2TailGram852Sound",
+      "response_sha256": "8d63c2872a1f949c344f22cccbbfe2e3037975143d9824c3046b73b08dd2e2c6",
+      "sector": "2",
+      "source_sha256": "6ce7e941a76f479836f3cc4f43755fff4faeaeaaff6e3da3987ed235d7a8f26c",
+      "status": "PASS_OFF_BANK_ONE_MODE_GRAM",
+      "weight_sha256": "ca42a37bed3963396a0303dae34db73c3f9539c082c72b989c6cba99eb43185c"
+    }
+  ]
+}
