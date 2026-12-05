@@ -1,0 +1,9 @@
+{
+  "minimum_eigenvalue_diagnostic": -0.0020396581022907225,
+  "positive_count_diagnostic": 4,
+  "exact_ldl_positive": false,
+  "lower": "0",
+  "Q_gram_defect": "1829629358805868063249155/1361129467683753853853498429727072845824",
+  "output_sha256": "94a1d7f4dfeff8efc1fc5d3e637c7b62e4428a13a53a46ddc1ff86a4a06f6dae",
+  "acceptance": "insufficient upper bound; no negativity inference"
+}
