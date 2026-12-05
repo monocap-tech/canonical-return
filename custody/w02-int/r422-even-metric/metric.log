@@ -1,0 +1,80 @@
+fifth batch inverse and inverse-square 1 /16
+fifth batch inverse and inverse-square 2 /16
+fifth batch inverse and inverse-square 3 /16
+fifth batch inverse and inverse-square 4 /16
+fifth batch inverse and inverse-square 5 /16
+fifth batch inverse and inverse-square 6 /16
+fifth batch inverse and inverse-square 7 /16
+fifth batch inverse and inverse-square 8 /16
+fifth batch inverse and inverse-square 9 /16
+fifth batch inverse and inverse-square 10 /16
+fifth batch inverse and inverse-square 11 /16
+fifth batch inverse and inverse-square 12 /16
+fifth batch inverse and inverse-square 13 /16
+fifth batch inverse and inverse-square 14 /16
+fifth batch inverse and inverse-square 15 /16
+fifth batch inverse and inverse-square 16 /16
+{
+  "selected": {
+    "status": "PASS_SAMPLED_OPTIMUM",
+    "delta": 0.08,
+    "t": 0.125,
+    "weights": [
+      0.6596000000000001,
+      0.16490000000000002,
+      0.0194,
+      0.0194,
+      0.0776,
+      0.029099999999999997,
+      0.03
+    ],
+    "charged_energy": true,
+    "energy_young_eta": 0.25,
+    "constraint_metric_min": 0.18946087562098715,
+    "hessian_min": 12.09007432025868,
+    "stationarity_relative": 4.361056888085514e-16,
+    "square_completion_difference": 3.522822102459869e-13,
+    "proxy4": 0.34122854720684437,
+    "proxy5": 0.0016873948817876614,
+    "proxy8": -0.0023994111373472327,
+    "positive_count": 5,
+    "above_1e-4": 5,
+    "corrector_norm": 1.0704008611713869
+  },
+  "zero_transport": {
+    "status": "PASS_SAMPLED_OPTIMUM",
+    "delta": 0.0,
+    "t": 0.0,
+    "weights": null,
+    "charged_energy": true,
+    "energy_young_eta": 0.25,
+    "constraint_metric_min": 0.18779298920240775,
+    "hessian_min": 11.944960418347762,
+    "stationarity_relative": 5.067363373644555e-16,
+    "square_completion_difference": 3.1870368641725466e-13,
+    "proxy4": 0.34637252171309535,
+    "proxy5": 0.004841162251798637,
+    "proxy8": -3.1446184329748104e-05,
+    "positive_count": 5,
+    "above_1e-4": 5,
+    "corrector_norm": 1.0717611398729403
+  },
+  "unbounded_error_free_center": {
+    "status": "PASS_SAMPLED_OPTIMUM",
+    "delta": 0.0,
+    "t": 0.0,
+    "weights": null,
+    "charged_energy": false,
+    "energy_young_eta": 0.25,
+    "constraint_metric_min": 0.18779298920240775,
+    "hessian_min": 11.944960418347762,
+    "stationarity_relative": 5.067363373644555e-16,
+    "square_completion_difference": 3.4654178148612303e-13,
+    "proxy4": 0.3463726285009391,
+    "proxy5": 0.00484126903979555,
+    "proxy8": -3.133939645291733e-05,
+    "positive_count": 5,
+    "above_1e-4": 5,
+    "corrector_norm": 1.0717611398729403
+  }
+}
