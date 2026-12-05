@@ -1,0 +1,80 @@
+name: CR-INT W02 R4.30 physical input audit
+on:
+  push:
+    branches: [research/cr-int-w02-r430-even-physical-audit]
+    paths: ['.github/workflows/cr-int-w02-r430-even-physical-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits
+            custody/w02-int/r429-even-refined-terminal
+            custody/T1D-archives/parts/CR-INT-T1D-BK-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-CA-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BU-reproducibility.zip
+      - uses: actions/checkout@v4
+        with:
+          ref: 2e3c88ad281ee08f02e5ad43641c6f4e58553543
+          path: inventory-evidence
+          sparse-checkout: custody/w02-int/r40-even-inventory
+      - uses: actions/checkout@v4
+        with:
+          ref: ae0257c67b91d71d734313a9003b912c980d1c52
+          path: metric-evidence
+          sparse-checkout: custody/w02-int/r422-even-metric
+      - uses: actions/checkout@v4
+        with:
+          ref: 3a3b96344b7f63c4996e7d31e52c193f31ee02dd
+          path: energy-evidence
+          sparse-checkout: custody/w02-int/r421-even-energy
+      - uses: actions/checkout@v4
+        with:
+          ref: 8c40f199da27b62f2bf3dad62374d66b3a50df44
+          path: receiver-evidence
+          sparse-checkout: custody/w02-int/r423-even-receiver
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Replay physical input attachment and exact shifted positivity
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5
+          out=custody/w02-int/r430-even-physical-audit
+          mkdir -p "$out"
+          python -m py_compile custody/w02-int/audits/w02_r430_even_physical_audit.py
+          python custody/w02-int/audits/w02_r430_even_physical_audit.py "$out" 2>&1 | tee "$out/audit.log"
+      - name: Persist source audit receipt
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=custody/w02-int/r430-even-physical-audit
+          test -f "$out/result.json" || exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="research/cr-int-w02-r430-even-physical-audit-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git add --sparse -f "$out/"
+          git commit -m "W02 R4.30 physical input audit ${GITHUB_RUN_ID}"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w02-int-r430-even-physical-audit
+          path: custody/w02-int/r430-even-physical-audit/
