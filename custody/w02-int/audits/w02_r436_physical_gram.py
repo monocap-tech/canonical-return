@@ -66,27 +66,59 @@ def trig(j):
     return [(I(1),I(0)),(sq2,sq2),(I(0),I(1)),(-sq2,sq2),(I(-1),I(0)),(-sq2,-sq2),(I(0),I(-1)),(sq2,-sq2)][j%8]
 def grid(a,S):
     c=int((a.lo+a.hi)*S//2);return c,max(abs(F(c,S)-a.lo),abs(F(c,S)-a.hi))
+DOT_AUDIT=[]
 def dot(A,B):
-    # Integer dot with conservative exact Cauchy bound for int64 accumulation.
+    # Integer products: all radix limbs have magnitude <= 65535.
+    # Absolute sums of each limb-pair dot are <2^53, independent of BLAS
+    # summation order. Recombine with Python integers, then check final range.
     A=np.ascontiguousarray(A,dtype=np.int64);B=np.ascontiguousarray(B,dtype=np.int64)
     n=A.shape[1];assert B.shape[0]==n
-    ma=int(np.max(np.abs(A)));mb=int(np.max(np.abs(B)))
-    # For binary64, absolute sum <2^53 implies all products and partial sums exact.
+    ma=max(abs(int(A.min())),abs(int(A.max())))
+    mb=max(abs(int(B.min())),abs(int(B.max())))
+    assert max(ma,mb)<2**63
     if n*ma*mb<2**53:
-        C=A.astype(float)@B.astype(float);assert np.array_equal(C,C.astype(np.int64));return C.astype(np.int64)
-    # Split one operand into base-2^10 signed high and nonnegative low digits.
-    # Check all partial products and combined int64 magnitude.
-    radix=2**10;hi=A//radix;lo=A%radix
-    mh=int(np.max(np.abs(hi)));ml=int(np.max(lo))
-    if n*max(mh,ml)*mb<2**53 and n*(mh*radix+ml)*mb<2**63:
-        H=hi.astype(float)@B.astype(float);L=lo.astype(float)@B.astype(float)
-        assert np.array_equal(H,H.astype(np.int64)) and np.array_equal(L,L.astype(np.int64))
-        return H.astype(np.int64)*radix+L.astype(np.int64)
-    # Slower exact integer path; bound absolute sums before multiplication.
-    assert n*ma*mb<2**63
-    return A@B
+        C=A.astype(float)@B.astype(float)
+        assert np.all(np.isfinite(C)) and np.array_equal(C,C.astype(np.int64))
+        R=C.astype(np.int64)
+        DOT_AUDIT.append({'shape':[list(A.shape),list(B.shape)],'method':'direct exact binary64','absolute_partial_bound':n*ma*mb,'maximum_result':max(abs(int(R.min())),abs(int(R.max())))})
+        return R
+    radix=2**16;bound=n*(radix-1)**2;assert bound<2**53
+    def limbs(T):
+        sg=np.sign(T);x=np.abs(T);out=[]
+        while np.any(x):
+            out.append((sg*(x%radix)).astype(float));x=x//radix
+        return out or [np.zeros(T.shape,dtype=float)]
+    bl=limbs(B);R=np.empty((A.shape[0],B.shape[1]),dtype=np.int64)
+    mx=0;la=0
+    for l in range(0,len(A),128):
+        al=limbs(A[l:l+128]);la=max(la,len(al))
+        accum=np.zeros((len(al[0]),B.shape[1]),dtype=object)
+        for i,a in enumerate(al):
+            for j,b in enumerate(bl):
+                C=a@b
+                assert np.all(np.isfinite(C)) and np.all(np.abs(C)<=bound)
+                ci=C.astype(np.int64);assert np.array_equal(C,ci)
+                accum+=ci.astype(object)*(radix**(i+j))
+        lo,hi=int(accum.min()),int(accum.max())
+        assert -2**63<=lo<=hi<2**63
+        mx=max(mx,abs(lo),abs(hi));R[l:l+len(accum)]=accum.astype(np.int64)
+    # Independent exact Python dot products at deterministic corner and interior positions.
+    probes={(i,j) for i in {0,len(A)//2,len(A)-1} for j in {0,B.shape[1]//2,B.shape[1]-1}}
+    for i,j in probes:
+        assert int(R[i,j])==sum(int(x)*int(y) for x,y in zip(A[i],B[:,j]))
+    DOT_AUDIT.append({'shape':[list(A.shape),list(B.shape)],'method':'signed radix limbs with arbitrary-precision recombination','radix':radix,'limbs':[la,len(bl)],'absolute_partial_bound':bound,'maximum_result':mx,'independent_integer_probes':len(probes)})
+    return R
+def dot_control():
+    A=np.array([[2**40,2**40,-2**40,-2**40],[-2**40,2**40,2**40,-2**40]],dtype=np.int64)
+    B=np.array([[2**30,2**30],[2**30,2**30],[2**30,2**30],[2**30,2**30-1]],dtype=np.int64)
+    assert A.shape[1]*int(abs(A).max())*int(abs(B).max())>2**63
+    assert np.array_equal(dot(A,B),A.astype(object)@B.astype(object))
+    assert np.array_equal(dot(A,B),np.array([[0,2**40],[0,2**40]],dtype=np.int64))
+    return 'PASS'
+
 save()
 try:
+    r['overflow_cancellation_control']=dot_control();r['dot_audit']=DOT_AUDIT;save()
     arc=root/'custody/T1D-archives/parts'
     rec=(root/'reconstruction-evidence/custody/w02-int/r435-bk-reconstruction'/name/'result.json').read_bytes()
     assert blob(rec)==('8af68dcbca9c768a98c82557f1e341e9f42ba9e7' if p else 'eeb2392608cd7a9f165483f58ba6f1790f39f8a6')
@@ -118,6 +150,7 @@ try:
             N=a['E'].astype(np.int64);Q=int(a['scale']);dE=F(str(a['dE']));j=dic['indices'];w=dic['weights'];W=int(dic['weight_scale'])
         S=2**26;m,d=N.shape;assert (m,d)==((5143,119) if p else (5081,121))
         assert Q==2**23 and W==10**8 and 0<=dE<1
+        assert m*int(np.max(np.abs(N)))**2+Q*Q<2**63
         assert rows(N.T@N-Q*Q*np.eye(d,dtype=np.int64))<=dE*Q*Q
         assert M.shape==((m,m) if p else (m-1,m-1)) and np.array_equal(M,M.T)
         # Independent constant overlap, not BJ's residual constant.
@@ -133,7 +166,9 @@ try:
             em+=rt(m)*max(ev)+e
         # Exact products then directed floor. Two errors: rectangular and square.
         first=dot(M,N)//Q
+        r['status']='FIRST_EXACT_CONTRACTION_PASS';save()
         center=dot(N.T,first)//Q
+        r['status']='SECOND_EXACT_CONTRACTION_PASS';save()
         center=(center+center.T)//2
         ec=(1+dE)*em+(1+dE)*F(rt(m*d),S)+F(2*d,S)
         v=[];ev=[]
