@@ -1,0 +1,101 @@
+{
+  "status": "PASS_INITIAL_CORRECTOR_REPLAY",
+  "parity": "even",
+  "promotion": "WITHHELD",
+  "standing_conditional_index": 203,
+  "candidate_conditional_index": 202,
+  "archives": {
+    "BU": {
+      "sha256": "55ab94bd18a384b019fd66d0de0989076b0a1a726556469db1418fab93800bb2",
+      "bytes": 35864643,
+      "provenance": "ORIGINAL_PIN_MATCH_BOTH",
+      "members": [
+        {
+          "member": "even_corrector.npz",
+          "sha256": "6c524bf3c5f36bc8b41815e4ab3c5fbeefeb34a34525e0097234ac02c705ff10",
+          "matches": [
+            0
+          ]
+        }
+      ]
+    },
+    "BZ": {
+      "sha256": "b2ed0f3554db37543dbb04708158cd700271eacd5214977954daf6014816dabd",
+      "bytes": 14263265,
+      "provenance": "RECONSTRUCTED_DIGEST_AGREES_BOTH",
+      "members": [
+        {
+          "member": "cr_int_t1d_bz/even_corrector.npz",
+          "sha256": "2c3aee16b18cd8dc87e3cc3e021ce293a0cc34c356fbbe7906777455458e838b",
+          "matches": [
+            16
+          ]
+        }
+      ]
+    },
+    "CA": {
+      "sha256": "08510d58bcdc3dac6923e60d7a8439d24f124de71460297490528c0a21181209",
+      "bytes": 45359073,
+      "provenance": "ORIGINAL_PIN_MATCH_BOTH",
+      "members": [
+        {
+          "member": "cr_int_t1d_ca/even_corrector.npz",
+          "sha256": "d4394c5f9b369ecfd8fb0ee2f8151fe16747042db26746ba04c08c29fc401c07",
+          "matches": [
+            32
+          ]
+        }
+      ]
+    }
+  },
+  "records": [
+    {
+      "stage": "BU",
+      "slot_start": 0,
+      "slot_stop": 16,
+      "members": [
+        "even_corrector.npz"
+      ],
+      "archive_member_sha256": "6c524bf3c5f36bc8b41815e4ab3c5fbeefeb34a34525e0097234ac02c705ff10",
+      "archive_member_git_blob": "6b35a12940d5388a02cdb00ac67c6c4a4d3de30c",
+      "status": "PASS",
+      "radius_ratio": 0.4084073115271308,
+      "receipt_sha256": "63065e1104ffecfc3686841418a30c8db17eae61983debdd39a37038f3c2a956",
+      "enclosure_sha256": "da7dd930fddb28232941659a8a32274933e4f0e8f7f0ec4475e8202e10ee2ec6"
+    },
+    {
+      "stage": "BZ",
+      "slot_start": 16,
+      "slot_stop": 32,
+      "members": [
+        "cr_int_t1d_bz/even_corrector.npz"
+      ],
+      "archive_member_sha256": "2c3aee16b18cd8dc87e3cc3e021ce293a0cc34c356fbbe7906777455458e838b",
+      "archive_member_git_blob": "79d161f913da183defc7d6bb2de4f9e78fe58ceb",
+      "status": "PASS",
+      "radius_ratio": 0.4084025856828898,
+      "receipt_sha256": "04afe4e886ed367bc5faaf2c2587f3941e89abc261b9bb5b69a0377d4cae18f3",
+      "enclosure_sha256": "42b949461c4233a109ad57feab70850069464915025367148edf925377669277"
+    },
+    {
+      "stage": "CA",
+      "slot_start": 32,
+      "slot_stop": 48,
+      "members": [
+        "cr_int_t1d_ca/even_corrector.npz"
+      ],
+      "archive_member_sha256": "d4394c5f9b369ecfd8fb0ee2f8151fe16747042db26746ba04c08c29fc401c07",
+      "archive_member_git_blob": "bcf6013f6a35b7d00c169b8affe66ba912ffa5ce",
+      "status": "PASS",
+      "radius_ratio": 0.4084151684910522,
+      "receipt_sha256": "c0094413d0bbd43689167fc8c6d8c9e53b4970c553f22744a61d7b84e4d709c5",
+      "enclosure_sha256": "e8f234c079fe6cf517e486b8dc170b87860239be65ab0e13c194ec8595602954"
+    }
+  ],
+  "columns": 48,
+  "remaining": [
+    "original receiver radii",
+    "directed action and structured tail acceptance",
+    "signed source identity and form-domain review"
+  ]
+}
