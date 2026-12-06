@@ -1,0 +1,64 @@
+name: CR-INT W02 R4.40 even radius
+on:
+  push:
+    branches: [research/cr-int-w02-r440-even-radius]
+    paths: ['.github/workflows/cr-int-w02-r440-even-radius.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  tighten:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits
+            custody/w02-int/r439-normalization/even
+            custody/T1D-archives/parts/CR-INT-T1D-BO-reproducibility.zip
+      - uses: actions/checkout@v4
+        with:
+          ref: 677f328555b432e2429b5f17549e216dc1877f5c
+          path: joint-evidence
+          sparse-checkout: custody/w02-int/r438-bo-lift-replay/even
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Tighten frozen coefficient radius
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5
+          out=custody/w02-int/r440-even-radius
+          mkdir -p "$out"
+          python -m pip freeze > "$out/environment.txt"
+          python -m py_compile custody/w02-int/audits/w02_r440_even_radius.py
+          python custody/w02-int/audits/w02_r440_even_radius.py "$out" 2>&1 | tee "$out/audit.log"
+      - name: Preserve radius evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=custody/w02-int/r440-even-radius
+          test -f "$out/result.json" || exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="research/cr-int-w02-r440-even-radius-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git add --sparse -f "$out/"
+          git commit -m "W02 R4.40 even radius evidence ${GITHUB_RUN_ID}"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w02-int-r440-even-radius
+          path: custody/w02-int/r440-even-radius/
