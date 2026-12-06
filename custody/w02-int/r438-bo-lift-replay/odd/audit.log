@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/runner/work/canonical-return/canonical-return/custody/w02-int/audits/w02_r438_bo_lift_replay.py", line 57, in <module>
+    b=get(st,n);dest=dirs[st]/n;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
+  File "/home/runner/work/canonical-return/canonical-return/custody/w02-int/audits/w02_r438_bo_lift_replay.py", line 40, in get
+    vals=[z.read(x) for x in candidates];assert len({sha(x) for x in vals})==1,(st,n,candidates)
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('BN', 'odd_extension_lift.npz', ['cr_int_t1d_bn/odd_extension_lift.npz', 'cr_int_t1d_bl/odd_extension_lift.npz'])

@@ -1,0 +1,55 @@
+{
+  "status": "FAILED",
+  "parity": "odd",
+  "scope": "BO physical overlap and constrained KKT coefficient replay on inherited BN energy",
+  "promotion": "WITHHELD",
+  "standing_conditional_index": 203,
+  "candidate_conditional_index": 202,
+  "archives": {
+    "BL": {
+      "sha256": "8270a06341eff213ee253173e775d63447abeaf22267f53d6e10f80c2601542e",
+      "parts": 19,
+      "bytes": 14042715
+    },
+    "BM": {
+      "sha256": "552709f462899d70dc517e332d35ffb6980d89bd9791c51ef6a81ab5ab67bfe0",
+      "parts": 1,
+      "bytes": 72284
+    },
+    "BN": {
+      "sha256": "bbacffd4300d895415b7506d69bd51cbc8437e6017b2851e2f62879ee35b3d5a",
+      "parts": 30,
+      "bytes": 22719420
+    },
+    "BO": {
+      "sha256": "de9ed042d12afda71513b8110d0cf10cab84451e20aa4e7546d9dde2dfb54fb4",
+      "parts": 22,
+      "bytes": 16449059
+    },
+    "BK": {
+      "sha256": "805fa6a91f0bdb9dbfffde06a9c8a774df744c0ef7b1df74690447e0454669ac",
+      "parts": 4,
+      "bytes": 2992441
+    }
+  },
+  "inputs": {
+    "BL/odd_lift.npz": {
+      "sha256": "2fe00c41d1485645f9a2c46db8ee3faa60ed447d185f5ceab8562aeff243ef3c",
+      "archived_manifest_match": true,
+      "immutable_archive": true
+    },
+    "BM/odd_moments.npz": {
+      "sha256": "6b5ee42283275e2d4a52a514d2b7ff548be7544d9ff7fb9037044d4baccbe248",
+      "archived_manifest_match": true,
+      "immutable_archive": true
+    },
+    "BN/odd_indices.npy": {
+      "sha256": "c672334c37d22ae84c4356af6cd035c009ad8201b0791daefd59c99d79fc1175",
+      "archived_manifest_match": true,
+      "immutable_archive": true
+    }
+  },
+  "last_status": "INCOMPLETE",
+  "error": "AssertionError(('BN', 'odd_extension_lift.npz', ['cr_int_t1d_bn/odd_extension_lift.npz', 'cr_int_t1d_bl/odd_extension_lift.npz']))",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/canonical-return/canonical-return/custody/w02-int/audits/w02_r438_bo_lift_replay.py\", line 57, in <module>\n    b=get(st,n);dest=dirs[st]/n;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)\n  File \"/home/runner/work/canonical-return/canonical-return/custody/w02-int/audits/w02_r438_bo_lift_replay.py\", line 40, in get\n    vals=[z.read(x) for x in candidates];assert len({sha(x) for x in vals})==1,(st,n,candidates)\n                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('BN', 'odd_extension_lift.npz', ['cr_int_t1d_bn/odd_extension_lift.npz', 'cr_int_t1d_bl/odd_extension_lift.npz'])\n"
+}
