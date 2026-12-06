@@ -1,0 +1,186 @@
+EM remainder bounds 37766618438079587110 / 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 25112348883502270910 / 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+even entries 17061 raw interval radius 6 cross error 1.3785684564113617e-71 old compatibility PASS
+EM remainder bounds 37766618438079587110 / 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 25112348883502270910 / 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+even H inverse residual 6.930433321501293e-71 C error 2.4107593795499926e-70
+even C,J,D,K errors 2.4107593795499926e-70 1.4715736878856813e-68 7.615640178352424e-68 3.250204290121558e-69 KKT residual 8.463143623344212e-68 inverse norm 0.9492381798440036
+even KKT solution error 4.5471739036556185e-67 correction Frobenius bound 3.15803395361812 coefficient l1 bound 139.52712282623946 old 113193.69779609496 ratio 0.0012326403814246006
+N 16384 tail squared 0.0979480305658147
+N 65536 tail squared 3.736420843727673e-07
+N 262144 tail squared 1.4253314375792209e-12
+N 1048576 tail squared 5.437207937542804e-18
+N 16777216 tail squared 7.912178898612626e-29
+even BO exact constrained energy minimizer and improved tail PASS
+{
+  "status": "PASS_BO_JOINT_REPLAY_NEW_RADIUS",
+  "parity": "even",
+  "scope": "BO physical overlap and constrained KKT coefficient replay on inherited BN energy",
+  "promotion": "WITHHELD",
+  "standing_conditional_index": 203,
+  "candidate_conditional_index": 202,
+  "archives": {
+    "BL": {
+      "sha256": "8270a06341eff213ee253173e775d63447abeaf22267f53d6e10f80c2601542e",
+      "parts": 19,
+      "bytes": 14042715
+    },
+    "BM": {
+      "sha256": "552709f462899d70dc517e332d35ffb6980d89bd9791c51ef6a81ab5ab67bfe0",
+      "parts": 1,
+      "bytes": 72284
+    },
+    "BN": {
+      "sha256": "bbacffd4300d895415b7506d69bd51cbc8437e6017b2851e2f62879ee35b3d5a",
+      "parts": 30,
+      "bytes": 22719420
+    },
+    "BO": {
+      "sha256": "de9ed042d12afda71513b8110d0cf10cab84451e20aa4e7546d9dde2dfb54fb4",
+      "parts": 22,
+      "bytes": 16449059
+    },
+    "BK": {
+      "sha256": "805fa6a91f0bdb9dbfffde06a9c8a774df744c0ef7b1df74690447e0454669ac",
+      "parts": 4,
+      "bytes": 2992441
+    }
+  },
+  "member_selection": {
+    "BL/even_lift.npz": {
+      "selected": "cr_int_t1d_bl/even_lift.npz",
+      "sha256": "1e272f32378c3ef62fdbf52b09abd91d8700e94612836d8340283f2592e0d772",
+      "other_versions": []
+    },
+    "BM/even_moments.npz": {
+      "selected": "cr_int_t1d_bm/even_moments.npz",
+      "sha256": "4bf3aa9a2c292763a195fc5df027834974639c339f6bb10cc50ca424a81c99fe",
+      "other_versions": []
+    },
+    "BN/even_indices.npy": {
+      "selected": "cr_int_t1d_bn/even_indices.npy",
+      "sha256": "02cbb2936be7ef3a993cf53d43c46e1ef382c3f9db4fe633b4bdea7cd9690690",
+      "other_versions": []
+    },
+    "BN/even_extension_lift.npz": {
+      "selected": "cr_int_t1d_bn/even_extension_lift.npz",
+      "sha256": "5dedfb5588403cfe7952debc5a75c82f53c05c838fe6834e28e9902fa5d96174",
+      "other_versions": [
+        {
+          "member": "cr_int_t1d_bl/even_extension_lift.npz",
+          "sha256": "d2681f401df9fdce29944f020f1c32c0c3b65adeae443ce3aaacbda14af86efc"
+        }
+      ]
+    },
+    "BN/even_extension_energy.npz": {
+      "selected": "cr_int_t1d_bn/even_extension_energy.npz",
+      "sha256": "da7d462e5d7a57da5d7ebf17b354078e0150b5327c13a28d2d682b7997f579d6",
+      "other_versions": [
+        {
+          "member": "cr_int_t1d_bl/even_extension_energy.npz",
+          "sha256": "d9731f06345813766975fe989e0817011d8b597fcd2e775410f6e5fd8aa9a999"
+        }
+      ]
+    },
+    "BN/even_extension_precondition.npz": {
+      "selected": "cr_int_t1d_bn/even_extension_precondition.npz",
+      "sha256": "4b0f424c4085182d04577d75f8f2fbf2855bf8bd267254e0940e97c09e2c9798",
+      "other_versions": [
+        {
+          "member": "cr_int_t1d_bl/even_extension_precondition.npz",
+          "sha256": "1c7d7504f498dd7be98ebf8fc597a2fe188a31c98a92a7c8afd63175e51cf5ba"
+        }
+      ]
+    },
+    "BO/bn_energy.py": {
+      "selected": "cr_int_t1d_bo/bn_energy.py",
+      "sha256": "11f2e6aadec7f1997366b50a081bd49e80a4f368b478c41bbec740d629190efa",
+      "other_versions": []
+    },
+    "BO/bo_lifts.py": {
+      "selected": "cr_int_t1d_bo/bo_lifts.py",
+      "sha256": "678ecbaed7b4d09b700bf71f51b38c5729ab4d78dd118710e521850c5dbfc9c5",
+      "other_versions": []
+    },
+    "BO/bo_joint.py": {
+      "selected": "cr_int_t1d_bo/bo_joint.py",
+      "sha256": "505a8df84910b1812ebdb41c83a206e0c5b7802b5970aabde6aab63a5e799e68",
+      "other_versions": []
+    },
+    "BO/bo_normalize.py": {
+      "selected": "cr_int_t1d_bo/bo_normalize.py",
+      "sha256": "bbe0f3725bb9b6e54772a948ea2a3ede7efd52d81773c87397232f306593e86e",
+      "other_versions": []
+    },
+    "BO/even_overlap.npz": {
+      "selected": "cr_int_t1d_bo/even_overlap.npz",
+      "sha256": "020caacca353836b43982504fa9bf253e1271921e209146bb9b28b0fb71da544",
+      "other_versions": []
+    },
+    "BO/even_joint.npz": {
+      "selected": "cr_int_t1d_bo/even_joint.npz",
+      "sha256": "4897f63d421b3b13ca86bfdd2400ab8c0cb03c8024da24c3f8b821e0af2fde98",
+      "other_versions": []
+    },
+    "BO/even_normalization.npz": {
+      "selected": "cr_int_t1d_bo/even_normalization.npz",
+      "sha256": "387c5cb78c3a0f4ed93712f937a8131bb70473ef079a86ac95b2e4d5ff016adb",
+      "other_versions": []
+    },
+    "BK/even/physical_dictionary.npz": {
+      "selected": "even/physical_dictionary.npz",
+      "sha256": "bf606cf0cd9f9c64ca8d8148a468f77706c7e9c866c128775627cefba019749b",
+      "other_versions": []
+    },
+    "BK/even/exceptional.npz": {
+      "selected": "even/exceptional.npz",
+      "sha256": "4c5c5b984027b93748450b03b04fdeeab27762a71844554d8d963e992008e7f9",
+      "other_versions": []
+    }
+  },
+  "normalization_fields": {
+    "Z": {
+      "shape": [
+        121,
+        121
+      ],
+      "dtype": "<U139"
+    },
+    "scale": {
+      "shape": [],
+      "dtype": "<U111"
+    },
+    "energy_error": {
+      "shape": [],
+      "dtype": "<U4665"
+    },
+    "relative_error": {
+      "shape": [],
+      "dtype": "<U5161"
+    },
+    "coefficient": {
+      "shape": [
+        141,
+        121
+      ],
+      "dtype": "<U299"
+    },
+    "coefficient_scale": {
+      "shape": [],
+      "dtype": "<U271"
+    },
+    "coefficient_error": {
+      "shape": [],
+      "dtype": "<U2326"
+    }
+  },
+  "output_sha256": {
+    "even_overlap.npz": "020caacca353836b43982504fa9bf253e1271921e209146bb9b28b0fb71da544",
+    "even_joint.npz": "e1a02a0b72659312bfeeaf586e3ca4b580216318fdb5e3e6d7d4f2f1c41bd97c",
+    "bo_normalize.py": "bbe0f3725bb9b6e54772a948ea2a3ede7efd52d81773c87397232f306593e86e"
+  },
+  "remaining": [
+    "attach reconstructed joint radius to literal archived normalization map",
+    "independent BN signed-energy enclosure acceptance",
+    "corrector coefficient and moment-chain replay",
+    "action/tail and source/form review"
+  ]
+}
