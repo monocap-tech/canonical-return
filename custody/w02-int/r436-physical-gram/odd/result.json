@@ -1,0 +1,9 @@
+{
+  "status": "FAILED",
+  "parity": "odd",
+  "scope": "direct physical constraint Gram enclosure for literal BK basis; inherited directed overlap kernel and integer dot model",
+  "promotion": "WITHHELD",
+  "last_status": "REGENERATING_PHYSICAL_M",
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/canonical-return/canonical-return/custody/w02-int/audits/w02_r436_physical_gram.py\", line 135, in <module>\n    first=dot(M,N)//Q\n          ^^^^^^^^\n  File \"/home/runner/work/canonical-return/canonical-return/custody/w02-int/audits/w02_r436_physical_gram.py\", line 86, in dot\n    assert n*ma*mb<2**63\n           ^^^^^^^^^^^^^\nAssertionError\n"
+}

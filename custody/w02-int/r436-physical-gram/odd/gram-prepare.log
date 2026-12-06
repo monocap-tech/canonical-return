@@ -1,0 +1,24 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numba/parfors/parfor.py:2395: NumbaPerformanceWarning: 
+prange or pndindex loop will not be executed in parallel due to there being more than one entry to or exit from the loop (e.g., an assertion).
+
+File "az_fast_gram.py", line 22:
+def block(j,k,r,s,diagonal):
+    <source elided>
+    out=np.empty((m,n),np.int32); errs=np.empty((m,n),np.uint8)
+    for a in prange(m):
+    ^
+
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numba/core/typed_passes.py:336: NumbaPerformanceWarning: 
+The keyword argument 'parallel=True' was specified but no transformation for parallel execution was possible.
+
+To find out why, try turning on parallel diagnostics, see https://numba.readthedocs.io/en/stable/user/parallel.html#diagnostics for help.
+
+File "az_fast_gram.py", line 19:
+@njit(parallel=True)
+def block(j,k,r,s,diagonal):
+^
+
+  warnings.warn(errors.NumbaPerformanceWarning(msg,
+AZ kernel comparison PASS
+AZ M enclosed 1291/16777216 7.69495964050293e-05 elapsed 0.826211243000003
