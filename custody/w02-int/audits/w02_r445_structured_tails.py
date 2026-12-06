@@ -28,7 +28,7 @@ try:
     # Exact original terminal budgets.
     if p=='even':
         raw=git('3a3b96344b7f63c4996e7d31e52c193f31ee02dd','custody/w02-int/r421-even-energy/expanded-action.npz')
-        assert sha(raw)=='b0d7c5dd087297428d0c6f07cfddbc030601ce45e0e76f057a1c988429ca875b' or sha(raw)==json.loads(git('3a3b96344b7f63c4996e7d31e52c193f31ee02dd','custody/w02-int/r421-even-energy/result.json'))['action_sha256']
+        assert sha(raw)==json.loads(git('3a3b96344b7f63c4996e7d31e52c193f31ee02dd','custody/w02-int/r421-even-energy/result.json'))['action_sha256']
         a=npz(raw);assert np.array_equal(a['blocks'],[[0,121],[121,169],[169,185],[185,201],[201,217],[217,233],[233,249]])
         bounds=[(int(lo),int(hi),rat(t)) for (lo,hi),t in zip(a['blocks'],a['tail_squared'])];d=121
     else:
