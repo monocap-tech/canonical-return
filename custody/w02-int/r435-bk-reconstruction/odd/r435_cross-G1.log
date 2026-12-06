@@ -1,0 +1,8 @@
+AM PASS: 16384 cells, 48 signed translations, exact upper ||A|| < 399/50 = 7.98
+min h 39499328 max h 100000000 max ratio (diagnostic) 7.9796475323000635
+mode 23744 certified floor 53/1000000
+mode 23800 certified floor 2409/1000000
+mode 24000 certified floor 10777/1000000
+mode 27400 certified floor 35817/250000
+AM PASS: conditional high coercivity >1/20000 at n>=23744; negative index <=23744 (<=11872 each parity).
+AZ G1 enclosed row 3204 col 961 elapsed 5.701796051000002
