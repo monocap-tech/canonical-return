@@ -1,0 +1,74 @@
+name: CR-INT W02 R4.36 physical Gram
+on:
+  push:
+    branches: [research/cr-int-w02-r436-physical-gram]
+    paths: ['.github/workflows/cr-int-w02-r436-physical-gram.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  gram:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - parity: even
+            evidence: f97042969c00f7c1dc4850f3fe549badb726bdf7
+          - parity: odd
+            evidence: 6922d2cf2ebbb103d5dde875b2fb34920d553f07
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      OPENBLAS_NUM_THREADS: '4'
+      NUMBA_NUM_THREADS: '4'
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits
+            custody/T1D-archives/parts/CR-INT-T1D-BA-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BD-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BK-reproducibility.zip
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.evidence }}
+          path: reconstruction-evidence
+          sparse-checkout: custody/w02-int/r435-bk-reconstruction/${{ matrix.parity }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Regenerate physical Gram and verify strict bounds
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.2.6 scipy==1.15.3 numba==0.61.2
+          out=custody/w02-int/r436-physical-gram/${{ matrix.parity }}
+          mkdir -p "$out"
+          python -m pip freeze > "$out/environment.txt"
+          python -m py_compile custody/w02-int/audits/w02_r436_physical_gram.py
+          python custody/w02-int/audits/w02_r436_physical_gram.py "$out" "${{ matrix.parity }}" 2>&1 | tee "$out/audit.log"
+      - name: Preserve Gram evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=custody/w02-int/r436-physical-gram/${{ matrix.parity }}
+          test -f "$out/result.json" || exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="research/cr-int-w02-r436-physical-gram-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${{ matrix.parity }}"
+          git switch -c "$branch"
+          git add --sparse -f "$out/"
+          git commit -m "W02 R4.36 Gram ${{ matrix.parity }} evidence ${GITHUB_RUN_ID}"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w02-int-r436-physical-gram-${{ matrix.parity }}
+          path: custody/w02-int/r436-physical-gram/${{ matrix.parity }}/
