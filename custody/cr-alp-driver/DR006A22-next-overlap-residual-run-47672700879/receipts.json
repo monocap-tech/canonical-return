@@ -1,0 +1,106 @@
+{
+  "stage": "DR006-A2.2 second overlap trial residuals",
+  "run_id": 47672700879,
+  "job_id": 146155277052,
+  "head_sha": "a42af96ab6588659ac101bf97761e9927f3b949d",
+  "workflow_blob": "9b481a00ef6a3824de1aa656eebe3c302f8e64d0",
+  "generator_blob": "e153c66aa29811d74afab27aedf994d6a6cafc35",
+  "conclusion": "success",
+  "terminal_marker": "PASS_DR006A22_NEXT_BANK_TAIL_RESIDUALS_NO_ADMISSION",
+  "residual_coefficients": 2,
+  "frequencies": [
+    89,
+    88
+  ],
+  "CR_ALP_admitted": false,
+  "receipts": [
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 89,
+      "generator_sha256": "11c49f215a5cb4a49fa8b76f903f0ba9f70a3e720415336123e85935d7ba44c7",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "name": "CRALP.Driver.S1TailOverlapResidual89XfpSound",
+      "residual_coefficients": 1,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "295926422d9c93cfc69b7669907c3dd832d7471c01d5de2161b8993ddcd61c83",
+      "status": "PASS_NEXT_BANK_TAIL_OVERLAP_TRIAL_RESIDUAL",
+      "tailoverlaplow_sha256": "842cbe1993b5a3706648c1c0547d695e1422c4f254f405b7a512a958e16cf6ae",
+      "tailoverlappole_sha256": "90bd3ab2f517818ea71a04341bc5106bef7af0dde487a9b1204be6beea33ce47",
+      "tailoverlapq_sha256": "5d4cc8f96bfea940b8b239401f104c73532a9a83bef1c901032a82f6303550a9",
+      "tailoverlapresponse_sha256": "aaed5d68f80e931c89710762c2b54f03954b640dc72bd02e6e5dfbec54c82ff3",
+      "trial_sha256": "c9600bedf9870c3e7a31a3dc1f0d9164fe077874837b310bb80d1a040d66522c"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 89,
+      "generator_sha256": "11c49f215a5cb4a49fa8b76f903f0ba9f70a3e720415336123e85935d7ba44c7",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "name": "CRALP.Driver.S1TailOverlapResidual89Sound",
+      "residual_coefficients": 1,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "295926422d9c93cfc69b7669907c3dd832d7471c01d5de2161b8993ddcd61c83",
+      "status": "PASS_NEXT_BANK_TAIL_OVERLAP_TRIAL_RESIDUAL",
+      "tailoverlaplow_sha256": "842cbe1993b5a3706648c1c0547d695e1422c4f254f405b7a512a958e16cf6ae",
+      "tailoverlappole_sha256": "90bd3ab2f517818ea71a04341bc5106bef7af0dde487a9b1204be6beea33ce47",
+      "tailoverlapq_sha256": "5d4cc8f96bfea940b8b239401f104c73532a9a83bef1c901032a82f6303550a9",
+      "tailoverlapresponse_sha256": "aaed5d68f80e931c89710762c2b54f03954b640dc72bd02e6e5dfbec54c82ff3",
+      "trial_sha256": "c9600bedf9870c3e7a31a3dc1f0d9164fe077874837b310bb80d1a040d66522c"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 88,
+      "generator_sha256": "11c49f215a5cb4a49fa8b76f903f0ba9f70a3e720415336123e85935d7ba44c7",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "name": "CRALP.Driver.S2TailOverlapResidual88XfpSound",
+      "residual_coefficients": 1,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "29208c5b03121cd7baebecf1d118e56bd688a990304b306dc1e433208cffd09d",
+      "status": "PASS_NEXT_BANK_TAIL_OVERLAP_TRIAL_RESIDUAL",
+      "tailoverlaplow_sha256": "ca5118868131d2277c9dbd3acc8411e54b1fc845cad3c3aa8a081f107f16210a",
+      "tailoverlappole_sha256": "2e5581d5cbcf7057c37371793a74391deb87e04b73e7dbd4340fc148dbd8b150",
+      "tailoverlapq_sha256": "3a4331e9d1cbf359181f69931885d25630cb782c63cf2604eac30c2a4ef9d9f5",
+      "tailoverlapresponse_sha256": "b605e8dddb3e02f798ad0d71fec78c51f647df41186a124f82718547341bf3bf",
+      "trial_sha256": "cf98e33aace7533f7412eeb3d9d95585eef98e6c988f3676cf749ca8ce998172"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 88,
+      "generator_sha256": "11c49f215a5cb4a49fa8b76f903f0ba9f70a3e720415336123e85935d7ba44c7",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "name": "CRALP.Driver.S2TailOverlapResidual88Sound",
+      "residual_coefficients": 1,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "29208c5b03121cd7baebecf1d118e56bd688a990304b306dc1e433208cffd09d",
+      "status": "PASS_NEXT_BANK_TAIL_OVERLAP_TRIAL_RESIDUAL",
+      "tailoverlaplow_sha256": "ca5118868131d2277c9dbd3acc8411e54b1fc845cad3c3aa8a081f107f16210a",
+      "tailoverlappole_sha256": "2e5581d5cbcf7057c37371793a74391deb87e04b73e7dbd4340fc148dbd8b150",
+      "tailoverlapq_sha256": "3a4331e9d1cbf359181f69931885d25630cb782c63cf2604eac30c2a4ef9d9f5",
+      "tailoverlapresponse_sha256": "b605e8dddb3e02f798ad0d71fec78c51f647df41186a124f82718547341bf3bf",
+      "trial_sha256": "cf98e33aace7533f7412eeb3d9d95585eef98e6c988f3676cf749ca8ce998172"
+    }
+  ]
+}
