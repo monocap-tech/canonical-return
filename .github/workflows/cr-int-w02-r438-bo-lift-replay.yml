@@ -1,4 +1,4 @@
-name: CR-INT W02 R4.38 BO lift replay
+name: CR-INT W02 R4.38a BO lift replay repaired
 on:
   push:
     branches: [research/cr-int-w02-r438-bo-lift-replay]
