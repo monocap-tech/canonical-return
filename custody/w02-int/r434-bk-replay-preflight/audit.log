@@ -1,0 +1,324 @@
+{
+  "status": "PASS_BK_FROZEN_PREFLIGHT",
+  "scope": "frozen BK rank, deficit census, archived Gram center sign and BI/BJ/BK replay dependency readiness; not original large comparator regeneration",
+  "standing_conditional_index": 203,
+  "candidate_conditional_index": 202,
+  "promotion": "WITHHELD",
+  "archives": 12,
+  "inventory_sha256": "f033011bf05a701dbf8504b862a2dace48a61fa93cae3f0a2db38082228c2eaf",
+  "parities": {
+    "even": {
+      "frozen_rank": 121,
+      "actual_N_gram_defect": "96831077/17592186044416",
+      "archived_N_gram_defect": "96831077/17592186044416",
+      "original_deficit_dictionary": "PASS",
+      "archived_physical_Gram_center_with_recorded_radius": "PASS",
+      "Gram_lower_pivots": 121,
+      "Gram_upper_pivots": 121,
+      "historical_manifest_entries": 14,
+      "matched_entries": 11,
+      "missing_entries": [
+        "az_base.npz",
+        "az_V.npy",
+        "ba_solve_checkpoint.npz"
+      ],
+      "manifest": {
+        "bb_metric_input.npz": {
+          "sha256": "22327e2b46339270f9962aff88b0c9f1ce62a513b0ade38e1f03f05be3d65ec3",
+          "matches": [
+            "BI-even:bb_metric_input.npz"
+          ],
+          "candidate_locations": [
+            "BI-even:bb_metric_input.npz"
+          ]
+        },
+        "az_base.npz": {
+          "sha256": "24f0bcfc1ad8c31414b9ddce31c7a04b685aeea266734e4fa2935e4af9aa64a6",
+          "matches": [],
+          "candidate_locations": []
+        },
+        "az_V.npy": {
+          "sha256": "c37a3b3c39a540941a4a770f5ea9eea5cefb5ff3575f898f735d1dab4cb29a64",
+          "matches": [],
+          "candidate_locations": []
+        },
+        "ba_solve_checkpoint.npz": {
+          "sha256": "3c4ac73a2651f700365a025c54652c1c1574e1c077ef3b6ba16d16ac8bd39a39",
+          "matches": [],
+          "candidate_locations": []
+        },
+        "aq_deficits.npz": {
+          "sha256": "7f3e9054939bba17e97e220b3f3c4a6e1e2cfc24815d6a99127dc9e50120c659",
+          "matches": [
+            "AZ:aq_deficits.npz",
+            "BD:aq_deficits.npz",
+            "BA:aq_deficits.npz",
+            "AQ:aq_deficits.npz",
+            "AW:aq_deficits.npz"
+          ],
+          "candidate_locations": [
+            "AZ:aq_deficits.npz",
+            "BD:aq_deficits.npz",
+            "BA:aq_deficits.npz",
+            "AQ:aq_deficits.npz",
+            "AW:aq_deficits.npz"
+          ]
+        },
+        "as_surplus.npz": {
+          "sha256": "28dc01f5b76cf7cc5be25ebd2069c86fc71c69ed1bb5d9e81c06fc5933ab2488",
+          "matches": [
+            "AZ:as_surplus.npz",
+            "BD:as_surplus.npz",
+            "BA:as_surplus.npz",
+            "AW:as_surplus.npz"
+          ],
+          "candidate_locations": [
+            "AZ:as_surplus.npz",
+            "BD:as_surplus.npz",
+            "BA:as_surplus.npz",
+            "AW:as_surplus.npz"
+          ]
+        },
+        "aw_low_bounds.npz": {
+          "sha256": "415936696473c3a29d4a8ed6b74ad3b631623b77ce59f1de61d26b277d69d54e",
+          "matches": [
+            "AZ:aw_low_bounds.npz",
+            "BD:aw_low_bounds.npz",
+            "BA:aw_low_bounds.npz",
+            "AW:aw_low_bounds.npz"
+          ],
+          "candidate_locations": [
+            "AZ:aw_low_bounds.npz",
+            "BD:aw_low_bounds.npz",
+            "BA:aw_low_bounds.npz",
+            "AW:aw_low_bounds.npz"
+          ]
+        },
+        "az_carr.npy": {
+          "sha256": "645bcc1e1c35fe2caadd79f96c31fac77f7c75347b7079e72092f4e8eecc4460",
+          "matches": [
+            "BI-even:az_carr.npy"
+          ],
+          "candidate_locations": [
+            "BI-even:az_carr.npy"
+          ]
+        },
+        "bb_metric_0.npz": {
+          "sha256": "c3df3e7432fd0783bcbfe76730a272dfa47a22870de69a1f8d1c6802f337081c",
+          "matches": [
+            "BI-even:bb_metric_0.npz"
+          ],
+          "candidate_locations": [
+            "BI-even:bb_metric_0.npz"
+          ]
+        },
+        "bi_new.npy": {
+          "sha256": "8fbb0f7a1ae1d0462156536c5b5878f648f619d20da71d3aaa8bee13a745b2df",
+          "matches": [
+            "BI-even:bi_new.npy"
+          ],
+          "candidate_locations": [
+            "BI-even:bi_new.npy"
+          ]
+        },
+        "bi_cross_delta.npz": {
+          "sha256": "332485786d592645db0f24c942d8be736678f9fd995bc316c1fc83209b435696",
+          "matches": [
+            "BI-even:bi_cross_delta.npz"
+          ],
+          "candidate_locations": [
+            "BI-even:bi_cross_delta.npz"
+          ]
+        },
+        "bi_metric_cross.npz": {
+          "sha256": "3beb293622b1404ae52adfcc3ed211a80ed05f53fa69e4a598bc39bf5b48d247",
+          "matches": [
+            "BI-even:bi_metric_cross.npz"
+          ],
+          "candidate_locations": [
+            "BI-even:bi_metric_cross.npz"
+          ]
+        },
+        "bi_metric_new.npz": {
+          "sha256": "735974e966f403b7bc5b7fa4e25804806501abafcd38d25db2678bb7957c2d83",
+          "matches": [
+            "BI-even:bi_metric_new.npz"
+          ],
+          "candidate_locations": [
+            "BI-even:bi_metric_new.npz"
+          ]
+        },
+        "bi_near.npy": {
+          "sha256": "94fca50e262e9ff0f6d94181441a16786e8178e6f8450a8a1a413ebfe7e09f4e",
+          "matches": [
+            "BI-even:bi_near.npy"
+          ],
+          "candidate_locations": [
+            "BI-even:bi_near.npy"
+          ]
+        }
+      },
+      "pole_update_requires_exact_original_Z_or_recomputed_V_Y_action": "OPEN"
+    },
+    "odd": {
+      "frozen_rank": 119,
+      "actual_N_gram_defect": "188279395/35184372088832",
+      "archived_N_gram_defect": "188279395/35184372088832",
+      "original_deficit_dictionary": "PASS",
+      "archived_physical_Gram_center_with_recorded_radius": "PASS",
+      "Gram_lower_pivots": 119,
+      "Gram_upper_pivots": 119,
+      "historical_manifest_entries": 14,
+      "matched_entries": 11,
+      "missing_entries": [
+        "az_base.npz",
+        "az_V.npy",
+        "ba_solve_checkpoint.npz"
+      ],
+      "manifest": {
+        "bb_metric_input.npz": {
+          "sha256": "cf9873874d70e5552066f0b2ba9887b5a14c53dcd41ce260246ce461fd3caab2",
+          "matches": [
+            "BI-odd:bb_metric_input.npz"
+          ],
+          "candidate_locations": [
+            "BI-odd:bb_metric_input.npz"
+          ]
+        },
+        "az_base.npz": {
+          "sha256": "6e5cad929f136a438bfb1e6a3b84ce02e721dc6cbb87a724c0843a1997997cb4",
+          "matches": [],
+          "candidate_locations": []
+        },
+        "az_V.npy": {
+          "sha256": "1b2b57a8cf54d43ebe69ad1c00eab8569253165f2446a3d7509e7bc6e7c42768",
+          "matches": [],
+          "candidate_locations": []
+        },
+        "ba_solve_checkpoint.npz": {
+          "sha256": "b337b56debb53d2524d130def4a56736b56251eaec7937baaa0084498e5b7678",
+          "matches": [],
+          "candidate_locations": []
+        },
+        "aq_deficits.npz": {
+          "sha256": "7f3e9054939bba17e97e220b3f3c4a6e1e2cfc24815d6a99127dc9e50120c659",
+          "matches": [
+            "AZ:aq_deficits.npz",
+            "BD:aq_deficits.npz",
+            "BA:aq_deficits.npz",
+            "AQ:aq_deficits.npz",
+            "AW:aq_deficits.npz"
+          ],
+          "candidate_locations": [
+            "AZ:aq_deficits.npz",
+            "BD:aq_deficits.npz",
+            "BA:aq_deficits.npz",
+            "AQ:aq_deficits.npz",
+            "AW:aq_deficits.npz"
+          ]
+        },
+        "as_surplus.npz": {
+          "sha256": "28dc01f5b76cf7cc5be25ebd2069c86fc71c69ed1bb5d9e81c06fc5933ab2488",
+          "matches": [
+            "AZ:as_surplus.npz",
+            "BD:as_surplus.npz",
+            "BA:as_surplus.npz",
+            "AW:as_surplus.npz"
+          ],
+          "candidate_locations": [
+            "AZ:as_surplus.npz",
+            "BD:as_surplus.npz",
+            "BA:as_surplus.npz",
+            "AW:as_surplus.npz"
+          ]
+        },
+        "aw_low_bounds.npz": {
+          "sha256": "415936696473c3a29d4a8ed6b74ad3b631623b77ce59f1de61d26b277d69d54e",
+          "matches": [
+            "AZ:aw_low_bounds.npz",
+            "BD:aw_low_bounds.npz",
+            "BA:aw_low_bounds.npz",
+            "AW:aw_low_bounds.npz"
+          ],
+          "candidate_locations": [
+            "AZ:aw_low_bounds.npz",
+            "BD:aw_low_bounds.npz",
+            "BA:aw_low_bounds.npz",
+            "AW:aw_low_bounds.npz"
+          ]
+        },
+        "az_carr.npy": {
+          "sha256": "91eea5e3a1f72e22fab80b6a4fee8ec5d64fb6696c50df4b1e052345c2264f3c",
+          "matches": [
+            "BI-odd:az_carr.npy"
+          ],
+          "candidate_locations": [
+            "BI-odd:az_carr.npy"
+          ]
+        },
+        "bb_metric_1.npz": {
+          "sha256": "2ab1df5463a404479d424a65194d491a8543585a94b834ca26cb1f503b6b8ec5",
+          "matches": [
+            "BI-odd:bb_metric_1.npz"
+          ],
+          "candidate_locations": [
+            "BI-odd:bb_metric_1.npz"
+          ]
+        },
+        "bi_new.npy": {
+          "sha256": "55f1decf1219014500bff36676daea6546abe61f41c31a5fd7e138f4abf90207",
+          "matches": [
+            "BI-odd:bi_new.npy"
+          ],
+          "candidate_locations": [
+            "BI-odd:bi_new.npy"
+          ]
+        },
+        "bi_cross_delta.npz": {
+          "sha256": "670cbe57905208906013f8bf7a2b2fad725ad16c36481fd6b01db60b608c3498",
+          "matches": [
+            "BI-odd:bi_cross_delta.npz"
+          ],
+          "candidate_locations": [
+            "BI-odd:bi_cross_delta.npz"
+          ]
+        },
+        "bi_metric_cross.npz": {
+          "sha256": "6d5ddaad06e8fb3f447c11d0b9ba549f51f73350e3b652aba804c1a9fab9d872",
+          "matches": [
+            "BI-odd:bi_metric_cross.npz"
+          ],
+          "candidate_locations": [
+            "BI-odd:bi_metric_cross.npz"
+          ]
+        },
+        "bi_metric_new.npz": {
+          "sha256": "4fafaee287946c3b43e69ba29e85ee9badc0bedb427f507b333a94cae3d3cc2e",
+          "matches": [
+            "BI-odd:bi_metric_new.npz"
+          ],
+          "candidate_locations": [
+            "BI-odd:bi_metric_new.npz"
+          ]
+        },
+        "bi_near.npy": {
+          "sha256": "4806ed1fd44aa55366ed10ce6b50b5dca1e1da6caccb9596a7c30851547f6261",
+          "matches": [
+            "BI-odd:bi_near.npy"
+          ],
+          "candidate_locations": [
+            "BI-odd:bi_near.npy"
+          ]
+        }
+      },
+      "pole_update_requires_exact_original_Z_or_recomputed_V_Y_action": "OPEN"
+    }
+  },
+  "replay_readiness": "BLOCKED",
+  "remaining": [
+    "rebuild actual BI/BJ comparator with original V/Y and recomputed pole correction for actual trial Z",
+    "test spectral complement against frozen N, not a replacement eigenspace",
+    "verify physical Gram radius source and original lift/action chain",
+    "review original source/form-domain proof"
+  ]
+}

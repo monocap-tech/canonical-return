@@ -1,0 +1,1946 @@
+{
+  "AQ": [
+    {
+      "member": "CR-INT-T1D-AQ.md",
+      "bytes": 7392
+    },
+    {
+      "member": "aq_scan.py",
+      "bytes": 3977
+    },
+    {
+      "member": "aq_support.py",
+      "bytes": 2769
+    },
+    {
+      "member": "am_prime.py",
+      "bytes": 1994
+    },
+    {
+      "member": "am_high.py",
+      "bytes": 1554
+    },
+    {
+      "member": "scan.log",
+      "bytes": 1356
+    },
+    {
+      "member": "support.log",
+      "bytes": 313
+    },
+    {
+      "member": "aq_deficits.npz",
+      "bytes": 150070
+    },
+    {
+      "member": "aq_parity0.npz",
+      "bytes": 59810
+    },
+    {
+      "member": "aq_parity1.npz",
+      "bytes": 60562
+    }
+  ],
+  "AW": [
+    {
+      "member": "CR-INT-T1D-AW.md",
+      "bytes": 9434
+    },
+    {
+      "member": "CR-INT-T1D-AV.md",
+      "bytes": 7023
+    },
+    {
+      "member": "aw_low.py",
+      "bytes": 1880
+    },
+    {
+      "member": "aw_joint.py",
+      "bytes": 4290
+    },
+    {
+      "member": "aw_joint_initial.py",
+      "bytes": 3085
+    },
+    {
+      "member": "aw_joint_surplus_999.py",
+      "bytes": 3888
+    },
+    {
+      "member": "aw_low_bounds.npz",
+      "bytes": 8448
+    },
+    {
+      "member": "low.log",
+      "bytes": 563
+    },
+    {
+      "member": "joint.log",
+      "bytes": 1021
+    },
+    {
+      "member": "joint_surplus.log",
+      "bytes": 1285
+    },
+    {
+      "member": "joint_final.log",
+      "bytes": 1286
+    },
+    {
+      "member": "joint_final.exit",
+      "bytes": 2
+    },
+    {
+      "member": "inherited_check.log",
+      "bytes": 415
+    },
+    {
+      "member": "aw_sha256.txt",
+      "bytes": 558
+    },
+    {
+      "member": "array_sha256.txt",
+      "bytes": 163
+    },
+    {
+      "member": "aq_deficits.npz",
+      "bytes": 150070
+    },
+    {
+      "member": "as_surplus.npz",
+      "bytes": 405942
+    },
+    {
+      "member": "av_low_release.npz",
+      "bytes": 1446
+    },
+    {
+      "member": "av_even.log",
+      "bytes": 683
+    },
+    {
+      "member": "av_odd.log",
+      "bytes": 681
+    },
+    {
+      "member": "av_low.log",
+      "bytes": 563
+    },
+    {
+      "member": "av_even.exit",
+      "bytes": 2
+    },
+    {
+      "member": "av_odd.exit",
+      "bytes": 2
+    },
+    {
+      "member": "av_low.exit",
+      "bytes": 2
+    },
+    {
+      "member": "av_check.py",
+      "bytes": 1634
+    },
+    {
+      "member": "av_low.py",
+      "bytes": 1772
+    },
+    {
+      "member": "av_inverse.py",
+      "bytes": 5331
+    },
+    {
+      "member": "au_exterior.py",
+      "bytes": 5114
+    },
+    {
+      "member": "as_whiten.py",
+      "bytes": 3843
+    },
+    {
+      "member": "as_surplus.py",
+      "bytes": 1316
+    },
+    {
+      "member": "ar_signed.py",
+      "bytes": 5162
+    },
+    {
+      "member": "aq_scan.py",
+      "bytes": 3977
+    },
+    {
+      "member": "am_high.py",
+      "bytes": 1554
+    },
+    {
+      "member": "am_prime.py",
+      "bytes": 1994
+    }
+  ],
+  "BJ": [
+    {
+      "member": "CR-INT-T1D-BJ.md",
+      "bytes": 6963
+    },
+    {
+      "member": "pole_vectors.py",
+      "bytes": 4158
+    },
+    {
+      "member": "pole_update.py",
+      "bytes": 3033
+    },
+    {
+      "member": "bj_check.py",
+      "bytes": 2897
+    },
+    {
+      "member": "bj_check.log",
+      "bytes": 739
+    },
+    {
+      "member": "bj_archive_sha256.txt",
+      "bytes": 1690
+    },
+    {
+      "member": "even/bj_input_sha256.txt",
+      "bytes": 654
+    },
+    {
+      "member": "even/bj_ridge.py",
+      "bytes": 3426
+    },
+    {
+      "member": "even/pole_correction.npz",
+      "bytes": 43224
+    },
+    {
+      "member": "even/ridge1024.log",
+      "bytes": 1242
+    },
+    {
+      "member": "even/ridge512.log",
+      "bytes": 1247
+    },
+    {
+      "member": "even/pole_correction_1024.npz",
+      "bytes": 84892
+    },
+    {
+      "member": "even/pole.npz",
+      "bytes": 304250
+    },
+    {
+      "member": "even/pole.log",
+      "bytes": 760
+    },
+    {
+      "member": "odd/bj_input_sha256.txt",
+      "bytes": 654
+    },
+    {
+      "member": "odd/bj_ridge.py",
+      "bytes": 3426
+    },
+    {
+      "member": "odd/pole_correction.npz",
+      "bytes": 43392
+    },
+    {
+      "member": "odd/pole_correction_512.npz",
+      "bytes": 43392
+    },
+    {
+      "member": "odd/ridge512.log",
+      "bytes": 934
+    },
+    {
+      "member": "odd/pole.npz",
+      "bytes": 153660
+    },
+    {
+      "member": "odd/pole.log",
+      "bytes": 602
+    }
+  ],
+  "BI": [
+    {
+      "member": "odd_old_ridge.py",
+      "bytes": 3342
+    },
+    {
+      "member": "setup.py",
+      "bytes": 2380
+    },
+    {
+      "member": "CR-INT-T1D-BI.md",
+      "bytes": 5084
+    },
+    {
+      "member": "odd_r512.log",
+      "bytes": 693
+    },
+    {
+      "member": "bi_check.log",
+      "bytes": 722
+    },
+    {
+      "member": "bi_check.py",
+      "bytes": 2660
+    },
+    {
+      "member": "even/bi_select.py",
+      "bytes": 1364
+    },
+    {
+      "member": "even/metric_new.log",
+      "bytes": 471
+    },
+    {
+      "member": "even/cross_G2.log",
+      "bytes": 475
+    },
+    {
+      "member": "even/metric_cross.log",
+      "bytes": 529
+    },
+    {
+      "member": "even/cross_G1.log",
+      "bytes": 475
+    },
+    {
+      "member": "even/bi_projected_sha256.txt",
+      "bytes": 656
+    },
+    {
+      "member": "even/finish.log",
+      "bytes": 265
+    },
+    {
+      "member": "even/bi_threshold.py",
+      "bytes": 2468
+    },
+    {
+      "member": "even/cross_G0.log",
+      "bytes": 474
+    },
+    {
+      "member": "even/bi_schur.py",
+      "bytes": 2572
+    },
+    {
+      "member": "even/select.log",
+      "bytes": 102
+    },
+    {
+      "member": "even/bi_cross.py",
+      "bytes": 2538
+    },
+    {
+      "member": "even/metric_combine.log",
+      "bytes": 529
+    },
+    {
+      "member": "even/prebuild.log",
+      "bytes": 223
+    },
+    {
+      "member": "even/schur.log",
+      "bytes": 299
+    },
+    {
+      "member": "even/bi_prebuild.py",
+      "bytes": 2526
+    },
+    {
+      "member": "even/ridge512.log",
+      "bytes": 592
+    },
+    {
+      "member": "even/cross_G3.log",
+      "bytes": 475
+    },
+    {
+      "member": "even/bi_finish.py",
+      "bytes": 1040
+    },
+    {
+      "member": "even/bi_ridge.py",
+      "bytes": 3344
+    },
+    {
+      "member": "even/bi_metric.py",
+      "bytes": 6314
+    },
+    {
+      "member": "even/cross_F.log",
+      "bytes": 475
+    },
+    {
+      "member": "odd/bi_select.py",
+      "bytes": 1364
+    },
+    {
+      "member": "odd/metric_new.log",
+      "bytes": 471
+    },
+    {
+      "member": "odd/cross_G2.log",
+      "bytes": 475
+    },
+    {
+      "member": "odd/metric_cross.log",
+      "bytes": 529
+    },
+    {
+      "member": "odd/cross_G1.log",
+      "bytes": 476
+    },
+    {
+      "member": "odd/bi_projected_sha256.txt",
+      "bytes": 656
+    },
+    {
+      "member": "odd/finish.log",
+      "bytes": 274
+    },
+    {
+      "member": "odd/bi_threshold.py",
+      "bytes": 2468
+    },
+    {
+      "member": "odd/cross_G0.log",
+      "bytes": 476
+    },
+    {
+      "member": "odd/bi_schur.py",
+      "bytes": 2572
+    },
+    {
+      "member": "odd/select.log",
+      "bytes": 102
+    },
+    {
+      "member": "odd/bi_cross.py",
+      "bytes": 2538
+    },
+    {
+      "member": "odd/metric_combine.log",
+      "bytes": 529
+    },
+    {
+      "member": "odd/prebuild.log",
+      "bytes": 235
+    },
+    {
+      "member": "odd/schur.log",
+      "bytes": 305
+    },
+    {
+      "member": "odd/bi_prebuild.py",
+      "bytes": 2526
+    },
+    {
+      "member": "odd/ridge512.log",
+      "bytes": 682
+    },
+    {
+      "member": "odd/cross_G3.log",
+      "bytes": 476
+    },
+    {
+      "member": "odd/bi_finish.py",
+      "bytes": 1040
+    },
+    {
+      "member": "odd/bi_ridge.py",
+      "bytes": 3342
+    },
+    {
+      "member": "odd/bi_metric.py",
+      "bytes": 6314
+    },
+    {
+      "member": "odd/cross_F.log",
+      "bytes": 475
+    }
+  ],
+  "AZ": [
+    {
+      "member": "CR-INT-T1D-AV.md",
+      "bytes": 7023
+    },
+    {
+      "member": "CR-INT-T1D-AW.md",
+      "bytes": 9434
+    },
+    {
+      "member": "CR-INT-T1D-AX.md",
+      "bytes": 10481
+    },
+    {
+      "member": "CR-INT-T1D-AY.md",
+      "bytes": 9807
+    },
+    {
+      "member": "CR-INT-T1D-AZ.md",
+      "bytes": 9727
+    },
+    {
+      "member": "am_high.py",
+      "bytes": 1554
+    },
+    {
+      "member": "am_prime.py",
+      "bytes": 1994
+    },
+    {
+      "member": "aq_deficits.npz",
+      "bytes": 150070
+    },
+    {
+      "member": "aq_scan.py",
+      "bytes": 3977
+    },
+    {
+      "member": "ar_signed.py",
+      "bytes": 5162
+    },
+    {
+      "member": "array_sha256.txt",
+      "bytes": 163
+    },
+    {
+      "member": "as_surplus.npz",
+      "bytes": 405942
+    },
+    {
+      "member": "as_whiten.py",
+      "bytes": 3843
+    },
+    {
+      "member": "au_exterior.py",
+      "bytes": 5114
+    },
+    {
+      "member": "av_check.py",
+      "bytes": 1634
+    },
+    {
+      "member": "av_even.exit",
+      "bytes": 2
+    },
+    {
+      "member": "av_even.log",
+      "bytes": 683
+    },
+    {
+      "member": "av_inverse.py",
+      "bytes": 5331
+    },
+    {
+      "member": "av_low.exit",
+      "bytes": 2
+    },
+    {
+      "member": "av_low.log",
+      "bytes": 563
+    },
+    {
+      "member": "av_low.py",
+      "bytes": 1772
+    },
+    {
+      "member": "av_low_release.npz",
+      "bytes": 1446
+    },
+    {
+      "member": "av_odd.exit",
+      "bytes": 2
+    },
+    {
+      "member": "av_odd.log",
+      "bytes": 681
+    },
+    {
+      "member": "aw_joint.py",
+      "bytes": 4290
+    },
+    {
+      "member": "aw_low.py",
+      "bytes": 1880
+    },
+    {
+      "member": "aw_low_bounds.npz",
+      "bytes": 8448
+    },
+    {
+      "member": "aw_sha256.txt",
+      "bytes": 558
+    },
+    {
+      "member": "ax_arithmetic.py",
+      "bytes": 5193
+    },
+    {
+      "member": "ax_final_even.log",
+      "bytes": 1366
+    },
+    {
+      "member": "ay_check.log",
+      "bytes": 242
+    },
+    {
+      "member": "ay_check.py",
+      "bytes": 1245
+    },
+    {
+      "member": "ay_constants.log",
+      "bytes": 208
+    },
+    {
+      "member": "ay_constants.py",
+      "bytes": 919
+    },
+    {
+      "member": "ay_even.exit",
+      "bytes": 2
+    },
+    {
+      "member": "ay_even.log",
+      "bytes": 1102
+    },
+    {
+      "member": "ay_joint.py",
+      "bytes": 7344
+    },
+    {
+      "member": "ay_metric.py",
+      "bytes": 8901
+    },
+    {
+      "member": "ay_metric_even.exit",
+      "bytes": 2
+    },
+    {
+      "member": "ay_metric_even.log",
+      "bytes": 1407
+    },
+    {
+      "member": "ay_postprocess.py",
+      "bytes": 2501
+    },
+    {
+      "member": "ay_refined.py",
+      "bytes": 9129
+    },
+    {
+      "member": "ay_refined_even.exit",
+      "bytes": 2
+    },
+    {
+      "member": "ay_refined_even.log",
+      "bytes": 1418
+    },
+    {
+      "member": "az_C.err",
+      "bytes": 13
+    },
+    {
+      "member": "az_H.err",
+      "bytes": 13
+    },
+    {
+      "member": "az_M.err",
+      "bytes": 13
+    },
+    {
+      "member": "az_arithmetic.log",
+      "bytes": 514
+    },
+    {
+      "member": "az_arithmetic.py",
+      "bytes": 2576
+    },
+    {
+      "member": "az_base.log",
+      "bytes": 382
+    },
+    {
+      "member": "az_base.py",
+      "bytes": 2730
+    },
+    {
+      "member": "az_check.log",
+      "bytes": 351
+    },
+    {
+      "member": "az_check.py",
+      "bytes": 1022
+    },
+    {
+      "member": "az_combine.log",
+      "bytes": 151
+    },
+    {
+      "member": "az_combine.py",
+      "bytes": 1971
+    },
+    {
+      "member": "az_cross_D.log",
+      "bytes": 472
+    },
+    {
+      "member": "az_cross_F.log",
+      "bytes": 476
+    },
+    {
+      "member": "az_cross_G0.log",
+      "bytes": 475
+    },
+    {
+      "member": "az_cross_G1.log",
+      "bytes": 475
+    },
+    {
+      "member": "az_cross_G2.log",
+      "bytes": 475
+    },
+    {
+      "member": "az_cross_G3.log",
+      "bytes": 475
+    },
+    {
+      "member": "az_cross_checkpoint.py",
+      "bytes": 2335
+    },
+    {
+      "member": "az_cross_select.log",
+      "bytes": 509
+    },
+    {
+      "member": "az_derived_sha256.txt",
+      "bytes": 1114
+    },
+    {
+      "member": "az_fast_gram.py",
+      "bytes": 1895
+    },
+    {
+      "member": "az_inputs.log",
+      "bytes": 613
+    },
+    {
+      "member": "az_odd.log",
+      "bytes": 89
+    },
+    {
+      "member": "az_odd_metric.exit",
+      "bytes": 2
+    },
+    {
+      "member": "az_odd_metric.log",
+      "bytes": 481
+    },
+    {
+      "member": "az_odd_ridge64.exit",
+      "bytes": 2
+    },
+    {
+      "member": "az_odd_ridge64.log",
+      "bytes": 481
+    },
+    {
+      "member": "az_prepare.log",
+      "bytes": 1178
+    },
+    {
+      "member": "az_prepare.py",
+      "bytes": 2074
+    },
+    {
+      "member": "az_solve.log",
+      "bytes": 84
+    },
+    {
+      "member": "az_solve.py",
+      "bytes": 1034
+    },
+    {
+      "member": "az_spotcheck.log",
+      "bytes": 139
+    },
+    {
+      "member": "az_spotcheck.py",
+      "bytes": 1707
+    },
+    {
+      "member": "full_o997_20_.98.log",
+      "bytes": 1041
+    },
+    {
+      "member": "joint_final.log",
+      "bytes": 1286
+    }
+  ],
+  "BD": [
+    {
+      "member": "CR-INT-T1D-AW.md",
+      "bytes": 9434
+    },
+    {
+      "member": "CR-INT-T1D-BC.md",
+      "bytes": 5440
+    },
+    {
+      "member": "CR-INT-T1D-BD.md",
+      "bytes": 6538
+    },
+    {
+      "member": "am_high.py",
+      "bytes": 1554
+    },
+    {
+      "member": "am_prime.py",
+      "bytes": 1994
+    },
+    {
+      "member": "aq_deficits.npz",
+      "bytes": 150070
+    },
+    {
+      "member": "aq_scan.py",
+      "bytes": 3977
+    },
+    {
+      "member": "ar_signed.py",
+      "bytes": 5162
+    },
+    {
+      "member": "array_sha256.txt",
+      "bytes": 163
+    },
+    {
+      "member": "as_surplus.npz",
+      "bytes": 405942
+    },
+    {
+      "member": "as_whiten.py",
+      "bytes": 3843
+    },
+    {
+      "member": "au_exterior.py",
+      "bytes": 5114
+    },
+    {
+      "member": "av_check.py",
+      "bytes": 1634
+    },
+    {
+      "member": "av_even.log",
+      "bytes": 683
+    },
+    {
+      "member": "av_inverse.py",
+      "bytes": 5331
+    },
+    {
+      "member": "av_low.py",
+      "bytes": 1772
+    },
+    {
+      "member": "av_odd.log",
+      "bytes": 681
+    },
+    {
+      "member": "aw_joint.py",
+      "bytes": 4290
+    },
+    {
+      "member": "aw_low.py",
+      "bytes": 1880
+    },
+    {
+      "member": "aw_low_bounds.npz",
+      "bytes": 8448
+    },
+    {
+      "member": "aw_sha256.txt",
+      "bytes": 558
+    },
+    {
+      "member": "ax_arithmetic.py",
+      "bytes": 5193
+    },
+    {
+      "member": "ay_check.py",
+      "bytes": 1245
+    },
+    {
+      "member": "ay_constants.py",
+      "bytes": 919
+    },
+    {
+      "member": "ay_joint.py",
+      "bytes": 7344
+    },
+    {
+      "member": "ay_metric.py",
+      "bytes": 8901
+    },
+    {
+      "member": "ay_postprocess.py",
+      "bytes": 2501
+    },
+    {
+      "member": "ay_refined.py",
+      "bytes": 9129
+    },
+    {
+      "member": "az_C.err",
+      "bytes": 13
+    },
+    {
+      "member": "az_H.err",
+      "bytes": 9
+    },
+    {
+      "member": "az_M.err",
+      "bytes": 13
+    },
+    {
+      "member": "az_arithmetic.py",
+      "bytes": 2576
+    },
+    {
+      "member": "az_base.py",
+      "bytes": 2730
+    },
+    {
+      "member": "az_check.py",
+      "bytes": 1022
+    },
+    {
+      "member": "az_combine.py",
+      "bytes": 1971
+    },
+    {
+      "member": "az_cross_checkpoint.py",
+      "bytes": 2335
+    },
+    {
+      "member": "az_fast_gram.py",
+      "bytes": 1896
+    },
+    {
+      "member": "az_prepare.py",
+      "bytes": 2074
+    },
+    {
+      "member": "az_solve.py",
+      "bytes": 1034
+    },
+    {
+      "member": "az_spotcheck.py",
+      "bytes": 1707
+    },
+    {
+      "member": "ba_check.py",
+      "bytes": 850
+    },
+    {
+      "member": "ba_metric.py",
+      "bytes": 2689
+    },
+    {
+      "member": "ba_projected.py",
+      "bytes": 3162
+    },
+    {
+      "member": "ba_schur.py",
+      "bytes": 2644
+    },
+    {
+      "member": "ba_schur_interrupted.py",
+      "bytes": 3189
+    },
+    {
+      "member": "ba_spectrum.py",
+      "bytes": 2475
+    },
+    {
+      "member": "bb_build.py",
+      "bytes": 3116
+    },
+    {
+      "member": "bb_metric.py",
+      "bytes": 5588
+    },
+    {
+      "member": "bb_projected.py",
+      "bytes": 3164
+    },
+    {
+      "member": "bb_relative.py",
+      "bytes": 1413
+    },
+    {
+      "member": "bc_check.py",
+      "bytes": 1238
+    },
+    {
+      "member": "bd_D.log",
+      "bytes": 474
+    },
+    {
+      "member": "bd_F.log",
+      "bytes": 475
+    },
+    {
+      "member": "bd_G0.log",
+      "bytes": 475
+    },
+    {
+      "member": "bd_G1.log",
+      "bytes": 475
+    },
+    {
+      "member": "bd_G2.log",
+      "bytes": 475
+    },
+    {
+      "member": "bd_G3.log",
+      "bytes": 475
+    },
+    {
+      "member": "bd_absorb128.log",
+      "bytes": 680
+    },
+    {
+      "member": "bd_absorb128_odd.log",
+      "bytes": 623
+    },
+    {
+      "member": "bd_base.log",
+      "bytes": 382
+    },
+    {
+      "member": "bd_build.log",
+      "bytes": 352
+    },
+    {
+      "member": "bd_carrier.log",
+      "bytes": 300
+    },
+    {
+      "member": "bd_check.log",
+      "bytes": 598
+    },
+    {
+      "member": "bd_check.py",
+      "bytes": 849
+    },
+    {
+      "member": "bd_combine.log",
+      "bytes": 150
+    },
+    {
+      "member": "bd_derived_sha256.txt",
+      "bytes": 1284
+    },
+    {
+      "member": "bd_metric.log",
+      "bytes": 1139
+    },
+    {
+      "member": "bd_prepare.log",
+      "bytes": 1173
+    },
+    {
+      "member": "bd_projected_sha256.txt",
+      "bytes": 246
+    },
+    {
+      "member": "bd_r128.log",
+      "bytes": 1881
+    },
+    {
+      "member": "bd_r64.log",
+      "bytes": 1460
+    },
+    {
+      "member": "bd_ridge.py",
+      "bytes": 3344
+    },
+    {
+      "member": "bd_ridge_odd.py",
+      "bytes": 3342
+    },
+    {
+      "member": "bd_select.log",
+      "bytes": 508
+    },
+    {
+      "member": "bd_solve.log",
+      "bytes": 84
+    },
+    {
+      "member": "bd_spotcheck.log",
+      "bytes": 139
+    },
+    {
+      "member": "joint_final.log",
+      "bytes": 1286
+    }
+  ],
+  "BA": [
+    {
+      "member": "CR-INT-T1D-AV.md",
+      "bytes": 7023
+    },
+    {
+      "member": "CR-INT-T1D-AW.md",
+      "bytes": 9434
+    },
+    {
+      "member": "CR-INT-T1D-AX.md",
+      "bytes": 10481
+    },
+    {
+      "member": "CR-INT-T1D-AY.md",
+      "bytes": 9807
+    },
+    {
+      "member": "CR-INT-T1D-AZ.md",
+      "bytes": 9727
+    },
+    {
+      "member": "am_high.py",
+      "bytes": 1554
+    },
+    {
+      "member": "am_prime.py",
+      "bytes": 1994
+    },
+    {
+      "member": "aq_deficits.npz",
+      "bytes": 150070
+    },
+    {
+      "member": "aq_scan.py",
+      "bytes": 3977
+    },
+    {
+      "member": "ar_signed.py",
+      "bytes": 5162
+    },
+    {
+      "member": "array_sha256.txt",
+      "bytes": 163
+    },
+    {
+      "member": "as_surplus.npz",
+      "bytes": 405942
+    },
+    {
+      "member": "as_whiten.py",
+      "bytes": 3843
+    },
+    {
+      "member": "au_exterior.py",
+      "bytes": 5114
+    },
+    {
+      "member": "av_check.py",
+      "bytes": 1634
+    },
+    {
+      "member": "av_even.exit",
+      "bytes": 2
+    },
+    {
+      "member": "av_even.log",
+      "bytes": 683
+    },
+    {
+      "member": "av_inverse.py",
+      "bytes": 5331
+    },
+    {
+      "member": "av_low.exit",
+      "bytes": 2
+    },
+    {
+      "member": "av_low.log",
+      "bytes": 563
+    },
+    {
+      "member": "av_low.py",
+      "bytes": 1772
+    },
+    {
+      "member": "av_low_release.npz",
+      "bytes": 1446
+    },
+    {
+      "member": "av_odd.exit",
+      "bytes": 2
+    },
+    {
+      "member": "av_odd.log",
+      "bytes": 681
+    },
+    {
+      "member": "aw_joint.py",
+      "bytes": 4290
+    },
+    {
+      "member": "aw_low.py",
+      "bytes": 1880
+    },
+    {
+      "member": "aw_low_bounds.npz",
+      "bytes": 8448
+    },
+    {
+      "member": "aw_sha256.txt",
+      "bytes": 558
+    },
+    {
+      "member": "ax_arithmetic.py",
+      "bytes": 5193
+    },
+    {
+      "member": "ax_final_even.log",
+      "bytes": 1366
+    },
+    {
+      "member": "ay_check.log",
+      "bytes": 242
+    },
+    {
+      "member": "ay_check.py",
+      "bytes": 1245
+    },
+    {
+      "member": "ay_constants.log",
+      "bytes": 208
+    },
+    {
+      "member": "ay_constants.py",
+      "bytes": 919
+    },
+    {
+      "member": "ay_even.exit",
+      "bytes": 2
+    },
+    {
+      "member": "ay_even.log",
+      "bytes": 1102
+    },
+    {
+      "member": "ay_joint.py",
+      "bytes": 7344
+    },
+    {
+      "member": "ay_metric.py",
+      "bytes": 8901
+    },
+    {
+      "member": "ay_metric_even.exit",
+      "bytes": 2
+    },
+    {
+      "member": "ay_metric_even.log",
+      "bytes": 1407
+    },
+    {
+      "member": "ay_postprocess.py",
+      "bytes": 2501
+    },
+    {
+      "member": "ay_refined.py",
+      "bytes": 9129
+    },
+    {
+      "member": "ay_refined_even.exit",
+      "bytes": 2
+    },
+    {
+      "member": "ay_refined_even.log",
+      "bytes": 1418
+    },
+    {
+      "member": "az_C.err",
+      "bytes": 13
+    },
+    {
+      "member": "az_H.err",
+      "bytes": 13
+    },
+    {
+      "member": "az_M.err",
+      "bytes": 13
+    },
+    {
+      "member": "az_arithmetic.log",
+      "bytes": 514
+    },
+    {
+      "member": "az_arithmetic.py",
+      "bytes": 2576
+    },
+    {
+      "member": "az_base.log",
+      "bytes": 382
+    },
+    {
+      "member": "az_base.py",
+      "bytes": 2730
+    },
+    {
+      "member": "az_check.log",
+      "bytes": 351
+    },
+    {
+      "member": "az_check.py",
+      "bytes": 1022
+    },
+    {
+      "member": "az_combine.log",
+      "bytes": 151
+    },
+    {
+      "member": "az_combine.py",
+      "bytes": 1971
+    },
+    {
+      "member": "az_cross_D.log",
+      "bytes": 472
+    },
+    {
+      "member": "az_cross_F.log",
+      "bytes": 476
+    },
+    {
+      "member": "az_cross_G0.log",
+      "bytes": 475
+    },
+    {
+      "member": "az_cross_G1.log",
+      "bytes": 475
+    },
+    {
+      "member": "az_cross_G2.log",
+      "bytes": 475
+    },
+    {
+      "member": "az_cross_G3.log",
+      "bytes": 475
+    },
+    {
+      "member": "az_cross_checkpoint.py",
+      "bytes": 2335
+    },
+    {
+      "member": "az_cross_select.log",
+      "bytes": 509
+    },
+    {
+      "member": "az_derived_sha256.txt",
+      "bytes": 1114
+    },
+    {
+      "member": "az_fast_gram.py",
+      "bytes": 1895
+    },
+    {
+      "member": "az_inputs.log",
+      "bytes": 613
+    },
+    {
+      "member": "az_odd.log",
+      "bytes": 89
+    },
+    {
+      "member": "az_odd_metric.exit",
+      "bytes": 2
+    },
+    {
+      "member": "az_odd_metric.log",
+      "bytes": 481
+    },
+    {
+      "member": "az_odd_ridge64.exit",
+      "bytes": 2
+    },
+    {
+      "member": "az_odd_ridge64.log",
+      "bytes": 481
+    },
+    {
+      "member": "az_prepare.log",
+      "bytes": 1178
+    },
+    {
+      "member": "az_prepare.py",
+      "bytes": 2074
+    },
+    {
+      "member": "az_solve.log",
+      "bytes": 84
+    },
+    {
+      "member": "az_solve.py",
+      "bytes": 1034
+    },
+    {
+      "member": "az_spotcheck.log",
+      "bytes": 139
+    },
+    {
+      "member": "az_spotcheck.py",
+      "bytes": 1707
+    },
+    {
+      "member": "full_o997_20_.98.log",
+      "bytes": 1041
+    },
+    {
+      "member": "joint_final.log",
+      "bytes": 1286
+    },
+    {
+      "member": "CR-INT-T1D-BA.md",
+      "bytes": 6293
+    },
+    {
+      "member": "ba_check.log",
+      "bytes": 531
+    },
+    {
+      "member": "ba_check.py",
+      "bytes": 850
+    },
+    {
+      "member": "ba_derived_sha256.txt",
+      "bytes": 176
+    },
+    {
+      "member": "ba_metric.exit",
+      "bytes": 2
+    },
+    {
+      "member": "ba_metric.log",
+      "bytes": 372
+    },
+    {
+      "member": "ba_metric.py",
+      "bytes": 2689
+    },
+    {
+      "member": "ba_projected.py",
+      "bytes": 3162
+    },
+    {
+      "member": "ba_projected16.exit",
+      "bytes": 2
+    },
+    {
+      "member": "ba_projected16.log",
+      "bytes": 965
+    },
+    {
+      "member": "ba_projected32.exit",
+      "bytes": 2
+    },
+    {
+      "member": "ba_projected32.log",
+      "bytes": 895
+    },
+    {
+      "member": "ba_projected64.exit",
+      "bytes": 2
+    },
+    {
+      "member": "ba_projected64.log",
+      "bytes": 970
+    },
+    {
+      "member": "ba_ridge16.exit",
+      "bytes": 2
+    },
+    {
+      "member": "ba_ridge16.log",
+      "bytes": 501
+    },
+    {
+      "member": "ba_schur.log",
+      "bytes": 283
+    },
+    {
+      "member": "ba_schur.py",
+      "bytes": 2644
+    },
+    {
+      "member": "ba_schur_interrupted.py",
+      "bytes": 3189
+    },
+    {
+      "member": "ba_solve.exit",
+      "bytes": 2
+    },
+    {
+      "member": "ba_solve.log",
+      "bytes": 308
+    },
+    {
+      "member": "ba_spectrum.py",
+      "bytes": 2475
+    }
+  ],
+  "BG": [
+    {
+      "member": "CR-INT-T1D-BG.md",
+      "bytes": 4867
+    },
+    {
+      "member": "bg_baseline.py",
+      "bytes": 842
+    },
+    {
+      "member": "bg_check.py",
+      "bytes": 2054
+    },
+    {
+      "member": "bg_cross.py",
+      "bytes": 2538
+    },
+    {
+      "member": "bg_finish.py",
+      "bytes": 1040
+    },
+    {
+      "member": "bg_leverage_ridge.py",
+      "bytes": 3344
+    },
+    {
+      "member": "bg_metric.py",
+      "bytes": 6311
+    },
+    {
+      "member": "bg_prebuild.py",
+      "bytes": 2526
+    },
+    {
+      "member": "bg_rank.py",
+      "bytes": 1754
+    },
+    {
+      "member": "bg_ridge.py",
+      "bytes": 3342
+    },
+    {
+      "member": "bg_schur.py",
+      "bytes": 2572
+    },
+    {
+      "member": "bg_select.py",
+      "bytes": 1338
+    },
+    {
+      "member": "bg_selected_ridge.py",
+      "bytes": 3344
+    },
+    {
+      "member": "bg_check.log",
+      "bytes": 655
+    },
+    {
+      "member": "bg_cross_F.log",
+      "bytes": 475
+    },
+    {
+      "member": "bg_cross_G0.log",
+      "bytes": 475
+    },
+    {
+      "member": "bg_cross_G1.log",
+      "bytes": 475
+    },
+    {
+      "member": "bg_cross_G2.log",
+      "bytes": 476
+    },
+    {
+      "member": "bg_cross_G3.log",
+      "bytes": 475
+    },
+    {
+      "member": "bg_custody.log",
+      "bytes": 144
+    },
+    {
+      "member": "bg_finish.log",
+      "bytes": 278
+    },
+    {
+      "member": "bg_full256.log",
+      "bytes": 615
+    },
+    {
+      "member": "bg_leverage256.log",
+      "bytes": 255
+    },
+    {
+      "member": "bg_leverage256_rerun.log",
+      "bytes": 614
+    },
+    {
+      "member": "bg_metric_combine.log",
+      "bytes": 529
+    },
+    {
+      "member": "bg_metric_cross.log",
+      "bytes": 529
+    },
+    {
+      "member": "bg_metric_new.log",
+      "bytes": 471
+    },
+    {
+      "member": "bg_prebuild.log",
+      "bytes": 237
+    },
+    {
+      "member": "bg_rank.log",
+      "bytes": 392
+    },
+    {
+      "member": "bg_schur.log",
+      "bytes": 307
+    },
+    {
+      "member": "bg_select.log",
+      "bytes": 100
+    },
+    {
+      "member": "bg_selected256.log",
+      "bytes": 610
+    },
+    {
+      "member": "bg_projected_sha256.txt",
+      "bytes": 823
+    }
+  ],
+  "BH": [
+    {
+      "member": "CR-INT-T1D-BH.md",
+      "bytes": 5217
+    },
+    {
+      "member": "bh_baseline.py",
+      "bytes": 842
+    },
+    {
+      "member": "bh_check.py",
+      "bytes": 2289
+    },
+    {
+      "member": "bh_cross.py",
+      "bytes": 2538
+    },
+    {
+      "member": "bh_finish.py",
+      "bytes": 1040
+    },
+    {
+      "member": "bh_leverage_ridge.py",
+      "bytes": 3346
+    },
+    {
+      "member": "bh_metric.py",
+      "bytes": 6311
+    },
+    {
+      "member": "bh_prebuild.py",
+      "bytes": 2526
+    },
+    {
+      "member": "bh_ridge.py",
+      "bytes": 3344
+    },
+    {
+      "member": "bh_schur.py",
+      "bytes": 2572
+    },
+    {
+      "member": "bh_select.py",
+      "bytes": 1338
+    },
+    {
+      "member": "bh_threshold.py",
+      "bytes": 2468
+    },
+    {
+      "member": "bh_threshold_ridge.py",
+      "bytes": 3347
+    },
+    {
+      "member": "bh_F.log",
+      "bytes": 475
+    },
+    {
+      "member": "bh_G0.log",
+      "bytes": 475
+    },
+    {
+      "member": "bh_G1.log",
+      "bytes": 475
+    },
+    {
+      "member": "bh_G2.log",
+      "bytes": 475
+    },
+    {
+      "member": "bh_G3.log",
+      "bytes": 476
+    },
+    {
+      "member": "bh_baseline.log",
+      "bytes": 191
+    },
+    {
+      "member": "bh_check.log",
+      "bytes": 789
+    },
+    {
+      "member": "bh_custody.log",
+      "bytes": 75
+    },
+    {
+      "member": "bh_finish.log",
+      "bytes": 257
+    },
+    {
+      "member": "bh_full256.log",
+      "bytes": 605
+    },
+    {
+      "member": "bh_full512.log",
+      "bytes": 594
+    },
+    {
+      "member": "bh_leverage256.log",
+      "bytes": 607
+    },
+    {
+      "member": "bh_metric_combine.log",
+      "bytes": 529
+    },
+    {
+      "member": "bh_metric_cross.log",
+      "bytes": 529
+    },
+    {
+      "member": "bh_metric_new.log",
+      "bytes": 471
+    },
+    {
+      "member": "bh_prebuild.log",
+      "bytes": 221
+    },
+    {
+      "member": "bh_schur.log",
+      "bytes": 294
+    },
+    {
+      "member": "bh_select.log",
+      "bytes": 102
+    },
+    {
+      "member": "bh_threshold.log",
+      "bytes": 262
+    },
+    {
+      "member": "bh_threshold256.log",
+      "bytes": 605
+    },
+    {
+      "member": "bh_projected_sha256.txt",
+      "bytes": 835
+    }
+  ],
+  "BK": [
+    {
+      "member": "CR-INT-T1D-BK.md",
+      "bytes": 9090
+    },
+    {
+      "member": "bk_check.log",
+      "bytes": 296
+    },
+    {
+      "member": "bk_check.py",
+      "bytes": 2109
+    },
+    {
+      "member": "bk_sha256.txt",
+      "bytes": 1862
+    },
+    {
+      "member": "even/basis.log",
+      "bytes": 1319
+    },
+    {
+      "member": "even/bk_basis.py",
+      "bytes": 3385
+    },
+    {
+      "member": "even/exceptional.npz",
+      "bytes": 1335567
+    },
+    {
+      "member": "even/physical.log",
+      "bytes": 749
+    },
+    {
+      "member": "even/physical_dictionary.npz",
+      "bytes": 33555
+    },
+    {
+      "member": "even/physical_gram.npz",
+      "bytes": 53876
+    },
+    {
+      "member": "even/pole.npz",
+      "bytes": 304250
+    },
+    {
+      "member": "even/pole_correction_1024.npz",
+      "bytes": 84892
+    },
+    {
+      "member": "odd/basis.log",
+      "bytes": 1008
+    },
+    {
+      "member": "odd/bk_basis.py",
+      "bytes": 3385
+    },
+    {
+      "member": "odd/exceptional.npz",
+      "bytes": 1319527
+    },
+    {
+      "member": "odd/physical.log",
+      "bytes": 671
+    },
+    {
+      "member": "odd/physical_dictionary.npz",
+      "bytes": 33901
+    },
+    {
+      "member": "odd/physical_gram.npz",
+      "bytes": 52505
+    },
+    {
+      "member": "odd/pole.npz",
+      "bytes": 153660
+    },
+    {
+      "member": "odd/pole_correction_512.npz",
+      "bytes": 43392
+    },
+    {
+      "member": "physical_gram.py",
+      "bytes": 3962
+    },
+    {
+      "member": "pole_update.py",
+      "bytes": 3033
+    },
+    {
+      "member": "prepare.py",
+      "bytes": 1631
+    }
+  ],
+  "BI-even": [
+    {
+      "member": "bi_projected_sha256.txt",
+      "bytes": 656
+    },
+    {
+      "member": "bb_metric_input.npz",
+      "bytes": 252848822
+    },
+    {
+      "member": "bb_metric_0.npz",
+      "bytes": 44246414
+    },
+    {
+      "member": "az_carr.npy",
+      "bytes": 7808
+    },
+    {
+      "member": "bi_new.npy",
+      "bytes": 640
+    },
+    {
+      "member": "bi_cross_delta.npz",
+      "bytes": 9210974
+    },
+    {
+      "member": "bi_metric_cross.npz",
+      "bytes": 2753962
+    },
+    {
+      "member": "bi_metric_new.npz",
+      "bytes": 198058
+    },
+    {
+      "member": "bi_near.npy",
+      "bytes": 6339968
+    }
+  ],
+  "BI-odd": [
+    {
+      "member": "bi_projected_sha256.txt",
+      "bytes": 656
+    },
+    {
+      "member": "bb_metric_input.npz",
+      "bytes": 258485086
+    },
+    {
+      "member": "bb_metric_1.npz",
+      "bytes": 44246414
+    },
+    {
+      "member": "az_carr.npy",
+      "bytes": 7808
+    },
+    {
+      "member": "bi_new.npy",
+      "bytes": 640
+    },
+    {
+      "member": "bi_cross_delta.npz",
+      "bytes": 9343574
+    },
+    {
+      "member": "bi_metric_cross.npz",
+      "bytes": 2753962
+    },
+    {
+      "member": "bi_metric_new.npz",
+      "bytes": 198058
+    },
+    {
+      "member": "bi_near.npy",
+      "bytes": 6048296
+    }
+  ]
+}
