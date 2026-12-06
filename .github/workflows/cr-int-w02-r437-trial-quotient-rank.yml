@@ -1,0 +1,95 @@
+name: CR-INT W02 R4.37 trial quotient rank
+on:
+  push:
+    branches: [research/cr-int-w02-r437-trial-quotient-rank]
+    paths: ['.github/workflows/cr-int-w02-r437-trial-quotient-rank.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rank:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - parity: even
+            gram: 38d8ab8787016e013a7e6a7e852373f7cd70fed8
+            physical: 3a3b96344b7f63c4996e7d31e52c193f31ee02dd
+            physical_path: custody/w02-int/r421-even-energy/even_merged_corrector.npz
+            receiver: 8c40f199da27b62f2bf3dad62374d66b3a50df44
+            receiver_path: custody/w02-int/r423-even-receiver/trial-coordinates.npz
+          - parity: odd
+            gram: ee5d6ae0c5de799d1a8b5544d344aeb0248cd497
+            physical: e9a12885a7ae8f0e257aaa64abb25fc32dbdb7fa
+            physical_path: custody/en/generated/merged/odd_merged_corrector.npz
+            receiver: 07bf6e185d81561bea8502e33b3773519b3b8f0e
+            receiver_path: custody/w02-int/r33a-receiver/trial-coordinates.npz
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits
+            custody/T1D-archives/parts/CR-INT-T1D-BK-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BO-reproducibility.zip
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.gram }}
+          path: gram-evidence
+          sparse-checkout: custody/w02-int/r436-physical-gram/${{ matrix.parity }}
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.physical }}
+          path: physical-evidence
+          sparse-checkout: ${{ matrix.physical_path }}
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.receiver }}
+          path: receiver-evidence
+          sparse-checkout: ${{ matrix.receiver_path }}
+      - uses: actions/checkout@v4
+        if: matrix.parity == 'odd'
+        with:
+          ref: 121e6d329e2d4ca623b57eb7cacf1fc510e7e996
+          path: kernel-evidence
+          sparse-checkout: custody/w02-int/kernel-pilot/odd_kernel_corrector.npz
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Direct actual trial quotient rank
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5
+          out=custody/w02-int/r437-trial-quotient-rank/${{ matrix.parity }}
+          mkdir -p "$out"
+          python -m py_compile custody/w02-int/audits/w02_r437_trial_quotient_rank.py
+          python custody/w02-int/audits/w02_r437_trial_quotient_rank.py "$out" "${{ matrix.parity }}" 2>&1 | tee "$out/audit.log"
+      - name: Preserve quotient rank evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=custody/w02-int/r437-trial-quotient-rank/${{ matrix.parity }}
+          test -f "$out/result.json" || exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="research/cr-int-w02-r437-trial-quotient-rank-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${{ matrix.parity }}"
+          git switch -c "$branch"
+          git add --sparse -f "$out/"
+          git commit -m "W02 R4.37 quotient rank ${{ matrix.parity }} evidence ${GITHUB_RUN_ID}"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w02-int-r437-trial-quotient-rank-${{ matrix.parity }}
+          path: custody/w02-int/r437-trial-quotient-rank/${{ matrix.parity }}/
