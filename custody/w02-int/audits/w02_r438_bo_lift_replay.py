@@ -30,15 +30,19 @@ try:
         parts=sorted((root/'custody/T1D-archives/parts'/f'CR-INT-T1D-{st}-reproducibility.zip').glob('part-*.bin'))
         assert parts and blob(parts[0].read_bytes())==pin
         raw=b''.join(x.read_bytes() for x in parts)
-        if st=='BO':assert sha(raw)=='de9ed042d12afda71513b8110d0cf10cab84451e20aa4e7546d9dde2dfb54fb4'
-        if st=='BK':assert sha(raw)=='805fa6a91f0bdb9dbfffde06a9c8a774df744c0ef7b1df74690447e0454669ac'
+        digests={'BL':'8270a06341eff213ee253173e775d63447abeaf22267f53d6e10f80c2601542e','BM':'552709f462899d70dc517e332d35ffb6980d89bd9791c51ef6a81ab5ab67bfe0','BN':'bbacffd4300d895415b7506d69bd51cbc8437e6017b2851e2f62879ee35b3d5a','BO':'de9ed042d12afda71513b8110d0cf10cab84451e20aa4e7546d9dde2dfb54fb4','BK':'805fa6a91f0bdb9dbfffde06a9c8a774df744c0ef7b1df74690447e0454669ac'}
+        assert sha(raw)==digests[st],st
         z=zipfile.ZipFile(io.BytesIO(raw));assert z.testzip() is None;archives[st]=z
         r.setdefault('archives',{})[st]={'sha256':sha(raw),'parts':len(parts),'bytes':len(raw)}
+    import posixpath
     def get(st,n):
-        z=archives[st];candidates=[x for x in z.namelist() if x.endswith('/'+n) or x==n]
-        assert candidates,(st,n)
-        vals=[z.read(x) for x in candidates];assert len({sha(x) for x in vals})==1,(st,n,candidates)
-        return vals[0]
+        z=archives[st];prefix='cr_int_t1d_'+st.lower()
+        candidates=[x for x in z.namelist() if x.endswith('/'+n) or x==n]
+        exact=[x for x in candidates if x in (prefix+'/'+n,n) or x.endswith('/'+prefix+'/'+n)]
+        assert len(exact)==1,(st,n,exact,candidates)
+        x=exact[0];b=z.read(x)
+        r.setdefault('member_selection',{})[st+'/'+n]={'selected':x,'sha256':sha(b),'other_versions':[{'member':k,'sha256':sha(z.read(k))} for k in candidates if k!=x]}
+        return b,x
     with tempfile.TemporaryDirectory() as t:
         parent=Path(t)
         dirs={st:parent/('cr_int_t1d_'+st.lower()) for st in pins}
@@ -51,14 +55,24 @@ try:
                 try:
                     for line in z.read(x).decode().splitlines():
                         a=line.split(maxsplit=1)
-                        if len(a)==2 and len(a[0])==64:manifest_lines.append((a[0],a[1].lstrip('*')))
+                        if len(a)==2 and len(a[0])==64:manifest_lines.append((a[0],a[1].lstrip('*'),x))
                 except UnicodeDecodeError:continue
             for n in ns:
-                b=get(st,n);dest=dirs[st]/n;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
-                claims=[h for h,k in manifest_lines if k==n or k.endswith('/'+n)]
+                b,member=get(st,n);dest=dirs[st]/n;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
+                # Match full member identity, not the leaf filename. Some
+                # historical manifests are relative to the stage directory,
+                # others to its parent. A bare filename is admissible only
+                # for a manifest in the selected member's own directory.
+                claims=[]
+                for h,k,manifest in manifest_lines:
+                    k=k.removeprefix('./')
+                    options={posixpath.normpath(posixpath.join(posixpath.dirname(manifest),k))}
+                    if '/' in k:options.add(posixpath.normpath(k))
+                    if member in options:claims.append(h)
                 match=sha(b) in claims
-                if claims:assert match,(st,n)
-                r.setdefault('inputs',{})[st+'/'+n]={'sha256':sha(b),'archived_manifest_match':match,'immutable_archive':True}
+                if claims:assert match,(st,n,member,claims)
+                r.setdefault('inputs',{})[st+'/'+n]={'member':member,'sha256':sha(b),'archived_manifest_match':match,'immutable_archive':True}
+        r['status']='EXACT_STAGE_MEMBERS_AUTHENTICATED';save()
         bo=dirs['BO'];old=npz((bo/(name+'_joint.npz')).read_bytes());oldnorm=npz((bo/(name+'_normalization.npz')).read_bytes());oldov=npz((bo/(name+'_overlap.npz')).read_bytes())
         assert sha((bo/'bn_energy.py').read_bytes())=='11f2e6aadec7f1997366b50a081bd49e80a4f368b478c41bbec740d629190efa'
         assert sha((bo/(name+'_joint.npz')).read_bytes())==('385a26a58a05ab1abd0d6556546ee0a30e0d4e0ff9fceb18660a6bc34d546b98' if p else '4897f63d421b3b13ca86bfdd2400ab8c0cb03c8024da24c3f8b821e0af2fde98')
