@@ -1,0 +1,60 @@
+{
+  "status": "PASS_SURPLUS_ATTACHMENT",
+  "scope": "original historical surplus census and exact weight domination; no original frequency scan regeneration",
+  "standing_conditional_index": 203,
+  "candidate_conditional_index": 202,
+  "promotion": "WITHHELD",
+  "archive_pins": {
+    "AQ": {
+      "blob": "c9fe0317fe09bb25b92736310772e9026a6a492f",
+      "sha256": "919b3b5922c74445259e511f8a91e5f65dbbcebbd2dc30c01fdfaee3d33b4c76",
+      "bytes": 114738
+    },
+    "AS": {
+      "blob": "a0bd62b4e484cf43fe78afdfc2cc7ef88a067b37",
+      "sha256": "fb0ced8a42e2c0ee286f6b2f39df0125a41f78e2ed4a91945aaef17bab06fb0b",
+      "bytes": 223091
+    },
+    "AW": {
+      "blob": "e07096f41308fedfae6d9fc5f485e48d59c66065",
+      "sha256": "bb40cf5b9eea5237c8d5d315fae49647e9b04b273550b33056cb068f20309b3b",
+      "bytes": 248937
+    }
+  },
+  "parities": {
+    "even": {
+      "historical_high": 12560,
+      "historical_low": 59,
+      "retained": 1890,
+      "retained_low": 59,
+      "exact_matches": 1890,
+      "strictly_smaller_weights": 0,
+      "missing": [],
+      "excess": [],
+      "minimum_weight_slack_grid": 0
+    },
+    "odd": {
+      "historical_high": 12751,
+      "historical_low": 60,
+      "retained": 1882,
+      "retained_low": 60,
+      "exact_matches": 1882,
+      "strictly_smaller_weights": 0,
+      "missing": [],
+      "excess": [],
+      "minimum_weight_slack_grid": 0
+    }
+  },
+  "historical_high_sha256": "28dc01f5b76cf7cc5be25ebd2069c86fc71c69ed1bb5d9e81c06fc5933ab2488",
+  "historical_low_sha256": "415936696473c3a29d4a8ed6b74ad3b631623b77ce59f1de61d26b277d69d54e",
+  "output_sha256": {
+    "odd-surplus-attachment.npz": "be36e4d2a6f19d0e5e825f7c7f3706e3ac0a6c87a6e33f413ead074c6156498c",
+    "even-surplus-attachment.npz": "118f11f8173ccccb01ce21b221dc580e71dcce1b1e86a83306b6607a3fb1de88"
+  },
+  "mathematical_implication": "D_retained<=D_full by monotonicity of alpha/(1-alpha) on [0,1), subject to inherited original census correctness",
+  "remaining": [
+    "full BI/BJ/BK comparator replay or independent acceptance",
+    "original normalized lift/corrector and directed action/tail chain",
+    "signed source identity and form/core review"
+  ]
+}
