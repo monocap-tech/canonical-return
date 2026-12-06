@@ -1696,3 +1696,11 @@ jobs:
           PY
           done
           echo PASS_DR006A22_NEXT_OVERLAP_GRAM_PILOT_NO_ADMISSION
+
+      - name: Audit DR006-A2.2 three-mode receipt coverage
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C cr hash-object formalization/cr-alp/driver/tail_three_mode_coverage_audit.py)" = 5aa0b8f4a4f366e53fbffc9f8c8890d9821e7010
+          python3 -B cr/formalization/cr-alp/driver/tail_three_mode_coverage_audit.py "$RUNNER_TEMP/tail-plan1.json" "$RUNNER_TEMP/tail-plan2.json" cr/custody/cr-alp-driver | tee "$RUNNER_TEMP/tail-three-mode-coverage.log"
+          grep -Fx PASS_DR006A22_THREE_MODE_COVERAGE_NO_ADMISSION "$RUNNER_TEMP/tail-three-mode-coverage.log"
