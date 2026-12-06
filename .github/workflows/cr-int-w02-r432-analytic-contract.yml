@@ -1,0 +1,73 @@
+name: CR-INT W02 R4.32 analytic contract
+on:
+  push:
+    branches: [research/cr-int-w02-r432-analytic-contract]
+    paths: ['.github/workflows/cr-int-w02-r432-analytic-contract.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits
+            custody/w02-int/r431-rank-reconciliation
+            custody/w02-int/r432-analytic-contract
+            custody/T1D-archives/parts/CR-INT-T1D-BK-reproducibility.zip
+      - uses: actions/checkout@v4
+        with:
+          ref: 47a37df96e649fb76339debeefb8e9354c7f2eed
+          path: historical-reports
+          sparse-checkout: research
+      - uses: actions/checkout@v4
+        with:
+          ref: 8c40f199da27b62f2bf3dad62374d66b3a50df44
+          path: even-receiver
+          sparse-checkout: custody/w02-int/r423-even-receiver
+      - uses: actions/checkout@v4
+        with:
+          ref: 07bf6e185d81561bea8502e33b3773519b3b8f0e
+          path: odd-receiver
+          sparse-checkout: custody/w02-int/r33a-receiver
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Replay BK archive and exact recorded margins
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5
+          out=custody/w02-int/r432-analytic-contract
+          python -m py_compile custody/w02-int/audits/w02_r432_analytic_contract.py
+          python custody/w02-int/audits/w02_r432_analytic_contract.py "$out" 2>&1 | tee "$out/audit.log"
+      - name: Preserve analytic audit receipt
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=custody/w02-int/r432-analytic-contract
+          test -f "$out/result.json" || exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="research/cr-int-w02-r432-analytic-contract-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git add --sparse -f "$out/"
+          git commit -m "W02 R4.32 analytic audit evidence ${GITHUB_RUN_ID}"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w02-int-r432-analytic-contract
+          path: custody/w02-int/r432-analytic-contract/
