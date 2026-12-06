@@ -1,0 +1,152 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numba/parfors/parfor.py:2395: NumbaPerformanceWarning: 
+prange or pndindex loop will not be executed in parallel due to there being more than one entry to or exit from the loop (e.g., an assertion).
+
+File "az_fast_gram.py", line 22:
+def block(j,k,r,s,diagonal):
+    <source elided>
+    out=np.empty((m,n),np.int32); errs=np.empty((m,n),np.uint8)
+    for a in prange(m):
+    ^
+
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numba/core/typed_passes.py:336: NumbaPerformanceWarning: 
+The keyword argument 'parallel=True' was specified but no transformation for parallel execution was possible.
+
+To find out why, try turning on parallel diagnostics, see https://numba.readthedocs.io/en/stable/user/parallel.html#diagnostics for help.
+
+File "az_fast_gram.py", line 19:
+@njit(parallel=True)
+def block(j,k,r,s,diagonal):
+^
+
+  warnings.warn(errors.NumbaPerformanceWarning(msg,
+AZ kernel comparison PASS
+AZ M enclosed 1291/16777216 7.69495964050293e-05 elapsed 0.8379963290000205
+{
+  "status": "PASS_RECONSTRUCTED_PHYSICAL_GRAM",
+  "parity": "odd",
+  "scope": "direct physical constraint Gram enclosure for literal BK basis; inherited directed overlap kernel and integer dot model",
+  "promotion": "WITHHELD",
+  "overflow_cancellation_control": "PASS",
+  "dot_audit": [
+    {
+      "shape": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "method": "signed radix limbs with arbitrary-precision recombination",
+      "radix": 65536,
+      "limbs": [
+        3,
+        2
+      ],
+      "absolute_partial_bound": 17179344900,
+      "maximum_result": 1099511627776,
+      "independent_integer_probes": 4
+    },
+    {
+      "shape": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "method": "signed radix limbs with arbitrary-precision recombination",
+      "radix": 65536,
+      "limbs": [
+        3,
+        2
+      ],
+      "absolute_partial_bound": 17179344900,
+      "maximum_result": 1099511627776,
+      "independent_integer_probes": 4
+    },
+    {
+      "shape": [
+        [
+          5143,
+          5143
+        ],
+        [
+          5143,
+          119
+        ]
+      ],
+      "method": "signed radix limbs with arbitrary-precision recombination",
+      "radix": 65536,
+      "limbs": [
+        2,
+        2
+      ],
+      "absolute_partial_bound": 22088342705175,
+      "maximum_result": 4364185356816061,
+      "independent_integer_probes": 9
+    },
+    {
+      "shape": [
+        [
+          119,
+          5143
+        ],
+        [
+          5143,
+          119
+        ]
+      ],
+      "method": "signed radix limbs with arbitrary-precision recombination",
+      "radix": 65536,
+      "limbs": [
+        2,
+        2
+      ],
+      "absolute_partial_bound": 22088342705175,
+      "maximum_result": 6403218768265045,
+      "independent_integer_probes": 9
+    },
+    {
+      "shape": [
+        [
+          119,
+          5143
+        ],
+        [
+          5143,
+          1
+        ]
+      ],
+      "method": "signed radix limbs with arbitrary-precision recombination",
+      "radix": 65536,
+      "limbs": [
+        2,
+        2
+      ],
+      "absolute_partial_bound": 22088342705175,
+      "maximum_result": 263009821428228,
+      "independent_integer_probes": 3
+    }
+  ],
+  "dimension": 119,
+  "physical_M_sha256": "f71cabcdb7b71388ae2858c6cdabcdb841fe5f6e868dc2ba80ff027a2da2b1d2",
+  "gram_lower": "187/100",
+  "gram_upper": "12",
+  "lower_pivots": 119,
+  "upper_pivots": 119,
+  "gram_radius": "918777835966802248887796453109445621184012515904869790427701326118821321770630223088399975723422125566486257227/9671406556917033397649408000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "gram_radius_diagnostic": 9.499940164439559e-05,
+  "pole_error": "5439472711258001110093601356478598113/4398046511104000000000000000000000000000000",
+  "output_sha256": "266feedbf64a4391d72836c0d31a4fd66c0a3bfb63007f2069e00fa5d99466d1",
+  "remaining": [
+    "original normalized lift/corrector and directed action/tail chain",
+    "source/form-domain analytical review"
+  ]
+}
