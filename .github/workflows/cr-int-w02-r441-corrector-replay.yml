@@ -1,0 +1,108 @@
+name: CR-INT W02 R4.41 corrector replay
+on:
+  push:
+    branches: [research/cr-int-w02-r441-corrector-replay]
+    paths: ['.github/workflows/cr-int-w02-r441-corrector-replay.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - parity: even
+            joint: 677f328555b432e2429b5f17549e216dc1877f5c
+            extension: fd8d4b63068a4e74bd1ccb9af0b77aac98aaeb17
+            extension_path: custody/w02-int/r419-even-capacity/even_corrector.npz
+            merged: 3a3b96344b7f63c4996e7d31e52c193f31ee02dd
+            merged_path: custody/w02-int/r421-even-energy/even_merged_corrector.npz
+          - parity: odd
+            joint: f001c75b9f20495c6ce52646610c34c52621e950
+            extension: 07bf6e185d81561bea8502e33b3773519b3b8f0e
+            extension_path: custody/en/generated/new/odd_corrector.npz
+            merged: 07bf6e185d81561bea8502e33b3773519b3b8f0e
+            merged_path: custody/en/generated/merged/odd_merged_corrector.npz
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits
+            custody/w02-int/r440-even-radius
+            custody/T1D-archives/parts/CR-INT-T1D-BK-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BO-reproducibility.zip
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.joint }}
+          path: joint-evidence
+          sparse-checkout: custody/w02-int/r438-bo-lift-replay/${{ matrix.parity }}
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.extension }}
+          path: extension-evidence
+          sparse-checkout: ${{ matrix.extension_path }}
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.merged }}
+          path: merged-evidence
+          sparse-checkout: ${{ matrix.merged_path }}
+      - uses: actions/checkout@v4
+        with:
+          ref: fd8d4b63068a4e74bd1ccb9af0b77aac98aaeb17
+          path: corrector-source
+          sparse-checkout: custody/w02-int/r419-even-capacity/bq_corrector.py
+      - uses: actions/checkout@v4
+        if: matrix.parity == 'odd'
+        with:
+          ref: e0a88c31d6e499712744a81fcc4f3cd46cdf160a
+          path: norm-evidence
+          sparse-checkout: custody/w02-int/r439-normalization/odd/result.json
+      - uses: actions/checkout@v4
+        if: matrix.parity == 'odd'
+        with:
+          ref: 121e6d329e2d4ca623b57eb7cacf1fc510e7e996
+          path: kernel-evidence
+          sparse-checkout: custody/w02-int/kernel-pilot
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Replay frozen corrector constraints and moments
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 mpmath==1.3.0
+          out=custody/w02-int/r441-corrector-replay/${{ matrix.parity }}
+          mkdir -p "$out"
+          python -m pip freeze > "$out/environment.txt"
+          python -m py_compile custody/w02-int/audits/w02_r441_corrector_replay.py
+          python custody/w02-int/audits/w02_r441_corrector_replay.py "$out" "${{ matrix.parity }}" 2>&1 | tee "$out/audit.log"
+      - name: Preserve corrector evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=custody/w02-int/r441-corrector-replay/${{ matrix.parity }}
+          test -f "$out/result.json" || exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="research/cr-int-w02-r441-corrector-replay-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${{ matrix.parity }}"
+          git switch -c "$branch"
+          git add --sparse -f "$out/"
+          git commit -m "W02 R4.41 corrector ${{ matrix.parity }} evidence ${GITHUB_RUN_ID}"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w02-int-r441-corrector-replay-${{ matrix.parity }}
+          path: custody/w02-int/r441-corrector-replay/${{ matrix.parity }}/
