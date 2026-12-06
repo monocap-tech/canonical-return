@@ -1,0 +1,122 @@
+{
+  "status": "PASS_INITIAL_CORRECTOR_REPLAY",
+  "parity": "odd",
+  "promotion": "WITHHELD",
+  "standing_conditional_index": 203,
+  "candidate_conditional_index": 202,
+  "archives": {
+    "BQ": {
+      "sha256": "214242be17ed53736fbd624312b11addab1a908961c56c958cfd063a9098402a",
+      "bytes": 11131426,
+      "provenance": "RECONSTRUCTED_DIGEST_AGREES_BOTH",
+      "members": [
+        {
+          "member": "odd_corrector.npz",
+          "sha256": "e7973152082e96310e427b8983abf0cd6c901a65c9065dd4d603a771839b2140",
+          "matches": [
+            0
+          ]
+        }
+      ]
+    },
+    "BY": {
+      "sha256": "9f2bbbfc07cfd079bd641e88c8640684ce6e046f8cb993ef4f970661ec64785f",
+      "bytes": 57018123,
+      "provenance": "RECONSTRUCTED_DIGEST_AGREES_BOTH",
+      "members": [
+        {
+          "member": "cr_int_t1d_by/odd_corrector.npz",
+          "sha256": "eda9c5c27d26a2b66945e395531a7e3bc8a191417f5c8dda34b5f763ce481f3d",
+          "matches": [
+            16
+          ]
+        },
+        {
+          "member": "cr_int_t1d_by2/odd_corrector.npz",
+          "sha256": "f5a22bb0a4db43e7c6bcb869ae63bdedb2715e946282524a3283bbc73d9aa41c",
+          "matches": [
+            32
+          ]
+        }
+      ]
+    },
+    "CA": {
+      "sha256": "08510d58bcdc3dac6923e60d7a8439d24f124de71460297490528c0a21181209",
+      "bytes": 45359073,
+      "provenance": "ORIGINAL_PIN_MATCH_BOTH",
+      "members": [
+        {
+          "member": "cr_int_t1d_ca_odd/odd_corrector.npz",
+          "sha256": "fc23c6f901bf80d426ade1df0157ae7f8058d715ae7f6a22aad8d822c6e9c590",
+          "matches": [
+            48
+          ]
+        }
+      ]
+    }
+  },
+  "records": [
+    {
+      "stage": "BQ",
+      "slot_start": 0,
+      "slot_stop": 16,
+      "members": [
+        "odd_corrector.npz"
+      ],
+      "archive_member_sha256": "e7973152082e96310e427b8983abf0cd6c901a65c9065dd4d603a771839b2140",
+      "archive_member_git_blob": "a8c6f0ad7262af7d7d2a57896f658542bfd69998",
+      "status": "PASS",
+      "radius_ratio": 0.4929343755690218,
+      "receipt_sha256": "9e03e19cecbcc43d4309d9018baf464a09df3be2f6f0db68b2652676d38bdb6f",
+      "enclosure_sha256": "36628a7b8bfda1a83d9c0fe2e299231cfcbf7807b999b140e5fc2585965153fc"
+    },
+    {
+      "stage": "BY",
+      "slot_start": 16,
+      "slot_stop": 32,
+      "members": [
+        "cr_int_t1d_by/odd_corrector.npz"
+      ],
+      "archive_member_sha256": "eda9c5c27d26a2b66945e395531a7e3bc8a191417f5c8dda34b5f763ce481f3d",
+      "archive_member_git_blob": "6ea2c07ba6f743c42cd016250f761f333dfbd7f2",
+      "status": "PASS",
+      "radius_ratio": 0.4929340722172161,
+      "receipt_sha256": "dc11de95edf0cbbbddec2ba779165e55a1f1a90604630c93171de25687066c45",
+      "enclosure_sha256": "2ace9883a4ec63f3397b9ad588cb0333522aadd1563b27d14b5a4a758f149087"
+    },
+    {
+      "stage": "BY",
+      "slot_start": 32,
+      "slot_stop": 48,
+      "members": [
+        "cr_int_t1d_by2/odd_corrector.npz"
+      ],
+      "archive_member_sha256": "f5a22bb0a4db43e7c6bcb869ae63bdedb2715e946282524a3283bbc73d9aa41c",
+      "archive_member_git_blob": "0232325fc1a330c4a51851e4de98c6d988bfb3fd",
+      "status": "PASS",
+      "radius_ratio": 0.49293401863193714,
+      "receipt_sha256": "e86511df59c1299f00d53764107826162faf0862065d44f381fb51aa0627871c",
+      "enclosure_sha256": "a6cf3cc3556cde575d0ef40eb8cd9e9734ecb0ca7836593842dc479383076d86"
+    },
+    {
+      "stage": "CA",
+      "slot_start": 48,
+      "slot_stop": 64,
+      "members": [
+        "cr_int_t1d_ca_odd/odd_corrector.npz"
+      ],
+      "archive_member_sha256": "fc23c6f901bf80d426ade1df0157ae7f8058d715ae7f6a22aad8d822c6e9c590",
+      "archive_member_git_blob": "67ff8b88cba47262eacb4259af2fb06500e6f7af",
+      "status": "PASS",
+      "radius_ratio": 0.4929301771147071,
+      "receipt_sha256": "9ff59d409cef9978183bbbe364de45b0819f1a9c0eea5dc2b1bdebfd6cfeec42",
+      "enclosure_sha256": "15459863379e1e7b4048132fc97da617db84f863ec0c6583df9ced0f3e10751e"
+    }
+  ],
+  "columns": 64,
+  "remaining": [
+    "original receiver radii",
+    "directed action and structured tail acceptance",
+    "signed source identity and form-domain review"
+  ]
+}
