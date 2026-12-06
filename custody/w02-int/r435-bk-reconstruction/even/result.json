@@ -1,0 +1,121 @@
+{
+  "status": "PASS_FROZEN_COMPLEMENT_REPLAY",
+  "parity": "even",
+  "scope": "native regeneration of base and joint carrier responses and frozen BK complement check; inherited source and interval model",
+  "promotion": "WITHHELD",
+  "source_hashes": {
+    "az_prepare.py": "c73498239f46882629ec1667c8fe11bb1a9e0bc3ee8b0f658a064a134dd1ee6d",
+    "az_fast_gram.py": "d38c290a40cfe645b77e759c8e85813f92df3c21b3e650e3a21a57c974f8bc0a",
+    "az_spotcheck.py": "5d4dce9e6b28c5ac93945e099ec71f2d3b531c7baa31b2e8172f807c3c0867c5",
+    "az_solve.py": "1774ba8ab7f71453162c3f8caddb4ddffa7f8a32269eec575ae2426f3fff0c2e",
+    "az_base.py": "8d3e0a281b9c71d85d8e5f8fd0e0ae4c2fa1b196ba0fa5ee6242be0d1b2c88ec",
+    "az_cross_checkpoint.py": "e76c864c4a56a2936e42837253af07950464c4da6d1131d6f9c61a80754c138c",
+    "r435_cross.py": "f744bd8dc96b9caae187ef13a75ef078464ed5fbfcf9d92115da4e823c38a88e",
+    "bi_schur.py": "19d2baa28a00fd360d3a6ee5cb6d580185c7273c1c6c7ecd0fc3b26809210d5b",
+    "bi_prebuild.py": "3d97763f72d9c836b6b6987df0c08bdf7833f54b12bf0c335064c7a6e746819c",
+    "bi_finish.py": "16ecd1f207c22eee20de94ced016c9be101dcf501c6574625aec0bcbf9f5ea30",
+    "pole_update.py": "46ce19960e44c9577c62fd35a1135d3ffce2a78582fb221ad8a15a24a3722232",
+    "r435_frozen_basis.py": "13eca86f45c2b0478e9135baab2dc0637c5d5c5cb25538c8fd9fb4d317d08a07"
+  },
+  "commands": [
+    [
+      "az_prepare.py"
+    ],
+    [
+      "az_spotcheck.py"
+    ],
+    [
+      "az_solve.py"
+    ],
+    [
+      "az_base.py"
+    ],
+    [
+      "r435_cross.py",
+      "select"
+    ],
+    [
+      "r435_cross.py",
+      "F"
+    ],
+    [
+      "r435_cross.py",
+      "G0"
+    ],
+    [
+      "r435_cross.py",
+      "G1"
+    ],
+    [
+      "r435_cross.py",
+      "G2"
+    ],
+    [
+      "r435_cross.py",
+      "G3"
+    ],
+    [
+      "bi_schur.py"
+    ],
+    [
+      "bi_prebuild.py"
+    ],
+    [
+      "bi_finish.py"
+    ],
+    [
+      "r435_frozen_basis.py"
+    ]
+  ],
+  "base_checkpoint_hashes": {
+    "az_V.npy": {
+      "actual": "c37a3b3c39a540941a4a770f5ea9eea5cefb5ff3575f898f735d1dab4cb29a64",
+      "historical": "c37a3b3c39a540941a4a770f5ea9eea5cefb5ff3575f898f735d1dab4cb29a64",
+      "match": true
+    },
+    "az_base.npz": {
+      "actual": "24f0bcfc1ad8c31414b9ddce31c7a04b685aeea266734e4fa2935e4af9aa64a6",
+      "historical": "24f0bcfc1ad8c31414b9ddce31c7a04b685aeea266734e4fa2935e4af9aa64a6",
+      "match": true
+    }
+  },
+  "grid_hashes": {
+    "az_M.npy": "75b2b951d7aade79cc6aadacb0840ebdbe6cb7a3cd1a65cfbbd6f746ca397d44",
+    "az_C.npy": "e8e1ddbac61105bf4cb57a4e442254f5d05f95d4e620e729cfa97714b85350f5",
+    "az_H.npy": "7483799650466885ed109493545c1db34ca888d23c91f0df540e0ff9a9207fb6"
+  },
+  "carrier_checkpoint": {
+    "actual": "032861495f26976a0bd6b3e2c820083645e73ba1913a3056ac94cf28c6a38d8a",
+    "historical": "3c4ac73a2651f700365a025c54652c1c1574e1c077ef3b6ba16d16ac8bd39a39",
+    "match": false
+  },
+  "comparator_reconstruction": {
+    "actual": "b65bcd8e931d1de9c37401144e9d16abc951fbf35ecb6ca961c4e9b35ccbea87",
+    "historical": "22327e2b46339270f9962aff88b0c9f1ce62a513b0ade38e1f03f05be3d65ec3",
+    "literal_grid_match": {
+      "M": true,
+      "Lmat": true,
+      "Dmat": true,
+      "carr": true,
+      "eta": true,
+      "el": false,
+      "ed": false
+    }
+  },
+  "frozen_complement": {
+    "beta": "465054648093571476664509777251138959763767106724013616551471558693990093967968377334743400909260480258985764138211004489635673/466655596710108545498415092087426550528627194008034188990969005336072728097305048478002524602984254925568579993600000000000000",
+    "required_beta": "4983/5000",
+    "coercivity_slack": "14319587722699779210703523190340493062754824393256196928152023939986853805833978433915110073628199835882683410755510364327/933311193420217090996830184174853101057254388016068377981938010672145456194610096956005049205968509851137159987200000000000000",
+    "frozen_basis_literal": "PASS",
+    "exceptional_dimension": 121
+  },
+  "output_hashes": {
+    "exceptional-replay.npz": "799e98fc84e9ff0221a09a9c0b979713e284b11c67a62cdd97d68fb225a71986",
+    "pole_correction_1024.npz": "5fae409165e9e853c957dbd4b220502131d89f1a8b692bc3288f7eede7bbff8f"
+  },
+  "remaining": [
+    "historical physical Gram radius derivation",
+    "original lift/action and tail chain",
+    "original source/form-domain review"
+  ]
+}

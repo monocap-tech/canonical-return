@@ -1,0 +1,234 @@
+EXEC even ['az_prepare.py']
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numba/parfors/parfor.py:2395: NumbaPerformanceWarning: 
+prange or pndindex loop will not be executed in parallel due to there being more than one entry to or exit from the loop (e.g., an assertion).
+
+File "az_fast_gram.py", line 22:
+def block(j,k,r,s,diagonal):
+    <source elided>
+    out=np.empty((m,n),np.int32); errs=np.empty((m,n),np.uint8)
+    for a in prange(m):
+    ^
+
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numba/core/typed_passes.py:336: NumbaPerformanceWarning: 
+The keyword argument 'parallel=True' was specified but no transformation for parallel execution was possible.
+
+To find out why, try turning on parallel diagnostics, see https://numba.readthedocs.io/en/stable/user/parallel.html#diagnostics for help.
+
+File "az_fast_gram.py", line 19:
+@njit(parallel=True)
+def block(j,k,r,s,diagonal):
+^
+
+  warnings.warn(errors.NumbaPerformanceWarning(msg,
+AZ kernel comparison PASS
+AZ M enclosed 2711/67108864 4.0397047996520996e-05 elapsed 0.7001949009999962
+AZ C enclosed 4063/67108864 6.054341793060303e-05 elapsed 1.2744572130000051
+AZ H enclosed 25/262144 9.5367431640625e-05 elapsed 6.150338151999996
+EXEC even ['az_spotcheck.py']
+AZ spotcheck M PASS 7080 entries (diagnostic)
+AZ spotcheck C PASS 2000 entries (diagnostic)
+AZ spotcheck H PASS 14619 entries (diagnostic)
+EXEC even ['az_solve.py']
+AZ proposal factor done 4.413081605000002
+AZ proposal solve done 17.157661896999997
+EXEC even ['az_base.py']
+AZ V norm 3811419/1048576 3.634852409362793 elapsed 3.9747866370000082
+AZ base grid residual 114951868605/140737488355328 true residual 172258760381/140737488355328 0.001223972108597593 gap bound 89019241583996325795483/2475880078570760549798248448 elapsed 15.152856293
+AZ base enclosed 706158969205005615/147573952589676412928 0.004785119303326197 elapsed 19.897604205000007
+EXEC even ['r435_cross.py', 'select']
+AM PASS: 16384 cells, 48 signed translations, exact upper ||A|| < 399/50 = 7.98
+min h 39499328 max h 100000000 max ratio (diagnostic) 7.9796475323000635
+mode 23744 certified floor 53/1000000
+mode 23800 certified floor 2409/1000000
+mode 24000 certified floor 10777/1000000
+mode 27400 certified floor 35817/250000
+AM PASS: conditional high coercivity >1/20000 at n>=23744; negative index <=23744 (<=11872 each parity).
+AZ rational phase tables ready 0.7008633760000009
+EXEC even ['r435_cross.py', 'F']
+AM PASS: 16384 cells, 48 signed translations, exact upper ||A|| < 399/50 = 7.98
+min h 39499328 max h 100000000 max ratio (diagnostic) 7.9796475323000635
+mode 23744 certified floor 53/1000000
+mode 23800 certified floor 2409/1000000
+mode 24000 certified floor 10777/1000000
+mode 27400 certified floor 35817/250000
+AM PASS: conditional high coercivity >1/20000 at n>=23744; negative index <=23744 (<=11872 each parity).
+AZ F enclosed row 5419 col 1828 elapsed 12.249931789000001
+EXEC even ['r435_cross.py', 'G0']
+AM PASS: 16384 cells, 48 signed translations, exact upper ||A|| < 399/50 = 7.98
+min h 39499328 max h 100000000 max ratio (diagnostic) 7.9796475323000635
+mode 23744 certified floor 53/1000000
+mode 23800 certified floor 2409/1000000
+mode 24000 certified floor 10777/1000000
+mode 27400 certified floor 35817/250000
+AM PASS: conditional high coercivity >1/20000 at n>=23744; negative index <=23744 (<=11872 each parity).
+AZ G0 enclosed row 3155 col 962 elapsed 7.425335540000006
+EXEC even ['r435_cross.py', 'G1']
+AM PASS: 16384 cells, 48 signed translations, exact upper ||A|| < 399/50 = 7.98
+min h 39499328 max h 100000000 max ratio (diagnostic) 7.9796475323000635
+mode 23744 certified floor 53/1000000
+mode 23800 certified floor 2409/1000000
+mode 24000 certified floor 10777/1000000
+mode 27400 certified floor 35817/250000
+AM PASS: conditional high coercivity >1/20000 at n>=23744; negative index <=23744 (<=11872 each parity).
+AZ G1 enclosed row 3156 col 961 elapsed 7.416259268999994
+EXEC even ['r435_cross.py', 'G2']
+AM PASS: 16384 cells, 48 signed translations, exact upper ||A|| < 399/50 = 7.98
+min h 39499328 max h 100000000 max ratio (diagnostic) 7.9796475323000635
+mode 23744 certified floor 53/1000000
+mode 23800 certified floor 2409/1000000
+mode 24000 certified floor 10777/1000000
+mode 27400 certified floor 35817/250000
+AM PASS: conditional high coercivity >1/20000 at n>=23744; negative index <=23744 (<=11872 each parity).
+AZ G2 enclosed row 3155 col 960 elapsed 7.600008914
+EXEC even ['r435_cross.py', 'G3']
+AM PASS: 16384 cells, 48 signed translations, exact upper ||A|| < 399/50 = 7.98
+min h 39499328 max h 100000000 max ratio (diagnostic) 7.9796475323000635
+mode 23744 certified floor 53/1000000
+mode 23800 certified floor 2409/1000000
+mode 24000 certified floor 10777/1000000
+mode 27400 certified floor 35817/250000
+AM PASS: conditional high coercivity >1/20000 at n>=23744; negative index <=23744 (<=11872 each parity).
+AZ G3 enclosed row 3155 col 960 elapsed 7.640130348999975
+EXEC even ['bi_schur.py']
+BA inputs 12619 5080 960 ef 787/8388608 eg 3485/33554432 eh 25/262144 rho 4063/67108864
+BA Y norm 3580331/1048576 3.4144697189331055 elapsed 7.240994227000016
+BA Y residual 222882227/274877906944 0.0008108408183034044 grid 0.00032947957515716553 error 0.00048136124314623885
+BA solve checkpoint PASS
+EXEC even ['bi_prebuild.py']
+BA inputs 12619 5080 960 ef 787/8388608 eg 3485/33554432 eh 25/262144 rho 4063/67108864
+BE prebuild PASS L 609910401272481/288230376151711744 0.002116051782659615 Q 592441514409361/288230376151711744 0.0020554444063783407
+EXEC even ['bi_finish.py']
+BB joint effective metric errors L 609910401272481/288230376151711744 0.002116051782659615 D 675025682447761/1261007895663738880 0.0005353064677620097 Q 592441514409361/288230376151711744 0.0020554444063783407
+BB metric checkpoint PASS elapsed 0.37497002399999246
+EXEC even ['r435_frozen_basis.py']
+BB refined trial norm 104.1967978477478
+BB fixed matrix error 7696013742512114487848657963008193/957998789887523062198618633472573440 0.008033427415305702 global error 1.4372401329030393
+BJ residual pole norm 4.860994249582291 error 15575731377471951/92233720368547758080 0.00016887241797505727
+BJ residual const norm 3.991998463869095 error 16207763335122027/129127208515966861312 0.00012551780156478719
+BJ constant cross error 3676007107437352088274994432743/12912720851596686131200000000000000 0.00028468106371112373 diagonal 2041616723/100000000
+BJ pole correction enclosure error 60828779739151467924589176065185527976292700828195215129/71328929734077219178944183927219265300175257600000000000000 0.0008527925480717072 total 0.009170901613102326
+BK delta 3550742373/17592186044416 dE 96831077/17592186044416 cross 2418359211/70368744177664 rho 10636056290534772178944/309420841374424204529551577 eps 52449323093/140737488355328 central norm 1740403553/67108864
+BK compact certificate beta 465054648093571476664509777251138959763767106724013616551471558693990093967968377334743400909260480258985764138211004489635673/466655596710108545498415092087426550528627194008034188990969005336072728097305048478002524602984254925568579993600000000000000 0.9965693144412632 constraints 121
+BK compact exceptional PASS 121
+{
+  "status": "PASS_FROZEN_COMPLEMENT_REPLAY",
+  "parity": "even",
+  "scope": "native regeneration of base and joint carrier responses and frozen BK complement check; inherited source and interval model",
+  "promotion": "WITHHELD",
+  "source_hashes": {
+    "az_prepare.py": "c73498239f46882629ec1667c8fe11bb1a9e0bc3ee8b0f658a064a134dd1ee6d",
+    "az_fast_gram.py": "d38c290a40cfe645b77e759c8e85813f92df3c21b3e650e3a21a57c974f8bc0a",
+    "az_spotcheck.py": "5d4dce9e6b28c5ac93945e099ec71f2d3b531c7baa31b2e8172f807c3c0867c5",
+    "az_solve.py": "1774ba8ab7f71453162c3f8caddb4ddffa7f8a32269eec575ae2426f3fff0c2e",
+    "az_base.py": "8d3e0a281b9c71d85d8e5f8fd0e0ae4c2fa1b196ba0fa5ee6242be0d1b2c88ec",
+    "az_cross_checkpoint.py": "e76c864c4a56a2936e42837253af07950464c4da6d1131d6f9c61a80754c138c",
+    "r435_cross.py": "f744bd8dc96b9caae187ef13a75ef078464ed5fbfcf9d92115da4e823c38a88e",
+    "bi_schur.py": "19d2baa28a00fd360d3a6ee5cb6d580185c7273c1c6c7ecd0fc3b26809210d5b",
+    "bi_prebuild.py": "3d97763f72d9c836b6b6987df0c08bdf7833f54b12bf0c335064c7a6e746819c",
+    "bi_finish.py": "16ecd1f207c22eee20de94ced016c9be101dcf501c6574625aec0bcbf9f5ea30",
+    "pole_update.py": "46ce19960e44c9577c62fd35a1135d3ffce2a78582fb221ad8a15a24a3722232",
+    "r435_frozen_basis.py": "13eca86f45c2b0478e9135baab2dc0637c5d5c5cb25538c8fd9fb4d317d08a07"
+  },
+  "commands": [
+    [
+      "az_prepare.py"
+    ],
+    [
+      "az_spotcheck.py"
+    ],
+    [
+      "az_solve.py"
+    ],
+    [
+      "az_base.py"
+    ],
+    [
+      "r435_cross.py",
+      "select"
+    ],
+    [
+      "r435_cross.py",
+      "F"
+    ],
+    [
+      "r435_cross.py",
+      "G0"
+    ],
+    [
+      "r435_cross.py",
+      "G1"
+    ],
+    [
+      "r435_cross.py",
+      "G2"
+    ],
+    [
+      "r435_cross.py",
+      "G3"
+    ],
+    [
+      "bi_schur.py"
+    ],
+    [
+      "bi_prebuild.py"
+    ],
+    [
+      "bi_finish.py"
+    ],
+    [
+      "r435_frozen_basis.py"
+    ]
+  ],
+  "base_checkpoint_hashes": {
+    "az_V.npy": {
+      "actual": "c37a3b3c39a540941a4a770f5ea9eea5cefb5ff3575f898f735d1dab4cb29a64",
+      "historical": "c37a3b3c39a540941a4a770f5ea9eea5cefb5ff3575f898f735d1dab4cb29a64",
+      "match": true
+    },
+    "az_base.npz": {
+      "actual": "24f0bcfc1ad8c31414b9ddce31c7a04b685aeea266734e4fa2935e4af9aa64a6",
+      "historical": "24f0bcfc1ad8c31414b9ddce31c7a04b685aeea266734e4fa2935e4af9aa64a6",
+      "match": true
+    }
+  },
+  "grid_hashes": {
+    "az_M.npy": "75b2b951d7aade79cc6aadacb0840ebdbe6cb7a3cd1a65cfbbd6f746ca397d44",
+    "az_C.npy": "e8e1ddbac61105bf4cb57a4e442254f5d05f95d4e620e729cfa97714b85350f5",
+    "az_H.npy": "7483799650466885ed109493545c1db34ca888d23c91f0df540e0ff9a9207fb6"
+  },
+  "carrier_checkpoint": {
+    "actual": "032861495f26976a0bd6b3e2c820083645e73ba1913a3056ac94cf28c6a38d8a",
+    "historical": "3c4ac73a2651f700365a025c54652c1c1574e1c077ef3b6ba16d16ac8bd39a39",
+    "match": false
+  },
+  "comparator_reconstruction": {
+    "actual": "b65bcd8e931d1de9c37401144e9d16abc951fbf35ecb6ca961c4e9b35ccbea87",
+    "historical": "22327e2b46339270f9962aff88b0c9f1ce62a513b0ade38e1f03f05be3d65ec3",
+    "literal_grid_match": {
+      "M": true,
+      "Lmat": true,
+      "Dmat": true,
+      "carr": true,
+      "eta": true,
+      "el": false,
+      "ed": false
+    }
+  },
+  "frozen_complement": {
+    "beta": "465054648093571476664509777251138959763767106724013616551471558693990093967968377334743400909260480258985764138211004489635673/466655596710108545498415092087426550528627194008034188990969005336072728097305048478002524602984254925568579993600000000000000",
+    "required_beta": "4983/5000",
+    "coercivity_slack": "14319587722699779210703523190340493062754824393256196928152023939986853805833978433915110073628199835882683410755510364327/933311193420217090996830184174853101057254388016068377981938010672145456194610096956005049205968509851137159987200000000000000",
+    "frozen_basis_literal": "PASS",
+    "exceptional_dimension": 121
+  },
+  "output_hashes": {
+    "exceptional-replay.npz": "799e98fc84e9ff0221a09a9c0b979713e284b11c67a62cdd97d68fb225a71986",
+    "pole_correction_1024.npz": "5fae409165e9e853c957dbd4b220502131d89f1a8b692bc3288f7eede7bbff8f"
+  },
+  "remaining": [
+    "historical physical Gram radius derivation",
+    "original lift/action and tail chain",
+    "original source/form-domain review"
+  ]
+}
