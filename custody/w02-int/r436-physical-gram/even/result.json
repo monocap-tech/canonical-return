@@ -1,0 +1,128 @@
+{
+  "status": "PASS_RECONSTRUCTED_PHYSICAL_GRAM",
+  "parity": "even",
+  "scope": "direct physical constraint Gram enclosure for literal BK basis; inherited directed overlap kernel and integer dot model",
+  "promotion": "WITHHELD",
+  "overflow_cancellation_control": "PASS",
+  "dot_audit": [
+    {
+      "shape": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "method": "signed radix limbs with arbitrary-precision recombination",
+      "radix": 65536,
+      "limbs": [
+        3,
+        2
+      ],
+      "absolute_partial_bound": 17179344900,
+      "maximum_result": 1099511627776,
+      "independent_integer_probes": 4
+    },
+    {
+      "shape": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "method": "signed radix limbs with arbitrary-precision recombination",
+      "radix": 65536,
+      "limbs": [
+        3,
+        2
+      ],
+      "absolute_partial_bound": 17179344900,
+      "maximum_result": 1099511627776,
+      "independent_integer_probes": 4
+    },
+    {
+      "shape": [
+        [
+          5081,
+          5081
+        ],
+        [
+          5081,
+          121
+        ]
+      ],
+      "method": "signed radix limbs with arbitrary-precision recombination",
+      "radix": 65536,
+      "limbs": [
+        2,
+        2
+      ],
+      "absolute_partial_bound": 21822062859225,
+      "maximum_result": 4712269857363268,
+      "independent_integer_probes": 9
+    },
+    {
+      "shape": [
+        [
+          121,
+          5081
+        ],
+        [
+          5081,
+          121
+        ]
+      ],
+      "method": "signed radix limbs with arbitrary-precision recombination",
+      "radix": 65536,
+      "limbs": [
+        2,
+        2
+      ],
+      "absolute_partial_bound": 21822062859225,
+      "maximum_result": 6737615362861749,
+      "independent_integer_probes": 9
+    },
+    {
+      "shape": [
+        [
+          121,
+          5081
+        ],
+        [
+          5081,
+          1
+        ]
+      ],
+      "method": "signed radix limbs with arbitrary-precision recombination",
+      "radix": 65536,
+      "limbs": [
+        2,
+        2
+      ],
+      "absolute_partial_bound": 21822062859225,
+      "maximum_result": 970376092070325,
+      "independent_integer_probes": 3
+    }
+  ],
+  "dimension": 121,
+  "physical_M_sha256": "75b2b951d7aade79cc6aadacb0840ebdbe6cb7a3cd1a65cfbbd6f746ca397d44",
+  "gram_lower": "177/100",
+  "gram_upper": "12",
+  "lower_pivots": 121,
+  "upper_pivots": 121,
+  "gram_radius": "17940110782047580583398285999893140466753476139942687504847202829247397249908337462965697690424030881464536713/302231454903657293676544000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "gram_radius_diagnostic": 5.9358847303853175e-05,
+  "pole_error": "679937721764487420071927267570630803/549755813888000000000000000000000000000000",
+  "output_sha256": "0554333f8d01b5f7ac3b09e96f3f0f8418be23df8d1d7886df921a2db0f9e133",
+  "remaining": [
+    "original normalized lift/corrector and directed action/tail chain",
+    "source/form-domain analytical review"
+  ]
+}
