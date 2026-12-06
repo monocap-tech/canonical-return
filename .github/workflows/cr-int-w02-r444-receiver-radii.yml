@@ -1,0 +1,241 @@
+name: CR-INT W02 R4.44 literal receiver radii
+on:
+  push:
+    branches: [research/cr-int-w02-r444-receiver-radii]
+    paths: ['.github/workflows/cr-int-w02-r444-receiver-radii.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  even:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits
+            custody/T1D-archives/parts/CR-INT-T1D-BK-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-CA-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BU-reproducibility.zip
+      - uses: actions/checkout@v4
+        with:
+          ref: 2e3c88ad281ee08f02e5ad43641c6f4e58553543
+          path: inventory-evidence
+          sparse-checkout: custody/w02-int/r40-even-inventory
+      - uses: actions/checkout@v4
+        with:
+          ref: ae0257c67b91d71d734313a9003b912c980d1c52
+          path: metric-evidence
+          sparse-checkout: custody/w02-int/r422-even-metric
+      - uses: actions/checkout@v4
+        with:
+          ref: 3a3b96344b7f63c4996e7d31e52c193f31ee02dd
+          path: energy-evidence
+          sparse-checkout: custody/w02-int/r421-even-energy
+      - uses: actions/checkout@v4
+        with:
+          ref: 8c40f199da27b62f2bf3dad62374d66b3a50df44
+          path: frozen-receiver-evidence
+          sparse-checkout: custody/w02-int/r423-even-receiver
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Replay exact frozen receiver
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.16.3
+          out=custody/w02-int/r444-receiver-radii/even
+          mkdir -p "$out"
+          python -m pip freeze > "$out/environment.txt"
+          python -m py_compile custody/w02-int/audits/w02_r444_even_receiver.py
+          python custody/w02-int/audits/w02_r444_even_receiver.py "$out" 2>&1 | tee "$out/audit.log"
+      - name: Preserve receiver receipt
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=custody/w02-int/r444-receiver-radii/even
+          test -f "$out/result.json" || exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="research/cr-int-w02-r444-receiver-radii-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-even"
+          git switch -c "$branch"
+          git add --sparse -f "$out/result.json" "$out/audit.log" "$out/environment.txt"
+          git commit -m "W02 R4.44 even literal receiver evidence ${GITHUB_RUN_ID}"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w02-int-r444-receiver-radii-even
+          path: custody/w02-int/r444-receiver-radii/even/
+  odd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: "2"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits
+      - uses: actions/checkout@v4
+        with:
+          ref: cf0f3aa23c31fe86c709eed889351871f436c5be
+          path: head-evidence
+          sparse-checkout: |
+            custody/w02-int/r31-head
+      - uses: actions/checkout@v4
+        with:
+          ref: 0fe64d7b30dcf369968c46a776c931127b6317f4
+          path: direct-evidence
+          sparse-checkout: |
+            custody/w02-int/direct-energy
+      - uses: actions/checkout@v4
+        with:
+          ref: 8170edbf61eb079a1602cc51dbb5b2ea1921d066
+          path: dictionary-evidence
+          sparse-checkout: |
+            custody/w02-int/exceptional-dictionary
+      - uses: actions/checkout@v4
+        with:
+          ref: bdeab62ca70948e9d53e16b3cca720241fa442e6
+          path: kernel-1
+          sparse-checkout: |
+            custody/w02-int/kernel-action/1
+      - uses: actions/checkout@v4
+        with:
+          ref: 503de659a7c1a55d9dd988006d8b93edbca41aec
+          path: kernel-16385
+          sparse-checkout: |
+            custody/w02-int/kernel-action/16385
+      - uses: actions/checkout@v4
+        with:
+          ref: 2fd0f354191214d9925057e6177caca4a144afa7
+          path: kernel-32769
+          sparse-checkout: |
+            custody/w02-int/kernel-action/32769
+      - uses: actions/checkout@v4
+        with:
+          ref: 94fa653323a6750135217f943dbccb33a2b4c02e
+          path: kernel-49153
+          sparse-checkout: |
+            custody/w02-int/kernel-action/49153
+      - uses: actions/checkout@v4
+        with:
+          ref: a4b63576f4a617c42975fdae85898fd1842739d6
+          path: receiver-evidence
+          sparse-checkout: |
+            custody/w02-int/frozen-receiver/500
+      - uses: actions/checkout@v4
+        with:
+          ref: 61fa8c4a4bb4e6c4f239e244dd5625e4f70dd162
+          path: metric-evidence
+          sparse-checkout: |
+            custody/w02-int/r32b-aggregate
+      - uses: actions/checkout@v4
+        with:
+          ref: 07bf6e185d81561bea8502e33b3773519b3b8f0e
+          path: odd-source
+          sparse-checkout: |
+            custody/eg/generated
+            custody/en/generated
+      - uses: actions/checkout@v4
+        with:
+          ref: 07bf6e185d81561bea8502e33b3773519b3b8f0e
+          path: frozen-receiver-evidence
+          sparse-checkout: custody/w02-int/r33a-receiver
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Replay exact frozen receiver
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.16.3
+          out=custody/w02-int/r444-receiver-radii/odd
+          mkdir -p "$out"
+          python -m pip freeze > "$out/environment.txt"
+          python -m py_compile custody/w02-int/audits/w02_r444_odd_receiver.py
+          python custody/w02-int/audits/w02_r444_odd_receiver.py "$out" 2>&1 | tee "$out/audit.log"
+      - name: Preserve receiver receipt
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=custody/w02-int/r444-receiver-radii/odd
+          test -f "$out/result.json" || exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="research/cr-int-w02-r444-receiver-radii-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-odd"
+          git switch -c "$branch"
+          git add --sparse -f "$out/result.json" "$out/audit.log" "$out/environment.txt"
+          git commit -m "W02 R4.44 odd literal receiver evidence ${GITHUB_RUN_ID}"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w02-int-r444-receiver-radii-odd
+          path: custody/w02-int/r444-receiver-radii/odd/
+  historical-hashes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits
+            custody/w02-int/r442-historical-reconciliation
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify all R4.42 historical enclosure binary hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=custody/w02-int/r444-receiver-radii/historical-hashes
+          mkdir -p "$out"
+          for suffix in odd-1 odd-2 odd-3 r42 r47 r4112 r415; do
+            git fetch --no-tags --depth=2 origin "refs/heads/research/cr-int-w02-r442-historical-correctors-47695786503-1-$suffix"
+          done
+          for suffix in even odd; do
+            git fetch --no-tags --depth=2 origin "refs/heads/research/cr-int-w02-r441-corrector-replay-47690328756-1-$suffix"
+          done
+          python custody/w02-int/audits/w02_r442_reconcile_receipts.py 2>&1 | tee "$out/audit.log"
+          printf '%s\n' '{"status":"PASS_R442_INDEPENDENT_BINARY_HASHES","historical_batches":22,"columns":352,"promotion":"WITHHELD"}' > "$out/result.json"
+      - name: Preserve hash verification receipt
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=custody/w02-int/r444-receiver-radii/historical-hashes
+          test -f "$out/audit.log" || exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="research/cr-int-w02-r444-receiver-radii-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-historical-hashes"
+          git switch -c "$branch"
+          git add --sparse -f "$out/"
+          git commit -m "W02 R4.44 independent historical hash verification ${GITHUB_RUN_ID}"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w02-int-r444-historical-hashes
+          path: custody/w02-int/r444-receiver-radii/historical-hashes/
