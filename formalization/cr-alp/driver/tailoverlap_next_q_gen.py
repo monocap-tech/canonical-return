@@ -47,7 +47,7 @@ def generate(source, root, typed, lowphysical, trial, overlaplow, out):
         assert sha(directory / file) == expected, file
     rootmod = Path(__file__).resolve().parent.parent
     corr = (Path(__file__).resolve().parent / "tailoverlap_next_corr_gen.py").read_bytes()
-    assert hashlib.sha1(f"blob {len(corr)}\\0".encode() + corr).hexdigest() == OVERLAP_CORR_GENERATOR_BLOB
+    assert hashlib.sha1(f"blob {len(corr)}\0".encode() + corr).hexdigest() == OVERLAP_CORR_GENERATOR_BLOB
     for file, expected in REPLICA.items():
         path = rootmod / ("pilot" if file == "pilot_gen.py" else "freq") / file
         assert sha(path) == expected, file
