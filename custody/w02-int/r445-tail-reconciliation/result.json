@@ -1,0 +1,186 @@
+{
+  "status": "PASS_BILATERAL_STRUCTURED_TAIL_RECONCILIATION",
+  "promotion": "WITHHELD",
+  "run": 47717904852,
+  "receipt_readback": [
+    {
+      "p": "even",
+      "commit": "d18aa867cc64ca8d2b139c77470af30040cb7e8a",
+      "blob": "95508e8b71fc305b8c42293fe4450a0e2ddd994c",
+      "columns": 249,
+      "blocks": 7,
+      "records": 9,
+      "min": 1,
+      "max": 1,
+      "ratios": [
+        [
+          0,
+          121,
+          1
+        ],
+        [
+          121,
+          169,
+          1
+        ],
+        [
+          169,
+          185,
+          1
+        ],
+        [
+          185,
+          201,
+          1
+        ],
+        [
+          201,
+          217,
+          1
+        ],
+        [
+          217,
+          233,
+          1
+        ],
+        [
+          233,
+          249,
+          1
+        ]
+      ]
+    },
+    {
+      "p": "odd",
+      "commit": "40fec50994b14fe8f6cade6d2eddb334de64af11",
+      "blob": "f9890d1b3027a61cf6c6c80e903a60b7a37d3a74",
+      "columns": 503,
+      "blocks": 22,
+      "records": 25,
+      "min": 1,
+      "max": 1,
+      "ratios": [
+        [
+          0,
+          119,
+          1
+        ],
+        [
+          119,
+          183,
+          1
+        ],
+        [
+          183,
+          199,
+          1
+        ],
+        [
+          199,
+          215,
+          1
+        ],
+        [
+          215,
+          231,
+          1
+        ],
+        [
+          231,
+          247,
+          1
+        ],
+        [
+          247,
+          263,
+          1
+        ],
+        [
+          263,
+          279,
+          1
+        ],
+        [
+          279,
+          295,
+          1
+        ],
+        [
+          295,
+          311,
+          1
+        ],
+        [
+          311,
+          327,
+          1
+        ],
+        [
+          327,
+          343,
+          1
+        ],
+        [
+          343,
+          359,
+          1
+        ],
+        [
+          359,
+          375,
+          1
+        ],
+        [
+          375,
+          391,
+          1
+        ],
+        [
+          391,
+          407,
+          1
+        ],
+        [
+          407,
+          423,
+          1
+        ],
+        [
+          423,
+          439,
+          1
+        ],
+        [
+          439,
+          455,
+          1
+        ],
+        [
+          455,
+          471,
+          1
+        ],
+        [
+          471,
+          487,
+          1
+        ],
+        [
+          487,
+          503,
+          1
+        ]
+      ]
+    }
+  ],
+  "columns": 752,
+  "blocks": 29,
+  "tail_replays": 34,
+  "publication_recovered": "even",
+  "limitations": [
+    "Inherited signed source and tail lemma, not independent analytic identity verification.",
+    "No finite action replay or independent binary hash check of new tail files in this reconciliation."
+  ],
+  "standing_conditional_index": 203,
+  "candidate_conditional_index": 202
+}
