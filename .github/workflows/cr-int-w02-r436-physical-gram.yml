@@ -1,4 +1,4 @@
-name: CR-INT W02 R4.36 physical Gram
+name: CR-INT W02 R4.36 physical Gram repaired
 on:
   push:
     branches: [research/cr-int-w02-r436-physical-gram]
