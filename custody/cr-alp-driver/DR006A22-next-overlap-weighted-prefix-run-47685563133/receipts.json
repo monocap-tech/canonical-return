@@ -1,0 +1,54 @@
+{
+  "stage": "DR006-A2.2 second overlap weighted prefix",
+  "run_id": 47685563133,
+  "job_id": 146196183562,
+  "head_sha": "89b911a516c691314eeb9c2e6ccc63db170efe7c",
+  "workflow_blob": "eb33cfff3fc4fc91f2a1cf4be3f546ad9f3c351d",
+  "generator_blob": "0d08cf5bc6da6a92e9a5d90eb48ca281eeb5bcf8",
+  "conclusion": "success",
+  "terminal_marker": "PASS_DR006A22_NEXT_OVERLAP_WEIGHTED_PREFIX_NO_ADMISSION",
+  "weighted_prefix_terms": 2,
+  "frequencies": [
+    89,
+    88
+  ],
+  "CR_ALP_admitted": false,
+  "receipts": [
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 89,
+      "generator_sha256": "72bd0399b5bb3aa258340ac447529b0803745bb56a0b1e58d7aef309501bfad2",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "name": "CRALP.Driver.S1TailOverlapWeightedPrefix89Sound",
+      "residual_sha256": "295926422d9c93cfc69b7669907c3dd832d7471c01d5de2161b8993ddcd61c83",
+      "sector": "1",
+      "source_sha256": "5403599c7cbb1ee38d07748382a0602d8c81a09931546878a6af728d6550d667",
+      "status": "PASS_NEXT_OVERLAP_WEIGHTED_PREFIX_TERM",
+      "weight_sha256": "a449d4333772ed20a8f9205924682e01f24467987ad158b4ef86543d7b3ce43a",
+      "weighted_prefix_terms": 1
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 88,
+      "generator_sha256": "72bd0399b5bb3aa258340ac447529b0803745bb56a0b1e58d7aef309501bfad2",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "name": "CRALP.Driver.S2TailOverlapWeightedPrefix88Sound",
+      "residual_sha256": "29208c5b03121cd7baebecf1d118e56bd688a990304b306dc1e433208cffd09d",
+      "sector": "2",
+      "source_sha256": "c127f6263bac065c98d6faee56023b53d81c30e3b8832c95fc989ceeecf57f54",
+      "status": "PASS_NEXT_OVERLAP_WEIGHTED_PREFIX_TERM",
+      "weight_sha256": "57d3416b7e3a95efede450f60460a588f59a18205f8f6ff14a17ce519a1f1993",
+      "weighted_prefix_terms": 1
+    }
+  ]
+}
