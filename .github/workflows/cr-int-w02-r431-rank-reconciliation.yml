@@ -1,0 +1,130 @@
+name: CR-INT W02 R4.31 rank reconciliation
+on:
+  push:
+    branches: [research/cr-int-w02-r431-rank-reconciliation]
+    paths: ['.github/workflows/cr-int-w02-r431-rank-reconciliation.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits
+            custody/w02-int/r430-even-physical-audit
+      - uses: actions/checkout@v4
+        with:
+          ref: 07bf6e185d81561bea8502e33b3773519b3b8f0e
+          path: historical-source
+          sparse-checkout: |
+            custody/eg/generated
+            custody/en/generated
+      - uses: actions/checkout@v4
+        with:
+          ref: cf0f3aa23c31fe86c709eed889351871f436c5be
+          path: head-evidence
+          sparse-checkout: |
+            custody/w02-int/r31-head
+      - uses: actions/checkout@v4
+        with:
+          ref: 0fe64d7b30dcf369968c46a776c931127b6317f4
+          path: direct-evidence
+          sparse-checkout: |
+            custody/w02-int/direct-energy
+      - uses: actions/checkout@v4
+        with:
+          ref: 8170edbf61eb079a1602cc51dbb5b2ea1921d066
+          path: dictionary-evidence
+          sparse-checkout: |
+            custody/w02-int/exceptional-dictionary
+      - uses: actions/checkout@v4
+        with:
+          ref: bdeab62ca70948e9d53e16b3cca720241fa442e6
+          path: kernel-1
+          sparse-checkout: |
+            custody/w02-int/kernel-action/1
+      - uses: actions/checkout@v4
+        with:
+          ref: 503de659a7c1a55d9dd988006d8b93edbca41aec
+          path: kernel-16385
+          sparse-checkout: |
+            custody/w02-int/kernel-action/16385
+      - uses: actions/checkout@v4
+        with:
+          ref: 2fd0f354191214d9925057e6177caca4a144afa7
+          path: kernel-32769
+          sparse-checkout: |
+            custody/w02-int/kernel-action/32769
+      - uses: actions/checkout@v4
+        with:
+          ref: 94fa653323a6750135217f943dbccb33a2b4c02e
+          path: kernel-49153
+          sparse-checkout: |
+            custody/w02-int/kernel-action/49153
+      - uses: actions/checkout@v4
+        with:
+          ref: a4b63576f4a617c42975fdae85898fd1842739d6
+          path: receiver-evidence
+          sparse-checkout: |
+            custody/w02-int/frozen-receiver/500
+      - uses: actions/checkout@v4
+        with:
+          ref: 61fa8c4a4bb4e6c4f239e244dd5625e4f70dd162
+          path: metric-evidence
+          sparse-checkout: |
+            custody/w02-int/r32b-aggregate
+      - uses: actions/checkout@v4
+        with:
+          ref: 07bf6e185d81561bea8502e33b3773519b3b8f0e
+          path: odd-receiver-evidence
+          sparse-checkout: |
+            custody/w02-int/r33a-receiver
+      - uses: actions/checkout@v4
+        with:
+          ref: 6de0f57e81c694695cb05ba84b3487c795ed04c3
+          path: odd-terminal-evidence
+          sparse-checkout: |
+            custody/w02-int/r33b-continuous
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Odd physical input and parity accounting replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5
+          out=custody/w02-int/r431-rank-reconciliation
+          mkdir -p "$out"
+          python -m py_compile custody/w02-int/audits/w02_r431_rank_reconciliation.py
+          python custody/w02-int/audits/w02_r431_rank_reconciliation.py "$out" 2>&1 | tee "$out/audit.log"
+      - name: Preserve reconciliation receipt
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=custody/w02-int/r431-rank-reconciliation
+          test -f "$out/result.json" || exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="research/cr-int-w02-r431-rank-reconciliation-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git add --sparse -f "$out/"
+          git commit -m "W02 R4.31 rank reconciliation evidence ${GITHUB_RUN_ID}"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w02-int-r431-rank-reconciliation
+          path: custody/w02-int/r431-rank-reconciliation/
