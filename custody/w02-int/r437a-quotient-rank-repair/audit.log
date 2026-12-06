@@ -1,0 +1,23 @@
+precision 100 residual 1.1442916723245373e-43 uncertainty 3.129052156392599e-35 total 3.1290521678355155e-35
+{
+  "status": "PASS_BILATERAL_TRIAL_QUOTIENT_RANK",
+  "scope": "repair of frozen odd constraint quotient left-inverse certificate; inherited synthesis coefficient enclosure radii",
+  "promotion": "WITHHELD",
+  "standing_conditional_index": 203,
+  "candidate_conditional_index": 202,
+  "center_sha256": "3d05408221fd3d1c395bbec581784c15d245bf97a16138018fb444e945763c40",
+  "old_residual_diagnostic": 20.379919781497104,
+  "old_uncertainty_charge_diagnostic": 6.23596873224796e-48,
+  "constraint_radius_diagnostic": 9.514346241698505e-36,
+  "verified_ranks": {
+    "odd": 33,
+    "even": 5
+  },
+  "independent_residual": "203076890408421332468868690942045078985871441184939444694827647180939844622567721680635760383041065203651523/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "output_sha256": "12ac3df07f3ae5091cee7e70dc5ee0e61441ea874ad2e09aa2bcdb86154d63f4",
+  "remaining": [
+    "independent derivation of original coefficient enclosure radii",
+    "directed action and tail chain including moment cancellation",
+    "signed source identity and form-domain review"
+  ]
+}
