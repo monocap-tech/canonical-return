@@ -1,0 +1,72 @@
+name: CR-INT W02 R4.46c terminal transport
+on:
+  push:
+    branches: [research/cr-int-w02-r446c-terminal-transport]
+    paths: ['.github/workflows/cr-int-w02-r446c-terminal-transport.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  reconcile:
+    strategy:
+      fail-fast: false
+      matrix:
+        parity: [even, odd]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+      PYTHONINTMAXSTRDIGITS: '0'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: custody/w02-int/audits
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch immutable transport receipts and original checkpoints
+        shell: bash
+        run: |
+          set -euo pipefail
+          refs="8ee191f8028afa6b69b89878b2eaf1269e1f21f1 455bb1305d7192964688bb623be3d21726c55880"
+          if test "${{ matrix.parity }}" = even; then
+            refs="$refs d18aa867cc64ca8d2b139c77470af30040cb7e8a 48973185ddd5bbf491f01bb012c1319046431c21 f97042969c00f7c1dc4850f3fe549badb726bdf7 8c40f199da27b62f2bf3dad62374d66b3a50df44 7354b661dcb5786b456145780fecd1f2dfaa4685"
+          else
+            refs="$refs 40fec50994b14fe8f6cade6d2eddb334de64af11 212a534215b617cd95c0c37765cd1cb0581470ab 6922d2cf2ebbb103d5dde875b2fb34920d553f07 07bf6e185d81561bea8502e33b3773519b3b8f0e 6de0f57e81c694695cb05ba84b3487c795ed04c3"
+          fi
+          for ref in $refs; do git fetch --no-tags --depth=1 origin "$ref"; done
+      - name: Exact integer terminal transport reconciliation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5
+          out=custody/w02-int/r446c-terminal-transport/${{ matrix.parity }}
+          mkdir -p "$out"
+          python -m pip freeze > "$out/environment.txt"
+          python -m py_compile custody/w02-int/audits/w02_r446c_terminal_transport.py
+          python custody/w02-int/audits/w02_r446c_terminal_transport.py "$out" "${{ matrix.parity }}" 2>&1 | tee "$out/audit.log"
+      - name: Preserve terminal receipts
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=custody/w02-int/r446c-terminal-transport/${{ matrix.parity }}
+          test -f "$out/result.json" || exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="research/cr-int-w02-r446c-terminal-transport-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${{ matrix.parity }}"
+          git switch -c "$branch"
+          git add --sparse -f "$out/result.json" "$out/audit.log" "$out/environment.txt"
+          git commit -m "W02 R4.46c ${{ matrix.parity }} terminal transport evidence ${GITHUB_RUN_ID}"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w02-r446c-${{ matrix.parity }}
+          path: custody/w02-int/r446c-terminal-transport/${{ matrix.parity }}/
