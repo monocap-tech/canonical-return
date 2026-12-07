@@ -1,0 +1,73 @@
+name: CR-INT W02 R5.1 even exact integer continuous replay
+on:
+  push:
+    branches: [research/cr-int-w02-r51-even-continuous-exact]
+    paths: ['.github/workflows/cr-int-w02-r51-even-continuous-exact.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  continuous:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: custody/w02-int/audits
+      - uses: actions/checkout@v4
+        with:
+          ref: 8c40f199da27b62f2bf3dad62374d66b3a50df44
+          path: receiver-evidence
+          sparse-checkout: custody/w02-int/r423-even-receiver
+      - uses: actions/checkout@v4
+        with:
+          ref: 121e6d329e2d4ca623b57eb7cacf1fc510e7e996
+          path: kernel-evidence
+          sparse-checkout: custody/w02-int/kernel-pilot/bn_energy.py
+      - uses: actions/checkout@v4
+        with:
+          ref: 7354b661dcb5786b456145780fecd1f2dfaa4685
+          path: refined-evidence
+          sparse-checkout: custody/w02-int/r427-even-refined-inverse
+      - uses: actions/checkout@v4
+        with:
+          ref: 1300f275871a155a6b90087045c36fa16aabe108
+          path: historical-evidence
+          sparse-checkout: custody/w02-int/r428-even-refined-continuous
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Reconstruct even continuous enclosures with integer CRT
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5
+          python -m py_compile custody/w02-int/audits/w02_r51_even_continuous_exact.py
+          mkdir -p custody/w02-int/r51-even-continuous-exact
+          python custody/w02-int/audits/w02_r51_even_continuous_exact.py 2>&1 | tee custody/w02-int/r51-even-continuous-exact/producer.log
+      - name: Persist exact continuous checkpoint
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f custody/w02-int/r51-even-continuous-exact/result.json || exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="research/cr-int-w02-r51-even-continuous-exact-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git add --sparse -f custody/w02-int/r51-even-continuous-exact/
+          git commit -m "W02 R5.1 directed even continuous checkpoint ${GITHUB_RUN_ID}"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w02-int-r51-even-continuous-exact
+          path: custody/w02-int/r51-even-continuous-exact/
