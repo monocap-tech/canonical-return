@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/runner/work/canonical-return/canonical-return/custody/w02-int/audits/w02_r445b_finite_action.py", line 86, in <module>
+    CS=int(merged['coefficient_scale']);assert CS==int(head['coefficient_scale'])==10**60
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

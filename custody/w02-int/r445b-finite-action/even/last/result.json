@@ -1,0 +1,11 @@
+{
+  "status": "FAILED",
+  "parity": "even",
+  "cutoff": 16384,
+  "promotion": "WITHHELD",
+  "records": [],
+  "blocks": [],
+  "scope": "directed finite action pilot under inherited signed source identities; no full action acceptance",
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/canonical-return/canonical-return/custody/w02-int/audits/w02_r445b_finite_action.py\", line 86, in <module>\n    CS=int(merged['coefficient_scale']);assert CS==int(head['coefficient_scale'])==10**60\n                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}
