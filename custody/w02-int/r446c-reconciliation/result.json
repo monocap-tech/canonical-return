@@ -1,0 +1,204 @@
+{
+  "status": "PASS_BILATERAL_TERMINAL_TRANSPORT_RECONCILIATION",
+  "run": 47766997862,
+  "promotion": "WITHHELD",
+  "receipts": [
+    {
+      "p": "even",
+      "commit": "5ea0e8ebe007578d91d0910e9d99b0a4a0814179",
+      "receipt_blob": "da0d13378cc8c5726ded24a2dfee6370578f6497",
+      "path": "custody/w02-int/r446c-terminal-transport/even/result.json",
+      "status": "PASS_TERMINAL_TRANSPORT_RECONCILIATION",
+      "parity": "even",
+      "promotion": "WITHHELD",
+      "checks": {
+        "original_receiver_budgets": 7,
+        "constraint_rank": 5,
+        "coercivity_margin": "17/10000",
+        "surplus_membership": 1890,
+        "terminal_checkpoint_hashes": 7,
+        "CRT_grams": [
+          {
+            "rows": 262144,
+            "columns": [
+              5,
+              5
+            ],
+            "absolute_bound": "1042093147790144102971211776",
+            "moduli": [
+              1048583,
+              1048589,
+              1048601,
+              1048609,
+              1048613
+            ],
+            "modulus_product": "1267789632418389991486004028079"
+          },
+          {
+            "rows": 262144,
+            "columns": [
+              5,
+              5
+            ],
+            "absolute_bound": "9497015523006291747422601216",
+            "moduli": [
+              1048583,
+              1048589,
+              1048601,
+              1048609,
+              1048613
+            ],
+            "modulus_product": "1267789632418389991486004028079"
+          },
+          {
+            "rows": 262144,
+            "columns": [
+              5,
+              5
+            ],
+            "absolute_bound": "9627905219757021119227101184",
+            "moduli": [
+              1048583,
+              1048589,
+              1048601,
+              1048609,
+              1048613
+            ],
+            "modulus_product": "1267789632418389991486004028079"
+          },
+          {
+            "rows": 262144,
+            "columns": [
+              5,
+              5
+            ],
+            "absolute_bound": "16460350856538629289017344",
+            "moduli": [
+              1048583,
+              1048589,
+              1048601,
+              1048609,
+              1048613
+            ],
+            "modulus_product": "1267789632418389991486004028079"
+          }
+        ],
+        "exact_Gram_residual_assembly": "PASS"
+      },
+      "scope": "exact terminal Gram, residual and energy assembly and actual frozen budget attachment; inherited continuous integration and historical exact-dot model remain explicit",
+      "rank": 5,
+      "exceptional_dimension": 121,
+      "residual_dimension": 116,
+      "terminal_lower": "1853597699/5000000000000",
+      "receiver_sha256": "bda3b374da5258668f4403f12729810332812c24f6275c691c4e6c1a76427e3d",
+      "comparison_sha256": "423355f746f44458d583be923364a49087b4d0423909763bedb91c2c7e589847",
+      "limitations": [
+        "Gz/Gs and directed FFT integration enclosure premises reused; no complete producer replay in this gate",
+        "historical exact-dot runtime contract remains conditional",
+        "not Lean or independent expert review"
+      ]
+    },
+    {
+      "p": "odd",
+      "commit": "4dd5109992ecf0a2d7ac08e61b9e8b0f67900fd5",
+      "receipt_blob": "fb42258250551f8c41b07b4f2589441b29a783eb",
+      "path": "custody/w02-int/r446c-terminal-transport/odd/result.json",
+      "status": "PASS_TERMINAL_TRANSPORT_RECONCILIATION",
+      "parity": "odd",
+      "promotion": "WITHHELD",
+      "checks": {
+        "original_receiver_budgets": 22,
+        "constraint_rank": 33,
+        "coercivity_margin": "53/10000",
+        "surplus_membership": 1882,
+        "terminal_checkpoint_hashes": 7,
+        "CRT_grams": [
+          {
+            "rows": 131072,
+            "columns": [
+              33,
+              33
+            ],
+            "absolute_bound": "381021351834256811737874432",
+            "moduli": [
+              1048583,
+              1048589,
+              1048601,
+              1048609,
+              1048613
+            ],
+            "modulus_product": "1267789632418389991486004028079"
+          },
+          {
+            "rows": 131072,
+            "columns": [
+              33,
+              33
+            ],
+            "absolute_bound": "3374190795789615170361098240",
+            "moduli": [
+              1048583,
+              1048589,
+              1048601,
+              1048609,
+              1048613
+            ],
+            "modulus_product": "1267789632418389991486004028079"
+          },
+          {
+            "rows": 131072,
+            "columns": [
+              33,
+              33
+            ],
+            "absolute_bound": "3393760930327177848090787840",
+            "moduli": [
+              1048583,
+              1048589,
+              1048601,
+              1048609,
+              1048613
+            ],
+            "modulus_product": "1267789632418389991486004028079"
+          },
+          {
+            "rows": 131072,
+            "columns": [
+              33,
+              33
+            ],
+            "absolute_bound": "6685169847438180972756992",
+            "moduli": [
+              1048583,
+              1048589,
+              1048601,
+              1048609,
+              1048613
+            ],
+            "modulus_product": "1267789632418389991486004028079"
+          }
+        ],
+        "exact_Gram_residual_assembly": "PASS"
+      },
+      "scope": "exact terminal Gram, residual and energy assembly and actual frozen budget attachment; inherited continuous integration and historical exact-dot model remain explicit",
+      "rank": 33,
+      "exceptional_dimension": 119,
+      "residual_dimension": 86,
+      "terminal_lower": "262800839/50000000000000",
+      "receiver_sha256": "c11d51ae60751ca7825a0c2f6623f4ea6d0b1a88499de27bdb59c2c18adb41fd",
+      "comparison_sha256": "4d79dc18fb05b0075318687844a3c67c34366bb5930d50278b37119b6e6ed23d",
+      "limitations": [
+        "Gz/Gs and directed FFT integration enclosure premises reused; no complete producer replay in this gate",
+        "historical exact-dot runtime contract remains conditional",
+        "not Lean or independent expert review"
+      ]
+    }
+  ],
+  "standing_conditional_index": 203,
+  "candidate_conditional_index": 202,
+  "limitations": [
+    "Historical complement arithmetic runtime model remains conditional.",
+    "Original Gz/Gs and directed continuous integration enclosures reused, not regenerated here.",
+    "No Lean or independent expert certification."
+  ]
+}
