@@ -1,0 +1,121 @@
+{
+  "status": "PASS_CENSUS_AND_TAIL_CUSTODY_RECONCILIATION",
+  "run": 47763966883,
+  "promotion": "WITHHELD",
+  "receipts": [
+    {
+      "mode": "AQ",
+      "commit": "73ce0f0a2bdfb6dea75e421db6093a4e6b7821c2",
+      "receipt_blob": "77c9791b90784a060c0f0fad9e81d0d93e475f60",
+      "path": "custody/w02-int/r446b-census-and-hashes/AQ/result.json",
+      "status": "PASS_LITERAL_CENSUS_REPLAY",
+      "checks": [
+        {
+          "field": "j0",
+          "shape": [
+            4628
+          ],
+          "dtype": "int64"
+        },
+        {
+          "field": "j1",
+          "shape": [
+            4691
+          ],
+          "dtype": "int64"
+        },
+        {
+          "field": "b0",
+          "shape": [
+            4628
+          ],
+          "dtype": "int64"
+        },
+        {
+          "field": "b1",
+          "shape": [
+            4691
+          ],
+          "dtype": "int64"
+        }
+      ],
+      "original_sha256": "7f3e9054939bba17e97e220b3f3c4a6e1e2cfc24815d6a99127dc9e50120c659",
+      "replay_sha256": "7f3e9054939bba17e97e220b3f3c4a6e1e2cfc24815d6a99127dc9e50120c659",
+      "script_sha256": "3fb25ac434407a7b93d5c64117ca96ac8b9e916498e420ad1c517656778e1aad"
+    },
+    {
+      "mode": "AS",
+      "commit": "eb2c960b77be9ee8a55748bcd61d396a73754ff6",
+      "receipt_blob": "12984216120b0d3cb36d4e841138b0dad0f1d161",
+      "path": "custody/w02-int/r446b-census-and-hashes/AS/result.json",
+      "status": "PASS_LITERAL_CENSUS_REPLAY",
+      "checks": [
+        {
+          "field": "j0",
+          "shape": [
+            12560
+          ],
+          "dtype": "int64"
+        },
+        {
+          "field": "a0",
+          "shape": [
+            12560
+          ],
+          "dtype": "int64"
+        },
+        {
+          "field": "j1",
+          "shape": [
+            12751
+          ],
+          "dtype": "int64"
+        },
+        {
+          "field": "a1",
+          "shape": [
+            12751
+          ],
+          "dtype": "int64"
+        }
+      ],
+      "original_sha256": "28dc01f5b76cf7cc5be25ebd2069c86fc71c69ed1bb5d9e81c06fc5933ab2488",
+      "replay_sha256": "28dc01f5b76cf7cc5be25ebd2069c86fc71c69ed1bb5d9e81c06fc5933ab2488",
+      "script_sha256": "06ff832b2b9cd6936b3b4a810f7e99eb2e45c2b9f3028003cd38f800f4f26c7a"
+    },
+    {
+      "mode": "AW",
+      "commit": "e7287be4b38e35695bf55631c10ff9489cc856b0",
+      "receipt_blob": "25d8664b31e6c946fe5783b8b8ff34de04535ebf",
+      "path": "custody/w02-int/r446b-census-and-hashes/AW/result.json",
+      "status": "PASS_LITERAL_CENSUS_REPLAY",
+      "checks": [
+        {
+          "field": "d",
+          "shape": [
+            1024
+          ],
+          "dtype": "int64"
+        }
+      ],
+      "original_sha256": "415936696473c3a29d4a8ed6b74ad3b631623b77ce59f1de61d26b277d69d54e",
+      "replay_sha256": "415936696473c3a29d4a8ed6b74ad3b631623b77ce59f1de61d26b277d69d54e",
+      "script_sha256": "def95fd8f5ccd4e54e4777bd9bb5b7859cdc2ac1c718f5ff86fbe54d7263ebb7"
+    },
+    {
+      "mode": "tail-hashes",
+      "commit": "af828d32813138447b313e061f3217b36307402c",
+      "receipt_blob": "a9b1e13a781ddc3db68174a140c63137b7730d77",
+      "path": "custody/w02-int/r446b-census-and-hashes/tail-hashes/result.json",
+      "status": "PASS_TAIL_BINARY_REHASH",
+      "checks": 34
+    }
+  ],
+  "limitations": [
+    "Exact-dot runtime acceptance remains distinct.",
+    "Analytical source and scalar review not Lean or independent expert verification.",
+    "Terminal continuous transport attachment remains open."
+  ],
+  "standing_conditional_index": 203,
+  "candidate_conditional_index": 202
+}
