@@ -1,0 +1,29 @@
+# R4.46b — directed scalar and exact-dot acceptance contract
+
+Status: INTERNAL_ANALYTIC_REVIEW; no independent expert review or Lean verification. Numerical census replay and binary rehash are separate native gates. Parent source-domain note dfc0497b61e95467d21dc947dc3f0c97d1dc833d.
+
+## Scalar enclosure model
+
+Reviewed the actual bn_energy.py (Git blob 56c45c0099e7958a8c8c6fd66519d4994a4cfc39), bq_action.py (ad1c4d846c13e564dff37a9b492dd3fd57225ce1), bo_tail.py (b24287917180e2ca16bf6469c2c4719d552a6096) and bq_tail.py (87a00b74d45bab80d9dc66bbfac5361198b77bf4).
+
+An interval [l/D,h/D] with D=10^110 uses exact Python integers; addition and negation exact; multiplication takes min/max of the four products and outward floor/ceiling; division requires a denominator interval strictly excluding zero, then takes the four rational quotients with sign-normalized denominators. Composition preserves inclusion. The complex rectangle operations use these real intervals, including inversion only when the enclosed modulus-square denominator excludes zero. Integer square-root rounds outward. No use of approximate floating point values for an accepted endpoint.
+
+Machin's identity and alternating arctangent expansion on |x|<=1/2 use the next omitted term. atanpos uses exact reciprocal or (x-1)/(x+1) reduction, with the reduced domain checked. Log uses atanh series with |z|<=.34 and the geometric remainder 2|z|^(281)/(281(1-z²)); exact powers of two reduce the argument. exp(-2) uses the alternating Taylor sum through degree 159 with next term bound (terms decrease from degree 2). Trigonometric reduction subtracts an integer multiple of the enclosed 2π; the reduced argument is bounded by 4 and the next omitted Taylor term bounds the alternating tail, whose magnitudes decrease from the tail onward. Bernoulli numbers are exact rationals by their defining recurrence.
+
+For ψ(z) and ψ1(z), Re z>0, Euler–Maclaurin through B_64 has respective remainder bounds |B64|∫_0^∞|z+t|^-65 dt and 65|B64|∫_0^∞|z+t|^-66 dt (the latter conservative; the actual differentiated coefficient is 65 or smaller). Using |z+t|>=Re z+t gives |B64|/(64 (Re z)^64) and |B64|/(Re z)^65. The implemented shifted evaluation uses Re z=96+1/4 and exact recurrence for the 96 removed terms. For the fast imaginary evaluation at z=1/4+ix, x>100, |z+t|>=max(x,t) gives the integral bound (65/64)x^-64. The arctangent of 1/(4x) uses 28 alternating terms plus the next term. These are bounds on the complex remainder, hence separately on the real and imaginary coordinates. The phase recurrence reseeds every 32 rows and propagates enclosing rectangles; overlap tests are diagnostics rather than the reason for inclusion.
+
+For the signed primitive, the source-domain note establishes the divided difference, mass normalization, exponential remainder and Frobenius propagation. R4.45b retains an unrounded rational center and bounds its difference from the original frozen grid; no floating eigenproposal is accepted as a proof. Directed scalar validity is an analytical argument about the actual implementation, not an independent exhaustive software verification.
+
+## AR ordinary binary64 exact-dot contract
+
+For integer vectors a,b with squared norm maxima A,B computed without overflow, AB<2^106 implies sum |a_i b_i|<2^53 by Cauchy–Schwarz. Each integer operand in the actual integer-to-float conversion must be exactly representable (squared-norm guard or explicit bound), each product and every partial sum of products is an exactly representable integer. Conventional correctly rounded binary64 multiply/add or FMA therefore returns the exact dot in any summation order. This does not cover reduced-precision kernels, nonstandard approximate GEMM, integer overflow before conversion, or reassociation into algorithms that multiply transformed operands. Return-value integrality alone is insufficient. For radix splitting apply the argument to each digit product and require exact checked integer recombination. AR's row/column induced-norm estimate follows from ||M||_2²<=||M||_1||M||_∞.
+
+The R4.35 frozen complement replays were read back at f97042969c00f7c1dc4850f3fe549badb726bdf7 (even) and 6922d2cf2ebbb103d5dde875b2fb34920d553f07 (odd): both PASS_FROZEN_COMPLEMENT_REPLAY. The historical carrier checkpoint need not be byte-identical; the frozen N is literal and the reconstructed beta passes the required threshold. This does NOT independently prove the actual BLAS runtime conformed to the contract. Source-level verification of every integer-dot call and runtime model acceptance remains a distinct condition; do not call the numerical result kernel-verified.
+
+## AP/AQ/AS/AW census
+
+AP uses downward log/Gamma floor and upper phase/weight enclosure, with strict tail beyond the census cutoff. For phases, if each seed has Euclidean error <2/D, the recurrence error obeys e_(k+1)<(1+2/D)e_k+4/D; 8k/D is an upper bound through k=8192. Two radix digits produce error <1/4000, and the total symbol slack 1/150 exceeds the weighted error and grid floors as documented in AP. AQ raises the finite scan to 56,000,000 with baseline 1/2; AS restores a subset of positive surplus using downward bounds; AW restores the first 1024 low modes. No need to rescan unbounded frequencies once the monotone analytic tail is established. The R4.33 receipt attaches actual retained surplus identities, not their original derivation. Regenerate the archived AQ/AS/AW producers and compare actual numeric arrays exactly; do not replace the original inventory if reproduction differs.
+
+## Boundaries
+
+This review keeps the original ordinary-binary64 model explicit. It does not establish independent formal certification of the historical model, complete review of every helper or continuous transport attachment. R4.46a source-domain proof also uses standard special-function identities, not kernel-proved lemmas. Standing conditional index <=203; candidate <=202; promotion WITHHELD.
