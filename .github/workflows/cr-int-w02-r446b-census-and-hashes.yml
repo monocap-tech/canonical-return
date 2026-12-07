@@ -1,0 +1,69 @@
+name: CR-INT W02 R4.46b census and tail custody
+on:
+  push:
+    branches: [research/cr-int-w02-r446-source-domain]
+    paths: ['.github/workflows/cr-int-w02-r446b-census-and-hashes.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [AQ, AS, AW, tail-hashes]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+      PYTHONINTMAXSTRDIGITS: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits
+            custody/T1D-archives/parts/CR-INT-T1D-AQ-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-AS-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-AW-reproducibility.zip
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch frozen tail custody
+        if: matrix.mode == 'tail-hashes'
+        run: |
+          git fetch --no-tags --depth=1 origin d18aa867cc64ca8d2b139c77470af30040cb7e8a
+          git fetch --no-tags --depth=1 origin 40fec50994b14fe8f6cade6d2eddb334de64af11
+      - name: Native literal census or binary audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 scipy==1.16.3
+          out=custody/w02-int/r446b-census-and-hashes/${{ matrix.mode }}
+          mkdir -p "$out"
+          python -m pip freeze > "$out/environment.txt"
+          python -m py_compile custody/w02-int/audits/w02_r446b_census_and_hashes.py
+          python custody/w02-int/audits/w02_r446b_census_and_hashes.py "$out" "${{ matrix.mode }}" 2>&1 | tee "$out/audit.log"
+      - name: Preserve receipts
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=custody/w02-int/r446b-census-and-hashes/${{ matrix.mode }}
+          test -f "$out/result.json" || exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="research/cr-int-w02-r446b-census-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${{ matrix.mode }}"
+          git switch -c "$branch"
+          git add --sparse -f "$out/"
+          git commit -m "W02 R4.46b ${{ matrix.mode }} audit evidence ${GITHUB_RUN_ID}"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w02-r446b-${{ matrix.mode }}
+          path: custody/w02-int/r446b-census-and-hashes/${{ matrix.mode }}/
