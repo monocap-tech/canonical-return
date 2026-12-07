@@ -1,4 +1,4 @@
-name: CR-INT W02 R4.45b finite action pilot
+name: CR-INT W02 R4.45b.1 exact-scale finite action pilot
 on:
   push:
     branches: [research/cr-int-w02-r445b-finite-action]
