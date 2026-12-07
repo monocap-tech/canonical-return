@@ -1,0 +1,39 @@
+{
+  "status": "PASS_LITERAL_CENSUS_REPLAY",
+  "mode": "AQ",
+  "promotion": "WITHHELD",
+  "checks": [
+    {
+      "field": "j0",
+      "shape": [
+        4628
+      ],
+      "dtype": "int64"
+    },
+    {
+      "field": "j1",
+      "shape": [
+        4691
+      ],
+      "dtype": "int64"
+    },
+    {
+      "field": "b0",
+      "shape": [
+        4628
+      ],
+      "dtype": "int64"
+    },
+    {
+      "field": "b1",
+      "shape": [
+        4691
+      ],
+      "dtype": "int64"
+    }
+  ],
+  "archive_sha256": "919b3b5922c74445259e511f8a91e5f65dbbcebbd2dc30c01fdfaee3d33b4c76",
+  "script_sha256": "3fb25ac434407a7b93d5c64117ca96ac8b9e916498e420ad1c517656778e1aad",
+  "original_sha256": "7f3e9054939bba17e97e220b3f3c4a6e1e2cfc24815d6a99127dc9e50120c659",
+  "replay_sha256": "7f3e9054939bba17e97e220b3f3c4a6e1e2cfc24815d6a99127dc9e50120c659"
+}
