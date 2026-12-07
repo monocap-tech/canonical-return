@@ -1,0 +1,92 @@
+{
+  "status": "PASS_FINITE_ACTION_PILOT_RECONCILIATION",
+  "run": 47723880717,
+  "source": "f5b24a3694cc5668d7c6b62ec53e342c3118b7a2",
+  "promotion": "WITHHELD",
+  "receipts": [
+    {
+      "p": "even",
+      "k": "first",
+      "commit": "ba54fb505fa76438f5b612ae82fd7accab9a4f41",
+      "receipt_blob": "1b5ee0893b2a379c04fe95f76c240ff9f215d78e",
+      "path": "custody/w02-int/r445b-finite-action/even/first/result.json",
+      "rows": 256,
+      "row_start": 0,
+      "row_stop": 256,
+      "full_rows": 8193,
+      "columns": 249,
+      "support": 269,
+      "ratio": 0.009123651072565313,
+      "action_sha256": "527108dc9940654a427137f874d9485c542a954d5789c41ed3c781427c6baf3a",
+      "source_scales": [
+        270,
+        60
+      ]
+    },
+    {
+      "p": "even",
+      "k": "last",
+      "commit": "960b766e42f867bcf1bb23be0d024c03808fed04",
+      "receipt_blob": "dd5e4ba06c6ab110e2d884c78e92eef02d590fc7",
+      "path": "custody/w02-int/r445b-finite-action/even/last/result.json",
+      "rows": 256,
+      "row_start": 7937,
+      "row_stop": 8193,
+      "full_rows": 8193,
+      "columns": 249,
+      "support": 269,
+      "ratio": 0.009120783963792255,
+      "action_sha256": "527108dc9940654a427137f874d9485c542a954d5789c41ed3c781427c6baf3a",
+      "source_scales": [
+        270,
+        60
+      ]
+    },
+    {
+      "p": "odd",
+      "k": "first",
+      "commit": "9c5ca41de3615e11946eb66d3af19c0ab76299ff",
+      "receipt_blob": "4b0802129faffe42c2bde358e6b9b231de617b2c",
+      "path": "custody/w02-int/r445b-finite-action/odd/first/result.json",
+      "rows": 256,
+      "row_start": 0,
+      "row_stop": 256,
+      "full_rows": 32768,
+      "columns": 503,
+      "support": 507,
+      "ratio": 0.00918478912892347,
+      "action_sha256": "1f651dc8f79bf35dff06bd201a73143ef2cf8d8712fe66de5a007adfce40ef2f",
+      "source_scales": [
+        270,
+        60,
+        60
+      ]
+    },
+    {
+      "p": "odd",
+      "k": "last",
+      "commit": "17e4e4cda7a9792712f2cbe38e2f378707043632",
+      "receipt_blob": "9503200217fdf156966361f8d9cab115f502875f",
+      "path": "custody/w02-int/r445b-finite-action/odd/last/result.json",
+      "rows": 256,
+      "row_start": 32512,
+      "row_stop": 32768,
+      "full_rows": 32768,
+      "columns": 503,
+      "support": 507,
+      "ratio": 0.009144501935966508,
+      "action_sha256": "1f651dc8f79bf35dff06bd201a73143ef2cf8d8712fe66de5a007adfce40ef2f",
+      "source_scales": [
+        270,
+        60,
+        60
+      ]
+    }
+  ],
+  "entries": 385024,
+  "remaining_rows": {
+    "even": 7681,
+    "odd": 32256
+  },
+  "scope": "endpoint directed replay only; full action and analytical source identity remain open"
+}
