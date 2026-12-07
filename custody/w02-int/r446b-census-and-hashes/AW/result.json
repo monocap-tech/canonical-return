@@ -1,0 +1,18 @@
+{
+  "status": "PASS_LITERAL_CENSUS_REPLAY",
+  "mode": "AW",
+  "promotion": "WITHHELD",
+  "checks": [
+    {
+      "field": "d",
+      "shape": [
+        1024
+      ],
+      "dtype": "int64"
+    }
+  ],
+  "archive_sha256": "bb40cf5b9eea5237c8d5d315fae49647e9b04b273550b33056cb068f20309b3b",
+  "script_sha256": "def95fd8f5ccd4e54e4777bd9bb5b7859cdc2ac1c718f5ff86fbe54d7263ebb7",
+  "original_sha256": "415936696473c3a29d4a8ed6b74ad3b631623b77ce59f1de61d26b277d69d54e",
+  "replay_sha256": "415936696473c3a29d4a8ed6b74ad3b631623b77ce59f1de61d26b277d69d54e"
+}
