@@ -1,0 +1,7 @@
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact assembly and independent Sylvester replay PASS strict positivity lower 262800839/50000000000000
+Analytic and source hypotheses remain separate obligations.
+PASS_TERMINAL_TRANSPORT_RECONCILIATION odd 33 262800839/50000000000000
