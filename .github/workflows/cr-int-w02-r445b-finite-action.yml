@@ -1,0 +1,75 @@
+name: CR-INT W02 R4.45b finite action pilot
+on:
+  push:
+    branches: [research/cr-int-w02-r445b-finite-action]
+    paths: ['.github/workflows/cr-int-w02-r445b-finite-action.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        parity: [even, odd]
+        part: [first, last]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONINTMAXSTRDIGITS: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits
+            custody/ee/generated/sources/cr_int_t1d_bq/bq_action.py
+            custody/T1D-archives/parts/CR-INT-T1D-BO-reproducibility.zip
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch original action and accepted tail receipts
+        shell: bash
+        run: |
+          set -euo pipefail
+          if test "${{ matrix.parity }}" = even; then
+            refs="3a3b96344b7f63c4996e7d31e52c193f31ee02dd d18aa867cc64ca8d2b139c77470af30040cb7e8a"
+          else
+            refs="07bf6e185d81561bea8502e33b3773519b3b8f0e bdeab62ca70948e9d53e16b3cca720241fa442e6 503de659a7c1a55d9dd988006d8b93edbca41aec 2fd0f354191214d9925057e6177caca4a144afa7 94fa653323a6750135217f943dbccb33a2b4c02e 121e6d329e2d4ca623b57eb7cacf1fc510e7e996 40fec50994b14fe8f6cade6d2eddb334de64af11"
+          fi
+          for ref in $refs; do git fetch --no-tags --depth=1 origin "$ref"; done
+      - name: Replay original finite action pilot
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5
+          out=custody/w02-int/r445b-finite-action/${{ matrix.parity }}/${{ matrix.part }}
+          mkdir -p "$out"
+          python -m pip freeze > "$out/environment.txt"
+          python -m py_compile custody/w02-int/audits/w02_r445b_finite_action.py
+          python custody/w02-int/audits/w02_r445b_finite_action.py "$out" "${{ matrix.parity }}" "${{ matrix.part }}" 2>&1 | tee "$out/audit.log"
+      - name: Preserve finite action receipts
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=custody/w02-int/r445b-finite-action/${{ matrix.parity }}/${{ matrix.part }}
+          test -d "$out" || exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="research/cr-int-w02-r445b-finite-action-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${{ matrix.parity }}-${{ matrix.part }}"
+          git switch -c "$branch"
+          git add --sparse -f "$out/"
+          git commit -m "W02 R4.45b ${{ matrix.parity }} ${{ matrix.part }} finite action evidence ${GITHUB_RUN_ID}"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w02-int-r445b-${{ matrix.parity }}-${{ matrix.part }}
+          path: custody/w02-int/r445b-finite-action/${{ matrix.parity }}/${{ matrix.part }}/
