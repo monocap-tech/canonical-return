@@ -1,0 +1,211 @@
+{
+  "status": "PASS_TAIL_BINARY_REHASH",
+  "mode": "tail-hashes",
+  "promotion": "WITHHELD",
+  "checks": [
+    {
+      "parity": "even",
+      "label": "head",
+      "sha256": "b86c2da00625fff15633a722bfd104322c9cd10114bf537b9562ddac846671b7",
+      "commit": "d18aa867cc64ca8d2b139c77470af30040cb7e8a"
+    },
+    {
+      "parity": "even",
+      "label": "BU-0",
+      "sha256": "17d3462b8fee98edc8feb90860a6d6bd0ff782de260ae00e97718c0a7e25c767",
+      "commit": "d18aa867cc64ca8d2b139c77470af30040cb7e8a"
+    },
+    {
+      "parity": "even",
+      "label": "BZ-16",
+      "sha256": "866d54a74ac97685f045fb2d62deba9da9c33416086ea10ebddc768d11bc0306",
+      "commit": "d18aa867cc64ca8d2b139c77470af30040cb7e8a"
+    },
+    {
+      "parity": "even",
+      "label": "CA-32",
+      "sha256": "330110eedca824954a887732efa7004f0431c6bfb0aa442e7e2bb56182f4188a",
+      "commit": "d18aa867cc64ca8d2b139c77470af30040cb7e8a"
+    },
+    {
+      "parity": "even",
+      "label": "r42",
+      "sha256": "7a4ac61b5c341e47147a523272bae038007a938cab68f640465593a689e698c4",
+      "commit": "d18aa867cc64ca8d2b139c77470af30040cb7e8a"
+    },
+    {
+      "parity": "even",
+      "label": "r47",
+      "sha256": "66813adadf07c4c0f557f35687d61be165c6615409f222cd9640aaec3c4d0e2f",
+      "commit": "d18aa867cc64ca8d2b139c77470af30040cb7e8a"
+    },
+    {
+      "parity": "even",
+      "label": "r4112",
+      "sha256": "65671791e48a55c195d7ae1d8de9600836d75a74b7f03a450fee7fa31cb588c6",
+      "commit": "d18aa867cc64ca8d2b139c77470af30040cb7e8a"
+    },
+    {
+      "parity": "even",
+      "label": "r415",
+      "sha256": "8972966b0ae6514c1601f1d74ac9cd594a3ec0ea86a0197edc9a15e1adce9e2c",
+      "commit": "d18aa867cc64ca8d2b139c77470af30040cb7e8a"
+    },
+    {
+      "parity": "even",
+      "label": "final-extension",
+      "sha256": "cda4a5b5bddf2cc6a53f474d95d9f81bbf68c9b3746d13b6e80b84f150c200d3",
+      "commit": "d18aa867cc64ca8d2b139c77470af30040cb7e8a"
+    },
+    {
+      "parity": "odd",
+      "label": "head",
+      "sha256": "4fab1c73c4ce1f22b61f9fae1d9e7bf29425ae60e82f91583a2a8f3ffcc61be7",
+      "commit": "40fec50994b14fe8f6cade6d2eddb334de64af11"
+    },
+    {
+      "parity": "odd",
+      "label": "BQ-0",
+      "sha256": "a322c8ad649aa859c818c280d048f61817b5abdbe758aa52d0a9c0c0078cd0b8",
+      "commit": "40fec50994b14fe8f6cade6d2eddb334de64af11"
+    },
+    {
+      "parity": "odd",
+      "label": "BY-16",
+      "sha256": "dc602996d03b3e11697d282ba7f7490547e4a92fa6947cb93fc429888c9a9f61",
+      "commit": "40fec50994b14fe8f6cade6d2eddb334de64af11"
+    },
+    {
+      "parity": "odd",
+      "label": "BY-32",
+      "sha256": "5a974a9b1797bf1b470d950c057db2d09c1d6e07bbefff41dc7c0d0dd652f228",
+      "commit": "40fec50994b14fe8f6cade6d2eddb334de64af11"
+    },
+    {
+      "parity": "odd",
+      "label": "CA-48",
+      "sha256": "37ceb7550793fd5594389a9d2f61c3f1058c38034ef5a6835c7d4280e7e1031b",
+      "commit": "40fec50994b14fe8f6cade6d2eddb334de64af11"
+    },
+    {
+      "parity": "odd",
+      "label": "cm",
+      "sha256": "0e7200bae92ee970facdcf01b8084a93d58b096437c83917c445da11cabdabc8",
+      "commit": "40fec50994b14fe8f6cade6d2eddb334de64af11"
+    },
+    {
+      "parity": "odd",
+      "label": "co",
+      "sha256": "c8efaf2c2ffac69ba60c305c312c1c671942de5e4d24f9ce27afed9621eeec04",
+      "commit": "40fec50994b14fe8f6cade6d2eddb334de64af11"
+    },
+    {
+      "parity": "odd",
+      "label": "cq",
+      "sha256": "0bf679f1edd9ff60152d907b2040bf77748c12986f2ab09638775fbc8f4f5b66",
+      "commit": "40fec50994b14fe8f6cade6d2eddb334de64af11"
+    },
+    {
+      "parity": "odd",
+      "label": "cr",
+      "sha256": "dbbcaf77bfc299beece9375813ba1ed37333a6ee6ecd0b5b0fca4db288fbe2a8",
+      "commit": "40fec50994b14fe8f6cade6d2eddb334de64af11"
+    },
+    {
+      "parity": "odd",
+      "label": "ct",
+      "sha256": "259dd1ef682a550c754b5a27bad05515adb0ddea871f47ccca4f1fdaa312e08d",
+      "commit": "40fec50994b14fe8f6cade6d2eddb334de64af11"
+    },
+    {
+      "parity": "odd",
+      "label": "cv",
+      "sha256": "32cdc2d8b4123ad85cf75bf8011c2b20eb169dcf89699a31e4c39478bf25d0b3",
+      "commit": "40fec50994b14fe8f6cade6d2eddb334de64af11"
+    },
+    {
+      "parity": "odd",
+      "label": "cy",
+      "sha256": "52541908e62f1941b92f2068163f821d47b9bfe9746a731ed2d97fa40528de66",
+      "commit": "40fec50994b14fe8f6cade6d2eddb334de64af11"
+    },
+    {
+      "parity": "odd",
+      "label": "da",
+      "sha256": "bddf400e9c691723f3ddbd55b0771f8150aa83f29a1dd0308361547d5624dcfe",
+      "commit": "40fec50994b14fe8f6cade6d2eddb334de64af11"
+    },
+    {
+      "parity": "odd",
+      "label": "db",
+      "sha256": "ad7280249332be413908635b135c40c8b609e87df41e7b4486284effaa6f8894",
+      "commit": "40fec50994b14fe8f6cade6d2eddb334de64af11"
+    },
+    {
+      "parity": "odd",
+      "label": "dc",
+      "sha256": "e8e00d6338f524291155f20b5bed53892b44d418e81c201c64739c64ee6ac0c7",
+      "commit": "40fec50994b14fe8f6cade6d2eddb334de64af11"
+    },
+    {
+      "parity": "odd",
+      "label": "de",
+      "sha256": "010a95baab90ae39c8a705cfabbd9f61caf613fa79ef9430571327ee901c2d61",
+      "commit": "40fec50994b14fe8f6cade6d2eddb334de64af11"
+    },
+    {
+      "parity": "odd",
+      "label": "dg",
+      "sha256": "672c4204cc3f039b4c460673e29682a01c5105a8b7588fd5b5ba9fc172415f30",
+      "commit": "40fec50994b14fe8f6cade6d2eddb334de64af11"
+    },
+    {
+      "parity": "odd",
+      "label": "di",
+      "sha256": "aba27a9413797c792c9c2fc6022b94125297b442e2c61a385eb8dcbb2e72f710",
+      "commit": "40fec50994b14fe8f6cade6d2eddb334de64af11"
+    },
+    {
+      "parity": "odd",
+      "label": "dk",
+      "sha256": "4942d63d7b47009512469baebf740c531e3c6cb76f954ec6a471e8911ecdf7bd",
+      "commit": "40fec50994b14fe8f6cade6d2eddb334de64af11"
+    },
+    {
+      "parity": "odd",
+      "label": "dn",
+      "sha256": "360e5d3d08e45ed51b443c2e3afe0ad604caa86051bb59d576b0cbf7026e935c",
+      "commit": "40fec50994b14fe8f6cade6d2eddb334de64af11"
+    },
+    {
+      "parity": "odd",
+      "label": "ds",
+      "sha256": "6d5a4ca7d1b0d413dfee7cd83f0dd3be67a4091967d225b1082505f876caad84",
+      "commit": "40fec50994b14fe8f6cade6d2eddb334de64af11"
+    },
+    {
+      "parity": "odd",
+      "label": "du",
+      "sha256": "7b724d3561a28b32a9e15c8d0ac1c831af3c65ad4788b19732994cbf4740f73d",
+      "commit": "40fec50994b14fe8f6cade6d2eddb334de64af11"
+    },
+    {
+      "parity": "odd",
+      "label": "dv",
+      "sha256": "0d02b1608a313d3bd0892a5f2532ac0f03654092d8191927864a7d6fad843d9d",
+      "commit": "40fec50994b14fe8f6cade6d2eddb334de64af11"
+    },
+    {
+      "parity": "odd",
+      "label": "final-extension",
+      "sha256": "3733f953d48c4f1502fc83c3a08b561e708a4e25a9ce42ec6b87a18e3188d6eb",
+      "commit": "40fec50994b14fe8f6cade6d2eddb334de64af11"
+    },
+    {
+      "parity": "odd",
+      "label": "kernel",
+      "sha256": "ada30cbaa6032440b7b105a6241a3c4da1cfeaa4a70b49df715fa5675b9fdbf4",
+      "commit": "40fec50994b14fe8f6cade6d2eddb334de64af11"
+    }
+  ]
+}
