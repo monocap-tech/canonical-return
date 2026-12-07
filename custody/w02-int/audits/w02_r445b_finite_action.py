@@ -14,7 +14,7 @@ def git(ref,path):return subprocess.check_output(['git','show',ref+':'+path])
 def npz(b):
     with np.load(io.BytesIO(b),allow_pickle=False) as q:return {k:q[k] for k in q.files}
 def rat(a):return F(str(a))
-from math import isqrt
+from math import isqrt,lcm
 def obj(a):return np.vectorize(int,otypes=[object])(a)
 def norm(a,s):
     k=sum(int(v)**2 for v in a.flat);t=isqrt(k);return F(t+(t*t<k),s)
@@ -83,17 +83,25 @@ try:
     assert sha(nr)==('387c5cb78c3a0f4ed93712f937a8131bb70473ef079a86ac95b2e4d5ff016adb' if p=='even' else 'e85263de1ccc4ae6d6e3dc8cbcea03850e628c23bbc2070e412b4a7eaf8e6953')
     head=npz(nr);joint=npz(jr)
     ids=np.asarray(merged['indices']);ix={int(v):i for i,v in enumerate(ids)};assert len(ix)==len(ids)
-    CS=int(merged['coefficient_scale']);assert CS==int(head['coefficient_scale'])==10**60
-    Cmat=np.zeros((len(ids),Y.shape[1]),dtype=object)
-    Cmat[[ix[int(k)] for k in joint['indices']],:d]=obj(head['coefficient'])
-    Cmat[:,d:d+merged['coefficient'].shape[1]]=obj(merged['coefficient'])
-    ec=rat(head['coefficient_error'])+rat(merged['coefficient_error'])
+    banks=[(joint['indices'],head,0,d),(ids,merged,d,d+merged['coefficient'].shape[1])]
     if p=='odd':
         raw=git('121e6d329e2d4ca623b57eb7cacf1fc510e7e996','custody/w02-int/kernel-pilot/odd_kernel_corrector.npz')
         assert blob(raw)=='3e57b83839176ed9b7ee3f4d313199295e202ded'
-        k=npz(raw);ks=int(k['coefficient_scale']);assert CS%ks==0
-        Cmat[[ix[int(v)] for v in k['indices']],487:]=obj(k['coefficient'])*(CS//ks)
-        ec+=rat(k['coefficient_error'])
+        k=npz(raw);banks.append((k['indices'],k,487,503))
+    scales=[int(a['coefficient_scale']) for _,a,_,_ in banks]
+    assert all(v>0 for v in scales)
+    CS=lcm(*scales)
+    Cmat=np.zeros((len(ids),Y.shape[1]),dtype=object);ec=F(0)
+    for (indices,a,lo,hi),scale in zip(banks,scales):
+        rows=[ix[int(v)] for v in indices];c=obj(a['coefficient'])
+        assert c.shape==(len(rows),hi-lo) and len(set(rows))==len(rows)
+        Cmat[rows,lo:hi]=c*(CS//scale)
+        # Exact rational identity, not rounded conversion.
+        assert np.array_equal(Cmat[rows,lo:hi]*scale,c*CS)
+        assert rat(a['coefficient_error'])>=0
+        ec+=rat(a['coefficient_error'])
+    r.update(coefficient_source_scales=list(map(str,scales)),common_coefficient_scale=str(CS),literal_scale_conversion='PASS');save()
+    print('exact coefficient scale conversion PASS',p,scales,CS,flush=True)
     # Reconcile ALL source coefficient radii against the sum used above.
     tc='d18aa867cc64ca8d2b139c77470af30040cb7e8a' if p=='even' else '40fec50994b14fe8f6cade6d2eddb334de64af11'
     tr=json.loads(git(tc,f'custody/w02-int/r445-structured-tails/{p}/result.json'));assert tr['status']=='PASS_ORIGINAL_STRUCTURED_TAILS'
