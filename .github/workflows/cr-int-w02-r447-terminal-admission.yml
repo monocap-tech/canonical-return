@@ -1,0 +1,62 @@
+name: CR-INT W02 R4.47 terminal conditional admission
+on:
+  push:
+    branches: [research/cr-int-w02-r447-terminal-admission]
+    paths: ['.github/workflows/cr-int-w02-r447-terminal-admission.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  admission:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONINTMAXSTRDIGITS: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits/w02_r447_terminal_admission.py
+            custody/w02-int/r447-terminal-admission/manifest.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch frozen receipt commits
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -c 'import json; m=json.load(open("custody/w02-int/r447-terminal-admission/manifest.json")); print("\n".join(sorted({m["parent"]}|{x["commit"] for x in m["receipts"]})))' > /tmp/r447-refs
+          while read -r ref; do git fetch --no-tags --depth=1 origin "$ref"; done < /tmp/r447-refs
+      - name: Verify terminal conditional admission
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=custody/w02-int/r447-terminal-admission/native
+          mkdir -p "$out"
+          python --version > "$out/environment.txt"
+          python custody/w02-int/audits/w02_r447_terminal_admission.py "$out" 2>&1 | tee "$out/audit.log"
+      - name: Preserve conditional admission receipt
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=custody/w02-int/r447-terminal-admission/native
+          test -f "$out/result.json" || exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="research/cr-int-w02-r447-terminal-admission-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git add --sparse -f "$out/"
+          git commit -m "W02 R4.47 terminal conditional admission evidence ${GITHUB_RUN_ID}"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w02-r447-terminal-admission
+          path: custody/w02-int/r447-terminal-admission/native/
