@@ -1,0 +1,7 @@
+exact CRT gram (262144, 5) (262144, 5) primes 5
+exact CRT gram (262144, 5) (262144, 5) primes 5
+exact CRT gram (262144, 5) (262144, 5) primes 5
+exact CRT gram (262144, 5) (262144, 5) primes 5
+exact assembly and independent Sylvester replay PASS strict positivity lower 1853597699/5000000000000
+Analytic and source hypotheses remain separate obligations.
+PASS_TERMINAL_TRANSPORT_RECONCILIATION even 5 1853597699/5000000000000
