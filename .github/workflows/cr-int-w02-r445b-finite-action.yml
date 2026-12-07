@@ -1,4 +1,4 @@
-name: CR-INT W02 R4.45b.1 exact-scale finite action pilot
+name: CR-INT W02 R4.45b.2 full interior finite action traversal
 on:
   push:
     branches: [research/cr-int-w02-r445b-finite-action]
@@ -11,10 +11,39 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parity: [even, odd]
-        part: [first, last]
+        include:
+          - parity: even
+            part: '256-4352'
+            range: '256:4352'
+          - parity: even
+            part: '4352-7937'
+            range: '4352:7937'
+          - parity: odd
+            part: '256-4352'
+            range: '256:4352'
+          - parity: odd
+            part: '4352-8448'
+            range: '4352:8448'
+          - parity: odd
+            part: '8448-12544'
+            range: '8448:12544'
+          - parity: odd
+            part: '12544-16640'
+            range: '12544:16640'
+          - parity: odd
+            part: '16640-20736'
+            range: '16640:20736'
+          - parity: odd
+            part: '20736-24832'
+            range: '20736:24832'
+          - parity: odd
+            part: '24832-28928'
+            range: '24832:28928'
+          - parity: odd
+            part: '28928-32512'
+            range: '28928:32512'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     env:
       OPENBLAS_NUM_THREADS: '2'
       PYTHONUNBUFFERED: '1'
@@ -40,7 +69,7 @@ jobs:
             refs="07bf6e185d81561bea8502e33b3773519b3b8f0e bdeab62ca70948e9d53e16b3cca720241fa442e6 503de659a7c1a55d9dd988006d8b93edbca41aec 2fd0f354191214d9925057e6177caca4a144afa7 94fa653323a6750135217f943dbccb33a2b4c02e 121e6d329e2d4ca623b57eb7cacf1fc510e7e996 40fec50994b14fe8f6cade6d2eddb334de64af11"
           fi
           for ref in $refs; do git fetch --no-tags --depth=1 origin "$ref"; done
-      - name: Replay original finite action pilot
+      - name: Replay original finite action interior
         shell: bash
         run: |
           set -euo pipefail
@@ -49,7 +78,7 @@ jobs:
           mkdir -p "$out"
           python -m pip freeze > "$out/environment.txt"
           python -m py_compile custody/w02-int/audits/w02_r445b_finite_action.py
-          python custody/w02-int/audits/w02_r445b_finite_action.py "$out" "${{ matrix.parity }}" "${{ matrix.part }}" 2>&1 | tee "$out/audit.log"
+          python custody/w02-int/audits/w02_r445b_finite_action.py "$out" "${{ matrix.parity }}" "${{ matrix.range }}" 2>&1 | tee "$out/audit.log"
       - name: Preserve finite action receipts
         if: always()
         shell: bash
