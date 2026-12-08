@@ -1,0 +1,11 @@
+AM PASS: 16384 cells, 48 signed translations, exact upper ||A|| < 399/50 = 7.98
+min h 39499328 max h 100000000 max ratio (diagnostic) 7.9796475323000635
+mode 23744 certified floor 53/1000000
+mode 23800 certified floor 2409/1000000
+mode 24000 certified floor 10777/1000000
+mode 27400 certified floor 35817/250000
+AM PASS: conditional high coercivity >1/20000 at n>=23744; negative index <=23744 (<=11872 each parity).
+pole T 5143 error 9/8388608 1.0728836059570312e-06
+pole R 12811 error 57/33554432 1.6987323760986328e-06
+pole P 960 error 1/2097152 4.76837158203125e-07
+BJ directed pole vectors PASS 1

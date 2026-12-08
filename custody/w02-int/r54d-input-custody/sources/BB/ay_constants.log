@@ -1,0 +1,3 @@
+AY joint parity 0 deficit 5080 surplus 12619 constant exclusions 1
+AY joint parity 1 deficit 5143 surplus 12811 constant exclusions 0
+AY exact-rational constants PASS; no spectral sign claimed by this script

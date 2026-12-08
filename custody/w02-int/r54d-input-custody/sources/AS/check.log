@@ -1,0 +1,3 @@
+AS exact logged beta check PASS 0 1410746592311722636797880585/1414678551949591842234826752 constraints 1375
+AS exact logged beta check PASS 1 78996315630962480771141441145/79221954822995941847138828288 constraints 1380
+AS combined conditional negative-index upper bound 2755 physical margin >=1/1000

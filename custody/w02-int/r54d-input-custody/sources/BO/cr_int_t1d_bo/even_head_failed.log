@@ -1,0 +1,9 @@
+EM remainder bounds 37766618438079587110 / 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 25112348883502270910 / 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+Traceback (most recent call last):
+  File "/mnt/data/cr_int_t1d_bo/bo_head.py", line 41, in <module>
+    T=F0@Y;TS=FS*YS;V=rnd(np.linalg.solve(fl(G,GS),fl(T,TS)));nV=norm(V,S);nY=norm(Y,YS);trace=lambda a,b:sum(int(x)*int(y) for x,y in zip(a.flat,b.flat));YY=F(trace(Y,Y),YS**2);cross=F(trace(V,T),S*TS);vv=F(trace(V,G@V),GS*S*S);upper=YY-2*cross+vv+2*nV*eF*nY+eG*nV*nV
+                                                   ~~^^^^^^
+  File "/mnt/data/cr_int_t1d_bo/bo_head.py", line 13, in fl
+    def fl(a,s=S):return np.array(a,float)/s
+                         ~~~~~~~~^^^^^^^^^
+OverflowError: int too large to convert to float

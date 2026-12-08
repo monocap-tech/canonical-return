@@ -1,0 +1,16 @@
+EM remainder bounds 37766618438079587110 / 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 25112348883502270910 / 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+bn 34 inherited hashes PASS
+bm 10 inherited hashes PASS
+bl 45 inherited hashes PASS
+bk 22 inherited hashes PASS
+even 8037 high precision signed rectangular/square overlap checks PASS
+even 16384 tail exact inequality PASS 1.3076448218961989e-07
+even 65536 tail exact inequality PASS 3.7132357480101285e-13
+even 262144 tail exact inequality PASS 1.3766964174177997e-18
+even 1048576 tail exact inequality PASS 5.2281131217098406e-24
+odd 8340 high precision signed rectangular/square overlap checks PASS
+odd 16384 tail exact inequality PASS 1.1300533182533009e-07
+odd 65536 tail exact inequality PASS 3.2587785164664765e-13
+odd 262144 tail exact inequality PASS 1.2099907223012601e-18
+odd 1048576 tail exact inequality PASS 4.596052302072965e-24
+BO recorded rational acceptance and custody PASS

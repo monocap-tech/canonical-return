@@ -1,0 +1,9 @@
+BB exact relative parity 0 factor 3/5 row error 2761/500000000 NOT CERTIFIED pivots 2
+BB exact relative parity 0 factor 13/20 row error 4599/800000000 PASS pivots 64
+BB exact relative accepted 0 13/20
+BB exact relative parity 1 factor 3/5 row error 3103/625000000 NOT CERTIFIED pivots 0
+BB exact relative parity 1 factor 13/20 row error 10337/2000000000 NOT CERTIFIED pivots 0
+BB exact relative parity 1 factor 7/10 row error 43/8000000 NOT CERTIFIED pivots 0
+BB exact relative parity 1 factor 3/4 row error 11167/2000000000 NOT CERTIFIED pivots 0
+BB exact relative parity 1 factor 4/5 row error 14469/2500000000 PASS pivots 64
+BB exact relative accepted 1 4/5
