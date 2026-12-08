@@ -1,0 +1,81 @@
+name: CR-INT W02 R5.3a physical Gram exact integer
+on:
+  push:
+    branches: [research/cr-int-w02-r53a-physical-gram-exact]
+    paths: ['.github/workflows/cr-int-w02-r53a-physical-gram-exact.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  gram:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - parity: even
+            evidence: f97042969c00f7c1dc4850f3fe549badb726bdf7
+            historical: 38d8ab8787016e013a7e6a7e852373f7cd70fed8
+          - parity: odd
+            evidence: 6922d2cf2ebbb103d5dde875b2fb34920d553f07
+            historical: ee5d6ae0c5de799d1a8b5544d344aeb0248cd497
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '4'
+      NUMBA_NUM_THREADS: '4'
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits
+            custody/T1D-archives/parts/CR-INT-T1D-BA-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BD-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BK-reproducibility.zip
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.evidence }}
+          path: reconstruction-evidence
+          sparse-checkout: custody/w02-int/r435-bk-reconstruction/${{ matrix.parity }}
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.historical }}
+          path: historical-gram-evidence
+          sparse-checkout: custody/w02-int/r436-physical-gram/${{ matrix.parity }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Regenerate physical Gram and verify strict bounds
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.2.6 scipy==1.15.3 numba==0.61.2
+          out=custody/w02-int/r53a-physical-gram-exact/${{ matrix.parity }}
+          mkdir -p "$out"
+          python -m pip freeze > "$out/environment.txt"
+          python -m py_compile custody/w02-int/audits/w02_r53a_physical_gram_exact.py
+          python custody/w02-int/audits/w02_r53a_physical_gram_exact.py "$out" "${{ matrix.parity }}" 2>&1 | tee "$out/audit.log"
+      - name: Preserve Gram evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=custody/w02-int/r53a-physical-gram-exact/${{ matrix.parity }}
+          test -f "$out/result.json" || exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="research/cr-int-w02-r53a-physical-gram-exact-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${{ matrix.parity }}"
+          git switch -c "$branch"
+          git add --sparse -f "$out/"
+          git commit -m "W02 R5.3a Gram ${{ matrix.parity }} evidence ${GITHUB_RUN_ID}"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w02-int-r53a-physical-gram-exact-${{ matrix.parity }}
+          path: custody/w02-int/r53a-physical-gram-exact/${{ matrix.parity }}/
