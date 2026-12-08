@@ -1,0 +1,69 @@
+EM remainder bounds 37766618438079587110 / 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 25112348883502270910 / 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+directed Fourier averages columns 4
+directed Fourier averages columns 8
+directed Fourier averages columns 12
+directed Fourier averages columns 16
+directed Fourier averages columns 20
+directed Fourier averages columns 24
+directed Fourier averages columns 28
+directed Fourier averages columns 32
+directed Fourier averages columns 33
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131073, 33) (131073, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact shift overlay complete 4.196926309851705e-06
+exact CRT gram (39793, 33) (39793, 33) primes 6
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+exact CRT gram (131072, 33) (131072, 33) primes 5
+PASS_PRODUCER exact continuous checkpoint 8a2c243b180575ac0a9d59b489e23f09cf00b12a07b00bd45167e93c083a444d
+PASS_LITERAL_CONTINUOUS_INTEGER_REPLAY
