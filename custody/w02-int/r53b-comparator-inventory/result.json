@@ -1,0 +1,5513 @@
+{
+  "status": "PASS_COMPARATOR_SOURCE_INVENTORY",
+  "scope": "authenticated historical comparator source census; no numerical acceptance",
+  "archives": {
+    "BA": {
+      "pin": "82b22301416f6c99c6682a1b8f5cb3d6ff7ab3bd",
+      "parts": 1,
+      "python_members": 33
+    },
+    "BD": {
+      "pin": "9338ddf46e24310e257190b6ea0ffa09fe9c8805",
+      "parts": 1,
+      "python_members": 41
+    },
+    "BI": {
+      "pin": "607c09bcf342690c305ebb2e5902d167d380e403",
+      "parts": 1,
+      "python_members": 19
+    },
+    "BK": {
+      "pin": "805fa6a91f0bdb9dbfffde06a9c8a774df744c0ef7b1df74690447e0454669ac",
+      "parts": 4,
+      "python_members": 6
+    }
+  },
+  "sources": [
+    {
+      "archive": "BA",
+      "member": "am_high.py",
+      "sha256": "a3053c0873b5aba479e37dc9061e7ad32f8a345bd0aa958a49790a6ac9ba7f93",
+      "git_blob": "300b2ea068e14adcd7c08838b793a14e8fcbda63",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BA",
+      "member": "am_prime.py",
+      "sha256": "69e634c770c40f4182294db823954795e50833374558582596b2cc5ab313d0e9",
+      "git_blob": "2d61e7a2aefa8c299160a8aca60afbc13bfec809",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BA",
+      "member": "aq_scan.py",
+      "sha256": "3fb25ac434407a7b93d5c64117ca96ac8b9e916498e420ad1c517656778e1aad",
+      "git_blob": "e270760a1f06ac2952ac2110014b79d7e0dfe607",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BA",
+      "member": "ar_signed.py",
+      "sha256": "2ad96e4f61f59d86449f83af12beec414ee89caa26e64e284740f0421587dc2d",
+      "git_blob": "bd707c95d87fae99d476ead654d6f9402a8f46bd",
+      "definitions": [
+        {
+          "name": "norm_bound",
+          "line": 20,
+          "end": 25
+        },
+        {
+          "name": "square_bound",
+          "line": 26,
+          "end": 31
+        },
+        {
+          "name": "exact_dot",
+          "line": 32,
+          "end": 39
+        }
+      ],
+      "matmul": [
+        {
+          "line": 36,
+          "text": "C=A.astype(np.float64)@B.astype(np.float64)"
+        }
+      ],
+      "calls": [
+        {
+          "line": 33,
+          "function": "square_bound",
+          "text": "a=square_bound(A,1); b=square_bound(B,0)"
+        },
+        {
+          "line": 33,
+          "function": "square_bound",
+          "text": "a=square_bound(A,1); b=square_bound(B,0)"
+        },
+        {
+          "line": 78,
+          "function": "eigh",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False); keep=ev<=.997; ev=ev[keep]; V=V[:,keep]"
+        },
+        {
+          "line": 84,
+          "function": "exact_dot",
+          "text": "gram=exact_dot(Q.T,Q); gram.flat[::k+1]-=S*S"
+        },
+        {
+          "line": 36,
+          "function": "A.astype",
+          "text": "C=A.astype(np.float64)@B.astype(np.float64)"
+        },
+        {
+          "line": 36,
+          "function": "B.astype",
+          "text": "C=A.astype(np.float64)@B.astype(np.float64)"
+        },
+        {
+          "line": 85,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(gram),S*S);del gram"
+        },
+        {
+          "line": 86,
+          "function": "exact_dot",
+          "text": "residual=exact_dot(M,Q)-Q*lam"
+        },
+        {
+          "line": 87,
+          "function": "norm_bound",
+          "text": "eps=F(norm_bound(residual),S*S);del residual"
+        },
+        {
+          "line": 78,
+          "function": "M.astype",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False); keep=ev<=.997; ev=ev[keep]; V=V[:,keep]"
+        }
+      ],
+      "dynamic": []
+    },
+    {
+      "archive": "BA",
+      "member": "as_whiten.py",
+      "sha256": "bd06fb53506a70311e25f27557f61decaf4804a8849c84e8c2e394a0272b48b2",
+      "git_blob": "8adfd22babfaa5c8a060fc46ded2bf52dc6ab6ee",
+      "definitions": [],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 54,
+          "function": "eigh",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 58,
+          "function": "exact_dot",
+          "text": "gram=exact_dot(Q.T,Q);gram.flat[::dim+1]-=S*S"
+        },
+        {
+          "line": 46,
+          "function": "square_bound",
+          "text": "sq+=square_bound(C,1);assert sq<2**63"
+        },
+        {
+          "line": 47,
+          "function": "exact_dot",
+          "text": "prod+=exact_dot(C,C.T)"
+        },
+        {
+          "line": 59,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(gram),S*S);del gram"
+        },
+        {
+          "line": 60,
+          "function": "exact_dot",
+          "text": "res=exact_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*S);del res"
+        },
+        {
+          "line": 60,
+          "function": "norm_bound",
+          "text": "res=exact_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*S);del res"
+        },
+        {
+          "line": 54,
+          "function": "M.astype",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 7,
+          "text": "exec(Path('ar_signed.py').read_text().split('counts=[]')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BA",
+      "member": "au_exterior.py",
+      "sha256": "bc82337f1d86bb4d7381223108334c1f2acdf23bd6a88ef4fbac8508bbc765a5",
+      "git_blob": "efb666b6da149ddacc070b5d80b110d5a2b9226d",
+      "definitions": [],
+      "matmul": [
+        {
+          "line": 71,
+          "text": "for _ in range(degree-1):vf=lf+J@vf"
+        }
+      ],
+      "calls": [
+        {
+          "line": 77,
+          "function": "exact_dot",
+          "text": "cross=exact_dot(V.T,Lext)"
+        },
+        {
+          "line": 78,
+          "function": "exact_dot",
+          "text": "quad=exact_dot(V.T,HV)"
+        },
+        {
+          "line": 87,
+          "function": "eigh",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 91,
+          "function": "exact_dot",
+          "text": "gram=exact_dot(Q.T,Q);gram.flat[::dim+1]-=S*S"
+        },
+        {
+          "line": 47,
+          "function": "square_bound",
+          "text": "sq+=square_bound(C,1);assert sq<2**63"
+        },
+        {
+          "line": 48,
+          "function": "exact_dot",
+          "text": "prod+=exact_dot(C,C.T)"
+        },
+        {
+          "line": 70,
+          "function": "Lext.astype",
+          "text": "vf=Lext.astype(float)/S; lf=vf.copy()"
+        },
+        {
+          "line": 75,
+          "function": "norm_bound",
+          "text": "nv=F(norm_bound(V),U)"
+        },
+        {
+          "line": 76,
+          "function": "exact_dot",
+          "text": "HV=exact_dot(H,V)//U"
+        },
+        {
+          "line": 92,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(gram),S*S);del gram"
+        },
+        {
+          "line": 93,
+          "function": "exact_dot",
+          "text": "res=exact_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*S);del res"
+        },
+        {
+          "line": 93,
+          "function": "norm_bound",
+          "text": "res=exact_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*S);del res"
+        },
+        {
+          "line": 69,
+          "function": "H.astype",
+          "text": "J=-H.astype(float)/S;J.flat[::m+1]+=1"
+        },
+        {
+          "line": 87,
+          "function": "M.astype",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 7,
+          "text": "exec(Path('ar_signed.py').read_text().split('counts=[]')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BA",
+      "member": "av_check.py",
+      "sha256": "e5a03c82e60995bcee60376130bcaff8a0ca3702b35536d149544bdc974300a0",
+      "git_blob": "a50d91f5a8a109252a7c57be5a71d424f5ed138c",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BA",
+      "member": "av_inverse.py",
+      "sha256": "be9d3be1af6b4922a1035bed32836f5fbe521d950e0a240a4b46364aeaee0153",
+      "git_blob": "2000b4c17e5b7c5a4492a0210c482f7084684074",
+      "definitions": [],
+      "matmul": [
+        {
+          "line": 64,
+          "text": "dot=hi.astype(float)@Vf;assert np.all(abs(dot)<2**53) and np.all(dot==dot.astype(np.int64))"
+        },
+        {
+          "line": 77,
+          "text": "dot=CT[:,l:l+256].T.astype(float)@Vf"
+        }
+      ],
+      "calls": [
+        {
+          "line": 60,
+          "function": "V.astype",
+          "text": "Vf=V.astype(float);colsum=np.zeros(m,dtype=np.int64);maxrow=0"
+        },
+        {
+          "line": 84,
+          "function": "eigh",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 88,
+          "function": "exact_dot",
+          "text": "gram=exact_dot(Q.T,Q);gram.flat[::dim+1]-=Qs*Qs"
+        },
+        {
+          "line": 63,
+          "function": "square_bound",
+          "text": "hi=Hgrid[l:l+256].astype(np.int64);hsq=square_bound(hi,1);assert hsq*vsq<2**106"
+        },
+        {
+          "line": 89,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(gram),Qs*Qs);del gram"
+        },
+        {
+          "line": 90,
+          "function": "exact_dot",
+          "text": "res=exact_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 90,
+          "function": "norm_bound",
+          "text": "res=exact_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 64,
+          "function": "hi.astype",
+          "text": "dot=hi.astype(float)@Vf;assert np.all(abs(dot)<2**53) and np.all(dot==dot.astype(np.int64))"
+        },
+        {
+          "line": 73,
+          "function": "square_bound",
+          "text": "for l in range(0,m,128):csq=max(csq,square_bound(CT[:,l:l+128].T.astype(np.int64),1))"
+        },
+        {
+          "line": 77,
+          "function": "CT[:, l:l + 256].T.astype",
+          "text": "dot=CT[:,l:l+256].T.astype(float)@Vf"
+        },
+        {
+          "line": 84,
+          "function": "M.astype",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 52,
+          "function": "CT[:, l:l + 256].astype",
+          "text": "vv=cho_solve(cf,CT[:,l:l+256].astype(float)/S,check_finite=False)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 4,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BA",
+      "member": "av_low.py",
+      "sha256": "31dfee0db419ea5733140c875ff6c7324d0ec872e1b38fd595e337a6b24cfb53",
+      "git_blob": "fe270c1c959d3e09663415266ea819b743996037",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": [
+        {
+          "line": 6,
+          "text": "exec(Path('aq_scan.py').read_text().split('weights=[]; tables=[]')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BA",
+      "member": "aw_joint.py",
+      "sha256": "dabd4a207d28acceb8af14b7acf2bd14c5558bd96a6ab468772b628369c230bd",
+      "git_blob": "97a36f06776d1fa82dd1013f0f12ab9f860d04e3",
+      "definitions": [],
+      "matmul": [
+        {
+          "line": 67,
+          "text": "V=V0@V[:,ev<=.98];n=V.shape[1]"
+        },
+        {
+          "line": 66,
+          "text": "ev,V=eigh(V0.T@mf@V0,check_finite=False)"
+        },
+        {
+          "line": 64,
+          "text": "_,U0=eigh(xf@xf.T+100*(yf@yf.T),check_finite=False)"
+        },
+        {
+          "line": 66,
+          "text": "ev,V=eigh(V0.T@mf@V0,check_finite=False)"
+        },
+        {
+          "line": 64,
+          "text": "_,U0=eigh(xf@xf.T+100*(yf@yf.T),check_finite=False)"
+        }
+      ],
+      "calls": [
+        {
+          "line": 32,
+          "function": "exact_dot",
+          "text": "dot=exact_dot(Q.T,A)"
+        },
+        {
+          "line": 64,
+          "function": "eigh",
+          "text": "_,U0=eigh(xf@xf.T+100*(yf@yf.T),check_finite=False)"
+        },
+        {
+          "line": 66,
+          "function": "eigh",
+          "text": "ev,V=eigh(V0.T@mf@V0,check_finite=False)"
+        },
+        {
+          "line": 69,
+          "function": "exact_dot",
+          "text": "G=exact_dot(Q.T,Q);G.flat[::n+1]-=U*U"
+        },
+        {
+          "line": 72,
+          "function": "exact_dot",
+          "text": "A=exact_dot(M,Q);A=A//S"
+        },
+        {
+          "line": 73,
+          "function": "exact_dot",
+          "text": "B=exact_dot(Q.T,A)"
+        },
+        {
+          "line": 54,
+          "function": "exact_dot",
+          "text": "M-=exact_dot(Z,Z.T)//S"
+        },
+        {
+          "line": 56,
+          "function": "exact_dot",
+          "text": "X-=exact_dot(Z,Xs)//S"
+        },
+        {
+          "line": 58,
+          "function": "exact_dot",
+          "text": "Y-=exact_dot(Z,Ys)//S"
+        },
+        {
+          "line": 63,
+          "function": "X.astype",
+          "text": "xf=X.astype(float)/S;yf=Y.astype(float)/S;mf=M.astype(float)/S"
+        },
+        {
+          "line": 63,
+          "function": "Y.astype",
+          "text": "xf=X.astype(float)/S;yf=Y.astype(float)/S;mf=M.astype(float)/S"
+        },
+        {
+          "line": 63,
+          "function": "M.astype",
+          "text": "xf=X.astype(float)/S;yf=Y.astype(float)/S;mf=M.astype(float)/S"
+        },
+        {
+          "line": 70,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(G),U*U);assert delta<1"
+        },
+        {
+          "line": 33,
+          "function": "norm_bound",
+          "text": "v=F(norm_bound(dot),U*S)+(1+delta)*err"
+        },
+        {
+          "line": 75,
+          "function": "norm_bound",
+          "text": "beta=(F(norm_bound(B),U*U)+lowerr+(1+delta)*eta)/(1-delta)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 7,
+          "text": "exec(Path('as_whiten.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BA",
+      "member": "aw_low.py",
+      "sha256": "def95fd8f5ccd4e54e4777bd9bb5b7859cdc2ac1c718f5ff86fbe54d7263ebb7",
+      "git_blob": "01ee71a85bda95fc41832b1fd6cf36935ff4b656",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": [
+        {
+          "line": 6,
+          "text": "exec(Path('aq_scan.py').read_text().split('weights=[]; tables=[]')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BA",
+      "member": "ax_arithmetic.py",
+      "sha256": "7e76c90ec87334199a05cc2be14c8122ee1a0bc63096091d4b54aa2d2190ccb0",
+      "git_blob": "1fe4d33b9cb4664ea9908363727170dd6bbd323c",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": [
+        {
+          "line": 8,
+          "text": "exec(Path('aq_scan.py').read_text().split('weights=[]; tables=[]')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BA",
+      "member": "ay_check.py",
+      "sha256": "a25f4103bb2a9127c7da63be90e94b69a2f71057b9c72c07d9626d637481908e",
+      "git_blob": "043e233b13abcd4aabaa2961f467914ecde5a779",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BA",
+      "member": "ay_constants.py",
+      "sha256": "a4bfebe28146f09d26e82d2f6caf691230dfafc3848908e039589723b51ab10c",
+      "git_blob": "3d0c8644111bd5ff0ac05c7e4b2fae171f52acdc",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BA",
+      "member": "ay_joint.py",
+      "sha256": "5ff8c06db9f48dd1d589410fb2bed1296e925337bbcc687150b29c5f492bc6cc",
+      "git_blob": "0d6ce5920401febcca2023bb719c80c52a8eed5b",
+      "definitions": [],
+      "matmul": [
+        {
+          "line": 106,
+          "text": "GV=Gmat.astype(float)@Vf"
+        },
+        {
+          "line": 68,
+          "text": "dot=hi.astype(float)@Vf;assert np.all(abs(dot)<2**53) and np.all(dot==dot.astype(np.int64))"
+        },
+        {
+          "line": 81,
+          "text": "dot=CT[:,l:l+256].T.astype(float)@Vf"
+        }
+      ],
+      "calls": [
+        {
+          "line": 64,
+          "function": "V.astype",
+          "text": "Vf=V.astype(float);colsum=np.zeros(m,dtype=np.int64);maxrow=0"
+        },
+        {
+          "line": 113,
+          "function": "exact_dot",
+          "text": "gain=exact_dot(Lmat.T,Lmat)"
+        },
+        {
+          "line": 120,
+          "function": "eigh",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 124,
+          "function": "exact_dot",
+          "text": "gram=exact_dot(Q.T,Q);gram.flat[::dim+1]-=Qs*Qs"
+        },
+        {
+          "line": 67,
+          "function": "square_bound",
+          "text": "hi=Hgrid[l:l+256].astype(np.int64);hsq=square_bound(hi,1);assert hsq*vsq<2**106"
+        },
+        {
+          "line": 106,
+          "function": "Gmat.astype",
+          "text": "GV=Gmat.astype(float)@Vf"
+        },
+        {
+          "line": 112,
+          "function": "norm_bound",
+          "text": "nl=F(norm_bound(Lmat),SA)"
+        },
+        {
+          "line": 125,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(gram),Qs*Qs);del gram"
+        },
+        {
+          "line": 126,
+          "function": "exact_dot",
+          "text": "res=exact_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 126,
+          "function": "norm_bound",
+          "text": "res=exact_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 68,
+          "function": "hi.astype",
+          "text": "dot=hi.astype(float)@Vf;assert np.all(abs(dot)<2**53) and np.all(dot==dot.astype(np.int64))"
+        },
+        {
+          "line": 77,
+          "function": "square_bound",
+          "text": "for l in range(0,m,128):csq=max(csq,square_bound(CT[:,l:l+128].T.astype(np.int64),1))"
+        },
+        {
+          "line": 81,
+          "function": "CT[:, l:l + 256].T.astype",
+          "text": "dot=CT[:,l:l+256].T.astype(float)@Vf"
+        },
+        {
+          "line": 105,
+          "function": "square_bound",
+          "text": "assert square_bound(Gmat,1)*vsq<2**106"
+        },
+        {
+          "line": 120,
+          "function": "M.astype",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 56,
+          "function": "CT[:, l:l + 256].astype",
+          "text": "vv=cho_solve(cf,CT[:,l:l+256].astype(float)/S,check_finite=False)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 4,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BA",
+      "member": "ay_metric.py",
+      "sha256": "39c14f2a98f8bf9438de7abe1641ae2a3c95ad02b08196bdc78698847eacc27f",
+      "git_blob": "cfcb0fcc6ff699429eaa448d8e3ed14792f66448",
+      "definitions": [
+        {
+          "name": "split_dot",
+          "line": 120,
+          "end": 125
+        }
+      ],
+      "matmul": [
+        {
+          "line": 113,
+          "text": "GV=Gmat.astype(float)@Vf"
+        },
+        {
+          "line": 68,
+          "text": "dot=hi.astype(float)@Vf;assert np.all(abs(dot)<2**53) and np.all(dot==dot.astype(np.int64))"
+        },
+        {
+          "line": 81,
+          "text": "dot=CT[:,l:l+256].T.astype(float)@Vf"
+        }
+      ],
+      "calls": [
+        {
+          "line": 64,
+          "function": "V.astype",
+          "text": "Vf=V.astype(float);colsum=np.zeros(m,dtype=np.int64);maxrow=0"
+        },
+        {
+          "line": 134,
+          "function": "solve",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 152,
+          "function": "eigh",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 156,
+          "function": "exact_dot",
+          "text": "gram=exact_dot(Q.T,Q);gram.flat[::dim+1]-=Qs*Qs"
+        },
+        {
+          "line": 67,
+          "function": "square_bound",
+          "text": "hi=Hgrid[l:l+256].astype(np.int64);hsq=square_bound(hi,1);assert hsq*vsq<2**106"
+        },
+        {
+          "line": 113,
+          "function": "Gmat.astype",
+          "text": "GV=Gmat.astype(float)@Vf"
+        },
+        {
+          "line": 123,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 123,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 136,
+          "function": "norm_bound",
+          "text": "nz=F(norm_bound(Zi),Zs)"
+        },
+        {
+          "line": 137,
+          "function": "split_dot",
+          "text": "F1=split_dot(Lmat.T,Zi)//Zs"
+        },
+        {
+          "line": 138,
+          "function": "split_dot",
+          "text": "F2=split_dot(Dmat,Zi)//Zs"
+        },
+        {
+          "line": 139,
+          "function": "split_dot",
+          "text": "F3=split_dot(Zi.T,F2)//Zs"
+        },
+        {
+          "line": 157,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(gram),Qs*Qs);del gram"
+        },
+        {
+          "line": 158,
+          "function": "exact_dot",
+          "text": "res=exact_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 158,
+          "function": "norm_bound",
+          "text": "res=exact_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 68,
+          "function": "hi.astype",
+          "text": "dot=hi.astype(float)@Vf;assert np.all(abs(dot)<2**53) and np.all(dot==dot.astype(np.int64))"
+        },
+        {
+          "line": 77,
+          "function": "square_bound",
+          "text": "for l in range(0,m,128):csq=max(csq,square_bound(CT[:,l:l+128].T.astype(np.int64),1))"
+        },
+        {
+          "line": 81,
+          "function": "CT[:, l:l + 256].T.astype",
+          "text": "dot=CT[:,l:l+256].T.astype(float)@Vf"
+        },
+        {
+          "line": 98,
+          "function": "M.astype",
+          "text": "_,near=evp(M.astype(float)/S,subset_by_value=(.94,1.60),check_finite=False)"
+        },
+        {
+          "line": 112,
+          "function": "square_bound",
+          "text": "assert square_bound(Gmat,1)*vsq<2**106"
+        },
+        {
+          "line": 121,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 134,
+          "function": "Dmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 134,
+          "function": "Lmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 152,
+          "function": "M.astype",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 56,
+          "function": "CT[:, l:l + 256].astype",
+          "text": "vv=cho_solve(cf,CT[:,l:l+256].astype(float)/S,check_finite=False)"
+        },
+        {
+          "line": 121,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 121,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 4,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BA",
+      "member": "ay_postprocess.py",
+      "sha256": "acdb39ade2065c67ee1b561400dfc60bc04f58dcbb2d420519790b8fa3671112",
+      "git_blob": "f7028f5c0aa586f9b08048b0ba6e340c77630aa1",
+      "definitions": [
+        {
+          "name": "split_dot",
+          "line": 8,
+          "end": 13
+        }
+      ],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 17,
+          "function": "solve",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 19,
+          "function": "split_dot",
+          "text": "zg=split_dot(Zi,Zi.T)"
+        },
+        {
+          "line": 20,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 37,
+          "function": "eigh",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 41,
+          "function": "split_dot",
+          "text": "gram=split_dot(Q.T,Q);gram.flat[::dim+1]-=Qs*Qs"
+        },
+        {
+          "line": 11,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 11,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 22,
+          "function": "split_dot",
+          "text": "F1=split_dot(Lmat.T,Zi)//Zs"
+        },
+        {
+          "line": 23,
+          "function": "split_dot",
+          "text": "F2=split_dot(Dmat,Zi)//Zs"
+        },
+        {
+          "line": 24,
+          "function": "split_dot",
+          "text": "F3=split_dot(Zi.T,F2)//Zs"
+        },
+        {
+          "line": 42,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(gram),Qs*Qs);del gram"
+        },
+        {
+          "line": 43,
+          "function": "split_dot",
+          "text": "res=split_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 43,
+          "function": "norm_bound",
+          "text": "res=split_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 17,
+          "function": "Dmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 17,
+          "function": "Lmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 20,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 37,
+          "function": "M.astype",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 9,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 9,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 4,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BA",
+      "member": "ay_refined.py",
+      "sha256": "4a0a4017c5f13ad512bf616b44fcda0aaee0f7c376e3d689bac24b8200f3483c",
+      "git_blob": "bd93315ae24c9aabeb94a4c0b718339d5fc13860",
+      "definitions": [
+        {
+          "name": "split_dot",
+          "line": 120,
+          "end": 125
+        }
+      ],
+      "matmul": [
+        {
+          "line": 113,
+          "text": "GV=Gmat.astype(float)@Vf"
+        },
+        {
+          "line": 68,
+          "text": "dot=hi.astype(float)@Vf;assert np.all(abs(dot)<2**53) and np.all(dot==dot.astype(np.int64))"
+        },
+        {
+          "line": 81,
+          "text": "dot=CT[:,l:l+256].T.astype(float)@Vf"
+        }
+      ],
+      "calls": [
+        {
+          "line": 64,
+          "function": "V.astype",
+          "text": "Vf=V.astype(float);colsum=np.zeros(m,dtype=np.int64);maxrow=0"
+        },
+        {
+          "line": 135,
+          "function": "solve",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 137,
+          "function": "split_dot",
+          "text": "zg=split_dot(Zi,Zi.T)"
+        },
+        {
+          "line": 138,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 155,
+          "function": "eigh",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 159,
+          "function": "split_dot",
+          "text": "gram=split_dot(Q.T,Q);gram.flat[::dim+1]-=Qs*Qs"
+        },
+        {
+          "line": 67,
+          "function": "square_bound",
+          "text": "hi=Hgrid[l:l+256].astype(np.int64);hsq=square_bound(hi,1);assert hsq*vsq<2**106"
+        },
+        {
+          "line": 113,
+          "function": "Gmat.astype",
+          "text": "GV=Gmat.astype(float)@Vf"
+        },
+        {
+          "line": 123,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 123,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 140,
+          "function": "split_dot",
+          "text": "F1=split_dot(Lmat.T,Zi)//Zs"
+        },
+        {
+          "line": 141,
+          "function": "split_dot",
+          "text": "F2=split_dot(Dmat,Zi)//Zs"
+        },
+        {
+          "line": 142,
+          "function": "split_dot",
+          "text": "F3=split_dot(Zi.T,F2)//Zs"
+        },
+        {
+          "line": 160,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(gram),Qs*Qs);del gram"
+        },
+        {
+          "line": 161,
+          "function": "split_dot",
+          "text": "res=split_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 161,
+          "function": "norm_bound",
+          "text": "res=split_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 68,
+          "function": "hi.astype",
+          "text": "dot=hi.astype(float)@Vf;assert np.all(abs(dot)<2**53) and np.all(dot==dot.astype(np.int64))"
+        },
+        {
+          "line": 77,
+          "function": "square_bound",
+          "text": "for l in range(0,m,128):csq=max(csq,square_bound(CT[:,l:l+128].T.astype(np.int64),1))"
+        },
+        {
+          "line": 81,
+          "function": "CT[:, l:l + 256].T.astype",
+          "text": "dot=CT[:,l:l+256].T.astype(float)@Vf"
+        },
+        {
+          "line": 98,
+          "function": "M.astype",
+          "text": "_,near=evp(M.astype(float)/S,subset_by_value=(.94,1.60),check_finite=False)"
+        },
+        {
+          "line": 112,
+          "function": "square_bound",
+          "text": "assert square_bound(Gmat,1)*vsq<2**106"
+        },
+        {
+          "line": 121,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 135,
+          "function": "Dmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 135,
+          "function": "Lmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 138,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 155,
+          "function": "M.astype",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 56,
+          "function": "CT[:, l:l + 256].astype",
+          "text": "vv=cho_solve(cf,CT[:,l:l+256].astype(float)/S,check_finite=False)"
+        },
+        {
+          "line": 121,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 121,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 4,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BA",
+      "member": "az_arithmetic.py",
+      "sha256": "4e16d757d7842e6fc0cddea07fdcedd249a247adbb0559ba66f08b696b4f0319",
+      "git_blob": "b1ccb42caf27446b6f8197a45495642ffd57c0a7",
+      "definitions": [],
+      "matmul": [
+        {
+          "line": 36,
+          "text": "GV=Gmat.astype(float)@V[:,l:l+256].astype(float)"
+        }
+      ],
+      "calls": [
+        {
+          "line": 20,
+          "function": "eigh",
+          "text": "_,near=eigh(M.astype(float)/S,subset_by_value=(.94,1.60),check_finite=False)"
+        },
+        {
+          "line": 20,
+          "function": "M.astype",
+          "text": "_,near=eigh(M.astype(float)/S,subset_by_value=(.94,1.60),check_finite=False)"
+        },
+        {
+          "line": 33,
+          "function": "square_bound",
+          "text": "assert square_bound(Gmat,1)*vsq<2**106"
+        },
+        {
+          "line": 36,
+          "function": "Gmat.astype",
+          "text": "GV=Gmat.astype(float)@V[:,l:l+256].astype(float)"
+        },
+        {
+          "line": 36,
+          "function": "V[:, l:l + 256].astype",
+          "text": "GV=Gmat.astype(float)@V[:,l:l+256].astype(float)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 5,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BA",
+      "member": "az_base.py",
+      "sha256": "b618724e0eb5ab09cca0d7fa37747279e7fd4192274f131a1bbcfb8f0bc9b8a6",
+      "git_blob": "0206d2f57138567e3f6f7c7debb38792a3eec064",
+      "definitions": [],
+      "matmul": [
+        {
+          "line": 20,
+          "text": "dot=Vf[:,l:l+256].T@Vf"
+        },
+        {
+          "line": 28,
+          "text": "dot=hi.astype(float)@Vf;assert np.all(abs(dot)<2**53) and np.all(dot==dot.astype(np.int64))"
+        },
+        {
+          "line": 38,
+          "text": "dot=ci.astype(float)@Vf"
+        }
+      ],
+      "calls": [
+        {
+          "line": 18,
+          "function": "V.astype",
+          "text": "Vf=V.astype(float);t=monotonic();maxrow=0"
+        },
+        {
+          "line": 27,
+          "function": "square_bound",
+          "text": "hi=H[l:l+256].astype(np.int64);hsq=square_bound(hi,1);assert hsq*vsq<2**106"
+        },
+        {
+          "line": 28,
+          "function": "hi.astype",
+          "text": "dot=hi.astype(float)@Vf;assert np.all(abs(dot)<2**53) and np.all(dot==dot.astype(np.int64))"
+        },
+        {
+          "line": 38,
+          "function": "ci.astype",
+          "text": "dot=ci.astype(float)@Vf"
+        },
+        {
+          "line": 37,
+          "function": "square_bound",
+          "text": "ci=CT[:,l:l+256].T.astype(np.int64);assert square_bound(ci,1)*vsq<2**106"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 5,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BA",
+      "member": "az_check.py",
+      "sha256": "c39625763e761d0b58f40d20f3656616f85379b6872b9f4bd44ae6d96099ede0",
+      "git_blob": "ced181680881bd6baf4a9b7e5ceb69589be6ce5d",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BA",
+      "member": "az_combine.py",
+      "sha256": "cdea5ad0ee9d7bfa77eede9274460b8a7ba66545196b74d400b60665f638af8b",
+      "git_blob": "565502d03978e071088ca3ea04d162d04e96d8cb",
+      "definitions": [],
+      "matmul": [
+        {
+          "line": 24,
+          "text": "GV=Gf@V[:,l:l+256].astype(float)"
+        }
+      ],
+      "calls": [
+        {
+          "line": 22,
+          "function": "Gmat.astype",
+          "text": "Gf=Gmat.astype(float);Lmat=Fmat.copy()"
+        },
+        {
+          "line": 21,
+          "function": "square_bound",
+          "text": "assert square_bound(Gmat,1)*vsq<2**106"
+        },
+        {
+          "line": 24,
+          "function": "V[:, l:l + 256].astype",
+          "text": "GV=Gf@V[:,l:l+256].astype(float)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 5,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BA",
+      "member": "az_cross_checkpoint.py",
+      "sha256": "c152a1433107b6dd238ec465800120aebd637479b7bad6489d652fd848c773b9",
+      "git_blob": "e73be43a315de360ec36b8e7cf588e07026df352",
+      "definitions": [],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 18,
+          "function": "eigh",
+          "text": "M=np.load('az_base.npz')['M'];_,near=eigh(M.astype(float)/S,subset_by_value=(.94,1.60),check_finite=False)"
+        },
+        {
+          "line": 18,
+          "function": "M.astype",
+          "text": "M=np.load('az_base.npz')['M'];_,near=eigh(M.astype(float)/S,subset_by_value=(.94,1.60),check_finite=False)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 5,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BA",
+      "member": "az_fast_gram.py",
+      "sha256": "7a0e194b4a1155be6047a8a0c0cf694066a319660376e727bebf86bcdcc970a1",
+      "git_blob": "0cfa815d9dfb6198bbf9bd8c9397e624d9e0fff6",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BA",
+      "member": "az_prepare.py",
+      "sha256": "0302d47e667f2565c13fffd51b1930d7486f93f3311ef671a3680ec301704ccd",
+      "git_blob": "44c3db7441b9aaacefb1a2d6bd935f7fd64c9bc9",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": [
+        {
+          "line": 2,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BA",
+      "member": "az_solve.py",
+      "sha256": "8b88e445aac54d58a267d3a8ce9cd6b2ecf1125c8e48fe92cea57208bc6b393b",
+      "git_blob": "57077d3749e9df7334b93f95f6c1678d5e9975b9",
+      "definitions": [],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 17,
+          "function": "CT[:, l:l + 256].astype",
+          "text": "vv=cho_solve(cf,CT[:,l:l+256].astype(float)/S,check_finite=False)"
+        }
+      ],
+      "dynamic": []
+    },
+    {
+      "archive": "BA",
+      "member": "az_spotcheck.py",
+      "sha256": "a9d9240a9e17579722759637e36d12b2a51e25bd4427dc8c9dfff054dc325f1d",
+      "git_blob": "dd1590c6db9d8447e5656ca1dd6e170ba42a4c54",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BA",
+      "member": "ba_check.py",
+      "sha256": "9bd78fa31133333a06c1db2db33cc83290c7ea2d45540b4c1022107c972eeeac",
+      "git_blob": "654f4a57f0a32b2929db4df56b7b0c314800e70d",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BA",
+      "member": "ba_metric.py",
+      "sha256": "430a3f65ed00347733ab83d08bb26f294c35a69523719e0c6478c43e67ddda59",
+      "git_blob": "a22b2f63edfc19e14078a9e5991b2b8fb572eb00",
+      "definitions": [],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "r=2**13; hi=exact_dot(A//r,B);lo=exact_dot(A%r,B)"
+        },
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "r=2**13; hi=exact_dot(A//r,B);lo=exact_dot(A%r,B)"
+        },
+        {
+          "line": 8,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 12,
+          "function": "norm_bound",
+          "text": "def op(A,scale):return F(norm_bound(A),scale)"
+        },
+        {
+          "line": 8,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 8,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 15,
+          "function": "norm_bound",
+          "text": "return min(op(A,scale),F(root(norm_bound(g)),scale))"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 2,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BA",
+      "member": "ba_projected.py",
+      "sha256": "9b2894f91a7a28d02d081d69783597b1eaf570c979323b1e6b378758eb0a3727",
+      "git_blob": "2230232e2876cc8808ca2f0503b84ca8c835c1e2",
+      "definitions": [
+        {
+          "name": "split_dot",
+          "line": 8,
+          "end": 13
+        }
+      ],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 17,
+          "function": "solve",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 19,
+          "function": "split_dot",
+          "text": "zg=split_dot(Zi,Zi.T)"
+        },
+        {
+          "line": 20,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 37,
+          "function": "eigh",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 41,
+          "function": "split_dot",
+          "text": "gram=split_dot(Q.T,Q);gram.flat[::dim+1]-=Qs*Qs"
+        },
+        {
+          "line": 11,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 11,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 22,
+          "function": "split_dot",
+          "text": "F1=split_dot(Lmat.T,Zi)//Zs"
+        },
+        {
+          "line": 23,
+          "function": "split_dot",
+          "text": "F2=split_dot(Dmat,Zi)//Zs"
+        },
+        {
+          "line": 24,
+          "function": "split_dot",
+          "text": "F3=split_dot(Zi.T,F2)//Zs"
+        },
+        {
+          "line": 42,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(gram),Qs*Qs);del gram"
+        },
+        {
+          "line": 43,
+          "function": "split_dot",
+          "text": "res=split_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 43,
+          "function": "norm_bound",
+          "text": "res=split_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 46,
+          "function": "split_dot",
+          "text": "ZQ=split_dot(Zi,Q)//Qs;del Zi,Q"
+        },
+        {
+          "line": 49,
+          "function": "split_dot",
+          "text": "a=ZQ[:,:k];g=split_dot(a,a.T)"
+        },
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 17,
+          "function": "Dmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 17,
+          "function": "Lmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 20,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 37,
+          "function": "M.astype",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 9,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 9,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 50,
+          "function": "norm_bound",
+          "text": "nzq=F(ceilroot(norm_bound(g)),Zs)+F(ceilroot(a.size),Zs)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 4,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BA",
+      "member": "ba_schur.py",
+      "sha256": "eedfa6500072e9aa5fafc68419e788dd1121df4067ccab8268bff76cb9567b43",
+      "git_blob": "52944d4f8993869faf85738635ef6152dad8165f",
+      "definitions": [],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "r=2**13; hi=exact_dot(A//r,B);lo=exact_dot(A%r,B)"
+        },
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "r=2**13; hi=exact_dot(A//r,B);lo=exact_dot(A%r,B)"
+        },
+        {
+          "line": 8,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 12,
+          "function": "norm_bound",
+          "text": "def op(A,scale):return F(norm_bound(A),scale)"
+        },
+        {
+          "line": 35,
+          "function": "G.T.astype",
+          "text": "Yf=cho_solve(cf,G.T.astype(float)/SA,check_finite=False);Y=np.rint(Yf*U).astype(np.int64);del cf,hf,Yf;gc.collect()"
+        },
+        {
+          "line": 8,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 8,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 15,
+          "function": "norm_bound",
+          "text": "return min(op(A,scale),F(root(norm_bound(g)),scale))"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 2,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BA",
+      "member": "ba_schur_interrupted.py",
+      "sha256": "3f7e6de045b63507c73b2837b2db5417eefb5f92e8dd78773564f1ee99fb3823",
+      "git_blob": "0c012c0d75615d934d5e55a0cb1e576fb13a4980",
+      "definitions": [],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "r=2**13; hi=exact_dot(A//r,B);lo=exact_dot(A%r,B)"
+        },
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "r=2**13; hi=exact_dot(A//r,B);lo=exact_dot(A%r,B)"
+        },
+        {
+          "line": 8,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 12,
+          "function": "norm_bound",
+          "text": "def op(A,scale):return F(norm_bound(A),scale)"
+        },
+        {
+          "line": 35,
+          "function": "G.T.astype",
+          "text": "Yf=cho_solve(cf,G.T.astype(float)/SA,check_finite=False);Y=np.rint(Yf*U).astype(np.int64);del cf,hf,Yf;gc.collect()"
+        },
+        {
+          "line": 8,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 8,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 15,
+          "function": "norm_bound",
+          "text": "return min(op(A,scale),F(root(norm_bound(g)),scale))"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 2,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BA",
+      "member": "ba_spectrum.py",
+      "sha256": "3b962ea5f2031821480c9d20f8cdb62d3e2b9c0ce0ff0b30d2e76a622bf9cdd7",
+      "git_blob": "ffb5124ca75c67add74cf9f6f10af0d500342337",
+      "definitions": [
+        {
+          "name": "split_dot",
+          "line": 8,
+          "end": 13
+        }
+      ],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 17,
+          "function": "solve",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 19,
+          "function": "split_dot",
+          "text": "zg=split_dot(Zi,Zi.T)"
+        },
+        {
+          "line": 20,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 37,
+          "function": "eigh",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 41,
+          "function": "split_dot",
+          "text": "gram=split_dot(Q.T,Q);gram.flat[::dim+1]-=Qs*Qs"
+        },
+        {
+          "line": 11,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 11,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 22,
+          "function": "split_dot",
+          "text": "F1=split_dot(Lmat.T,Zi)//Zs"
+        },
+        {
+          "line": 23,
+          "function": "split_dot",
+          "text": "F2=split_dot(Dmat,Zi)//Zs"
+        },
+        {
+          "line": 24,
+          "function": "split_dot",
+          "text": "F3=split_dot(Zi.T,F2)//Zs"
+        },
+        {
+          "line": 42,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(gram),Qs*Qs);del gram"
+        },
+        {
+          "line": 43,
+          "function": "split_dot",
+          "text": "res=split_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 43,
+          "function": "norm_bound",
+          "text": "res=split_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 17,
+          "function": "Dmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 17,
+          "function": "Lmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 20,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 37,
+          "function": "M.astype",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 9,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 9,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 4,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BD",
+      "member": "am_high.py",
+      "sha256": "a3053c0873b5aba479e37dc9061e7ad32f8a345bd0aa958a49790a6ac9ba7f93",
+      "git_blob": "300b2ea068e14adcd7c08838b793a14e8fcbda63",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BD",
+      "member": "am_prime.py",
+      "sha256": "69e634c770c40f4182294db823954795e50833374558582596b2cc5ab313d0e9",
+      "git_blob": "2d61e7a2aefa8c299160a8aca60afbc13bfec809",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BD",
+      "member": "aq_scan.py",
+      "sha256": "3fb25ac434407a7b93d5c64117ca96ac8b9e916498e420ad1c517656778e1aad",
+      "git_blob": "e270760a1f06ac2952ac2110014b79d7e0dfe607",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BD",
+      "member": "ar_signed.py",
+      "sha256": "2ad96e4f61f59d86449f83af12beec414ee89caa26e64e284740f0421587dc2d",
+      "git_blob": "bd707c95d87fae99d476ead654d6f9402a8f46bd",
+      "definitions": [
+        {
+          "name": "norm_bound",
+          "line": 20,
+          "end": 25
+        },
+        {
+          "name": "square_bound",
+          "line": 26,
+          "end": 31
+        },
+        {
+          "name": "exact_dot",
+          "line": 32,
+          "end": 39
+        }
+      ],
+      "matmul": [
+        {
+          "line": 36,
+          "text": "C=A.astype(np.float64)@B.astype(np.float64)"
+        }
+      ],
+      "calls": [
+        {
+          "line": 33,
+          "function": "square_bound",
+          "text": "a=square_bound(A,1); b=square_bound(B,0)"
+        },
+        {
+          "line": 33,
+          "function": "square_bound",
+          "text": "a=square_bound(A,1); b=square_bound(B,0)"
+        },
+        {
+          "line": 78,
+          "function": "eigh",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False); keep=ev<=.997; ev=ev[keep]; V=V[:,keep]"
+        },
+        {
+          "line": 84,
+          "function": "exact_dot",
+          "text": "gram=exact_dot(Q.T,Q); gram.flat[::k+1]-=S*S"
+        },
+        {
+          "line": 36,
+          "function": "A.astype",
+          "text": "C=A.astype(np.float64)@B.astype(np.float64)"
+        },
+        {
+          "line": 36,
+          "function": "B.astype",
+          "text": "C=A.astype(np.float64)@B.astype(np.float64)"
+        },
+        {
+          "line": 85,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(gram),S*S);del gram"
+        },
+        {
+          "line": 86,
+          "function": "exact_dot",
+          "text": "residual=exact_dot(M,Q)-Q*lam"
+        },
+        {
+          "line": 87,
+          "function": "norm_bound",
+          "text": "eps=F(norm_bound(residual),S*S);del residual"
+        },
+        {
+          "line": 78,
+          "function": "M.astype",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False); keep=ev<=.997; ev=ev[keep]; V=V[:,keep]"
+        }
+      ],
+      "dynamic": []
+    },
+    {
+      "archive": "BD",
+      "member": "as_whiten.py",
+      "sha256": "bd06fb53506a70311e25f27557f61decaf4804a8849c84e8c2e394a0272b48b2",
+      "git_blob": "8adfd22babfaa5c8a060fc46ded2bf52dc6ab6ee",
+      "definitions": [],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 54,
+          "function": "eigh",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 58,
+          "function": "exact_dot",
+          "text": "gram=exact_dot(Q.T,Q);gram.flat[::dim+1]-=S*S"
+        },
+        {
+          "line": 46,
+          "function": "square_bound",
+          "text": "sq+=square_bound(C,1);assert sq<2**63"
+        },
+        {
+          "line": 47,
+          "function": "exact_dot",
+          "text": "prod+=exact_dot(C,C.T)"
+        },
+        {
+          "line": 59,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(gram),S*S);del gram"
+        },
+        {
+          "line": 60,
+          "function": "exact_dot",
+          "text": "res=exact_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*S);del res"
+        },
+        {
+          "line": 60,
+          "function": "norm_bound",
+          "text": "res=exact_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*S);del res"
+        },
+        {
+          "line": 54,
+          "function": "M.astype",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 7,
+          "text": "exec(Path('ar_signed.py').read_text().split('counts=[]')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BD",
+      "member": "au_exterior.py",
+      "sha256": "bc82337f1d86bb4d7381223108334c1f2acdf23bd6a88ef4fbac8508bbc765a5",
+      "git_blob": "efb666b6da149ddacc070b5d80b110d5a2b9226d",
+      "definitions": [],
+      "matmul": [
+        {
+          "line": 71,
+          "text": "for _ in range(degree-1):vf=lf+J@vf"
+        }
+      ],
+      "calls": [
+        {
+          "line": 77,
+          "function": "exact_dot",
+          "text": "cross=exact_dot(V.T,Lext)"
+        },
+        {
+          "line": 78,
+          "function": "exact_dot",
+          "text": "quad=exact_dot(V.T,HV)"
+        },
+        {
+          "line": 87,
+          "function": "eigh",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 91,
+          "function": "exact_dot",
+          "text": "gram=exact_dot(Q.T,Q);gram.flat[::dim+1]-=S*S"
+        },
+        {
+          "line": 47,
+          "function": "square_bound",
+          "text": "sq+=square_bound(C,1);assert sq<2**63"
+        },
+        {
+          "line": 48,
+          "function": "exact_dot",
+          "text": "prod+=exact_dot(C,C.T)"
+        },
+        {
+          "line": 70,
+          "function": "Lext.astype",
+          "text": "vf=Lext.astype(float)/S; lf=vf.copy()"
+        },
+        {
+          "line": 75,
+          "function": "norm_bound",
+          "text": "nv=F(norm_bound(V),U)"
+        },
+        {
+          "line": 76,
+          "function": "exact_dot",
+          "text": "HV=exact_dot(H,V)//U"
+        },
+        {
+          "line": 92,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(gram),S*S);del gram"
+        },
+        {
+          "line": 93,
+          "function": "exact_dot",
+          "text": "res=exact_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*S);del res"
+        },
+        {
+          "line": 93,
+          "function": "norm_bound",
+          "text": "res=exact_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*S);del res"
+        },
+        {
+          "line": 69,
+          "function": "H.astype",
+          "text": "J=-H.astype(float)/S;J.flat[::m+1]+=1"
+        },
+        {
+          "line": 87,
+          "function": "M.astype",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 7,
+          "text": "exec(Path('ar_signed.py').read_text().split('counts=[]')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BD",
+      "member": "av_check.py",
+      "sha256": "e5a03c82e60995bcee60376130bcaff8a0ca3702b35536d149544bdc974300a0",
+      "git_blob": "a50d91f5a8a109252a7c57be5a71d424f5ed138c",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BD",
+      "member": "av_inverse.py",
+      "sha256": "be9d3be1af6b4922a1035bed32836f5fbe521d950e0a240a4b46364aeaee0153",
+      "git_blob": "2000b4c17e5b7c5a4492a0210c482f7084684074",
+      "definitions": [],
+      "matmul": [
+        {
+          "line": 64,
+          "text": "dot=hi.astype(float)@Vf;assert np.all(abs(dot)<2**53) and np.all(dot==dot.astype(np.int64))"
+        },
+        {
+          "line": 77,
+          "text": "dot=CT[:,l:l+256].T.astype(float)@Vf"
+        }
+      ],
+      "calls": [
+        {
+          "line": 60,
+          "function": "V.astype",
+          "text": "Vf=V.astype(float);colsum=np.zeros(m,dtype=np.int64);maxrow=0"
+        },
+        {
+          "line": 84,
+          "function": "eigh",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 88,
+          "function": "exact_dot",
+          "text": "gram=exact_dot(Q.T,Q);gram.flat[::dim+1]-=Qs*Qs"
+        },
+        {
+          "line": 63,
+          "function": "square_bound",
+          "text": "hi=Hgrid[l:l+256].astype(np.int64);hsq=square_bound(hi,1);assert hsq*vsq<2**106"
+        },
+        {
+          "line": 89,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(gram),Qs*Qs);del gram"
+        },
+        {
+          "line": 90,
+          "function": "exact_dot",
+          "text": "res=exact_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 90,
+          "function": "norm_bound",
+          "text": "res=exact_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 64,
+          "function": "hi.astype",
+          "text": "dot=hi.astype(float)@Vf;assert np.all(abs(dot)<2**53) and np.all(dot==dot.astype(np.int64))"
+        },
+        {
+          "line": 73,
+          "function": "square_bound",
+          "text": "for l in range(0,m,128):csq=max(csq,square_bound(CT[:,l:l+128].T.astype(np.int64),1))"
+        },
+        {
+          "line": 77,
+          "function": "CT[:, l:l + 256].T.astype",
+          "text": "dot=CT[:,l:l+256].T.astype(float)@Vf"
+        },
+        {
+          "line": 84,
+          "function": "M.astype",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 52,
+          "function": "CT[:, l:l + 256].astype",
+          "text": "vv=cho_solve(cf,CT[:,l:l+256].astype(float)/S,check_finite=False)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 4,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BD",
+      "member": "av_low.py",
+      "sha256": "31dfee0db419ea5733140c875ff6c7324d0ec872e1b38fd595e337a6b24cfb53",
+      "git_blob": "fe270c1c959d3e09663415266ea819b743996037",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": [
+        {
+          "line": 6,
+          "text": "exec(Path('aq_scan.py').read_text().split('weights=[]; tables=[]')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BD",
+      "member": "aw_joint.py",
+      "sha256": "dabd4a207d28acceb8af14b7acf2bd14c5558bd96a6ab468772b628369c230bd",
+      "git_blob": "97a36f06776d1fa82dd1013f0f12ab9f860d04e3",
+      "definitions": [],
+      "matmul": [
+        {
+          "line": 67,
+          "text": "V=V0@V[:,ev<=.98];n=V.shape[1]"
+        },
+        {
+          "line": 66,
+          "text": "ev,V=eigh(V0.T@mf@V0,check_finite=False)"
+        },
+        {
+          "line": 64,
+          "text": "_,U0=eigh(xf@xf.T+100*(yf@yf.T),check_finite=False)"
+        },
+        {
+          "line": 66,
+          "text": "ev,V=eigh(V0.T@mf@V0,check_finite=False)"
+        },
+        {
+          "line": 64,
+          "text": "_,U0=eigh(xf@xf.T+100*(yf@yf.T),check_finite=False)"
+        }
+      ],
+      "calls": [
+        {
+          "line": 32,
+          "function": "exact_dot",
+          "text": "dot=exact_dot(Q.T,A)"
+        },
+        {
+          "line": 64,
+          "function": "eigh",
+          "text": "_,U0=eigh(xf@xf.T+100*(yf@yf.T),check_finite=False)"
+        },
+        {
+          "line": 66,
+          "function": "eigh",
+          "text": "ev,V=eigh(V0.T@mf@V0,check_finite=False)"
+        },
+        {
+          "line": 69,
+          "function": "exact_dot",
+          "text": "G=exact_dot(Q.T,Q);G.flat[::n+1]-=U*U"
+        },
+        {
+          "line": 72,
+          "function": "exact_dot",
+          "text": "A=exact_dot(M,Q);A=A//S"
+        },
+        {
+          "line": 73,
+          "function": "exact_dot",
+          "text": "B=exact_dot(Q.T,A)"
+        },
+        {
+          "line": 54,
+          "function": "exact_dot",
+          "text": "M-=exact_dot(Z,Z.T)//S"
+        },
+        {
+          "line": 56,
+          "function": "exact_dot",
+          "text": "X-=exact_dot(Z,Xs)//S"
+        },
+        {
+          "line": 58,
+          "function": "exact_dot",
+          "text": "Y-=exact_dot(Z,Ys)//S"
+        },
+        {
+          "line": 63,
+          "function": "X.astype",
+          "text": "xf=X.astype(float)/S;yf=Y.astype(float)/S;mf=M.astype(float)/S"
+        },
+        {
+          "line": 63,
+          "function": "Y.astype",
+          "text": "xf=X.astype(float)/S;yf=Y.astype(float)/S;mf=M.astype(float)/S"
+        },
+        {
+          "line": 63,
+          "function": "M.astype",
+          "text": "xf=X.astype(float)/S;yf=Y.astype(float)/S;mf=M.astype(float)/S"
+        },
+        {
+          "line": 70,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(G),U*U);assert delta<1"
+        },
+        {
+          "line": 33,
+          "function": "norm_bound",
+          "text": "v=F(norm_bound(dot),U*S)+(1+delta)*err"
+        },
+        {
+          "line": 75,
+          "function": "norm_bound",
+          "text": "beta=(F(norm_bound(B),U*U)+lowerr+(1+delta)*eta)/(1-delta)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 7,
+          "text": "exec(Path('as_whiten.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BD",
+      "member": "aw_low.py",
+      "sha256": "def95fd8f5ccd4e54e4777bd9bb5b7859cdc2ac1c718f5ff86fbe54d7263ebb7",
+      "git_blob": "01ee71a85bda95fc41832b1fd6cf36935ff4b656",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": [
+        {
+          "line": 6,
+          "text": "exec(Path('aq_scan.py').read_text().split('weights=[]; tables=[]')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BD",
+      "member": "ax_arithmetic.py",
+      "sha256": "7e76c90ec87334199a05cc2be14c8122ee1a0bc63096091d4b54aa2d2190ccb0",
+      "git_blob": "1fe4d33b9cb4664ea9908363727170dd6bbd323c",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": [
+        {
+          "line": 8,
+          "text": "exec(Path('aq_scan.py').read_text().split('weights=[]; tables=[]')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BD",
+      "member": "ay_check.py",
+      "sha256": "a25f4103bb2a9127c7da63be90e94b69a2f71057b9c72c07d9626d637481908e",
+      "git_blob": "043e233b13abcd4aabaa2961f467914ecde5a779",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BD",
+      "member": "ay_constants.py",
+      "sha256": "a4bfebe28146f09d26e82d2f6caf691230dfafc3848908e039589723b51ab10c",
+      "git_blob": "3d0c8644111bd5ff0ac05c7e4b2fae171f52acdc",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BD",
+      "member": "ay_joint.py",
+      "sha256": "5ff8c06db9f48dd1d589410fb2bed1296e925337bbcc687150b29c5f492bc6cc",
+      "git_blob": "0d6ce5920401febcca2023bb719c80c52a8eed5b",
+      "definitions": [],
+      "matmul": [
+        {
+          "line": 106,
+          "text": "GV=Gmat.astype(float)@Vf"
+        },
+        {
+          "line": 68,
+          "text": "dot=hi.astype(float)@Vf;assert np.all(abs(dot)<2**53) and np.all(dot==dot.astype(np.int64))"
+        },
+        {
+          "line": 81,
+          "text": "dot=CT[:,l:l+256].T.astype(float)@Vf"
+        }
+      ],
+      "calls": [
+        {
+          "line": 64,
+          "function": "V.astype",
+          "text": "Vf=V.astype(float);colsum=np.zeros(m,dtype=np.int64);maxrow=0"
+        },
+        {
+          "line": 113,
+          "function": "exact_dot",
+          "text": "gain=exact_dot(Lmat.T,Lmat)"
+        },
+        {
+          "line": 120,
+          "function": "eigh",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 124,
+          "function": "exact_dot",
+          "text": "gram=exact_dot(Q.T,Q);gram.flat[::dim+1]-=Qs*Qs"
+        },
+        {
+          "line": 67,
+          "function": "square_bound",
+          "text": "hi=Hgrid[l:l+256].astype(np.int64);hsq=square_bound(hi,1);assert hsq*vsq<2**106"
+        },
+        {
+          "line": 106,
+          "function": "Gmat.astype",
+          "text": "GV=Gmat.astype(float)@Vf"
+        },
+        {
+          "line": 112,
+          "function": "norm_bound",
+          "text": "nl=F(norm_bound(Lmat),SA)"
+        },
+        {
+          "line": 125,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(gram),Qs*Qs);del gram"
+        },
+        {
+          "line": 126,
+          "function": "exact_dot",
+          "text": "res=exact_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 126,
+          "function": "norm_bound",
+          "text": "res=exact_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 68,
+          "function": "hi.astype",
+          "text": "dot=hi.astype(float)@Vf;assert np.all(abs(dot)<2**53) and np.all(dot==dot.astype(np.int64))"
+        },
+        {
+          "line": 77,
+          "function": "square_bound",
+          "text": "for l in range(0,m,128):csq=max(csq,square_bound(CT[:,l:l+128].T.astype(np.int64),1))"
+        },
+        {
+          "line": 81,
+          "function": "CT[:, l:l + 256].T.astype",
+          "text": "dot=CT[:,l:l+256].T.astype(float)@Vf"
+        },
+        {
+          "line": 105,
+          "function": "square_bound",
+          "text": "assert square_bound(Gmat,1)*vsq<2**106"
+        },
+        {
+          "line": 120,
+          "function": "M.astype",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 56,
+          "function": "CT[:, l:l + 256].astype",
+          "text": "vv=cho_solve(cf,CT[:,l:l+256].astype(float)/S,check_finite=False)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 4,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BD",
+      "member": "ay_metric.py",
+      "sha256": "39c14f2a98f8bf9438de7abe1641ae2a3c95ad02b08196bdc78698847eacc27f",
+      "git_blob": "cfcb0fcc6ff699429eaa448d8e3ed14792f66448",
+      "definitions": [
+        {
+          "name": "split_dot",
+          "line": 120,
+          "end": 125
+        }
+      ],
+      "matmul": [
+        {
+          "line": 113,
+          "text": "GV=Gmat.astype(float)@Vf"
+        },
+        {
+          "line": 68,
+          "text": "dot=hi.astype(float)@Vf;assert np.all(abs(dot)<2**53) and np.all(dot==dot.astype(np.int64))"
+        },
+        {
+          "line": 81,
+          "text": "dot=CT[:,l:l+256].T.astype(float)@Vf"
+        }
+      ],
+      "calls": [
+        {
+          "line": 64,
+          "function": "V.astype",
+          "text": "Vf=V.astype(float);colsum=np.zeros(m,dtype=np.int64);maxrow=0"
+        },
+        {
+          "line": 134,
+          "function": "solve",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 152,
+          "function": "eigh",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 156,
+          "function": "exact_dot",
+          "text": "gram=exact_dot(Q.T,Q);gram.flat[::dim+1]-=Qs*Qs"
+        },
+        {
+          "line": 67,
+          "function": "square_bound",
+          "text": "hi=Hgrid[l:l+256].astype(np.int64);hsq=square_bound(hi,1);assert hsq*vsq<2**106"
+        },
+        {
+          "line": 113,
+          "function": "Gmat.astype",
+          "text": "GV=Gmat.astype(float)@Vf"
+        },
+        {
+          "line": 123,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 123,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 136,
+          "function": "norm_bound",
+          "text": "nz=F(norm_bound(Zi),Zs)"
+        },
+        {
+          "line": 137,
+          "function": "split_dot",
+          "text": "F1=split_dot(Lmat.T,Zi)//Zs"
+        },
+        {
+          "line": 138,
+          "function": "split_dot",
+          "text": "F2=split_dot(Dmat,Zi)//Zs"
+        },
+        {
+          "line": 139,
+          "function": "split_dot",
+          "text": "F3=split_dot(Zi.T,F2)//Zs"
+        },
+        {
+          "line": 157,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(gram),Qs*Qs);del gram"
+        },
+        {
+          "line": 158,
+          "function": "exact_dot",
+          "text": "res=exact_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 158,
+          "function": "norm_bound",
+          "text": "res=exact_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 68,
+          "function": "hi.astype",
+          "text": "dot=hi.astype(float)@Vf;assert np.all(abs(dot)<2**53) and np.all(dot==dot.astype(np.int64))"
+        },
+        {
+          "line": 77,
+          "function": "square_bound",
+          "text": "for l in range(0,m,128):csq=max(csq,square_bound(CT[:,l:l+128].T.astype(np.int64),1))"
+        },
+        {
+          "line": 81,
+          "function": "CT[:, l:l + 256].T.astype",
+          "text": "dot=CT[:,l:l+256].T.astype(float)@Vf"
+        },
+        {
+          "line": 98,
+          "function": "M.astype",
+          "text": "_,near=evp(M.astype(float)/S,subset_by_value=(.94,1.60),check_finite=False)"
+        },
+        {
+          "line": 112,
+          "function": "square_bound",
+          "text": "assert square_bound(Gmat,1)*vsq<2**106"
+        },
+        {
+          "line": 121,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 134,
+          "function": "Dmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 134,
+          "function": "Lmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 152,
+          "function": "M.astype",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 56,
+          "function": "CT[:, l:l + 256].astype",
+          "text": "vv=cho_solve(cf,CT[:,l:l+256].astype(float)/S,check_finite=False)"
+        },
+        {
+          "line": 121,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 121,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 4,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BD",
+      "member": "ay_postprocess.py",
+      "sha256": "acdb39ade2065c67ee1b561400dfc60bc04f58dcbb2d420519790b8fa3671112",
+      "git_blob": "f7028f5c0aa586f9b08048b0ba6e340c77630aa1",
+      "definitions": [
+        {
+          "name": "split_dot",
+          "line": 8,
+          "end": 13
+        }
+      ],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 17,
+          "function": "solve",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 19,
+          "function": "split_dot",
+          "text": "zg=split_dot(Zi,Zi.T)"
+        },
+        {
+          "line": 20,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 37,
+          "function": "eigh",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 41,
+          "function": "split_dot",
+          "text": "gram=split_dot(Q.T,Q);gram.flat[::dim+1]-=Qs*Qs"
+        },
+        {
+          "line": 11,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 11,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 22,
+          "function": "split_dot",
+          "text": "F1=split_dot(Lmat.T,Zi)//Zs"
+        },
+        {
+          "line": 23,
+          "function": "split_dot",
+          "text": "F2=split_dot(Dmat,Zi)//Zs"
+        },
+        {
+          "line": 24,
+          "function": "split_dot",
+          "text": "F3=split_dot(Zi.T,F2)//Zs"
+        },
+        {
+          "line": 42,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(gram),Qs*Qs);del gram"
+        },
+        {
+          "line": 43,
+          "function": "split_dot",
+          "text": "res=split_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 43,
+          "function": "norm_bound",
+          "text": "res=split_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 17,
+          "function": "Dmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 17,
+          "function": "Lmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 20,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 37,
+          "function": "M.astype",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 9,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 9,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 4,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BD",
+      "member": "ay_refined.py",
+      "sha256": "4a0a4017c5f13ad512bf616b44fcda0aaee0f7c376e3d689bac24b8200f3483c",
+      "git_blob": "bd93315ae24c9aabeb94a4c0b718339d5fc13860",
+      "definitions": [
+        {
+          "name": "split_dot",
+          "line": 120,
+          "end": 125
+        }
+      ],
+      "matmul": [
+        {
+          "line": 113,
+          "text": "GV=Gmat.astype(float)@Vf"
+        },
+        {
+          "line": 68,
+          "text": "dot=hi.astype(float)@Vf;assert np.all(abs(dot)<2**53) and np.all(dot==dot.astype(np.int64))"
+        },
+        {
+          "line": 81,
+          "text": "dot=CT[:,l:l+256].T.astype(float)@Vf"
+        }
+      ],
+      "calls": [
+        {
+          "line": 64,
+          "function": "V.astype",
+          "text": "Vf=V.astype(float);colsum=np.zeros(m,dtype=np.int64);maxrow=0"
+        },
+        {
+          "line": 135,
+          "function": "solve",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 137,
+          "function": "split_dot",
+          "text": "zg=split_dot(Zi,Zi.T)"
+        },
+        {
+          "line": 138,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 155,
+          "function": "eigh",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 159,
+          "function": "split_dot",
+          "text": "gram=split_dot(Q.T,Q);gram.flat[::dim+1]-=Qs*Qs"
+        },
+        {
+          "line": 67,
+          "function": "square_bound",
+          "text": "hi=Hgrid[l:l+256].astype(np.int64);hsq=square_bound(hi,1);assert hsq*vsq<2**106"
+        },
+        {
+          "line": 113,
+          "function": "Gmat.astype",
+          "text": "GV=Gmat.astype(float)@Vf"
+        },
+        {
+          "line": 123,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 123,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 140,
+          "function": "split_dot",
+          "text": "F1=split_dot(Lmat.T,Zi)//Zs"
+        },
+        {
+          "line": 141,
+          "function": "split_dot",
+          "text": "F2=split_dot(Dmat,Zi)//Zs"
+        },
+        {
+          "line": 142,
+          "function": "split_dot",
+          "text": "F3=split_dot(Zi.T,F2)//Zs"
+        },
+        {
+          "line": 160,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(gram),Qs*Qs);del gram"
+        },
+        {
+          "line": 161,
+          "function": "split_dot",
+          "text": "res=split_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 161,
+          "function": "norm_bound",
+          "text": "res=split_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 68,
+          "function": "hi.astype",
+          "text": "dot=hi.astype(float)@Vf;assert np.all(abs(dot)<2**53) and np.all(dot==dot.astype(np.int64))"
+        },
+        {
+          "line": 77,
+          "function": "square_bound",
+          "text": "for l in range(0,m,128):csq=max(csq,square_bound(CT[:,l:l+128].T.astype(np.int64),1))"
+        },
+        {
+          "line": 81,
+          "function": "CT[:, l:l + 256].T.astype",
+          "text": "dot=CT[:,l:l+256].T.astype(float)@Vf"
+        },
+        {
+          "line": 98,
+          "function": "M.astype",
+          "text": "_,near=evp(M.astype(float)/S,subset_by_value=(.94,1.60),check_finite=False)"
+        },
+        {
+          "line": 112,
+          "function": "square_bound",
+          "text": "assert square_bound(Gmat,1)*vsq<2**106"
+        },
+        {
+          "line": 121,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 135,
+          "function": "Dmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 135,
+          "function": "Lmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 138,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 155,
+          "function": "M.astype",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 56,
+          "function": "CT[:, l:l + 256].astype",
+          "text": "vv=cho_solve(cf,CT[:,l:l+256].astype(float)/S,check_finite=False)"
+        },
+        {
+          "line": 121,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 121,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 4,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BD",
+      "member": "az_arithmetic.py",
+      "sha256": "4e16d757d7842e6fc0cddea07fdcedd249a247adbb0559ba66f08b696b4f0319",
+      "git_blob": "b1ccb42caf27446b6f8197a45495642ffd57c0a7",
+      "definitions": [],
+      "matmul": [
+        {
+          "line": 36,
+          "text": "GV=Gmat.astype(float)@V[:,l:l+256].astype(float)"
+        }
+      ],
+      "calls": [
+        {
+          "line": 20,
+          "function": "eigh",
+          "text": "_,near=eigh(M.astype(float)/S,subset_by_value=(.94,1.60),check_finite=False)"
+        },
+        {
+          "line": 20,
+          "function": "M.astype",
+          "text": "_,near=eigh(M.astype(float)/S,subset_by_value=(.94,1.60),check_finite=False)"
+        },
+        {
+          "line": 33,
+          "function": "square_bound",
+          "text": "assert square_bound(Gmat,1)*vsq<2**106"
+        },
+        {
+          "line": 36,
+          "function": "Gmat.astype",
+          "text": "GV=Gmat.astype(float)@V[:,l:l+256].astype(float)"
+        },
+        {
+          "line": 36,
+          "function": "V[:, l:l + 256].astype",
+          "text": "GV=Gmat.astype(float)@V[:,l:l+256].astype(float)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 5,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BD",
+      "member": "az_base.py",
+      "sha256": "8d3e0a281b9c71d85d8e5f8fd0e0ae4c2fa1b196ba0fa5ee6242be0d1b2c88ec",
+      "git_blob": "3e5caf734ab8c37a5f68a8b4df47d8ed62a3930f",
+      "definitions": [],
+      "matmul": [
+        {
+          "line": 20,
+          "text": "dot=Vf[:,l:l+256].T@Vf"
+        },
+        {
+          "line": 28,
+          "text": "dot=hi.astype(float)@Vf;assert np.all(abs(dot)<2**53) and np.all(dot==dot.astype(np.int64))"
+        },
+        {
+          "line": 38,
+          "text": "dot=ci.astype(float)@Vf"
+        }
+      ],
+      "calls": [
+        {
+          "line": 18,
+          "function": "V.astype",
+          "text": "Vf=V.astype(float);t=monotonic();maxrow=0"
+        },
+        {
+          "line": 27,
+          "function": "square_bound",
+          "text": "hi=H[l:l+256].astype(np.int64);hsq=square_bound(hi,1);assert hsq*vsq<2**106"
+        },
+        {
+          "line": 28,
+          "function": "hi.astype",
+          "text": "dot=hi.astype(float)@Vf;assert np.all(abs(dot)<2**53) and np.all(dot==dot.astype(np.int64))"
+        },
+        {
+          "line": 38,
+          "function": "ci.astype",
+          "text": "dot=ci.astype(float)@Vf"
+        },
+        {
+          "line": 37,
+          "function": "square_bound",
+          "text": "ci=CT[:,l:l+256].T.astype(np.int64);assert square_bound(ci,1)*vsq<2**106"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 5,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BD",
+      "member": "az_check.py",
+      "sha256": "c39625763e761d0b58f40d20f3656616f85379b6872b9f4bd44ae6d96099ede0",
+      "git_blob": "ced181680881bd6baf4a9b7e5ceb69589be6ce5d",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BD",
+      "member": "az_combine.py",
+      "sha256": "d073f6a2d776a61efef1a6cec31acf4d61af870b9207acc3e8b1bb6307bff791",
+      "git_blob": "6306c06c730ee55a2eabf03c21c483a7735e5a8d",
+      "definitions": [],
+      "matmul": [
+        {
+          "line": 24,
+          "text": "GV=Gf@V[:,l:l+256].astype(float)"
+        }
+      ],
+      "calls": [
+        {
+          "line": 22,
+          "function": "Gmat.astype",
+          "text": "Gf=Gmat.astype(float);Lmat=Fmat.copy()"
+        },
+        {
+          "line": 21,
+          "function": "square_bound",
+          "text": "assert square_bound(Gmat,1)*vsq<2**106"
+        },
+        {
+          "line": 24,
+          "function": "V[:, l:l + 256].astype",
+          "text": "GV=Gf@V[:,l:l+256].astype(float)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 5,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BD",
+      "member": "az_cross_checkpoint.py",
+      "sha256": "e76c864c4a56a2936e42837253af07950464c4da6d1131d6f9c61a80754c138c",
+      "git_blob": "77c99fe20afe4d7f9c35b856f23aaf250c5e9e89",
+      "definitions": [],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 18,
+          "function": "eigh",
+          "text": "M=np.load('az_base.npz')['M'];_,near=eigh(M.astype(float)/S,subset_by_value=(.94,1.60),check_finite=False)"
+        },
+        {
+          "line": 18,
+          "function": "M.astype",
+          "text": "M=np.load('az_base.npz')['M'];_,near=eigh(M.astype(float)/S,subset_by_value=(.94,1.60),check_finite=False)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 5,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BD",
+      "member": "az_fast_gram.py",
+      "sha256": "d38c290a40cfe645b77e759c8e85813f92df3c21b3e650e3a21a57c974f8bc0a",
+      "git_blob": "d207efc8c904392151e2a0ca6fb0f3c7880d595e",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BD",
+      "member": "az_prepare.py",
+      "sha256": "c73498239f46882629ec1667c8fe11bb1a9e0bc3ee8b0f658a064a134dd1ee6d",
+      "git_blob": "03738a0ed7726c51fb72e3dee15d2bfae00ab804",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": [
+        {
+          "line": 2,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BD",
+      "member": "az_solve.py",
+      "sha256": "1774ba8ab7f71453162c3f8caddb4ddffa7f8a32269eec575ae2426f3fff0c2e",
+      "git_blob": "4d738229aee1e42b9931429ab7cd0c55a1a54c13",
+      "definitions": [],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 17,
+          "function": "CT[:, l:l + 256].astype",
+          "text": "vv=cho_solve(cf,CT[:,l:l+256].astype(float)/S,check_finite=False)"
+        }
+      ],
+      "dynamic": []
+    },
+    {
+      "archive": "BD",
+      "member": "az_spotcheck.py",
+      "sha256": "5d4dce9e6b28c5ac93945e099ec71f2d3b531c7baa31b2e8172f807c3c0867c5",
+      "git_blob": "0f06b5758be4582ba5e57c8d3f534d98c8eb1ce1",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BD",
+      "member": "ba_check.py",
+      "sha256": "9bd78fa31133333a06c1db2db33cc83290c7ea2d45540b4c1022107c972eeeac",
+      "git_blob": "654f4a57f0a32b2929db4df56b7b0c314800e70d",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BD",
+      "member": "ba_metric.py",
+      "sha256": "430a3f65ed00347733ab83d08bb26f294c35a69523719e0c6478c43e67ddda59",
+      "git_blob": "a22b2f63edfc19e14078a9e5991b2b8fb572eb00",
+      "definitions": [],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "r=2**13; hi=exact_dot(A//r,B);lo=exact_dot(A%r,B)"
+        },
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "r=2**13; hi=exact_dot(A//r,B);lo=exact_dot(A%r,B)"
+        },
+        {
+          "line": 8,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 12,
+          "function": "norm_bound",
+          "text": "def op(A,scale):return F(norm_bound(A),scale)"
+        },
+        {
+          "line": 8,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 8,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 15,
+          "function": "norm_bound",
+          "text": "return min(op(A,scale),F(root(norm_bound(g)),scale))"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 2,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BD",
+      "member": "ba_projected.py",
+      "sha256": "9b2894f91a7a28d02d081d69783597b1eaf570c979323b1e6b378758eb0a3727",
+      "git_blob": "2230232e2876cc8808ca2f0503b84ca8c835c1e2",
+      "definitions": [
+        {
+          "name": "split_dot",
+          "line": 8,
+          "end": 13
+        }
+      ],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 17,
+          "function": "solve",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 19,
+          "function": "split_dot",
+          "text": "zg=split_dot(Zi,Zi.T)"
+        },
+        {
+          "line": 20,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 37,
+          "function": "eigh",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 41,
+          "function": "split_dot",
+          "text": "gram=split_dot(Q.T,Q);gram.flat[::dim+1]-=Qs*Qs"
+        },
+        {
+          "line": 11,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 11,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 22,
+          "function": "split_dot",
+          "text": "F1=split_dot(Lmat.T,Zi)//Zs"
+        },
+        {
+          "line": 23,
+          "function": "split_dot",
+          "text": "F2=split_dot(Dmat,Zi)//Zs"
+        },
+        {
+          "line": 24,
+          "function": "split_dot",
+          "text": "F3=split_dot(Zi.T,F2)//Zs"
+        },
+        {
+          "line": 42,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(gram),Qs*Qs);del gram"
+        },
+        {
+          "line": 43,
+          "function": "split_dot",
+          "text": "res=split_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 43,
+          "function": "norm_bound",
+          "text": "res=split_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 46,
+          "function": "split_dot",
+          "text": "ZQ=split_dot(Zi,Q)//Qs;del Zi,Q"
+        },
+        {
+          "line": 49,
+          "function": "split_dot",
+          "text": "a=ZQ[:,:k];g=split_dot(a,a.T)"
+        },
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 17,
+          "function": "Dmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 17,
+          "function": "Lmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 20,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 37,
+          "function": "M.astype",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 9,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 9,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 50,
+          "function": "norm_bound",
+          "text": "nzq=F(ceilroot(norm_bound(g)),Zs)+F(ceilroot(a.size),Zs)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 4,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BD",
+      "member": "ba_schur.py",
+      "sha256": "e2a9e52fd77e933791caeb13c813c296d3577a5206c598241272002dad825238",
+      "git_blob": "b03cdd16da574bc0e2b2a36a25d16801c5ced5e9",
+      "definitions": [],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "r=2**13; hi=exact_dot(A//r,B);lo=exact_dot(A%r,B)"
+        },
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "r=2**13; hi=exact_dot(A//r,B);lo=exact_dot(A%r,B)"
+        },
+        {
+          "line": 8,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 12,
+          "function": "norm_bound",
+          "text": "def op(A,scale):return F(norm_bound(A),scale)"
+        },
+        {
+          "line": 35,
+          "function": "G.T.astype",
+          "text": "Yf=cho_solve(cf,G.T.astype(float)/SA,check_finite=False);Y=np.rint(Yf*U).astype(np.int64);del cf,hf,Yf;gc.collect()"
+        },
+        {
+          "line": 8,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 8,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 15,
+          "function": "norm_bound",
+          "text": "return min(op(A,scale),F(root(norm_bound(g)),scale))"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 2,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BD",
+      "member": "ba_schur_interrupted.py",
+      "sha256": "3f7e6de045b63507c73b2837b2db5417eefb5f92e8dd78773564f1ee99fb3823",
+      "git_blob": "0c012c0d75615d934d5e55a0cb1e576fb13a4980",
+      "definitions": [],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "r=2**13; hi=exact_dot(A//r,B);lo=exact_dot(A%r,B)"
+        },
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "r=2**13; hi=exact_dot(A//r,B);lo=exact_dot(A%r,B)"
+        },
+        {
+          "line": 8,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 12,
+          "function": "norm_bound",
+          "text": "def op(A,scale):return F(norm_bound(A),scale)"
+        },
+        {
+          "line": 35,
+          "function": "G.T.astype",
+          "text": "Yf=cho_solve(cf,G.T.astype(float)/SA,check_finite=False);Y=np.rint(Yf*U).astype(np.int64);del cf,hf,Yf;gc.collect()"
+        },
+        {
+          "line": 8,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 8,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 15,
+          "function": "norm_bound",
+          "text": "return min(op(A,scale),F(root(norm_bound(g)),scale))"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 2,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BD",
+      "member": "ba_spectrum.py",
+      "sha256": "3b962ea5f2031821480c9d20f8cdb62d3e2b9c0ce0ff0b30d2e76a622bf9cdd7",
+      "git_blob": "ffb5124ca75c67add74cf9f6f10af0d500342337",
+      "definitions": [
+        {
+          "name": "split_dot",
+          "line": 8,
+          "end": 13
+        }
+      ],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 17,
+          "function": "solve",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 19,
+          "function": "split_dot",
+          "text": "zg=split_dot(Zi,Zi.T)"
+        },
+        {
+          "line": 20,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 37,
+          "function": "eigh",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 41,
+          "function": "split_dot",
+          "text": "gram=split_dot(Q.T,Q);gram.flat[::dim+1]-=Qs*Qs"
+        },
+        {
+          "line": 11,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 11,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 22,
+          "function": "split_dot",
+          "text": "F1=split_dot(Lmat.T,Zi)//Zs"
+        },
+        {
+          "line": 23,
+          "function": "split_dot",
+          "text": "F2=split_dot(Dmat,Zi)//Zs"
+        },
+        {
+          "line": 24,
+          "function": "split_dot",
+          "text": "F3=split_dot(Zi.T,F2)//Zs"
+        },
+        {
+          "line": 42,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(gram),Qs*Qs);del gram"
+        },
+        {
+          "line": 43,
+          "function": "split_dot",
+          "text": "res=split_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 43,
+          "function": "norm_bound",
+          "text": "res=split_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 17,
+          "function": "Dmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 17,
+          "function": "Lmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 20,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 37,
+          "function": "M.astype",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 9,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 9,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 4,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BD",
+      "member": "bb_build.py",
+      "sha256": "47bd56c61ef8e47f8d1258d324a48147c8f1ce9b2515b082c45a37f1add84b4d",
+      "git_blob": "a989900f325a849ee80ded9093c51494283006a0",
+      "definitions": [],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "r=2**13; hi=exact_dot(A//r,B);lo=exact_dot(A%r,B)"
+        },
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "r=2**13; hi=exact_dot(A//r,B);lo=exact_dot(A%r,B)"
+        },
+        {
+          "line": 8,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 12,
+          "function": "norm_bound",
+          "text": "def op(A,scale):return F(norm_bound(A),scale)"
+        },
+        {
+          "line": 8,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 8,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 15,
+          "function": "norm_bound",
+          "text": "return min(op(A,scale),F(root(norm_bound(g)),scale))"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 2,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BD",
+      "member": "bb_metric.py",
+      "sha256": "374950fd6d9c13b3e4781e1f3ddf8abdd5998781ee5be9664a35520c2ed3814a",
+      "git_blob": "b58835f18539837edc2e4928b5f309da63e5360b",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BD",
+      "member": "bb_projected.py",
+      "sha256": "477a5349e48a3975dcde12db1cfbbad5aa729335b19821a8d3550964b1378e93",
+      "git_blob": "c9e9eee6e72d37a75efaa0340d263b611cfbf428",
+      "definitions": [
+        {
+          "name": "split_dot",
+          "line": 8,
+          "end": 13
+        }
+      ],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 17,
+          "function": "solve",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 19,
+          "function": "split_dot",
+          "text": "zg=split_dot(Zi,Zi.T)"
+        },
+        {
+          "line": 20,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 37,
+          "function": "eigh",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 41,
+          "function": "split_dot",
+          "text": "gram=split_dot(Q.T,Q);gram.flat[::dim+1]-=Qs*Qs"
+        },
+        {
+          "line": 11,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 11,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 22,
+          "function": "split_dot",
+          "text": "F1=split_dot(Lmat.T,Zi)//Zs"
+        },
+        {
+          "line": 23,
+          "function": "split_dot",
+          "text": "F2=split_dot(Dmat,Zi)//Zs"
+        },
+        {
+          "line": 24,
+          "function": "split_dot",
+          "text": "F3=split_dot(Zi.T,F2)//Zs"
+        },
+        {
+          "line": 42,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(gram),Qs*Qs);del gram"
+        },
+        {
+          "line": 43,
+          "function": "split_dot",
+          "text": "res=split_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 43,
+          "function": "norm_bound",
+          "text": "res=split_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 46,
+          "function": "split_dot",
+          "text": "ZQ=split_dot(Zi,Q)//Qs;del Zi,Q"
+        },
+        {
+          "line": 49,
+          "function": "split_dot",
+          "text": "a=ZQ[:,:k];g=split_dot(a,a.T)"
+        },
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 17,
+          "function": "Dmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 17,
+          "function": "Lmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 20,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 37,
+          "function": "M.astype",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 9,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 9,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 50,
+          "function": "norm_bound",
+          "text": "nzq=F(ceilroot(norm_bound(g)),Zs)+F(ceilroot(a.size),Zs)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 4,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BD",
+      "member": "bb_relative.py",
+      "sha256": "837271d09fda21e9434547000ffdc8a360349ad6de3ec536ba50f3a4ee41f33e",
+      "git_blob": "9c23156d57c0e58a44b99825528d592e91fc8977",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BD",
+      "member": "bc_check.py",
+      "sha256": "f70f83b7a5baff5625526c11c91b6f54d1db7d35cdf2379bac04b2269920c5bc",
+      "git_blob": "2186d5a7c13809e7298c31ef2d4bf78cce08ed5c",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BD",
+      "member": "bd_check.py",
+      "sha256": "900b75c40e926163fdb9448d248d27365beb72963e5021ada7bfb68712c36f75",
+      "git_blob": "bb2232b24d765c67ed0b0c83a77b69a1061ad106",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BD",
+      "member": "bd_ridge.py",
+      "sha256": "43500657ddf2be0d9e32fb6bcf02d51fb593fb48a9679bf44946fc4c2d10341a",
+      "git_blob": "06308c659988cf161060512c3d499ed4ad9c86ff",
+      "definitions": [
+        {
+          "name": "split_dot",
+          "line": 8,
+          "end": 13
+        }
+      ],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 17,
+          "function": "solve",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 19,
+          "function": "split_dot",
+          "text": "zg=split_dot(Zi,Zi.T)"
+        },
+        {
+          "line": 20,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 40,
+          "function": "eigh",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 44,
+          "function": "split_dot",
+          "text": "gram=split_dot(Q.T,Q);gram.flat[::dim+1]-=Qs*Qs"
+        },
+        {
+          "line": 11,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 11,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 22,
+          "function": "split_dot",
+          "text": "F1=split_dot(Lmat.T,Zi)//Zs"
+        },
+        {
+          "line": 23,
+          "function": "split_dot",
+          "text": "F2=split_dot(Dmat,Zi)//Zs"
+        },
+        {
+          "line": 24,
+          "function": "split_dot",
+          "text": "F3=split_dot(Zi.T,F2)//Zs"
+        },
+        {
+          "line": 45,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(gram),Qs*Qs);del gram"
+        },
+        {
+          "line": 46,
+          "function": "split_dot",
+          "text": "res=split_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 46,
+          "function": "norm_bound",
+          "text": "res=split_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 49,
+          "function": "split_dot",
+          "text": "ZQ=split_dot(Zi,Q)//Qs;del Zi,Q"
+        },
+        {
+          "line": 52,
+          "function": "split_dot",
+          "text": "a=ZQ[:,:k];g=split_dot(a,a.T)"
+        },
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 17,
+          "function": "Dmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 17,
+          "function": "Lmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 20,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 40,
+          "function": "M.astype",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 9,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 9,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 53,
+          "function": "norm_bound",
+          "text": "nzq=F(ceilroot(norm_bound(g)),Zs)+F(ceilroot(a.size),Zs)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 4,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BD",
+      "member": "bd_ridge_odd.py",
+      "sha256": "3f1a4709fc577258740862d985a3cae3cf6a76b3b480ef4b0b6f16d0fe35872c",
+      "git_blob": "5166f02e41f7cc25e2d37cff9240df42267afceb",
+      "definitions": [
+        {
+          "name": "split_dot",
+          "line": 8,
+          "end": 13
+        }
+      ],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 17,
+          "function": "solve",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 19,
+          "function": "split_dot",
+          "text": "zg=split_dot(Zi,Zi.T)"
+        },
+        {
+          "line": 20,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 40,
+          "function": "eigh",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 44,
+          "function": "split_dot",
+          "text": "gram=split_dot(Q.T,Q);gram.flat[::dim+1]-=Qs*Qs"
+        },
+        {
+          "line": 11,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 11,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 22,
+          "function": "split_dot",
+          "text": "F1=split_dot(Lmat.T,Zi)//Zs"
+        },
+        {
+          "line": 23,
+          "function": "split_dot",
+          "text": "F2=split_dot(Dmat,Zi)//Zs"
+        },
+        {
+          "line": 24,
+          "function": "split_dot",
+          "text": "F3=split_dot(Zi.T,F2)//Zs"
+        },
+        {
+          "line": 45,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(gram),Qs*Qs);del gram"
+        },
+        {
+          "line": 46,
+          "function": "split_dot",
+          "text": "res=split_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 46,
+          "function": "norm_bound",
+          "text": "res=split_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 49,
+          "function": "split_dot",
+          "text": "ZQ=split_dot(Zi,Q)//Qs;del Zi,Q"
+        },
+        {
+          "line": 52,
+          "function": "split_dot",
+          "text": "a=ZQ[:,:k];g=split_dot(a,a.T)"
+        },
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 17,
+          "function": "Dmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 17,
+          "function": "Lmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 20,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 40,
+          "function": "M.astype",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 9,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 9,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 53,
+          "function": "norm_bound",
+          "text": "nzq=F(ceilroot(norm_bound(g)),Zs)+F(ceilroot(a.size),Zs)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 4,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BI",
+      "member": "bi_check.py",
+      "sha256": "53bc12d73d9f68c3f6d82f14595bbf7e4f7d102dbdae2212866f972a358278b6",
+      "git_blob": "1f22a4e742a3cf556b1d8081a16398cab6b3296f",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BI",
+      "member": "even/bi_cross.py",
+      "sha256": "9ec2ba885a20c3a2731505e7f25a3c3aa5d324f72c6095be4929e593ff7eaf76",
+      "git_blob": "e7fc2501beb6c609308fd76456bd5873b0f64e83",
+      "definitions": [],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 19,
+          "function": "eigh",
+          "text": "M=np.load('az_base.npz')['M'];_,near=eigh(M.astype(float)/S,subset_by_value=(.94,1.60),check_finite=False)"
+        },
+        {
+          "line": 19,
+          "function": "M.astype",
+          "text": "M=np.load('az_base.npz')['M'];_,near=eigh(M.astype(float)/S,subset_by_value=(.94,1.60),check_finite=False)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 6,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BI",
+      "member": "even/bi_finish.py",
+      "sha256": "16ecd1f207c22eee20de94ced016c9be101dcf501c6574625aec0bcbf9f5ea30",
+      "git_blob": "de5f03477c08ff821aaa1dcb1f0c926d7036fb42",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": [
+        {
+          "line": 2,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BI",
+      "member": "even/bi_metric.py",
+      "sha256": "026ba2460e6ea5f1a8ea3b4d0e0b9bd1194f5e304cacf7ddd9cfcbe5bfcb49ac",
+      "git_blob": "d8d9988774468d5b96ed0bfee829fe12f78e937c",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BI",
+      "member": "even/bi_prebuild.py",
+      "sha256": "3d97763f72d9c836b6b6987df0c08bdf7833f54b12bf0c335064c7a6e746819c",
+      "git_blob": "826d476d18195a53c5699cb1e9cb9ac370d2315b",
+      "definitions": [],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "r=2**13; hi=exact_dot(A//r,B);lo=exact_dot(A%r,B)"
+        },
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "r=2**13; hi=exact_dot(A//r,B);lo=exact_dot(A%r,B)"
+        },
+        {
+          "line": 8,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 12,
+          "function": "norm_bound",
+          "text": "def op(A,scale):return F(norm_bound(A),scale)"
+        },
+        {
+          "line": 8,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 8,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 15,
+          "function": "norm_bound",
+          "text": "return min(op(A,scale),F(root(norm_bound(g)),scale))"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 2,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BI",
+      "member": "even/bi_ridge.py",
+      "sha256": "43500657ddf2be0d9e32fb6bcf02d51fb593fb48a9679bf44946fc4c2d10341a",
+      "git_blob": "06308c659988cf161060512c3d499ed4ad9c86ff",
+      "definitions": [
+        {
+          "name": "split_dot",
+          "line": 8,
+          "end": 13
+        }
+      ],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 17,
+          "function": "solve",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 19,
+          "function": "split_dot",
+          "text": "zg=split_dot(Zi,Zi.T)"
+        },
+        {
+          "line": 20,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 40,
+          "function": "eigh",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 44,
+          "function": "split_dot",
+          "text": "gram=split_dot(Q.T,Q);gram.flat[::dim+1]-=Qs*Qs"
+        },
+        {
+          "line": 11,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 11,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 22,
+          "function": "split_dot",
+          "text": "F1=split_dot(Lmat.T,Zi)//Zs"
+        },
+        {
+          "line": 23,
+          "function": "split_dot",
+          "text": "F2=split_dot(Dmat,Zi)//Zs"
+        },
+        {
+          "line": 24,
+          "function": "split_dot",
+          "text": "F3=split_dot(Zi.T,F2)//Zs"
+        },
+        {
+          "line": 45,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(gram),Qs*Qs);del gram"
+        },
+        {
+          "line": 46,
+          "function": "split_dot",
+          "text": "res=split_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 46,
+          "function": "norm_bound",
+          "text": "res=split_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 49,
+          "function": "split_dot",
+          "text": "ZQ=split_dot(Zi,Q)//Qs;del Zi,Q"
+        },
+        {
+          "line": 52,
+          "function": "split_dot",
+          "text": "a=ZQ[:,:k];g=split_dot(a,a.T)"
+        },
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 17,
+          "function": "Dmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 17,
+          "function": "Lmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 20,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 40,
+          "function": "M.astype",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 9,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 9,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 53,
+          "function": "norm_bound",
+          "text": "nzq=F(ceilroot(norm_bound(g)),Zs)+F(ceilroot(a.size),Zs)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 4,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BI",
+      "member": "even/bi_schur.py",
+      "sha256": "19d2baa28a00fd360d3a6ee5cb6d580185c7273c1c6c7ecd0fc3b26809210d5b",
+      "git_blob": "c05f979313a8bb1ce620aaeb4a9fd397496c0cbb",
+      "definitions": [],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "r=2**13; hi=exact_dot(A//r,B);lo=exact_dot(A%r,B)"
+        },
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "r=2**13; hi=exact_dot(A//r,B);lo=exact_dot(A%r,B)"
+        },
+        {
+          "line": 8,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 12,
+          "function": "norm_bound",
+          "text": "def op(A,scale):return F(norm_bound(A),scale)"
+        },
+        {
+          "line": 35,
+          "function": "G.T.astype",
+          "text": "Yf=cho_solve(cf,G.T.astype(float)/SA,check_finite=False);Y=np.rint(Yf*U).astype(np.int64);del cf,hf,Yf;gc.collect()"
+        },
+        {
+          "line": 8,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 8,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 15,
+          "function": "norm_bound",
+          "text": "return min(op(A,scale),F(root(norm_bound(g)),scale))"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 2,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BI",
+      "member": "even/bi_select.py",
+      "sha256": "a6395d3269f8fd7afc10368a3e2ecabc7498f1083e518c487e8d82db81b9dab2",
+      "git_blob": "692077e1468ea73850224b28ce9e7a05425dcd4d",
+      "definitions": [],
+      "matmul": [
+        {
+          "line": 15,
+          "text": "weights=1/(1+((v-.99)/.05)**2);score=(Q*Q)@weights;avail=~np.isin(j,carr)"
+        },
+        {
+          "line": 12,
+          "text": "Z=solve(D,L,assume_a='pos',check_finite=False);M-=8/35*(L.T@Z);M=(M+M.T)/2"
+        }
+      ],
+      "calls": [
+        {
+          "line": 12,
+          "function": "solve",
+          "text": "Z=solve(D,L,assume_a='pos',check_finite=False);M-=8/35*(L.T@Z);M=(M+M.T)/2"
+        },
+        {
+          "line": 13,
+          "function": "eigh",
+          "text": "v,Q=eigh(M,subset_by_value=(.985,np.inf),check_finite=False);print('proposal exceptional eigenvalues',len(v),v[0],v[-1],flush=True)"
+        },
+        {
+          "line": 11,
+          "function": "c['M'].astype",
+          "text": "c=np.load(f);M=c['M'].astype(float)/S;L=c['Lmat'].astype(float)/S;D=c['Dmat'].astype(float)/S;carr=c['carr'];D.flat[::len(D)+1]+=1/512"
+        },
+        {
+          "line": 11,
+          "function": "c['Lmat'].astype",
+          "text": "c=np.load(f);M=c['M'].astype(float)/S;L=c['Lmat'].astype(float)/S;D=c['Dmat'].astype(float)/S;carr=c['carr'];D.flat[::len(D)+1]+=1/512"
+        },
+        {
+          "line": 11,
+          "function": "c['Dmat'].astype",
+          "text": "c=np.load(f);M=c['M'].astype(float)/S;L=c['Lmat'].astype(float)/S;D=c['Dmat'].astype(float)/S;carr=c['carr'];D.flat[::len(D)+1]+=1/512"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 3,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BI",
+      "member": "even/bi_threshold.py",
+      "sha256": "7c8d91bc0135aa4691feee793ad6ca002ba6ff1601dab738fe38ee2d0202dbd3",
+      "git_blob": "c5fabb1aa43cf9394828e2790c2246e15be32c6a",
+      "definitions": [],
+      "matmul": [
+        {
+          "line": 8,
+          "text": "Lq=L[:old]@Q"
+        },
+        {
+          "line": 9,
+          "text": "A=Q.T@(M@Q)-c*Lq.T@X[:,:Q.shape[1]];A=(A+A.T)/2"
+        },
+        {
+          "line": 9,
+          "text": "A=Q.T@(M@Q)-c*Lq.T@X[:,:Q.shape[1]];A=(A+A.T)/2"
+        },
+        {
+          "line": 10,
+          "text": "R=L[old:]@Q-D[old:,:old]@X[:,:Q.shape[1]]"
+        },
+        {
+          "line": 10,
+          "text": "R=L[old:]@Q-D[old:,:old]@X[:,:Q.shape[1]]"
+        },
+        {
+          "line": 11,
+          "text": "K=D[old:,old:]-D[old:,:old]@X[:,Q.shape[1]:];K=(K+K.T)/2"
+        },
+        {
+          "line": 18,
+          "text": "x=R@U;dist=ev-threshold"
+        },
+        {
+          "line": 9,
+          "text": "A=Q.T@(M@Q)-c*Lq.T@X[:,:Q.shape[1]];A=(A+A.T)/2"
+        },
+        {
+          "line": 7,
+          "text": "X=solve(D[:old,:old],np.column_stack([L[:old]@Q,D[:old,old:]]),assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 19,
+          "text": "if np.min(abs(dist))>1e-10: sec=c*(x*x)@(1/dist)/diag;cross=sec>1"
+        },
+        {
+          "line": 23,
+          "text": "score=c*((x*x)@weights)/diag"
+        }
+      ],
+      "calls": [
+        {
+          "line": 7,
+          "function": "solve",
+          "text": "X=solve(D[:old,:old],np.column_stack([L[:old]@Q,D[:old,old:]]),assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 5,
+          "function": "f['Lmat'].astype",
+          "text": "f=np.load('bb_metric_input.npz');L=f['Lmat'].astype(float)/S;D=f['Dmat'].astype(float)/S;M=f['M'].astype(float)/S;Q=np.load('bi_near.npy');assert len(D)==960 and Q.shape[0]==5080"
+        },
+        {
+          "line": 5,
+          "function": "f['Dmat'].astype",
+          "text": "f=np.load('bb_metric_input.npz');L=f['Lmat'].astype(float)/S;D=f['Dmat'].astype(float)/S;M=f['M'].astype(float)/S;Q=np.load('bi_near.npy');assert len(D)==960 and Q.shape[0]==5080"
+        },
+        {
+          "line": 5,
+          "function": "f['M'].astype",
+          "text": "f=np.load('bb_metric_input.npz');L=f['Lmat'].astype(float)/S;D=f['Dmat'].astype(float)/S;M=f['M'].astype(float)/S;Q=np.load('bi_near.npy');assert len(D)==960 and Q.shape[0]==5080"
+        },
+        {
+          "line": 15,
+          "function": "eigh",
+          "text": "ev,U=eigh(A,check_finite=False);diag=np.diag(K);assert np.all(diag>0)"
+        },
+        {
+          "line": 12,
+          "function": "np.linalg.eigvalsh",
+          "text": "assert np.linalg.eigvalsh(K)[0]>0"
+        },
+        {
+          "line": 13,
+          "function": "eigh",
+          "text": "ids=f['carr'][old:];active=np.arange(64);chosen=[];crosses=[];initial=int(np.sum(eigh(A,eigvals_only=True)>threshold))"
+        },
+        {
+          "line": 31,
+          "function": "eigh",
+          "text": "final=int(np.sum(eigh(A,eigvals_only=True)>threshold));print('heuristic compressed eigenvalue count above .99',initial,final,'predicted crossings',sum(crosses),flush=True)"
+        }
+      ],
+      "dynamic": []
+    },
+    {
+      "archive": "BI",
+      "member": "odd/bi_cross.py",
+      "sha256": "a4017450202e1d9e44bd5ce093ed0479f490eaf13b223ce831756a6b2a3af54d",
+      "git_blob": "2379de8fec25adf3ab18d9212d84afd762fe053a",
+      "definitions": [],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 19,
+          "function": "eigh",
+          "text": "M=np.load('az_base.npz')['M'];_,near=eigh(M.astype(float)/S,subset_by_value=(.94,1.60),check_finite=False)"
+        },
+        {
+          "line": 19,
+          "function": "M.astype",
+          "text": "M=np.load('az_base.npz')['M'];_,near=eigh(M.astype(float)/S,subset_by_value=(.94,1.60),check_finite=False)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 6,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BI",
+      "member": "odd/bi_finish.py",
+      "sha256": "9c23a130e757bc0351352ef313defb81e203e4c36ab2987722d893dc57e931db",
+      "git_blob": "43f9f890a2e9ee3bc2eca63b6534e63c850c0ef6",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": [
+        {
+          "line": 2,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BI",
+      "member": "odd/bi_metric.py",
+      "sha256": "4d9fa26f903acc3ce83ab1e2d8da2e2272a3e20794cb1dc388225044abc864ba",
+      "git_blob": "8ce159b1b6cacd12f85e0e601b07fc671410d9e0",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BI",
+      "member": "odd/bi_prebuild.py",
+      "sha256": "0a6bb0387541780f1a2f3b33c241d8341a4102fd126ab87098abb60dbb7635c2",
+      "git_blob": "de2021290a8f89cb6d39be75dbe3da31f771b816",
+      "definitions": [],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "r=2**13; hi=exact_dot(A//r,B);lo=exact_dot(A%r,B)"
+        },
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "r=2**13; hi=exact_dot(A//r,B);lo=exact_dot(A%r,B)"
+        },
+        {
+          "line": 8,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 12,
+          "function": "norm_bound",
+          "text": "def op(A,scale):return F(norm_bound(A),scale)"
+        },
+        {
+          "line": 8,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 8,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 15,
+          "function": "norm_bound",
+          "text": "return min(op(A,scale),F(root(norm_bound(g)),scale))"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 2,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BI",
+      "member": "odd/bi_ridge.py",
+      "sha256": "3f1a4709fc577258740862d985a3cae3cf6a76b3b480ef4b0b6f16d0fe35872c",
+      "git_blob": "5166f02e41f7cc25e2d37cff9240df42267afceb",
+      "definitions": [
+        {
+          "name": "split_dot",
+          "line": 8,
+          "end": 13
+        }
+      ],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 17,
+          "function": "solve",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 19,
+          "function": "split_dot",
+          "text": "zg=split_dot(Zi,Zi.T)"
+        },
+        {
+          "line": 20,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 40,
+          "function": "eigh",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 44,
+          "function": "split_dot",
+          "text": "gram=split_dot(Q.T,Q);gram.flat[::dim+1]-=Qs*Qs"
+        },
+        {
+          "line": 11,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 11,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 22,
+          "function": "split_dot",
+          "text": "F1=split_dot(Lmat.T,Zi)//Zs"
+        },
+        {
+          "line": 23,
+          "function": "split_dot",
+          "text": "F2=split_dot(Dmat,Zi)//Zs"
+        },
+        {
+          "line": 24,
+          "function": "split_dot",
+          "text": "F3=split_dot(Zi.T,F2)//Zs"
+        },
+        {
+          "line": 45,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(gram),Qs*Qs);del gram"
+        },
+        {
+          "line": 46,
+          "function": "split_dot",
+          "text": "res=split_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 46,
+          "function": "norm_bound",
+          "text": "res=split_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 49,
+          "function": "split_dot",
+          "text": "ZQ=split_dot(Zi,Q)//Qs;del Zi,Q"
+        },
+        {
+          "line": 52,
+          "function": "split_dot",
+          "text": "a=ZQ[:,:k];g=split_dot(a,a.T)"
+        },
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 17,
+          "function": "Dmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 17,
+          "function": "Lmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 20,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 40,
+          "function": "M.astype",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 9,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 9,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 53,
+          "function": "norm_bound",
+          "text": "nzq=F(ceilroot(norm_bound(g)),Zs)+F(ceilroot(a.size),Zs)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 4,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BI",
+      "member": "odd/bi_schur.py",
+      "sha256": "0498fb03f072be8e3be4129bdc704dfa946367b3dcea4619b6784ec74f840339",
+      "git_blob": "35810b8e5c6f58b3fe8feff64d2e6d7431023318",
+      "definitions": [],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "r=2**13; hi=exact_dot(A//r,B);lo=exact_dot(A%r,B)"
+        },
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "r=2**13; hi=exact_dot(A//r,B);lo=exact_dot(A%r,B)"
+        },
+        {
+          "line": 8,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 12,
+          "function": "norm_bound",
+          "text": "def op(A,scale):return F(norm_bound(A),scale)"
+        },
+        {
+          "line": 35,
+          "function": "G.T.astype",
+          "text": "Yf=cho_solve(cf,G.T.astype(float)/SA,check_finite=False);Y=np.rint(Yf*U).astype(np.int64);del cf,hf,Yf;gc.collect()"
+        },
+        {
+          "line": 8,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 8,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 15,
+          "function": "norm_bound",
+          "text": "return min(op(A,scale),F(root(norm_bound(g)),scale))"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 2,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BI",
+      "member": "odd/bi_select.py",
+      "sha256": "c762bbaa9e1998b66bd4e3824a13d43fe32f17826ce346cbf5dde899886d4780",
+      "git_blob": "bbf1ad89c33d1da0444a6f8b1502d8575d1b2c2f",
+      "definitions": [],
+      "matmul": [
+        {
+          "line": 15,
+          "text": "weights=1/(1+((v-.99)/.05)**2);score=(Q*Q)@weights;avail=~np.isin(j,carr)"
+        },
+        {
+          "line": 12,
+          "text": "Z=solve(D,L,assume_a='pos',check_finite=False);M-=8/35*(L.T@Z);M=(M+M.T)/2"
+        }
+      ],
+      "calls": [
+        {
+          "line": 12,
+          "function": "solve",
+          "text": "Z=solve(D,L,assume_a='pos',check_finite=False);M-=8/35*(L.T@Z);M=(M+M.T)/2"
+        },
+        {
+          "line": 13,
+          "function": "eigh",
+          "text": "v,Q=eigh(M,subset_by_value=(.985,np.inf),check_finite=False);print('proposal exceptional eigenvalues',len(v),v[0],v[-1],flush=True)"
+        },
+        {
+          "line": 11,
+          "function": "c['M'].astype",
+          "text": "c=np.load(f);M=c['M'].astype(float)/S;L=c['Lmat'].astype(float)/S;D=c['Dmat'].astype(float)/S;carr=c['carr'];D.flat[::len(D)+1]+=1/512"
+        },
+        {
+          "line": 11,
+          "function": "c['Lmat'].astype",
+          "text": "c=np.load(f);M=c['M'].astype(float)/S;L=c['Lmat'].astype(float)/S;D=c['Dmat'].astype(float)/S;carr=c['carr'];D.flat[::len(D)+1]+=1/512"
+        },
+        {
+          "line": 11,
+          "function": "c['Dmat'].astype",
+          "text": "c=np.load(f);M=c['M'].astype(float)/S;L=c['Lmat'].astype(float)/S;D=c['Dmat'].astype(float)/S;carr=c['carr'];D.flat[::len(D)+1]+=1/512"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 3,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BI",
+      "member": "odd/bi_threshold.py",
+      "sha256": "a24e28baf814c59b4641a7ca29ed4b7abbc07d83fbf97f305241d93c63b368d5",
+      "git_blob": "0353f0b8ca49ae2a1f75a18d0d508430582dc71e",
+      "definitions": [],
+      "matmul": [
+        {
+          "line": 8,
+          "text": "Lq=L[:old]@Q"
+        },
+        {
+          "line": 9,
+          "text": "A=Q.T@(M@Q)-c*Lq.T@X[:,:Q.shape[1]];A=(A+A.T)/2"
+        },
+        {
+          "line": 9,
+          "text": "A=Q.T@(M@Q)-c*Lq.T@X[:,:Q.shape[1]];A=(A+A.T)/2"
+        },
+        {
+          "line": 10,
+          "text": "R=L[old:]@Q-D[old:,:old]@X[:,:Q.shape[1]]"
+        },
+        {
+          "line": 10,
+          "text": "R=L[old:]@Q-D[old:,:old]@X[:,:Q.shape[1]]"
+        },
+        {
+          "line": 11,
+          "text": "K=D[old:,old:]-D[old:,:old]@X[:,Q.shape[1]:];K=(K+K.T)/2"
+        },
+        {
+          "line": 18,
+          "text": "x=R@U;dist=ev-threshold"
+        },
+        {
+          "line": 9,
+          "text": "A=Q.T@(M@Q)-c*Lq.T@X[:,:Q.shape[1]];A=(A+A.T)/2"
+        },
+        {
+          "line": 7,
+          "text": "X=solve(D[:old,:old],np.column_stack([L[:old]@Q,D[:old,old:]]),assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 19,
+          "text": "if np.min(abs(dist))>1e-10: sec=c*(x*x)@(1/dist)/diag;cross=sec>1"
+        },
+        {
+          "line": 23,
+          "text": "score=c*((x*x)@weights)/diag"
+        }
+      ],
+      "calls": [
+        {
+          "line": 7,
+          "function": "solve",
+          "text": "X=solve(D[:old,:old],np.column_stack([L[:old]@Q,D[:old,old:]]),assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 5,
+          "function": "f['Lmat'].astype",
+          "text": "f=np.load('bb_metric_input.npz');L=f['Lmat'].astype(float)/S;D=f['Dmat'].astype(float)/S;M=f['M'].astype(float)/S;Q=np.load('bi_near.npy');assert len(D)==960 and Q.shape[0]==5143"
+        },
+        {
+          "line": 5,
+          "function": "f['Dmat'].astype",
+          "text": "f=np.load('bb_metric_input.npz');L=f['Lmat'].astype(float)/S;D=f['Dmat'].astype(float)/S;M=f['M'].astype(float)/S;Q=np.load('bi_near.npy');assert len(D)==960 and Q.shape[0]==5143"
+        },
+        {
+          "line": 5,
+          "function": "f['M'].astype",
+          "text": "f=np.load('bb_metric_input.npz');L=f['Lmat'].astype(float)/S;D=f['Dmat'].astype(float)/S;M=f['M'].astype(float)/S;Q=np.load('bi_near.npy');assert len(D)==960 and Q.shape[0]==5143"
+        },
+        {
+          "line": 15,
+          "function": "eigh",
+          "text": "ev,U=eigh(A,check_finite=False);diag=np.diag(K);assert np.all(diag>0)"
+        },
+        {
+          "line": 12,
+          "function": "np.linalg.eigvalsh",
+          "text": "assert np.linalg.eigvalsh(K)[0]>0"
+        },
+        {
+          "line": 13,
+          "function": "eigh",
+          "text": "ids=f['carr'][old:];active=np.arange(64);chosen=[];crosses=[];initial=int(np.sum(eigh(A,eigvals_only=True)>threshold))"
+        },
+        {
+          "line": 31,
+          "function": "eigh",
+          "text": "final=int(np.sum(eigh(A,eigvals_only=True)>threshold));print('heuristic compressed eigenvalue count above .99',initial,final,'predicted crossings',sum(crosses),flush=True)"
+        }
+      ],
+      "dynamic": []
+    },
+    {
+      "archive": "BI",
+      "member": "odd_old_ridge.py",
+      "sha256": "3f1a4709fc577258740862d985a3cae3cf6a76b3b480ef4b0b6f16d0fe35872c",
+      "git_blob": "5166f02e41f7cc25e2d37cff9240df42267afceb",
+      "definitions": [
+        {
+          "name": "split_dot",
+          "line": 8,
+          "end": 13
+        }
+      ],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 17,
+          "function": "solve",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 19,
+          "function": "split_dot",
+          "text": "zg=split_dot(Zi,Zi.T)"
+        },
+        {
+          "line": 20,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 40,
+          "function": "eigh",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 44,
+          "function": "split_dot",
+          "text": "gram=split_dot(Q.T,Q);gram.flat[::dim+1]-=Qs*Qs"
+        },
+        {
+          "line": 11,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 11,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 22,
+          "function": "split_dot",
+          "text": "F1=split_dot(Lmat.T,Zi)//Zs"
+        },
+        {
+          "line": 23,
+          "function": "split_dot",
+          "text": "F2=split_dot(Dmat,Zi)//Zs"
+        },
+        {
+          "line": 24,
+          "function": "split_dot",
+          "text": "F3=split_dot(Zi.T,F2)//Zs"
+        },
+        {
+          "line": 45,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(gram),Qs*Qs);del gram"
+        },
+        {
+          "line": 46,
+          "function": "split_dot",
+          "text": "res=split_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 46,
+          "function": "norm_bound",
+          "text": "res=split_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 49,
+          "function": "split_dot",
+          "text": "ZQ=split_dot(Zi,Q)//Qs;del Zi,Q"
+        },
+        {
+          "line": 52,
+          "function": "split_dot",
+          "text": "a=ZQ[:,:k];g=split_dot(a,a.T)"
+        },
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 17,
+          "function": "Dmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 17,
+          "function": "Lmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 20,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 40,
+          "function": "M.astype",
+          "text": "ev,V=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 9,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 9,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 53,
+          "function": "norm_bound",
+          "text": "nzq=F(ceilroot(norm_bound(g)),Zs)+F(ceilroot(a.size),Zs)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 4,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BI",
+      "member": "setup.py",
+      "sha256": "4295833a68a8af44c423a44b2b0ff805f7063710098e47d35dec36e47c78d691",
+      "git_blob": "dabda8cfc5e6be3317cf98e920cd067f59133203",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BK",
+      "member": "bk_check.py",
+      "sha256": "099dec6f0f50728d2b8b8958ddd4fe1726ec9b8c7e19cdfe542f3434bd0268bd",
+      "git_blob": "b6665d408764bac3e5c27bd81a62509f57f7d1c9",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    },
+    {
+      "archive": "BK",
+      "member": "even/bk_basis.py",
+      "sha256": "603d1d958b88ee2afd6047e6fb659cd797885132a2d2a96286a0451446d792df",
+      "git_blob": "79590907579eaa14711a29315add9dcae37322fd",
+      "definitions": [
+        {
+          "name": "split_dot",
+          "line": 8,
+          "end": 13
+        }
+      ],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 17,
+          "function": "solve",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 19,
+          "function": "split_dot",
+          "text": "zg=split_dot(Zi,Zi.T)"
+        },
+        {
+          "line": 20,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 45,
+          "function": "eigh",
+          "text": "ev,vec=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 50,
+          "function": "split_dot",
+          "text": "gram=split_dot(Q.T,Q);gram.flat[::k+1]-=Qs*Qs"
+        },
+        {
+          "line": 57,
+          "function": "split_dot",
+          "text": "Eg=split_dot(E.T,E);Eg.flat[::N-k+1]-=Qs*Qs"
+        },
+        {
+          "line": 11,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 11,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 22,
+          "function": "split_dot",
+          "text": "F1=split_dot(Lmat.T,Zi)//Zs"
+        },
+        {
+          "line": 23,
+          "function": "split_dot",
+          "text": "F2=split_dot(Dmat,Zi)//Zs"
+        },
+        {
+          "line": 24,
+          "function": "split_dot",
+          "text": "F3=split_dot(Zi.T,F2)//Zs"
+        },
+        {
+          "line": 51,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(gram),Qs*Qs);del gram"
+        },
+        {
+          "line": 52,
+          "function": "split_dot",
+          "text": "res=split_dot(M,Q)-Q*lam"
+        },
+        {
+          "line": 53,
+          "function": "norm_bound",
+          "text": "eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 58,
+          "function": "norm_bound",
+          "text": "dE=F(norm_bound(Eg),Qs*Qs);del Eg"
+        },
+        {
+          "line": 59,
+          "function": "norm_bound",
+          "text": "cross=F(norm_bound(split_dot(Q.T,E)),Qs*Qs)"
+        },
+        {
+          "line": 63,
+          "function": "norm_bound",
+          "text": "mn=F(norm_bound(M),S)"
+        },
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 17,
+          "function": "Dmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 17,
+          "function": "Lmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 20,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 45,
+          "function": "M.astype",
+          "text": "ev,vec=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 59,
+          "function": "split_dot",
+          "text": "cross=F(norm_bound(split_dot(Q.T,E)),Qs*Qs)"
+        },
+        {
+          "line": 9,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 9,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 4,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        },
+        {
+          "line": 40,
+          "text": "exec((Path(__file__).resolve().parents[1]/'pole_update.py').read_text())"
+        }
+      ]
+    },
+    {
+      "archive": "BK",
+      "member": "odd/bk_basis.py",
+      "sha256": "3eac40accc0f0b958e86202703aa72d2748027ecb2246715cc626ddea5b09bd9",
+      "git_blob": "7561c78605ea7a27f82836f9cc64b6e05434b886",
+      "definitions": [
+        {
+          "name": "split_dot",
+          "line": 8,
+          "end": 13
+        }
+      ],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 17,
+          "function": "solve",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 19,
+          "function": "split_dot",
+          "text": "zg=split_dot(Zi,Zi.T)"
+        },
+        {
+          "line": 20,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 45,
+          "function": "eigh",
+          "text": "ev,vec=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 50,
+          "function": "split_dot",
+          "text": "gram=split_dot(Q.T,Q);gram.flat[::k+1]-=Qs*Qs"
+        },
+        {
+          "line": 57,
+          "function": "split_dot",
+          "text": "Eg=split_dot(E.T,E);Eg.flat[::N-k+1]-=Qs*Qs"
+        },
+        {
+          "line": 11,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 11,
+          "function": "exact_dot",
+          "text": "hi=exact_dot(A//radix,B); lo=exact_dot(A%radix,B)"
+        },
+        {
+          "line": 22,
+          "function": "split_dot",
+          "text": "F1=split_dot(Lmat.T,Zi)//Zs"
+        },
+        {
+          "line": 23,
+          "function": "split_dot",
+          "text": "F2=split_dot(Dmat,Zi)//Zs"
+        },
+        {
+          "line": 24,
+          "function": "split_dot",
+          "text": "F3=split_dot(Zi.T,F2)//Zs"
+        },
+        {
+          "line": 51,
+          "function": "norm_bound",
+          "text": "delta=F(norm_bound(gram),Qs*Qs);del gram"
+        },
+        {
+          "line": 52,
+          "function": "split_dot",
+          "text": "res=split_dot(M,Q)-Q*lam"
+        },
+        {
+          "line": 53,
+          "function": "norm_bound",
+          "text": "eps=F(norm_bound(res),S*Qs);del res"
+        },
+        {
+          "line": 58,
+          "function": "norm_bound",
+          "text": "dE=F(norm_bound(Eg),Qs*Qs);del Eg"
+        },
+        {
+          "line": 59,
+          "function": "norm_bound",
+          "text": "cross=F(norm_bound(split_dot(Q.T,E)),Qs*Qs)"
+        },
+        {
+          "line": 63,
+          "function": "norm_bound",
+          "text": "mn=F(norm_bound(M),S)"
+        },
+        {
+          "line": 9,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 17,
+          "function": "Dmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 17,
+          "function": "Lmat.astype",
+          "text": "Zv=solve(Dmat.astype(float)/SA,Lmat.astype(float)/SA,assume_a='pos',check_finite=False)"
+        },
+        {
+          "line": 20,
+          "function": "norm_bound",
+          "text": "ng=norm_bound(zg);nz=min(F(norm_bound(Zi),Zs),F(ceilroot(ng),Zs));del zg"
+        },
+        {
+          "line": 45,
+          "function": "M.astype",
+          "text": "ev,vec=eigh(M.astype(float)/S,driver='evd',check_finite=False)"
+        },
+        {
+          "line": 59,
+          "function": "split_dot",
+          "text": "cross=F(norm_bound(split_dot(Q.T,E)),Qs*Qs)"
+        },
+        {
+          "line": 9,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 9,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 4,
+          "text": "exec(Path('au_exterior.py').read_text().split('counts=[]\\nimport sys')[0])"
+        },
+        {
+          "line": 40,
+          "text": "exec((Path(__file__).resolve().parents[1]/'pole_update.py').read_text())"
+        }
+      ]
+    },
+    {
+      "archive": "BK",
+      "member": "physical_gram.py",
+      "sha256": "71e8ea6077c865755d866a87281d98b8453718b86b221dda510cb62cb40e8cac",
+      "git_blob": "dd94d6969befd5eb8422e5089fefef730344e6df",
+      "definitions": [],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 58,
+          "function": "eigh",
+          "text": "ev,V=eigh(K.astype(float)/S,check_finite=False);print('BK physical Gram proposed eig range',ev[0],ev[-1],flush=True)"
+        },
+        {
+          "line": 27,
+          "function": "exact_dot",
+          "text": "rad=2**13;hi=exact_dot(A//rad,B);lo=exact_dot(A%rad,B)"
+        },
+        {
+          "line": 27,
+          "function": "exact_dot",
+          "text": "rad=2**13;hi=exact_dot(A//rad,B);lo=exact_dot(A%rad,B)"
+        },
+        {
+          "line": 60,
+          "function": "norm_bound",
+          "text": "G=sd(Q.T,Q);G.flat[::d+1]-=U*U;delta=F(norm_bound(G),U*U);assert delta<1"
+        },
+        {
+          "line": 61,
+          "function": "norm_bound",
+          "text": "res=sd(K,Q)-Q*lam;eps=F(norm_bound(res),S*U)"
+        },
+        {
+          "line": 26,
+          "function": "exact_dot",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 58,
+          "function": "K.astype",
+          "text": "ev,V=eigh(K.astype(float)/S,check_finite=False);print('BK physical Gram proposed eig range',ev[0],ev[-1],flush=True)"
+        },
+        {
+          "line": 26,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        },
+        {
+          "line": 26,
+          "function": "square_bound",
+          "text": "if square_bound(A,1)*square_bound(B,0)<2**106:return exact_dot(A,B)"
+        }
+      ],
+      "dynamic": [
+        {
+          "line": 12,
+          "text": "exec(Path('ar_signed.py').read_text().split('counts=[]')[0])"
+        }
+      ]
+    },
+    {
+      "archive": "BK",
+      "member": "pole_update.py",
+      "sha256": "46ce19960e44c9577c62fd35a1135d3ffce2a78582fb221ad8a15a24a3722232",
+      "git_blob": "b54a20eee85f3ed03965dd571fe760c393b6304a",
+      "definitions": [],
+      "matmul": [],
+      "calls": [
+        {
+          "line": 15,
+          "function": "split_dot",
+          "text": "out[l:l+256]=(split_dot(A[:,l:l+256].T.astype(np.int64),b[:,None])//den).ravel()"
+        }
+      ],
+      "dynamic": []
+    },
+    {
+      "archive": "BK",
+      "member": "prepare.py",
+      "sha256": "497885da370c21727729f5b10c17a1ff8be5345c425a489282edb2e7bea70dbf",
+      "git_blob": "bab8d1375d0da73751de45cf027ff30b1272b314",
+      "definitions": [],
+      "matmul": [],
+      "calls": [],
+      "dynamic": []
+    }
+  ],
+  "promotion": "NO_NEW_RANK_CLAIM",
+  "standing_conditional_index": 202,
+  "source_count": 99,
+  "exact_dot_definitions": 24,
+  "matmul_sites": 72,
+  "dynamic_sites": 64,
+  "remaining": [
+    "classify reachable dot calls and distinguish proposals from acceptance",
+    "implement checked integer comparator contractions and validate performance",
+    "replay frozen basis threshold"
+  ]
+}
