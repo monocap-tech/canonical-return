@@ -1,0 +1,3075 @@
+{
+  "status": "PASS_INTEGER_FROZEN_COMPLEMENT_REPLAY",
+  "parity": "odd",
+  "scope": "R5.3b integer-only acceptance contractions for reconstructed spectral comparator; floating proposals remain, inherited interval/source model",
+  "promotion": "WITHHELD",
+  "unmodified_arithmetic_source_hashes": {
+    "ar_signed.py": "2ad96e4f61f59d86449f83af12beec414ee89caa26e64e284740f0421587dc2d",
+    "az_base.py": "b618724e0eb5ab09cca0d7fa37747279e7fd4192274f131a1bbcfb8f0bc9b8a6"
+  },
+  "integer_product_source_hashes": {
+    "ar_signed.py": "9d58341fd656e4619798bc8f86a09dcd9919bfc3f1f03a1c18c149867b3076f7",
+    "az_base.py": "85536d36349b2af58516619c65b87efb66c44942c596b839c5e41046d0de5e97",
+    "r53b_checked_product.py": "65d04078df090dcfa39f31c96dd0794548fbd597e9dfa0f507e5e56ddf56714b"
+  },
+  "source_hashes": {
+    "az_prepare.py": "0302d47e667f2565c13fffd51b1930d7486f93f3311ef671a3680ec301704ccd",
+    "az_fast_gram.py": "7a0e194b4a1155be6047a8a0c0cf694066a319660376e727bebf86bcdcc970a1",
+    "az_spotcheck.py": "a9d9240a9e17579722759637e36d12b2a51e25bd4427dc8c9dfff054dc325f1d",
+    "az_solve.py": "8b88e445aac54d58a267d3a8ce9cd6b2ecf1125c8e48fe92cea57208bc6b393b",
+    "az_base.py": "85536d36349b2af58516619c65b87efb66c44942c596b839c5e41046d0de5e97",
+    "az_cross_checkpoint.py": "c152a1433107b6dd238ec465800120aebd637479b7bad6489d652fd848c773b9",
+    "r435_cross.py": "ede0efb5186f5c49182c431cf97e155d3a18fe117a8f16de960e5ec4693fa5b0",
+    "bi_schur.py": "0498fb03f072be8e3be4129bdc704dfa946367b3dcea4619b6784ec74f840339",
+    "bi_prebuild.py": "0a6bb0387541780f1a2f3b33c241d8341a4102fd126ab87098abb60dbb7635c2",
+    "bi_finish.py": "9c23a130e757bc0351352ef313defb81e203e4c36ab2987722d893dc57e931db",
+    "pole_update.py": "46ce19960e44c9577c62fd35a1135d3ffce2a78582fb221ad8a15a24a3722232",
+    "r435_frozen_basis.py": "97121c1c018482782b99a826bb15002d469c73ab27a153083f57fc459e432203"
+  },
+  "commands": [
+    [
+      "az_prepare.py"
+    ],
+    [
+      "az_spotcheck.py"
+    ],
+    [
+      "az_solve.py"
+    ],
+    [
+      "az_base.py"
+    ],
+    [
+      "r435_cross.py",
+      "select"
+    ],
+    [
+      "r435_cross.py",
+      "F"
+    ],
+    [
+      "r435_cross.py",
+      "G0"
+    ],
+    [
+      "r435_cross.py",
+      "G1"
+    ],
+    [
+      "r435_cross.py",
+      "G2"
+    ],
+    [
+      "r435_cross.py",
+      "G3"
+    ],
+    [
+      "bi_schur.py"
+    ],
+    [
+      "bi_prebuild.py"
+    ],
+    [
+      "bi_finish.py"
+    ],
+    [
+      "r435_frozen_basis.py"
+    ]
+  ],
+  "base_checkpoint_hashes": {
+    "az_V.npy": {
+      "actual": "1b2b57a8cf54d43ebe69ad1c00eab8569253165f2446a3d7509e7bc6e7c42768",
+      "historical": "1b2b57a8cf54d43ebe69ad1c00eab8569253165f2446a3d7509e7bc6e7c42768",
+      "match": true
+    },
+    "az_base.npz": {
+      "actual": "6e5cad929f136a438bfb1e6a3b84ce02e721dc6cbb87a724c0843a1997997cb4",
+      "historical": "6e5cad929f136a438bfb1e6a3b84ce02e721dc6cbb87a724c0843a1997997cb4",
+      "match": true
+    }
+  },
+  "grid_hashes": {
+    "az_M.npy": "f71cabcdb7b71388ae2858c6cdabcdb841fe5f6e868dc2ba80ff027a2da2b1d2",
+    "az_C.npy": "e523e1a838200db88087842942bd23e00f27e7b78ad3aa1227ec64d95e40c7da",
+    "az_H.npy": "ddd05d21e47b8b27517a7d5528d579e874baaff49e2868f0b31b3cfe7b5a0c11"
+  },
+  "carrier_checkpoint": {
+    "actual": "42a3d9da68104f693938e1ed0b5d310965b50b495e53c3fb7187632c635399e2",
+    "historical": "b337b56debb53d2524d130def4a56736b56251eaec7937baaa0084498e5b7678",
+    "match": false
+  },
+  "comparator_reconstruction": {
+    "actual": "c5b7cc1d8db5d14c3a15b373467be39dc98ac4c9e589152c5ac7fb68cf7c38a5",
+    "historical": "cf9873874d70e5552066f0b2ba9887b5a14c53dcd41ce260246ce461fd3caab2",
+    "literal_grid_match": {
+      "M": true,
+      "Lmat": true,
+      "Dmat": true,
+      "carr": true,
+      "eta": true,
+      "el": false,
+      "ed": false
+    }
+  },
+  "frozen_complement": {
+    "beta": "161190364012508237263180967122769085786470060715555835150111379758192434796233583087494100524368166778228393901083/162934450505916353483474591526720804986323436943971131242404534082554936476651518333276555180658725020869905612800",
+    "required_beta": "4947/5000",
+    "coercivity_slack": "424532951135071834219843344211966674958694920230052528091656577185483844135728786243079284389393935507267805533/8146722525295817674173729576336040249316171847198556562120226704127746823832575916663827759032936251043495280640000",
+    "frozen_basis_literal": "PASS",
+    "exceptional_dimension": 119
+  },
+  "integer_dot_receipts": [
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "24013885940565",
+      "b": "24013885940565",
+      "absolute_bound": "24013885940565",
+      "seconds_diagnostic": 13.843
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "24013885940565",
+      "b": "24013885940565",
+      "absolute_bound": "24013885940565",
+      "seconds_diagnostic": 13.534
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "24013885940565",
+      "b": "24013885940565",
+      "absolute_bound": "24013885940565",
+      "seconds_diagnostic": 13.264
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "24013885940565",
+      "b": "24013885940565",
+      "absolute_bound": "24013885940565",
+      "seconds_diagnostic": 13.62
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "24013885940565",
+      "b": "24013885940565",
+      "absolute_bound": "24013885940565",
+      "seconds_diagnostic": 13.762
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "24013885940565",
+      "b": "24013885940565",
+      "absolute_bound": "24013885940565",
+      "seconds_diagnostic": 13.421
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "24013885940565",
+      "b": "24013885940565",
+      "absolute_bound": "24013885940565",
+      "seconds_diagnostic": 13.516
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "24013885940565",
+      "b": "24013885940565",
+      "absolute_bound": "24013885940565",
+      "seconds_diagnostic": 13.502
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "24013885940565",
+      "b": "24013885940565",
+      "absolute_bound": "24013885940565",
+      "seconds_diagnostic": 13.392
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "24013885940565",
+      "b": "24013885940565",
+      "absolute_bound": "24013885940565",
+      "seconds_diagnostic": 13.763
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "24013885940565",
+      "b": "24013885940565",
+      "absolute_bound": "24013885940565",
+      "seconds_diagnostic": 14.344
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "24013885940565",
+      "b": "24013885940565",
+      "absolute_bound": "24013885940565",
+      "seconds_diagnostic": 14.046
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "24013885940565",
+      "b": "24013885940565",
+      "absolute_bound": "24013885940565",
+      "seconds_diagnostic": 13.877
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "24013885940565",
+      "b": "24013885940565",
+      "absolute_bound": "24013885940565",
+      "seconds_diagnostic": 13.516
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "24013885940565",
+      "b": "24013885940565",
+      "absolute_bound": "24013885940565",
+      "seconds_diagnostic": 13.608
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "24013885940565",
+      "b": "24013885940565",
+      "absolute_bound": "24013885940565",
+      "seconds_diagnostic": 13.513
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "24013885940565",
+      "b": "24013885940565",
+      "absolute_bound": "24013885940565",
+      "seconds_diagnostic": 13.553
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "24013885940565",
+      "b": "24013885940565",
+      "absolute_bound": "24013885940565",
+      "seconds_diagnostic": 13.586
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "24013885940565",
+      "b": "24013885940565",
+      "absolute_bound": "24013885940565",
+      "seconds_diagnostic": 13.647
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "24013885940565",
+      "b": "24013885940565",
+      "absolute_bound": "24013885940565",
+      "seconds_diagnostic": 13.758
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        23,
+        12811,
+        5143
+      ],
+      "a": "24013885940565",
+      "b": "24013885940565",
+      "absolute_bound": "24013885940565",
+      "seconds_diagnostic": 1.254
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4503442762029101",
+      "b": "24013885940565",
+      "absolute_bound": "328854315506471",
+      "seconds_diagnostic": 14.015
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4501974324477360",
+      "b": "24013885940565",
+      "absolute_bound": "328800696372972",
+      "seconds_diagnostic": 13.804
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4370349287349255",
+      "b": "24013885940565",
+      "absolute_bound": "323958437622535",
+      "seconds_diagnostic": 13.867
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4499784626374923",
+      "b": "24013885940565",
+      "absolute_bound": "328720724589848",
+      "seconds_diagnostic": 13.951
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4404295305582169",
+      "b": "24013885940565",
+      "absolute_bound": "325214152700672",
+      "seconds_diagnostic": 13.898
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4465423476243768",
+      "b": "24013885940565",
+      "absolute_bound": "327463234630758",
+      "seconds_diagnostic": 14.144
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4402261803598300",
+      "b": "24013885940565",
+      "absolute_bound": "325139066911553",
+      "seconds_diagnostic": 13.795
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4376663680266875",
+      "b": "24013885940565",
+      "absolute_bound": "324192384886107",
+      "seconds_diagnostic": 13.771
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4278476871470057",
+      "b": "24013885940565",
+      "absolute_bound": "320535264192299",
+      "seconds_diagnostic": 13.962
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "3905984629226964",
+      "b": "24013885940565",
+      "absolute_bound": "306264378228772",
+      "seconds_diagnostic": 13.617
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4348952839061873",
+      "b": "24013885940565",
+      "absolute_bound": "323164443338261",
+      "seconds_diagnostic": 13.771
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4278480020773181",
+      "b": "24013885940565",
+      "absolute_bound": "320535382162146",
+      "seconds_diagnostic": 13.793
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4173845005419659",
+      "b": "24013885940565",
+      "absolute_bound": "316591594793267",
+      "seconds_diagnostic": 13.692
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "3451341668800489",
+      "b": "24013885940565",
+      "absolute_bound": "287889084851256",
+      "seconds_diagnostic": 13.672
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4392363098831285",
+      "b": "24013885940565",
+      "absolute_bound": "324773315506186",
+      "seconds_diagnostic": 13.025
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4007139738461912",
+      "b": "24013885940565",
+      "absolute_bound": "310204765642518",
+      "seconds_diagnostic": 13.006
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4031416232471629",
+      "b": "24013885940565",
+      "absolute_bound": "311143005040312",
+      "seconds_diagnostic": 13.183
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4327995386969935",
+      "b": "24013885940565",
+      "absolute_bound": "322384843896215",
+      "seconds_diagnostic": 13.276
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4460078716019773",
+      "b": "24013885940565",
+      "absolute_bound": "327267202103175",
+      "seconds_diagnostic": 13.261
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "3952657263406646",
+      "b": "24013885940565",
+      "absolute_bound": "308088722100619",
+      "seconds_diagnostic": 13.126
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "3735258086685335",
+      "b": "24013885940565",
+      "absolute_bound": "299496346642550",
+      "seconds_diagnostic": 13.337
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "3880688633791472",
+      "b": "24013885940565",
+      "absolute_bound": "305271050417027",
+      "seconds_diagnostic": 13.157
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "3628536186463340",
+      "b": "24013885940565",
+      "absolute_bound": "295186812227347",
+      "seconds_diagnostic": 13.254
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4422589383946867",
+      "b": "24013885940565",
+      "absolute_bound": "325888872206544",
+      "seconds_diagnostic": 13.158
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4208180373973309",
+      "b": "24013885940565",
+      "absolute_bound": "317891118966729",
+      "seconds_diagnostic": 13.336
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4139897679561078",
+      "b": "24013885940565",
+      "absolute_bound": "315301491722746",
+      "seconds_diagnostic": 13.519
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "3774611940075889",
+      "b": "24013885940565",
+      "absolute_bound": "301069926427195",
+      "seconds_diagnostic": 13.604
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "3653619950469174",
+      "b": "24013885940565",
+      "absolute_bound": "296205355725954",
+      "seconds_diagnostic": 13.631
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4397179123922265",
+      "b": "24013885940565",
+      "absolute_bound": "324951316264610",
+      "seconds_diagnostic": 13.926
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "2585185982463417",
+      "b": "24013885940565",
+      "absolute_bound": "249159309113715",
+      "seconds_diagnostic": 14.051
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4342889554421049",
+      "b": "24013885940565",
+      "absolute_bound": "322939087774054",
+      "seconds_diagnostic": 14.109
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4267802250236834",
+      "b": "24013885940565",
+      "absolute_bound": "320135153418168",
+      "seconds_diagnostic": 13.841
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "2268955005758745",
+      "b": "24013885940565",
+      "absolute_bound": "233423278000640",
+      "seconds_diagnostic": 13.872
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4159594721972961",
+      "b": "24013885940565",
+      "absolute_bound": "316050681398466",
+      "seconds_diagnostic": 13.862
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "3169349787323654",
+      "b": "24013885940565",
+      "absolute_bound": "275877516841340",
+      "seconds_diagnostic": 13.734
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4277231890061521",
+      "b": "24013885940565",
+      "absolute_bound": "320488624992034",
+      "seconds_diagnostic": 13.594
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "3063159499078213",
+      "b": "24013885940565",
+      "absolute_bound": "271216450143833",
+      "seconds_diagnostic": 13.665
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "2250072742567243",
+      "b": "24013885940565",
+      "absolute_bound": "232449973538359",
+      "seconds_diagnostic": 13.648
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "2298015650924751",
+      "b": "24013885940565",
+      "absolute_bound": "234913357923597",
+      "seconds_diagnostic": 13.809
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "2421492968197840",
+      "b": "24013885940565",
+      "absolute_bound": "241141982956479",
+      "seconds_diagnostic": 13.515
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "2234934056017150",
+      "b": "24013885940565",
+      "absolute_bound": "231666681907174",
+      "seconds_diagnostic": 13.314
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "2517262128640807",
+      "b": "24013885940565",
+      "absolute_bound": "245864282968641",
+      "seconds_diagnostic": 13.451
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "2030286755413325",
+      "b": "24013885940565",
+      "absolute_bound": "220805512999869",
+      "seconds_diagnostic": 13.302
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "1782906523478514",
+      "b": "24013885940565",
+      "absolute_bound": "206916683468255",
+      "seconds_diagnostic": 13.281
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "2049585485565848",
+      "b": "24013885940565",
+      "absolute_bound": "221852455645223",
+      "seconds_diagnostic": 13.261
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "1702856785961203",
+      "b": "24013885940565",
+      "absolute_bound": "202218220324454",
+      "seconds_diagnostic": 13.4
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "1611441759759404",
+      "b": "24013885940565",
+      "absolute_bound": "196715476307090",
+      "seconds_diagnostic": 13.502
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "1570679001468426",
+      "b": "24013885940565",
+      "absolute_bound": "194211499120168",
+      "seconds_diagnostic": 13.504
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "1523125223965300",
+      "b": "24013885940565",
+      "absolute_bound": "191248935687235",
+      "seconds_diagnostic": 13.499
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "1512030880851627",
+      "b": "24013885940565",
+      "absolute_bound": "190551140409557",
+      "seconds_diagnostic": 13.132
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        11,
+        12811,
+        5143
+      ],
+      "a": "1291899973609472",
+      "b": "24013885940565",
+      "absolute_bound": "176135001101078",
+      "seconds_diagnostic": 0.586
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "2696855984814330",
+      "b": "24013885940565",
+      "absolute_bound": "254483775548582",
+      "seconds_diagnostic": 13.439
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4516918976618778",
+      "b": "24013885940565",
+      "absolute_bound": "329345983894288",
+      "seconds_diagnostic": 13.449
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "5989544254871074",
+      "b": "24013885940565",
+      "absolute_bound": "379252201803022",
+      "seconds_diagnostic": 13.278
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "7636354839593635",
+      "b": "24013885940565",
+      "absolute_bound": "428227222534582",
+      "seconds_diagnostic": 13.398
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "7448445508187340",
+      "b": "24013885940565",
+      "absolute_bound": "422925668254037",
+      "seconds_diagnostic": 13.492
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "5989493414929924",
+      "b": "24013885940565",
+      "absolute_bound": "379250592231432",
+      "seconds_diagnostic": 13.559
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "6265171810180402",
+      "b": "24013885940565",
+      "absolute_bound": "387880292419858",
+      "seconds_diagnostic": 13.474
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "5980205874190358",
+      "b": "24013885940565",
+      "absolute_bound": "378956437818259",
+      "seconds_diagnostic": 13.463
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "5418402809772552",
+      "b": "24013885940565",
+      "absolute_bound": "360717212028917",
+      "seconds_diagnostic": 13.946
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "6559709727252479",
+      "b": "24013885940565",
+      "absolute_bound": "396893085343465",
+      "seconds_diagnostic": 14.102
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "5512501569655470",
+      "b": "24013885940565",
+      "absolute_bound": "363835929975163",
+      "seconds_diagnostic": 14.065
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4976147911134855",
+      "b": "24013885940565",
+      "absolute_bound": "345682872531129",
+      "seconds_diagnostic": 14.088
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "6517851280885880",
+      "b": "24013885940565",
+      "absolute_bound": "395624742953166",
+      "seconds_diagnostic": 13.64
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "6434712471778819",
+      "b": "24013885940565",
+      "absolute_bound": "393093438456593",
+      "seconds_diagnostic": 13.602
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "5371682745133060",
+      "b": "24013885940565",
+      "absolute_bound": "359158706911758",
+      "seconds_diagnostic": 13.411
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4459342658845239",
+      "b": "24013885940565",
+      "absolute_bound": "327240196154759",
+      "seconds_diagnostic": 13.488
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4241735093515105",
+      "b": "24013885940565",
+      "absolute_bound": "319155984944295",
+      "seconds_diagnostic": 13.514
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "3962614575181194",
+      "b": "24013885940565",
+      "absolute_bound": "308476537900083",
+      "seconds_diagnostic": 13.098
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "4476324878754053",
+      "b": "24013885940565",
+      "absolute_bound": "327862707655679",
+      "seconds_diagnostic": 13.023
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        256,
+        12811,
+        5143
+      ],
+      "a": "2934341816157427",
+      "b": "24013885940565",
+      "absolute_bound": "265452349177465",
+      "seconds_diagnostic": 13.11
+    },
+    {
+      "script": "az_base.log",
+      "shape": [
+        23,
+        12811,
+        5143
+      ],
+      "a": "1661794325618942",
+      "b": "24013885940565",
+      "absolute_bound": "199765210665149",
+      "seconds_diagnostic": 1.189
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "14212567108624",
+      "b": "2696855984814330",
+      "absolute_bound": "195778565390769",
+      "seconds_diagnostic": 1.472
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "431904",
+      "b": "5544362383282",
+      "absolute_bound": "1547459948",
+      "seconds_diagnostic": 1.586
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "14212567108624",
+      "b": "4516918976618778",
+      "absolute_bound": "253371296873603",
+      "seconds_diagnostic": 1.466
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "431904",
+      "b": "10791252371503",
+      "absolute_bound": "2158885143",
+      "seconds_diagnostic": 1.583
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "14212567108624",
+      "b": "5989544254871074",
+      "absolute_bound": "291764973347433",
+      "seconds_diagnostic": 1.461
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "431904",
+      "b": "15131739281794",
+      "absolute_bound": "2556454326",
+      "seconds_diagnostic": 1.586
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "14212567108624",
+      "b": "7636354839593635",
+      "absolute_bound": "329442264475871",
+      "seconds_diagnostic": 1.465
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "431904",
+      "b": "24013885940565",
+      "absolute_bound": "3220511355",
+      "seconds_diagnostic": 1.585
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "14212567108624",
+      "b": "7448445508187340",
+      "absolute_bound": "325363691336389",
+      "seconds_diagnostic": 1.462
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "431904",
+      "b": "22537114490694",
+      "absolute_bound": "3119915046",
+      "seconds_diagnostic": 1.579
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "14212567108624",
+      "b": "5989493414929924",
+      "absolute_bound": "291763735077464",
+      "seconds_diagnostic": 1.461
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "431904",
+      "b": "19490766935909",
+      "absolute_bound": "2901403143",
+      "seconds_diagnostic": 1.58
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "14212567108624",
+      "b": "6265171810180402",
+      "absolute_bound": "298402705750548",
+      "seconds_diagnostic": 1.474
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "431904",
+      "b": "18295671406919",
+      "absolute_bound": "2811044941",
+      "seconds_diagnostic": 1.592
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "14212567108624",
+      "b": "5980205874190358",
+      "absolute_bound": "291537437236314",
+      "seconds_diagnostic": 1.521
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "431904",
+      "b": "18679682693353",
+      "absolute_bound": "2840392521",
+      "seconds_diagnostic": 1.586
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "14212567108624",
+      "b": "5418402809772552",
+      "absolute_bound": "277505700041367",
+      "seconds_diagnostic": 1.464
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "431904",
+      "b": "18489607918835",
+      "absolute_bound": "2825904389",
+      "seconds_diagnostic": 1.582
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "14212567108624",
+      "b": "6559709727252479",
+      "absolute_bound": "305336395982643",
+      "seconds_diagnostic": 1.463
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "431904",
+      "b": "20887812592053",
+      "absolute_bound": "3003586158",
+      "seconds_diagnostic": 1.588
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "14212567108624",
+      "b": "5512501569655470",
+      "absolute_bound": "279904981190266",
+      "seconds_diagnostic": 1.468
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "431904",
+      "b": "17828266858886",
+      "absolute_bound": "2774905362",
+      "seconds_diagnostic": 1.585
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "14212567108624",
+      "b": "4976147911134855",
+      "absolute_bound": "265939534724424",
+      "seconds_diagnostic": 1.466
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "431904",
+      "b": "16926426984967",
+      "absolute_bound": "2703810555",
+      "seconds_diagnostic": 1.588
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "14212567108624",
+      "b": "6517851280885880",
+      "absolute_bound": "304360639264707",
+      "seconds_diagnostic": 1.465
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "431904",
+      "b": "20833080619696",
+      "absolute_bound": "2999648454",
+      "seconds_diagnostic": 1.584
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "14212567108624",
+      "b": "6434712471778819",
+      "absolute_bound": "302413264970067",
+      "seconds_diagnostic": 1.468
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "431904",
+      "b": "20577503927742",
+      "absolute_bound": "2981192086",
+      "seconds_diagnostic": 1.584
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "14212567108624",
+      "b": "5371682745133060",
+      "absolute_bound": "276306716352391",
+      "seconds_diagnostic": 1.467
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "431904",
+      "b": "17008131206182",
+      "absolute_bound": "2710328375",
+      "seconds_diagnostic": 1.588
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "14212567108624",
+      "b": "4459342658845239",
+      "absolute_bound": "251751279637637",
+      "seconds_diagnostic": 1.471
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "431904",
+      "b": "14444825819955",
+      "absolute_bound": "2497754601",
+      "seconds_diagnostic": 1.588
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "14212567108624",
+      "b": "4241735093515105",
+      "absolute_bound": "245531962631322",
+      "seconds_diagnostic": 1.468
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "431904",
+      "b": "13955828772395",
+      "absolute_bound": "2455112679",
+      "seconds_diagnostic": 1.483
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "14212567108624",
+      "b": "3962614575181194",
+      "absolute_bound": "237316087898343",
+      "seconds_diagnostic": 1.356
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "431904",
+      "b": "12973585480161",
+      "absolute_bound": "2367138243",
+      "seconds_diagnostic": 1.477
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "14212567108624",
+      "b": "4476324878754053",
+      "absolute_bound": "252230188001545",
+      "seconds_diagnostic": 1.366
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "431904",
+      "b": "15153619047501",
+      "absolute_bound": "2558301913",
+      "seconds_diagnostic": 1.477
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "14212567108624",
+      "b": "2934341816157427",
+      "absolute_bound": "204216869973513",
+      "seconds_diagnostic": 1.365
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        256
+      ],
+      "a": "431904",
+      "b": "10016682006338",
+      "absolute_bound": "2079962746",
+      "seconds_diagnostic": 1.479
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        23
+      ],
+      "a": "14212567108624",
+      "b": "1661794325618942",
+      "absolute_bound": "153682671025687",
+      "seconds_diagnostic": 0.133
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        23
+      ],
+      "a": "431904",
+      "b": "5783995113975",
+      "absolute_bound": "1580547571",
+      "seconds_diagnostic": 0.244
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        960
+      ],
+      "a": "4696164988657480",
+      "b": "14212567108624",
+      "absolute_bound": "258349685609378",
+      "seconds_diagnostic": 10.136
+    },
+    {
+      "script": "bi_prebuild.log",
+      "shape": [
+        960,
+        12811,
+        960
+      ],
+      "a": "14212567108624",
+      "b": "431904",
+      "absolute_bound": "2477592497",
+      "seconds_diagnostic": 10.282
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        960,
+        12811,
+        960
+      ],
+      "a": "14212567108624",
+      "b": "14212567108624",
+      "absolute_bound": "14212567108624",
+      "seconds_diagnostic": 10.341
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "4503442762029101",
+      "b": "14212567108624",
+      "absolute_bound": "252993048274425",
+      "seconds_diagnostic": 2.791
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "4501974324477360",
+      "b": "14212567108624",
+      "absolute_bound": "252951798190755",
+      "seconds_diagnostic": 2.757
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "4370349287349255",
+      "b": "14212567108624",
+      "absolute_bound": "249226568677134",
+      "seconds_diagnostic": 2.7
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "4499784626374923",
+      "b": "14212567108624",
+      "absolute_bound": "252890274579130",
+      "seconds_diagnostic": 2.739
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "4404295305582169",
+      "b": "14212567108624",
+      "absolute_bound": "250192610995577",
+      "seconds_diagnostic": 2.8
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "4465423476243768",
+      "b": "14212567108624",
+      "absolute_bound": "251922866815498",
+      "seconds_diagnostic": 2.756
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "4402261803598300",
+      "b": "14212567108624",
+      "absolute_bound": "250134846259718",
+      "seconds_diagnostic": 2.768
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "4376663680266875",
+      "b": "14212567108624",
+      "absolute_bound": "249406548165180",
+      "seconds_diagnostic": 2.779
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "4278476871470057",
+      "b": "14212567108624",
+      "absolute_bound": "246593064903423",
+      "seconds_diagnostic": 2.795
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "3905984629226964",
+      "b": "14212567108624",
+      "absolute_bound": "235614236981006",
+      "seconds_diagnostic": 2.758
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "4348952839061873",
+      "b": "14212567108624",
+      "absolute_bound": "248615735779953",
+      "seconds_diagnostic": 2.805
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "4278480020773181",
+      "b": "14212567108624",
+      "absolute_bound": "246593155659571",
+      "seconds_diagnostic": 2.786
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "4173845005419659",
+      "b": "14212567108624",
+      "absolute_bound": "243559134997072",
+      "seconds_diagnostic": 2.814
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "3451341668800489",
+      "b": "14212567108624",
+      "absolute_bound": "221477820746496",
+      "seconds_diagnostic": 2.718
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "4392363098831285",
+      "b": "14212567108624",
+      "absolute_bound": "249853467671720",
+      "seconds_diagnostic": 2.741
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "4007139738461912",
+      "b": "14212567108624",
+      "absolute_bound": "238645642001952",
+      "seconds_diagnostic": 2.766
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "4031416232471629",
+      "b": "14212567108624",
+      "absolute_bound": "239367445043805",
+      "seconds_diagnostic": 2.832
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "4327995386969935",
+      "b": "14212567108624",
+      "absolute_bound": "248015977072295",
+      "seconds_diagnostic": 2.835
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "4460078716019773",
+      "b": "14212567108624",
+      "absolute_bound": "251772055759126",
+      "seconds_diagnostic": 2.789
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "3952657263406646",
+      "b": "14212567108624",
+      "absolute_bound": "237017734808087",
+      "seconds_diagnostic": 2.683
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "3735258086685335",
+      "b": "14212567108624",
+      "absolute_bound": "230407478665614",
+      "seconds_diagnostic": 2.698
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "3880688633791472",
+      "b": "14212567108624",
+      "absolute_bound": "234850053513802",
+      "seconds_diagnostic": 2.475
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "3628536186463340",
+      "b": "14212567108624",
+      "absolute_bound": "227092082768600",
+      "seconds_diagnostic": 2.318
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "4422589383946867",
+      "b": "14212567108624",
+      "absolute_bound": "250711683838693",
+      "seconds_diagnostic": 2.354
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "4208180373973309",
+      "b": "14212567108624",
+      "absolute_bound": "244558880375033",
+      "seconds_diagnostic": 2.337
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "4139897679561078",
+      "b": "14212567108624",
+      "absolute_bound": "242566637428972",
+      "seconds_diagnostic": 2.504
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "3774611940075889",
+      "b": "14212567108624",
+      "absolute_bound": "231618059544893",
+      "seconds_diagnostic": 2.602
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "3653619950469174",
+      "b": "14212567108624",
+      "absolute_bound": "227875665079557",
+      "seconds_diagnostic": 2.632
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "4397179123922265",
+      "b": "14212567108624",
+      "absolute_bound": "249990406590704",
+      "seconds_diagnostic": 2.647
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "2585185982463417",
+      "b": "14212567108624",
+      "absolute_bound": "191682365553108",
+      "seconds_diagnostic": 2.674
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "4342889554421049",
+      "b": "14212567108624",
+      "absolute_bound": "248442366027920",
+      "seconds_diagnostic": 2.651
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "4267802250236834",
+      "b": "14212567108624",
+      "absolute_bound": "246285253086390",
+      "seconds_diagnostic": 2.636
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "2268955005758745",
+      "b": "14212567108624",
+      "absolute_bound": "179576377304462",
+      "seconds_diagnostic": 2.794
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "4159594721972961",
+      "b": "14212567108624",
+      "absolute_bound": "243143001401888",
+      "seconds_diagnostic": 2.645
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "3169349787323654",
+      "b": "14212567108624",
+      "absolute_bound": "212237123385708",
+      "seconds_diagnostic": 2.688
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "4277231890061521",
+      "b": "14212567108624",
+      "absolute_bound": "246557184597500",
+      "seconds_diagnostic": 2.701
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "3063159499078213",
+      "b": "14212567108624",
+      "absolute_bound": "208651287906564",
+      "seconds_diagnostic": 2.566
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "2250072742567243",
+      "b": "14212567108624",
+      "absolute_bound": "178827598130217",
+      "seconds_diagnostic": 2.677
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "2298015650924751",
+      "b": "14212567108624",
+      "absolute_bound": "180722720363091",
+      "seconds_diagnostic": 2.585
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "2421492968197840",
+      "b": "14212567108624",
+      "absolute_bound": "185514504321287",
+      "seconds_diagnostic": 2.549
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "2234934056017150",
+      "b": "14212567108624",
+      "absolute_bound": "178224998960563",
+      "seconds_diagnostic": 2.651
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "2517262128640807",
+      "b": "14212567108624",
+      "absolute_bound": "189147447599234",
+      "seconds_diagnostic": 2.579
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "2030286755413325",
+      "b": "14212567108624",
+      "absolute_bound": "169869322601411",
+      "seconds_diagnostic": 2.662
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "1782906523478514",
+      "b": "14212567108624",
+      "absolute_bound": "159184416992813",
+      "seconds_diagnostic": 2.623
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "2049585485565848",
+      "b": "14212567108624",
+      "absolute_bound": "170674752844310",
+      "seconds_diagnostic": 2.603
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "1702856785961203",
+      "b": "14212567108624",
+      "absolute_bound": "155569811810805",
+      "seconds_diagnostic": 2.558
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "1611441759759404",
+      "b": "14212567108624",
+      "absolute_bound": "151336460088835",
+      "seconds_diagnostic": 2.527
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "1570679001468426",
+      "b": "14212567108624",
+      "absolute_bound": "149410109144182",
+      "seconds_diagnostic": 2.519
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "1523125223965300",
+      "b": "14212567108624",
+      "absolute_bound": "147130960237622",
+      "seconds_diagnostic": 2.525
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        256,
+        12811,
+        960
+      ],
+      "a": "1512030880851627",
+      "b": "14212567108624",
+      "absolute_bound": "146594134822698",
+      "seconds_diagnostic": 2.616
+    },
+    {
+      "script": "bi_schur.log",
+      "shape": [
+        11,
+        12811,
+        960
+      ],
+      "a": "1291899973609472",
+      "b": "14212567108624",
+      "absolute_bound": "135503561106541",
+      "seconds_diagnostic": 0.117
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        960,
+        5143,
+        960
+      ],
+      "a": "4623227812622102",
+      "b": "4623227812622102",
+      "absolute_bound": "4623227812622102",
+      "seconds_diagnostic": 2.049
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        5143,
+        960,
+        5143
+      ],
+      "a": "1960590391",
+      "b": "4719433028766914",
+      "absolute_bound": "3041853883270",
+      "seconds_diagnostic": 10.723
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        5143,
+        960,
+        5143
+      ],
+      "a": "34014019098",
+      "b": "4719433028766914",
+      "absolute_bound": "12669920487998",
+      "seconds_diagnostic": 10.779
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        960,
+        960,
+        5143
+      ],
+      "a": "7793573300670634",
+      "b": "4719433028766914",
+      "absolute_bound": "6064754508411776",
+      "seconds_diagnostic": 2.018
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        5143,
+        960,
+        5143
+      ],
+      "a": "70324420",
+      "b": "131577738325035930",
+      "absolute_bound": "3041895483513",
+      "seconds_diagnostic": 11.457
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        5143,
+        960,
+        5143
+      ],
+      "a": "32886380203",
+      "b": "131577738325035930",
+      "absolute_bound": "65780814291159",
+      "seconds_diagnostic": 11.277
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        12811,
+        1
+      ],
+      "a": "5544362383282",
+      "b": "3300569343568",
+      "absolute_bound": "4277797623999",
+      "seconds_diagnostic": 0.03
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        12811,
+        1
+      ],
+      "a": "10791252371503",
+      "b": "3300569343568",
+      "absolute_bound": "5968021175908",
+      "seconds_diagnostic": 0.031
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        12811,
+        1
+      ],
+      "a": "15131739281794",
+      "b": "3300569343568",
+      "absolute_bound": "7067061255454",
+      "seconds_diagnostic": 0.031
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        12811,
+        1
+      ],
+      "a": "24013885940565",
+      "b": "3300569343568",
+      "absolute_bound": "8902780226163",
+      "seconds_diagnostic": 0.03
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        12811,
+        1
+      ],
+      "a": "22537114490694",
+      "b": "3300569343568",
+      "absolute_bound": "8624691831043",
+      "seconds_diagnostic": 0.031
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        12811,
+        1
+      ],
+      "a": "19490766935909",
+      "b": "3300569343568",
+      "absolute_bound": "8020637619995",
+      "seconds_diagnostic": 0.03
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        12811,
+        1
+      ],
+      "a": "18295671406919",
+      "b": "3300569343568",
+      "absolute_bound": "7770851444061",
+      "seconds_diagnostic": 0.03
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        12811,
+        1
+      ],
+      "a": "18679682693353",
+      "b": "3300569343568",
+      "absolute_bound": "7851979880594",
+      "seconds_diagnostic": 0.031
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        12811,
+        1
+      ],
+      "a": "18489607918835",
+      "b": "3300569343568",
+      "absolute_bound": "7811928895701",
+      "seconds_diagnostic": 0.03
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        12811,
+        1
+      ],
+      "a": "20887812592053",
+      "b": "3300569343568",
+      "absolute_bound": "8303112301753",
+      "seconds_diagnostic": 0.03
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        12811,
+        1
+      ],
+      "a": "17828266858886",
+      "b": "3300569343568",
+      "absolute_bound": "7670947206400",
+      "seconds_diagnostic": 0.03
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        12811,
+        1
+      ],
+      "a": "16926426984967",
+      "b": "3300569343568",
+      "absolute_bound": "7474412753034",
+      "seconds_diagnostic": 0.031
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        12811,
+        1
+      ],
+      "a": "20833080619696",
+      "b": "3300569343568",
+      "absolute_bound": "8292226915940",
+      "seconds_diagnostic": 0.031
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        12811,
+        1
+      ],
+      "a": "20577503927742",
+      "b": "3300569343568",
+      "absolute_bound": "8241206139337",
+      "seconds_diagnostic": 0.03
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        12811,
+        1
+      ],
+      "a": "17008131206182",
+      "b": "3300569343568",
+      "absolute_bound": "7492430610323",
+      "seconds_diagnostic": 0.03
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        12811,
+        1
+      ],
+      "a": "14444825819955",
+      "b": "3300569343568",
+      "absolute_bound": "6904791761850",
+      "seconds_diagnostic": 0.03
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        12811,
+        1
+      ],
+      "a": "13955828772395",
+      "b": "3300569343568",
+      "absolute_bound": "6786912450463",
+      "seconds_diagnostic": 0.03
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        12811,
+        1
+      ],
+      "a": "12973585480161",
+      "b": "3300569343568",
+      "absolute_bound": "6543715955936",
+      "seconds_diagnostic": 0.03
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        12811,
+        1
+      ],
+      "a": "15153619047501",
+      "b": "3300569343568",
+      "absolute_bound": "7072168724817",
+      "seconds_diagnostic": 0.03
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        12811,
+        1
+      ],
+      "a": "10016682006338",
+      "b": "3300569343568",
+      "absolute_bound": "5749848133158",
+      "seconds_diagnostic": 0.03
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        23,
+        12811,
+        1
+      ],
+      "a": "5783995113975",
+      "b": "3300569343568",
+      "absolute_bound": "4369265036196",
+      "seconds_diagnostic": 0.007
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        12811,
+        1
+      ],
+      "a": "10624113313446",
+      "b": "3300569343568",
+      "absolute_bound": "5921623316705",
+      "seconds_diagnostic": 0.008
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        12811,
+        1
+      ],
+      "a": "13908135803564",
+      "b": "3300569343568",
+      "absolute_bound": "6775305650627",
+      "seconds_diagnostic": 0.008
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        12811,
+        1
+      ],
+      "a": "12010141791536",
+      "b": "3300569343568",
+      "absolute_bound": "6296054781293",
+      "seconds_diagnostic": 0.008
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        192,
+        12811,
+        1
+      ],
+      "a": "14212567108624",
+      "b": "3300569343568",
+      "absolute_bound": "6849055649659",
+      "seconds_diagnostic": 0.008
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        960,
+        1
+      ],
+      "a": "3251783025061767",
+      "b": "13912903032252274",
+      "absolute_bound": "6726198176504192",
+      "seconds_diagnostic": 0.001
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        960,
+        1
+      ],
+      "a": "4719433028766914",
+      "b": "13912903032252274",
+      "absolute_bound": "8103148406418503",
+      "seconds_diagnostic": 0.001
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        960,
+        1
+      ],
+      "a": "1114235743626879",
+      "b": "13912903032252274",
+      "absolute_bound": "3937290166618441",
+      "seconds_diagnostic": 0.001
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        960,
+        1
+      ],
+      "a": "371973651936315",
+      "b": "13912903032252274",
+      "absolute_bound": "2274913921435865",
+      "seconds_diagnostic": 0.001
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        960,
+        1
+      ],
+      "a": "407436708731014",
+      "b": "13912903032252274",
+      "absolute_bound": "2380887947878818",
+      "seconds_diagnostic": 0.001
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        960,
+        1
+      ],
+      "a": "317923655465647",
+      "b": "13912903032252274",
+      "absolute_bound": "2103150253822281",
+      "seconds_diagnostic": 0.001
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        960,
+        1
+      ],
+      "a": "480912914279669",
+      "b": "13912903032252274",
+      "absolute_bound": "2586676389371288",
+      "seconds_diagnostic": 0.001
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        960,
+        1
+      ],
+      "a": "491300697803540",
+      "b": "13912903032252274",
+      "absolute_bound": "2614463418795246",
+      "seconds_diagnostic": 0.001
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        960,
+        1
+      ],
+      "a": "239093309236143",
+      "b": "13912903032252274",
+      "absolute_bound": "1823864585725257",
+      "seconds_diagnostic": 0.001
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        960,
+        1
+      ],
+      "a": "234815676561300",
+      "b": "13912903032252274",
+      "absolute_bound": "1807475515311363",
+      "seconds_diagnostic": 0.001
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        960,
+        1
+      ],
+      "a": "182836908668125",
+      "b": "13912903032252274",
+      "absolute_bound": "1594927014322720",
+      "seconds_diagnostic": 0.001
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        960,
+        1
+      ],
+      "a": "213593362805305",
+      "b": "13912903032252274",
+      "absolute_bound": "1723863029664157",
+      "seconds_diagnostic": 0.001
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        960,
+        1
+      ],
+      "a": "147214597165171",
+      "b": "13912903032252274",
+      "absolute_bound": "1431147237460599",
+      "seconds_diagnostic": 0.001
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        960,
+        1
+      ],
+      "a": "6208119122",
+      "b": "13912903032252274",
+      "absolute_bound": "9293705362074",
+      "seconds_diagnostic": 0.001
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        960,
+        1
+      ],
+      "a": "3997120894",
+      "b": "13912903032252274",
+      "absolute_bound": "7457315563016",
+      "seconds_diagnostic": 0.001
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        960,
+        1
+      ],
+      "a": "2622043154",
+      "b": "13912903032252274",
+      "absolute_bound": "6039886766155",
+      "seconds_diagnostic": 0.001
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        960,
+        1
+      ],
+      "a": "1276008852",
+      "b": "13912903032252274",
+      "absolute_bound": "4213429413930",
+      "seconds_diagnostic": 0.001
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        960,
+        1
+      ],
+      "a": "586999948",
+      "b": "13912903032252274",
+      "absolute_bound": "2857774196199",
+      "seconds_diagnostic": 0.001
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        960,
+        1
+      ],
+      "a": "169650298",
+      "b": "13912903032252274",
+      "absolute_bound": "1536335948113",
+      "seconds_diagnostic": 0.001
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        256,
+        960,
+        1
+      ],
+      "a": "51978122",
+      "b": "13912903032252274",
+      "absolute_bound": "850392010301",
+      "seconds_diagnostic": 0.001
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        23,
+        960,
+        1
+      ],
+      "a": "1234169",
+      "b": "13912903032252274",
+      "absolute_bound": "131037680162",
+      "seconds_diagnostic": 0.001
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        5024,
+        5143,
+        5024
+      ],
+      "a": "70368761054217",
+      "b": "70368761054217",
+      "absolute_bound": "70368761054217",
+      "seconds_diagnostic": 106.084
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        5143,
+        5143,
+        5024
+      ],
+      "a": "247277718386847514",
+      "b": "70368761054217",
+      "absolute_bound": "4171405839665571",
+      "seconds_diagnostic": 107.47
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        119,
+        5143,
+        119
+      ],
+      "a": "70368756566246",
+      "b": "70368756566246",
+      "absolute_bound": "70368756566246",
+      "seconds_diagnostic": 0.033
+    },
+    {
+      "script": "r435_frozen_basis.log",
+      "shape": [
+        5024,
+        5143,
+        119
+      ],
+      "a": "70368761054217",
+      "b": "70368756566246",
+      "absolute_bound": "70368758810231",
+      "seconds_diagnostic": 1.297
+    }
+  ],
+  "integer_dot_count": 245,
+  "prior_beta": "161190364012508237263180967122769085786470060715555835150111379758192434796233583087494100524368166778228393901083/162934450505916353483474591526720804986323436943971131242404534082554936476651518333276555180658725020869905612800",
+  "standing_conditional_index": 202,
+  "output_hashes": {
+    "exceptional-replay.npz": "df7eb80e56d345693deabf25eee4009f07d3ccec92fbf53017c6370dbd335eef",
+    "pole_correction_512.npz": "0113e8da99b4a50e9cdd1d34732ca20488dce73c7bd078f3175a900dca499874"
+  },
+  "remaining": [
+    "independent analytical enclosure review",
+    "other historical integer acceptance kernels outside this replay",
+    "Lean certification"
+  ]
+}
