@@ -1,0 +1,212 @@
+{
+  "status": "PASS_BILATERAL_PHYSICAL_GRAM_INTEGER_REPLAY",
+  "run": 47977589919,
+  "receipts": [
+    {
+      "p": "even",
+      "commit": "d81a7585024edbcdb17546f8fa2c9254f51c35fc",
+      "blob": "4aab766bac6c784f756e6686bdf494786bdece76",
+      "path": "custody/w02-int/r53a-physical-gram-exact/even/result.json",
+      "dimension": 121,
+      "lower": "177/100",
+      "upper": "12",
+      "output_sha256": "0554333f8d01b5f7ac3b09e96f3f0f8418be23df8d1d7886df921a2db0f9e133",
+      "physical_M_sha256": "75b2b951d7aade79cc6aadacb0840ebdbe6cb7a3cd1a65cfbbd6f746ca397d44",
+      "dots": 6,
+      "methods": [
+        {
+          "shape": [
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "method": "int64 CRT",
+          "seconds": 0.0005505119999895669
+        },
+        {
+          "shape": [
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "method": "int64 CRT",
+          "seconds": 0.0004917360000149529
+        },
+        {
+          "shape": [
+            [
+              121,
+              5081
+            ],
+            [
+              5081,
+              121
+            ]
+          ],
+          "method": "direct int64",
+          "seconds": 0.046636863999992784
+        },
+        {
+          "shape": [
+            [
+              5081,
+              5081
+            ],
+            [
+              5081,
+              121
+            ]
+          ],
+          "method": "int64 CRT",
+          "seconds": 7.348908713000014
+        },
+        {
+          "shape": [
+            [
+              121,
+              5081
+            ],
+            [
+              5081,
+              121
+            ]
+          ],
+          "method": "int64 CRT",
+          "seconds": 0.21306713800001376
+        },
+        {
+          "shape": [
+            [
+              121,
+              5081
+            ],
+            [
+              5081,
+              1
+            ]
+          ],
+          "method": "int64 CRT",
+          "seconds": 0.02548151999999959
+        }
+      ],
+      "status": "PASS_LITERAL_PHYSICAL_GRAM_INTEGER_REPLAY"
+    },
+    {
+      "p": "odd",
+      "commit": "68c944bcddd6b5c9a50996b239155d5ddc1c3bcd",
+      "blob": "d528793e0744dc69f4b9f0d1bbad22b747500e55",
+      "path": "custody/w02-int/r53a-physical-gram-exact/odd/result.json",
+      "dimension": 119,
+      "lower": "187/100",
+      "upper": "12",
+      "output_sha256": "266feedbf64a4391d72836c0d31a4fd66c0a3bfb63007f2069e00fa5d99466d1",
+      "physical_M_sha256": "f71cabcdb7b71388ae2858c6cdabcdb841fe5f6e868dc2ba80ff027a2da2b1d2",
+      "dots": 6,
+      "methods": [
+        {
+          "shape": [
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "method": "int64 CRT",
+          "seconds": 0.0004339300000140156
+        },
+        {
+          "shape": [
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "method": "int64 CRT",
+          "seconds": 0.00040184499999895706
+        },
+        {
+          "shape": [
+            [
+              119,
+              5143
+            ],
+            [
+              5143,
+              119
+            ]
+          ],
+          "method": "direct int64",
+          "seconds": 0.04260661699998991
+        },
+        {
+          "shape": [
+            [
+              5143,
+              5143
+            ],
+            [
+              5143,
+              119
+            ]
+          ],
+          "method": "int64 CRT",
+          "seconds": 6.850638156999992
+        },
+        {
+          "shape": [
+            [
+              119,
+              5143
+            ],
+            [
+              5143,
+              119
+            ]
+          ],
+          "method": "int64 CRT",
+          "seconds": 0.18755649300001664
+        },
+        {
+          "shape": [
+            [
+              119,
+              5143
+            ],
+            [
+              5143,
+              1
+            ]
+          ],
+          "method": "direct int64",
+          "seconds": 0.00399828300001559
+        }
+      ],
+      "status": "PASS_LITERAL_PHYSICAL_GRAM_INTEGER_REPLAY"
+    }
+  ],
+  "standing_conditional_index": 202,
+  "promotion": "NO_NEW_RANK_CLAIM",
+  "publication_recovery": "odd native evidence branch restored",
+  "remaining": [
+    "large complement comparator arithmetic",
+    "archive overlap kernel audit",
+    "independent analytical and Lean certification"
+  ]
+}
