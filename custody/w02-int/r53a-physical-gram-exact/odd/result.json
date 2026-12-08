@@ -1,0 +1,161 @@
+{
+  "status": "PASS_LITERAL_PHYSICAL_GRAM_INTEGER_REPLAY",
+  "parity": "odd",
+  "scope": "direct physical constraint Gram enclosure for literal BK basis; checked integer-only physical contractions; inherited directed overlap kernel",
+  "promotion": "NO_NEW_RANK_CLAIM",
+  "overflow_cancellation_control": "PASS",
+  "dot_audit": [
+    {
+      "shape": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "method": "int64 CRT",
+      "absolute_bound": "4722366482869645213696",
+      "moduli": [
+        1048583,
+        1048589,
+        1048601,
+        1048609
+      ],
+      "modulus_product": "1209015749774597483996483",
+      "maximum_result": "1099511627776",
+      "independent_integer_probes": 4,
+      "elapsed_seconds_diagnostic": 0.0004339300000140156
+    },
+    {
+      "shape": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "method": "int64 CRT",
+      "absolute_bound": "4722366482869645213696",
+      "moduli": [
+        1048583,
+        1048589,
+        1048601,
+        1048609
+      ],
+      "modulus_product": "1209015749774597483996483",
+      "maximum_result": "1099511627776",
+      "independent_integer_probes": 4,
+      "elapsed_seconds_diagnostic": 0.00040184499999895706
+    },
+    {
+      "shape": [
+        [
+          119,
+          5143
+        ],
+        [
+          5143,
+          119
+        ]
+      ],
+      "method": "direct int64",
+      "absolute_bound": "199272694650530800",
+      "moduli": [],
+      "modulus_product": "0",
+      "maximum_result": "70368756566246",
+      "independent_integer_probes": 9,
+      "elapsed_seconds_diagnostic": 0.04260661699998991
+    },
+    {
+      "shape": [
+        [
+          5143,
+          5143
+        ],
+        [
+          5143,
+          119
+        ]
+      ],
+      "method": "int64 CRT",
+      "absolute_bound": "16581630213283248360",
+      "moduli": [
+        1048583,
+        1048589,
+        1048601,
+        1048609
+      ],
+      "modulus_product": "1209015749774597483996483",
+      "maximum_result": "4364185356816061",
+      "independent_integer_probes": 9,
+      "elapsed_seconds_diagnostic": 6.850638156999992
+    },
+    {
+      "shape": [
+        [
+          119,
+          5143
+        ],
+        [
+          5143,
+          119
+        ]
+      ],
+      "method": "int64 CRT",
+      "absolute_bound": "16655031013461855300",
+      "moduli": [
+        1048583,
+        1048589,
+        1048601,
+        1048609
+      ],
+      "modulus_product": "1209015749774597483996483",
+      "maximum_result": "6403218768265045",
+      "independent_integer_probes": 9,
+      "elapsed_seconds_diagnostic": 0.18755649300001664
+    },
+    {
+      "shape": [
+        [
+          119,
+          5143
+        ],
+        [
+          5143,
+          1
+        ]
+      ],
+      "method": "direct int64",
+      "absolute_bound": "6016293623956973500",
+      "moduli": [],
+      "modulus_product": "0",
+      "maximum_result": "263009821428228",
+      "independent_integer_probes": 3,
+      "elapsed_seconds_diagnostic": 0.00399828300001559
+    }
+  ],
+  "dimension": 119,
+  "physical_M_sha256": "f71cabcdb7b71388ae2858c6cdabcdb841fe5f6e868dc2ba80ff027a2da2b1d2",
+  "gram_lower": "187/100",
+  "gram_upper": "12",
+  "lower_pivots": 119,
+  "upper_pivots": 119,
+  "gram_radius": "918777835966802248887796453109445621184012515904869790427701326118821321770630223088399975723422125566486257227/9671406556917033397649408000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "gram_radius_diagnostic": 9.499940164439559e-05,
+  "pole_error": "5439472711258001110093601356478598113/4398046511104000000000000000000000000000000",
+  "output_sha256": "266feedbf64a4391d72836c0d31a4fd66c0a3bfb63007f2069e00fa5d99466d1",
+  "remaining": [
+    "large complement comparator dot products",
+    "archive overlap kernel arithmetic audit",
+    "independent analytical and Lean certification"
+  ],
+  "standing_conditional_index": 202,
+  "original_output_sha256": "266feedbf64a4391d72836c0d31a4fd66c0a3bfb63007f2069e00fa5d99466d1",
+  "literal_fields": true
+}
