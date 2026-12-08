@@ -1,0 +1,56 @@
+name: CR-INT W02 R5.3b comparator source inventory
+on:
+  push:
+    branches: [research/cr-int-w02-r53b-comparator-inventory]
+    paths: ['.github/workflows/cr-int-w02-r53b-comparator-inventory.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits
+            custody/T1D-archives/parts/CR-INT-T1D-BA-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BD-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BI-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BK-reproducibility.zip
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Authenticate and enumerate comparator sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=custody/w02-int/r53b-comparator-inventory
+          mkdir -p "$out"
+          python custody/w02-int/audits/w02_r53b_comparator_inventory.py "$out" 2>&1 | tee "$out/audit.log"
+      - name: Preserve source inventory and receipt
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=custody/w02-int/r53b-comparator-inventory
+          test -f "$out/result.json" || exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="research/cr-int-w02-r53b-comparator-inventory-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git add --sparse -f "$out/"
+          git commit -m "W02 R5.3b authenticated comparator source inventory ${GITHUB_RUN_ID}"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w02-r53b-comparator-inventory
+          path: custody/w02-int/r53b-comparator-inventory/
