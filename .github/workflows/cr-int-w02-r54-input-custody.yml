@@ -1,0 +1,33 @@
+name: CR-INT R5.4d residual input custody
+on:
+  push:
+    branches: [research/cr-int-w02-r54-input-custody]
+    paths: ['.github/workflows/cr-int-w02-r54-input-custody.yml']
+permissions:
+  contents: write
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits
+            custody/T1D-archives/parts/CR-INT-T1D-AS-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BB-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BJ-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BO-reproducibility.zip
+      - name: Recover sources
+        run: python3 custody/w02-int/audits/w02_r54d_input_custody.py custody/w02-int/r54d-input-custody
+      - name: Publish evidence
+        if: always()
+        run: |
+          test -f custody/w02-int/r54d-input-custody/result.json
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          b="research/cr-int-w02-r54-input-custody-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$b"
+          git add --sparse -f custody/w02-int/r54d-input-custody
+          git commit -m "R5.4d original input producer evidence"
+          git push origin "HEAD:refs/heads/$b"
