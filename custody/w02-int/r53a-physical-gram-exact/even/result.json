@@ -1,0 +1,166 @@
+{
+  "status": "PASS_LITERAL_PHYSICAL_GRAM_INTEGER_REPLAY",
+  "parity": "even",
+  "scope": "direct physical constraint Gram enclosure for literal BK basis; checked integer-only physical contractions; inherited directed overlap kernel",
+  "promotion": "NO_NEW_RANK_CLAIM",
+  "overflow_cancellation_control": "PASS",
+  "dot_audit": [
+    {
+      "shape": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "method": "int64 CRT",
+      "absolute_bound": "4722366482869645213696",
+      "moduli": [
+        1048583,
+        1048589,
+        1048601,
+        1048609
+      ],
+      "modulus_product": "1209015749774597483996483",
+      "maximum_result": "1099511627776",
+      "independent_integer_probes": 4,
+      "elapsed_seconds_diagnostic": 0.0005505119999895669
+    },
+    {
+      "shape": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "method": "int64 CRT",
+      "absolute_bound": "4722366482869645213696",
+      "moduli": [
+        1048583,
+        1048589,
+        1048601,
+        1048609
+      ],
+      "modulus_product": "1209015749774597483996483",
+      "maximum_result": "1099511627776",
+      "independent_integer_probes": 4,
+      "elapsed_seconds_diagnostic": 0.0004917360000149529
+    },
+    {
+      "shape": [
+        [
+          121,
+          5081
+        ],
+        [
+          5081,
+          121
+        ]
+      ],
+      "method": "direct int64",
+      "absolute_bound": "227577843595867841",
+      "moduli": [],
+      "modulus_product": "0",
+      "maximum_result": "70368757834631",
+      "independent_integer_probes": 9,
+      "elapsed_seconds_diagnostic": 0.046636863999992784
+    },
+    {
+      "shape": [
+        [
+          5081,
+          5081
+        ],
+        [
+          5081,
+          121
+        ]
+      ],
+      "method": "int64 CRT",
+      "absolute_bound": "46590104877573663690",
+      "moduli": [
+        1048583,
+        1048589,
+        1048601,
+        1048609
+      ],
+      "modulus_product": "1209015749774597483996483",
+      "maximum_result": "4712269857363268",
+      "independent_integer_probes": 9,
+      "elapsed_seconds_diagnostic": 7.348908713000014
+    },
+    {
+      "shape": [
+        [
+          121,
+          5081
+        ],
+        [
+          5081,
+          121
+        ]
+      ],
+      "method": "int64 CRT",
+      "absolute_bound": "19102043929303709762",
+      "moduli": [
+        1048583,
+        1048589,
+        1048601,
+        1048609
+      ],
+      "modulus_product": "1209015749774597483996483",
+      "maximum_result": "6737615362861749",
+      "independent_integer_probes": 9,
+      "elapsed_seconds_diagnostic": 0.21306713800001376
+    },
+    {
+      "shape": [
+        [
+          121,
+          5081
+        ],
+        [
+          5081,
+          1
+        ]
+      ],
+      "method": "int64 CRT",
+      "absolute_bound": "24235322337977494319",
+      "moduli": [
+        1048583,
+        1048589,
+        1048601,
+        1048609
+      ],
+      "modulus_product": "1209015749774597483996483",
+      "maximum_result": "970376092070325",
+      "independent_integer_probes": 3,
+      "elapsed_seconds_diagnostic": 0.02548151999999959
+    }
+  ],
+  "dimension": 121,
+  "physical_M_sha256": "75b2b951d7aade79cc6aadacb0840ebdbe6cb7a3cd1a65cfbbd6f746ca397d44",
+  "gram_lower": "177/100",
+  "gram_upper": "12",
+  "lower_pivots": 121,
+  "upper_pivots": 121,
+  "gram_radius": "17940110782047580583398285999893140466753476139942687504847202829247397249908337462965697690424030881464536713/302231454903657293676544000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "gram_radius_diagnostic": 5.9358847303853175e-05,
+  "pole_error": "679937721764487420071927267570630803/549755813888000000000000000000000000000000",
+  "output_sha256": "0554333f8d01b5f7ac3b09e96f3f0f8418be23df8d1d7886df921a2db0f9e133",
+  "remaining": [
+    "large complement comparator dot products",
+    "archive overlap kernel arithmetic audit",
+    "independent analytical and Lean certification"
+  ],
+  "standing_conditional_index": 202,
+  "original_output_sha256": "0554333f8d01b5f7ac3b09e96f3f0f8418be23df8d1d7886df921a2db0f9e133",
+  "literal_fields": true
+}
