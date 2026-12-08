@@ -1,0 +1,77 @@
+name: CR-INT W02 R5.3b exact integer frozen complement
+on:
+  push:
+    branches: [research/cr-int-w02-r53b-exact-comparator]
+    paths: ['.github/workflows/cr-int-w02-r53b-exact-comparator.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  reconstruct:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - parity: even
+            historical: f97042969c00f7c1dc4850f3fe549badb726bdf7
+          - parity: odd
+            historical: 6922d2cf2ebbb103d5dde875b2fb34920d553f07
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      OPENBLAS_NUM_THREADS: '4'
+      NUMBA_NUM_THREADS: '4'
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits
+            custody/w02-int/r434-bk-replay-preflight
+            custody/T1D-archives/parts/CR-INT-T1D-BA-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BD-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BI-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BK-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BI-${{ matrix.parity }}-projected-checkpoint.zip
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.historical }}
+          path: historical-comparator
+          sparse-checkout: custody/w02-int/r435-bk-reconstruction/${{ matrix.parity }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Regenerate base and carrier inverse, replay frozen BK complement
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.2.6 scipy==1.15.3 numba==0.61.2
+          out=custody/w02-int/r53b-exact-comparator/${{ matrix.parity }}
+          mkdir -p "$out"
+          python -m pip freeze > "$out/environment.txt"
+          python -m py_compile custody/w02-int/audits/w02_r53b_exact_comparator.py
+          python custody/w02-int/audits/w02_r53b_exact_comparator.py "$out" "${{ matrix.parity }}" 2>&1 | tee "$out/reconstruction.log"
+      - name: Preserve reconstruction evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=custody/w02-int/r53b-exact-comparator/${{ matrix.parity }}
+          test -f "$out/result.json" || exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="research/cr-int-w02-r53b-exact-comparator-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${{ matrix.parity }}"
+          git switch -c "$branch"
+          git add --sparse -f "$out/"
+          git commit -m "W02 R5.3b BK reconstruction ${{ matrix.parity }} evidence ${GITHUB_RUN_ID}"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w02-int-r53b-exact-comparator-${{ matrix.parity }}
+          path: custody/w02-int/r53b-exact-comparator/${{ matrix.parity }}/
