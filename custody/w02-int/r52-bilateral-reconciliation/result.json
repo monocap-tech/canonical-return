@@ -1,0 +1,30 @@
+{
+  "status": "PASS_BILATERAL_CONTINUOUS_INTEGER_REPLAY",
+  "scope": "complete literal regeneration of both historical continuous producers with checked integer CRT Gram products",
+  "standing_conditional_index": 202,
+  "grams": 112,
+  "literal_checkpoints": 10,
+  "receipts": [
+    {
+      "parity": "even",
+      "run": 47926709079,
+      "commit": "9d38e80e4ebb69d2ef98182751792933bf7defec",
+      "blob": "acbd5bc373e7d1128c367d604d3799c18bfa8f23",
+      "path": "custody/w02-int/r51-even-continuous-exact/result.json"
+    },
+    {
+      "parity": "odd",
+      "run": 47963814495,
+      "commit": "822552b882bc344b43c7487b7ba9ea54a1b9cb71",
+      "blob": "6457308c386ea6082df4ba05c0d2e13f22d6f10c",
+      "path": "custody/w02-int/r52-odd-continuous-exact/result.json"
+    }
+  ],
+  "publication_recovery": "odd original native commit restored after push timeout",
+  "remaining": [
+    "historical complement arithmetic",
+    "independent analytic verification of scalar and continuous integration inequalities",
+    "Lean certification"
+  ],
+  "promotion": "NO_NEW_RANK_CLAIM"
+}
