@@ -1,0 +1,117 @@
+{
+  "status": "PASS_BILATERAL_INTEGER_FROZEN_COMPLEMENT_REPLAY",
+  "run": 47989179106,
+  "receipts": [
+    {
+      "p": "even",
+      "commit": "a1c316f3a57487cb5ebbc9c583cf4b1a0667beab",
+      "blob": "209065d2bd89bb84162e19d76a269b8e64e45f2a",
+      "path": "custody/w02-int/r53b-exact-comparator/even/result.json",
+      "status": "PASS_INTEGER_FROZEN_COMPLEMENT_REPLAY",
+      "integer_dot_count": 281,
+      "dots_by_script": {
+        "az_base.log": 90,
+        "bi_prebuild.log": 42,
+        "bi_schur.log": 51,
+        "r435_frozen_basis.log": 98
+      },
+      "largest_dot_bound": "7701857745995742",
+      "total_dot_seconds": 1678.7299999999993,
+      "grid_hashes": {
+        "az_M.npy": "75b2b951d7aade79cc6aadacb0840ebdbe6cb7a3cd1a65cfbbd6f746ca397d44",
+        "az_C.npy": "e8e1ddbac61105bf4cb57a4e442254f5d05f95d4e620e729cfa97714b85350f5",
+        "az_H.npy": "7483799650466885ed109493545c1db34ca888d23c91f0df540e0ff9a9207fb6"
+      },
+      "comparator_reconstruction": {
+        "actual": "b65bcd8e931d1de9c37401144e9d16abc951fbf35ecb6ca961c4e9b35ccbea87",
+        "historical": "22327e2b46339270f9962aff88b0c9f1ce62a513b0ade38e1f03f05be3d65ec3",
+        "literal_grid_match": {
+          "M": true,
+          "Lmat": true,
+          "Dmat": true,
+          "carr": true,
+          "eta": true,
+          "el": false,
+          "ed": false
+        }
+      },
+      "frozen_complement": {
+        "beta": "465054648093571476664509777251138959763767106724013616551471558693990093967968377334743400909260480258985764138211004489635673/466655596710108545498415092087426550528627194008034188990969005336072728097305048478002524602984254925568579993600000000000000",
+        "required_beta": "4983/5000",
+        "coercivity_slack": "14319587722699779210703523190340493062754824393256196928152023939986853805833978433915110073628199835882683410755510364327/933311193420217090996830184174853101057254388016068377981938010672145456194610096956005049205968509851137159987200000000000000",
+        "frozen_basis_literal": "PASS",
+        "exceptional_dimension": 121
+      },
+      "prior_beta": "465054648093571476664509777251138959763767106724013616551471558693990093967968377334743400909260480258985764138211004489635673/466655596710108545498415092087426550528627194008034188990969005336072728097305048478002524602984254925568579993600000000000000",
+      "output_hashes": {
+        "exceptional-replay.npz": "799e98fc84e9ff0221a09a9c0b979713e284b11c67a62cdd97d68fb225a71986",
+        "pole_correction_1024.npz": "5fae409165e9e853c957dbd4b220502131d89f1a8b692bc3288f7eede7bbff8f"
+      },
+      "remaining": [
+        "independent analytical enclosure review",
+        "other historical integer acceptance kernels outside this replay",
+        "Lean certification"
+      ]
+    },
+    {
+      "p": "odd",
+      "commit": "cfb0af4b9f2727c12dd8824091c466266b4ddae5",
+      "blob": "0b8582b32d40efcef2e7bd040528b2e534bfdbbd",
+      "path": "custody/w02-int/r53b-exact-comparator/odd/result.json",
+      "status": "PASS_INTEGER_FROZEN_COMPLEMENT_REPLAY",
+      "integer_dot_count": 245,
+      "dots_by_script": {
+        "az_base.log": 93,
+        "bi_prebuild.log": 44,
+        "bi_schur.log": 52,
+        "r435_frozen_basis.log": 56
+      },
+      "largest_dot_bound": "8103148406418503",
+      "total_dot_seconds": 1714.093,
+      "grid_hashes": {
+        "az_M.npy": "f71cabcdb7b71388ae2858c6cdabcdb841fe5f6e868dc2ba80ff027a2da2b1d2",
+        "az_C.npy": "e523e1a838200db88087842942bd23e00f27e7b78ad3aa1227ec64d95e40c7da",
+        "az_H.npy": "ddd05d21e47b8b27517a7d5528d579e874baaff49e2868f0b31b3cfe7b5a0c11"
+      },
+      "comparator_reconstruction": {
+        "actual": "c5b7cc1d8db5d14c3a15b373467be39dc98ac4c9e589152c5ac7fb68cf7c38a5",
+        "historical": "cf9873874d70e5552066f0b2ba9887b5a14c53dcd41ce260246ce461fd3caab2",
+        "literal_grid_match": {
+          "M": true,
+          "Lmat": true,
+          "Dmat": true,
+          "carr": true,
+          "eta": true,
+          "el": false,
+          "ed": false
+        }
+      },
+      "frozen_complement": {
+        "beta": "161190364012508237263180967122769085786470060715555835150111379758192434796233583087494100524368166778228393901083/162934450505916353483474591526720804986323436943971131242404534082554936476651518333276555180658725020869905612800",
+        "required_beta": "4947/5000",
+        "coercivity_slack": "424532951135071834219843344211966674958694920230052528091656577185483844135728786243079284389393935507267805533/8146722525295817674173729576336040249316171847198556562120226704127746823832575916663827759032936251043495280640000",
+        "frozen_basis_literal": "PASS",
+        "exceptional_dimension": 119
+      },
+      "prior_beta": "161190364012508237263180967122769085786470060715555835150111379758192434796233583087494100524368166778228393901083/162934450505916353483474591526720804986323436943971131242404534082554936476651518333276555180658725020869905612800",
+      "output_hashes": {
+        "exceptional-replay.npz": "df7eb80e56d345693deabf25eee4009f07d3ccec92fbf53017c6370dbd335eef",
+        "pole_correction_512.npz": "0113e8da99b4a50e9cdd1d34732ca20488dce73c7bd078f3175a900dca499874"
+      },
+      "remaining": [
+        "independent analytical enclosure review",
+        "other historical integer acceptance kernels outside this replay",
+        "Lean certification"
+      ]
+    }
+  ],
+  "integer_dot_count": 526,
+  "standing_conditional_index": 202,
+  "promotion": "NO_NEW_RANK_CLAIM",
+  "limitations": [
+    "Floating proposals retained; acceptance contractions recomputed in integer arithmetic.",
+    "Inherited interval/source and overlap kernel proofs remain conditions.",
+    "Other historical acceptance arithmetic outside this replay has not yet been classified.",
+    "No independent analytical proof or Lean certification."
+  ]
+}
