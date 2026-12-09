@@ -1,0 +1,37 @@
+name: CR-INT R5.4d.3 projected checkpoint reconciliation
+on:
+  push:
+    branches: [research/cr-int-w02-r54d3-projected-reconciliation]
+    paths: ['.github/workflows/cr-int-w02-r54d3-projected-reconciliation.yml']
+permissions:
+  contents: write
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits
+            custody/w02-int/r54d2-archive-audit
+            custody/T1D-archives/parts/CR-INT-T1D-BC-projected-checkpoint.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BD-projected-checkpoint.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BI-even-projected-checkpoint.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BI-odd-projected-checkpoint.zip
+      - name: Reconcile original projected checkpoint members
+        run: python3 custody/w02-int/audits/w02_r54d3_projected_reconciliation.py custody/w02-int/r54d3-projected-reconciliation
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r54d3-projected-reconciliation
+          path: custody/w02-int/r54d3-projected-reconciliation/result.json
+      - name: Publish receipt to existing branch
+        if: always()
+        run: |
+          test -f custody/w02-int/r54d3-projected-reconciliation/result.json
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add --sparse -f custody/w02-int/r54d3-projected-reconciliation
+          git commit -m "R5.4d.3 projected checkpoint reconciliation receipt"
+          git push origin HEAD:refs/heads/research/cr-int-w02-r54d3-projected-reconciliation
