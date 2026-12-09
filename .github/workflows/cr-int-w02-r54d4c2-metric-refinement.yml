@@ -1,0 +1,45 @@
+name: CR-INT R5.4d.4c2 historical metric refinement
+on:
+  push:
+    branches: [research/cr-int-w02-r54d4c2-metric-refinement]
+    paths: ['.github/workflows/cr-int-w02-r54d4c2-metric-refinement.yml']
+permissions:
+  contents: write
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        parity: [even, odd]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits
+            custody/w02-int/r54d-input-custody
+            custody/w02-int/r54d3-projected-reconciliation
+            custody/T1D-archives/parts/CR-INT-T1D-BB-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BI-${{ matrix.parity }}-projected-checkpoint.zip
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6
+      - name: Replay historical metric refinement with range guards
+        run: python custody/w02-int/audits/w02_r54d4c2_metric_refinement.py custody/w02-int/r54d4c2-metric-refinement/${{ matrix.parity }} ${{ matrix.parity }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r54d4c2-metric-refinement-${{ matrix.parity }}
+          path: custody/w02-int/r54d4c2-metric-refinement/${{ matrix.parity }}
+      - name: Publish parity evidence
+        if: always()
+        run: |
+          p="custody/w02-int/r54d4c2-metric-refinement/${{ matrix.parity }}"
+          test -f "$p/result.json"
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add --sparse -f "$p"
+          git commit -m "R5.4d.4c2 ${{ matrix.parity }} guarded metric evidence"
+          git push origin HEAD:refs/heads/research/cr-int-w02-r54d4c2-metric-refinement-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${{ matrix.parity }}
