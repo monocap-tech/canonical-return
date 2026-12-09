@@ -1,0 +1,133 @@
+{
+  "status": "PASS_FROZEN_REPLAY_RECONCILIATION_WITH_OPEN_ANALYTIC_ATTACHMENT",
+  "scope": "reconcile prior native evidence; no new numerical replay or mathematical acceptance",
+  "projected": {
+    "run": 48215159399,
+    "commit": "f8a2c6cc5108ef3bba780031301caa29423a7082",
+    "receipt_blob": "dd27029fa833a2e872508e39b1980e96cc661f30"
+  },
+  "replay": {
+    "run": 47618875940,
+    "parities": {
+      "even": {
+        "commit": "f97042969c00f7c1dc4850f3fe549badb726bdf7",
+        "receipt_blob": "eeb2392608cd7a9f165483f58ba6f1790f39f8a6",
+        "entries": [
+          {
+            "name": "bb_metric_input.npz",
+            "expected_sha256": "22327e2b46339270f9962aff88b0c9f1ce62a513b0ade38e1f03f05be3d65ec3",
+            "disposition": "ORIGINAL_ARCHIVE_MATCH",
+            "actual_sha256": "22327e2b46339270f9962aff88b0c9f1ce62a513b0ade38e1f03f05be3d65ec3"
+          },
+          {
+            "name": "az_base.npz",
+            "expected_sha256": "24f0bcfc1ad8c31414b9ddce31c7a04b685aeea266734e4fa2935e4af9aa64a6",
+            "disposition": "EXACT_REGENERATION_RECEIPT",
+            "actual_sha256": "24f0bcfc1ad8c31414b9ddce31c7a04b685aeea266734e4fa2935e4af9aa64a6"
+          },
+          {
+            "name": "az_V.npy",
+            "expected_sha256": "c37a3b3c39a540941a4a770f5ea9eea5cefb5ff3575f898f735d1dab4cb29a64",
+            "disposition": "EXACT_REGENERATION_RECEIPT",
+            "actual_sha256": "c37a3b3c39a540941a4a770f5ea9eea5cefb5ff3575f898f735d1dab4cb29a64"
+          },
+          {
+            "name": "ba_solve_checkpoint.npz",
+            "expected_sha256": "3c4ac73a2651f700365a025c54652c1c1574e1c077ef3b6ba16d16ac8bd39a39",
+            "disposition": "CHANGED_PROPOSAL_FROZEN_REVALIDATION",
+            "actual_sha256": "032861495f26976a0bd6b3e2c820083645e73ba1913a3056ac94cf28c6a38d8a"
+          },
+          {
+            "name": "az_carr.npy",
+            "expected_sha256": "645bcc1e1c35fe2caadd79f96c31fac77f7c75347b7079e72092f4e8eecc4460",
+            "disposition": "ORIGINAL_ARCHIVE_MATCH",
+            "actual_sha256": "645bcc1e1c35fe2caadd79f96c31fac77f7c75347b7079e72092f4e8eecc4460"
+          }
+        ],
+        "comparator_reconstruction": {
+          "actual": "b65bcd8e931d1de9c37401144e9d16abc951fbf35ecb6ca961c4e9b35ccbea87",
+          "historical": "22327e2b46339270f9962aff88b0c9f1ce62a513b0ade38e1f03f05be3d65ec3",
+          "literal_grid_match": {
+            "M": true,
+            "Lmat": true,
+            "Dmat": true,
+            "carr": true,
+            "eta": true,
+            "el": false,
+            "ed": false
+          }
+        },
+        "frozen_complement": {
+          "beta": "465054648093571476664509777251138959763767106724013616551471558693990093967968377334743400909260480258985764138211004489635673/466655596710108545498415092087426550528627194008034188990969005336072728097305048478002524602984254925568579993600000000000000",
+          "required_beta": "4983/5000",
+          "coercivity_slack": "14319587722699779210703523190340493062754824393256196928152023939986853805833978433915110073628199835882683410755510364327/933311193420217090996830184174853101057254388016068377981938010672145456194610096956005049205968509851137159987200000000000000",
+          "frozen_basis_literal": "PASS",
+          "exceptional_dimension": 121
+        }
+      },
+      "odd": {
+        "commit": "6922d2cf2ebbb103d5dde875b2fb34920d553f07",
+        "receipt_blob": "8af68dcbca9c768a98c82557f1e341e9f42ba9e7",
+        "entries": [
+          {
+            "name": "bb_metric_input.npz",
+            "expected_sha256": "cf9873874d70e5552066f0b2ba9887b5a14c53dcd41ce260246ce461fd3caab2",
+            "disposition": "ORIGINAL_ARCHIVE_MATCH",
+            "actual_sha256": "cf9873874d70e5552066f0b2ba9887b5a14c53dcd41ce260246ce461fd3caab2"
+          },
+          {
+            "name": "az_base.npz",
+            "expected_sha256": "6e5cad929f136a438bfb1e6a3b84ce02e721dc6cbb87a724c0843a1997997cb4",
+            "disposition": "EXACT_REGENERATION_RECEIPT",
+            "actual_sha256": "6e5cad929f136a438bfb1e6a3b84ce02e721dc6cbb87a724c0843a1997997cb4"
+          },
+          {
+            "name": "az_V.npy",
+            "expected_sha256": "1b2b57a8cf54d43ebe69ad1c00eab8569253165f2446a3d7509e7bc6e7c42768",
+            "disposition": "EXACT_REGENERATION_RECEIPT",
+            "actual_sha256": "1b2b57a8cf54d43ebe69ad1c00eab8569253165f2446a3d7509e7bc6e7c42768"
+          },
+          {
+            "name": "ba_solve_checkpoint.npz",
+            "expected_sha256": "b337b56debb53d2524d130def4a56736b56251eaec7937baaa0084498e5b7678",
+            "disposition": "CHANGED_PROPOSAL_FROZEN_REVALIDATION",
+            "actual_sha256": "42a3d9da68104f693938e1ed0b5d310965b50b495e53c3fb7187632c635399e2"
+          },
+          {
+            "name": "az_carr.npy",
+            "expected_sha256": "91eea5e3a1f72e22fab80b6a4fee8ec5d64fb6696c50df4b1e052345c2264f3c",
+            "disposition": "ORIGINAL_ARCHIVE_MATCH",
+            "actual_sha256": "91eea5e3a1f72e22fab80b6a4fee8ec5d64fb6696c50df4b1e052345c2264f3c"
+          }
+        ],
+        "comparator_reconstruction": {
+          "actual": "c5b7cc1d8db5d14c3a15b373467be39dc98ac4c9e589152c5ac7fb68cf7c38a5",
+          "historical": "cf9873874d70e5552066f0b2ba9887b5a14c53dcd41ce260246ce461fd3caab2",
+          "literal_grid_match": {
+            "M": true,
+            "Lmat": true,
+            "Dmat": true,
+            "carr": true,
+            "eta": true,
+            "el": false,
+            "ed": false
+          }
+        },
+        "frozen_complement": {
+          "beta": "161190364012508237263180967122769085786470060715555835150111379758192434796233583087494100524368166778228393901083/162934450505916353483474591526720804986323436943971131242404534082554936476651518333276555180658725020869905612800",
+          "required_beta": "4947/5000",
+          "coercivity_slack": "424532951135071834219843344211966674958694920230052528091656577185483844135728786243079284389393935507267805533/8146722525295817674173729576336040249316171847198556562120226704127746823832575916663827759032936251043495280640000",
+          "frozen_basis_literal": "PASS",
+          "exceptional_dimension": 119
+        }
+      }
+    }
+  },
+  "standing_conditional_index": 202,
+  "remaining": [
+    "verify AS original surplus-generation soundness, not just array identity",
+    "review BB/AX range arithmetic and actual full-carrier metric interval derivation",
+    "replay directed BJ pole-vector producer; R4.35 reused archived pole vectors",
+    "BO and frozen residual analytic attachment; independent review and Lean"
+  ]
+}
