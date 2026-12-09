@@ -1,0 +1,44 @@
+name: CR-INT R5.4d.2 archive byte audit
+on:
+  push:
+    branches: [research/cr-int-w02-r54d2-producer-audit]
+    paths: ['.github/workflows/cr-int-w02-r54d2-archive-audit.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits
+            custody/w02-int/r54d-input-custody
+            custody/T1D-archives/parts/CR-INT-T1D-AS-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BB-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BJ-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BO-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BC-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BD-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BI-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BK-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BL-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BM-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BN-reproducibility.zip
+      - name: Authenticate archived inputs
+        run: python3 custody/w02-int/audits/w02_r54d2_archive_audit.py custody/w02-int/r54d2-archive-audit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r54d2-archive-audit
+          path: custody/w02-int/r54d2-archive-audit/result.json
+      - name: Publish receipt to existing branch
+        if: always()
+        run: |
+          test -f custody/w02-int/r54d2-archive-audit/result.json
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add --sparse -f custody/w02-int/r54d2-archive-audit
+          git commit -m "R5.4d.2 archive byte audit receipt"
+          git push origin HEAD:refs/heads/research/cr-int-w02-r54d2-producer-audit
