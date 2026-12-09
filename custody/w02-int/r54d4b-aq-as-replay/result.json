@@ -1,0 +1,71 @@
+{
+  "status": "PASS_LITERAL_AQ_AS_REPLAY",
+  "scope": "original AQ/AS integer producer replay and literal array attachment; analytic comparison remains conditional",
+  "standing_conditional_index": 202,
+  "sources": {
+    "aq_scan.py": "3fb25ac434407a7b93d5c64117ca96ac8b9e916498e420ad1c517656778e1aad",
+    "as_surplus.py": "06ff832b2b9cd6936b3b4a810f7e99eb2e45c2b9f3028003cd38f800f4f26c7a",
+    "am_prime.py": "69e634c770c40f4182294db823954795e50833374558582596b2cc5ab313d0e9",
+    "am_high.py": "a3053c0873b5aba479e37dc9061e7ad32f8a345bd0aa958a49790a6ac9ba7f93"
+  },
+  "arrays": {
+    "aq_deficits.npz": {
+      "historical_sha256": "7f3e9054939bba17e97e220b3f3c4a6e1e2cfc24815d6a99127dc9e50120c659",
+      "actual_sha256": "7f3e9054939bba17e97e220b3f3c4a6e1e2cfc24815d6a99127dc9e50120c659",
+      "byte_identity": true,
+      "fields": {
+        "j0": {
+          "literal_match": true,
+          "count": 4628
+        },
+        "j1": {
+          "literal_match": true,
+          "count": 4691
+        },
+        "b0": {
+          "literal_match": true,
+          "count": 4628
+        },
+        "b1": {
+          "literal_match": true,
+          "count": 4691
+        }
+      }
+    },
+    "as_surplus.npz": {
+      "historical_sha256": "28dc01f5b76cf7cc5be25ebd2069c86fc71c69ed1bb5d9e81c06fc5933ab2488",
+      "actual_sha256": "28dc01f5b76cf7cc5be25ebd2069c86fc71c69ed1bb5d9e81c06fc5933ab2488",
+      "byte_identity": true,
+      "fields": {
+        "j0": {
+          "literal_match": true,
+          "count": 12560
+        },
+        "j1": {
+          "literal_match": true,
+          "count": 12751
+        },
+        "a0": {
+          "literal_match": true,
+          "count": 12560
+        },
+        "a1": {
+          "literal_match": true,
+          "count": 12751
+        }
+      }
+    }
+  },
+  "static_range_bounds": {
+    "phase_product_difference": 2000262152589934592,
+    "weighted_phase_product": 4000524306000000000,
+    "partial_sum": 50006553849,
+    "sum_with_slack": 53000000000,
+    "log_lookup_index": 57344000000,
+    "gamma_grid": 155000000000,
+    "deficit_or_surplus_numerator": 906000000000
+  },
+  "range_note": "Gamma bound uses 0<log(2)<1, 0<=logtab<D, k<=25 and -4<constant<129; AS final alpha multiplication uses Python int. Bounds conditional on AQ source constants and phase-table component assertions.",
+  "deficit_surplus_disjoint": "PASS",
+  "scanned_integer_frequencies": 55998976
+}
