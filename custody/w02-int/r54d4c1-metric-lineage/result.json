@@ -1,0 +1,486 @@
+{
+  "status": "PASS_METRIC_SOURCE_LINEAGE_RECOVERY",
+  "scope": "historical source lineage only",
+  "archives": {
+    "BC": {
+      "sha256": "b26bf77b36940b7563c57013651baa2684cd46396be39882df37e64ff2d40e83",
+      "selected": [
+        {
+          "name": "CR-INT-T1D-AV.md",
+          "sha256": "38d90146f042e7a7e9d6718898213ab0e3e86a7f2f73883ee0786d8d7b686a02"
+        },
+        {
+          "name": "CR-INT-T1D-AW.md",
+          "sha256": "ccd2101869decb0c17c78f76a916e78c55ec6b18062bbc84b3674af15e626443"
+        },
+        {
+          "name": "CR-INT-T1D-AX.md",
+          "sha256": "290500cc25ca943c6395d7792296c7b5484b18f9ddbe390a76d313806f085f13"
+        },
+        {
+          "name": "CR-INT-T1D-AY.md",
+          "sha256": "b1870f2cd70a066e22718559394513265ed9df93d02f9310d3cfc0afa87eab57"
+        },
+        {
+          "name": "CR-INT-T1D-AZ.md",
+          "sha256": "6b46dd4ea4f8af8b078bbccf1f28afd1c056594433db292c9ee0ea6b04e731c4"
+        },
+        {
+          "name": "CR-INT-T1D-BA.md",
+          "sha256": "f582510084e4f653e5dc4b0697b97ca5f0cb32543a76b08459cc2f5b10f09401"
+        },
+        {
+          "name": "CR-INT-T1D-BB.md",
+          "sha256": "cd1fc312b6e3a6611443358c233eb3cf9acf0d36afff032a52d4715afdfc29b5"
+        },
+        {
+          "name": "CR-INT-T1D-BC.md",
+          "sha256": "93a33d86be068e36f0db1dd8c72de933030caa178d97cad2160e06aefa558dda"
+        },
+        {
+          "name": "array_sha256.txt",
+          "sha256": "75c9c1bde0f1d336a521d01a04efe224b48308961d4aa66906494cdd0f97b3dc"
+        },
+        {
+          "name": "aw_sha256.txt",
+          "sha256": "b00198b7b33e2e6ff894a06efe923fcd27450d854fa094204d946b41220d0e4e"
+        },
+        {
+          "name": "ay_metric_even.log",
+          "sha256": "10b60b58d91d0ff0d525c18d32012a8da56248c76ea1188d1728d6399065c57f"
+        },
+        {
+          "name": "az_derived_sha256.txt",
+          "sha256": "223972e821e14f73297a81aaa17053b4a9b02161908b8652a26f794121ce78af"
+        },
+        {
+          "name": "az_odd_metric.log",
+          "sha256": "7d260b1870ee96244a379159142857050b208096521d35d25b634a35be8c597f"
+        },
+        {
+          "name": "ba_derived_sha256.txt",
+          "sha256": "b5ad95f67f91a90b05f8eed9fbcebde1fdf301fb1e3503020c90f88507c03ae1"
+        },
+        {
+          "name": "ba_metric.log",
+          "sha256": "22e10052319860a58d864f1842c79cba4e9e2e8c938b946d4db120214e4ecef4"
+        },
+        {
+          "name": "bb_build.py",
+          "sha256": "84b583c7ebcd7dd113d4ce25bbda74d3c7131fdd6d62cf1f6da495024bfaf9ab"
+        },
+        {
+          "name": "bb_metric.log",
+          "sha256": "ae8b7d9556cf0a3f71083fca03b77cd4fcd81a226d76a55042df4f3b81bbe37a"
+        },
+        {
+          "name": "bb_metric.py",
+          "sha256": "374950fd6d9c13b3e4781e1f3ddf8abdd5998781ee5be9664a35520c2ed3814a"
+        },
+        {
+          "name": "bb_projected.py",
+          "sha256": "75ff8e3b8e4b30ecb54e54bfd99f61528d9ff5b202bd12c2a88ad8e18f906157"
+        },
+        {
+          "name": "bb_relative.py",
+          "sha256": "837271d09fda21e9434547000ffdc8a360349ad6de3ec536ba50f3a4ee41f33e"
+        },
+        {
+          "name": "bb_sha256.txt",
+          "sha256": "51f6c4040528b22111b00f71a5a5be440843515862f51655641c72ec5f972557"
+        },
+        {
+          "name": "bc_ba_metric.log",
+          "sha256": "352af367f11033e2d06f6f2f618d0dd66b12042d89f13e72ae0097d10d7c86a4"
+        },
+        {
+          "name": "bc_checkpoint_sha256.txt",
+          "sha256": "aa43f711320a99e94cc344225c9d3d2c3d4dc079bf2e4e2f16a3778c016f3aaa"
+        },
+        {
+          "name": "bc_metric640.log",
+          "sha256": "0d37897e6d95b19745c6f6f6598525b9d9eedb586283195d0e655cb69bb8c7fd"
+        }
+      ]
+    },
+    "BD": {
+      "sha256": "0fdff945137c129a2b6ef3d57881c56a6d87ba2ceaab45165d33c8dadb16b1e3",
+      "selected": [
+        {
+          "name": "CR-INT-T1D-AW.md",
+          "sha256": "ccd2101869decb0c17c78f76a916e78c55ec6b18062bbc84b3674af15e626443"
+        },
+        {
+          "name": "CR-INT-T1D-BC.md",
+          "sha256": "93a33d86be068e36f0db1dd8c72de933030caa178d97cad2160e06aefa558dda"
+        },
+        {
+          "name": "CR-INT-T1D-BD.md",
+          "sha256": "75d546f8f46b3fca7a46cb3b18878479ebfe3d55c23f4901526919be1e1fcd71"
+        },
+        {
+          "name": "array_sha256.txt",
+          "sha256": "75c9c1bde0f1d336a521d01a04efe224b48308961d4aa66906494cdd0f97b3dc"
+        },
+        {
+          "name": "aw_sha256.txt",
+          "sha256": "b00198b7b33e2e6ff894a06efe923fcd27450d854fa094204d946b41220d0e4e"
+        },
+        {
+          "name": "bb_build.py",
+          "sha256": "47bd56c61ef8e47f8d1258d324a48147c8f1ce9b2515b082c45a37f1add84b4d"
+        },
+        {
+          "name": "bb_metric.py",
+          "sha256": "374950fd6d9c13b3e4781e1f3ddf8abdd5998781ee5be9664a35520c2ed3814a"
+        },
+        {
+          "name": "bb_projected.py",
+          "sha256": "477a5349e48a3975dcde12db1cfbbad5aa729335b19821a8d3550964b1378e93"
+        },
+        {
+          "name": "bb_relative.py",
+          "sha256": "837271d09fda21e9434547000ffdc8a360349ad6de3ec536ba50f3a4ee41f33e"
+        },
+        {
+          "name": "bd_derived_sha256.txt",
+          "sha256": "c8e0f5fc1e363d45faf0c120598aa0cfedb544aaf9e72e96ec35b7835abdd8f7"
+        },
+        {
+          "name": "bd_metric.log",
+          "sha256": "618facd4716921caf09b2b7ca39d56015023fe49a01169ecce956f8373321ae4"
+        },
+        {
+          "name": "bd_projected_sha256.txt",
+          "sha256": "3446b2e1d24616bf96bcf30db3d8b2bc4b1656a24b91bf5104c7afde25f41f17"
+        },
+        {
+          "name": "bd_ridge.py",
+          "sha256": "43500657ddf2be0d9e32fb6bcf02d51fb593fb48a9679bf44946fc4c2d10341a"
+        },
+        {
+          "name": "bd_ridge_odd.py",
+          "sha256": "3f1a4709fc577258740862d985a3cae3cf6a76b3b480ef4b0b6f16d0fe35872c"
+        }
+      ]
+    },
+    "BE": {
+      "sha256": "6cc849790eb56db857ff41a5540fe89c126d58ec3d6ba82b7439f4ce6cb88bad",
+      "selected": [
+        {
+          "name": "CR-INT-T1D-BE.md",
+          "sha256": "d28db4ab127a61eed5a70c20abb40f03bb071162212b1cc84b84cfcb324f0f5c"
+        },
+        {
+          "name": "be_build.py",
+          "sha256": "eb1989807cbcccbdf577f342c0155c3e70f92cb34fb01456c985cd8b521ff39a"
+        },
+        {
+          "name": "be_finish.py",
+          "sha256": "9b6031bd22d1fb7ce782ba53643bd6846effb0caebbac722642130b944fd317d"
+        },
+        {
+          "name": "be_prebuild.py",
+          "sha256": "684b2f343531b551ff04cb2f209beaec32f9e71099a0a2a7721f9b1ed4907dd7"
+        },
+        {
+          "name": "be_ridge.py",
+          "sha256": "43500657ddf2be0d9e32fb6bcf02d51fb593fb48a9679bf44946fc4c2d10341a"
+        },
+        {
+          "name": "be_select.py",
+          "sha256": "015fa0b8b5889cbcaf9bb6e1801088a3acf10204132715c82ed3f6f344564ee2"
+        },
+        {
+          "name": "be_metric.log",
+          "sha256": "00f8c11c7437bcc7302187c025690f2e51cd01ef75b46792fee2287d581b4525"
+        },
+        {
+          "name": "be_projected_sha256.txt",
+          "sha256": "b337cdfbe1ec3d5784a189ede3b1c89f2930deb54435cf3955f13fa5172312ee"
+        },
+        {
+          "name": "be_derived_sha256.txt",
+          "sha256": "5ffb2894e3b8ccb76d2e8a395446212f1177a01a34800287813fb2cf5df41511"
+        }
+      ]
+    },
+    "BF": {
+      "sha256": "0d3fa02bbc1039387a0c671dfa6616f234889bcf85f754045a8a1e71fbd35d71",
+      "selected": [
+        {
+          "name": "CR-INT-T1D-BF.md",
+          "sha256": "eb0e0a87b91b6da62704b937015af7bf1e1dfa87d0e80cc67670dacf4c650c56"
+        },
+        {
+          "name": "az_derived_sha256.txt",
+          "sha256": "223972e821e14f73297a81aaa17053b4a9b02161908b8652a26f794121ce78af"
+        },
+        {
+          "name": "bc_checkpoint_sha256.txt",
+          "sha256": "aa43f711320a99e94cc344225c9d3d2c3d4dc079bf2e4e2f16a3778c016f3aaa"
+        },
+        {
+          "name": "bf_check.py",
+          "sha256": "b9dd3463e499d1055d8336ec6fb501765d49d84243f4f6a4dcd87bd65d655283"
+        },
+        {
+          "name": "bf_finish.py",
+          "sha256": "be4ec24609039561d18038523c6a85d792e66f5c4015ad34a2db9435bfb3e6a8"
+        },
+        {
+          "name": "bf_metric.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "bf_metric.py",
+          "sha256": "e95e6ddf5a0611b88ecb7e75e335baec6acdef19028f9db025c97016e9a81ca3"
+        },
+        {
+          "name": "bf_metric_combine.log",
+          "sha256": "b9433e2f9ecac576c8749335973b4c36c9ed03cc307b511e7f9493f13c0746dd"
+        },
+        {
+          "name": "bf_metric_cross.log",
+          "sha256": "ad212f8f8c42553bdb53509dfda253f669043f05015b937fa982586fc0d9a577"
+        },
+        {
+          "name": "bf_metric_new.log",
+          "sha256": "9da5d2702f6b7635d4588594cc15d7993d52935151e601224b683112b9e9cffa"
+        },
+        {
+          "name": "bf_prebuild.py",
+          "sha256": "311066880632e6e5ae7dbb2ffcdc42e57fcd403143b69282154f6d2220e42a34"
+        },
+        {
+          "name": "bf_projected_sha256.txt",
+          "sha256": "d66421fcb985b63f95e3b113b28197a5cdb8d239df0aff2285ab155b28264985"
+        },
+        {
+          "name": "bf_ridge.py",
+          "sha256": "3f1a4709fc577258740862d985a3cae3cf6a76b3b480ef4b0b6f16d0fe35872c"
+        },
+        {
+          "name": "bf_select.py",
+          "sha256": "21021f325edb63e160f9707704fa3f69d4c3638a8d472b02d453f7257b0dba43"
+        }
+      ]
+    },
+    "BG": {
+      "sha256": "8e6cd7b520eae245e63a7fa434f491a561034d4e5b736a8c225bb86bbeaf2f61",
+      "selected": [
+        {
+          "name": "CR-INT-T1D-BG.md",
+          "sha256": "fb97ab25db7907ce9039090605f2847b6f84fe00d1ff6da03c7703b96be57b02"
+        },
+        {
+          "name": "bg_baseline.py",
+          "sha256": "f16bd8ca2c2ac4dbfa9e4f56a74c12e84f7e75a8fdd826e7140324f570dab4df"
+        },
+        {
+          "name": "bg_check.py",
+          "sha256": "5d9d1b0e53a05fc55e5b34bf902fa44131868042df23706a5a6b7eda91aafe79"
+        },
+        {
+          "name": "bg_finish.py",
+          "sha256": "b6202db54cd97f2e3b0b5cac0bf5dab4b0a07f7152a50b86421c109966743e18"
+        },
+        {
+          "name": "bg_metric.py",
+          "sha256": "6128ffb3a76fcf465c78d24a29edc7e3e45a787049a45649d39365f713f8e70e"
+        },
+        {
+          "name": "bg_prebuild.py",
+          "sha256": "0aa2e4d647d3898f49f4d3e7d701a287e281cb2e7c511466d4fed89f7118f92c"
+        },
+        {
+          "name": "bg_rank.py",
+          "sha256": "172766d91996fbbfcae71755e4b85cc8717fbf113f13a9b472958575c7a1bcaa"
+        },
+        {
+          "name": "bg_ridge.py",
+          "sha256": "3f1a4709fc577258740862d985a3cae3cf6a76b3b480ef4b0b6f16d0fe35872c"
+        },
+        {
+          "name": "bg_select.py",
+          "sha256": "c39f53c6cc89a0b655506266644b11730541d04ec17bec1e54ea89f7c93382b0"
+        },
+        {
+          "name": "bg_metric_combine.log",
+          "sha256": "629426e9e36259e3e456f2b084b712c91791efeb18c241c6299b1fdb08803d17"
+        },
+        {
+          "name": "bg_metric_cross.log",
+          "sha256": "75045a2402b5a58cdce44b80e0b1f215f4e4fc17ff4d116bcc38c84d33eef1ba"
+        },
+        {
+          "name": "bg_metric_new.log",
+          "sha256": "7681a91967cc8455c41a9b3cb815a28f8bf406fcdb7a83f281552313e7a4d9aa"
+        },
+        {
+          "name": "bg_projected_sha256.txt",
+          "sha256": "70d80bd1514503fc4a78cfbc7601ff2ef8621f75eaacc9c436e33e1237c1d6eb"
+        }
+      ]
+    },
+    "BH": {
+      "sha256": "c9647cac28203ee6e215736a600d4d2a0d6498c329bcfeea9d70054eaff3ba19",
+      "selected": [
+        {
+          "name": "CR-INT-T1D-BH.md",
+          "sha256": "2574ca8c8d943d58db8e6ba862cb70d0022d5a003ca9b88dba8b15fb64c0bc5f"
+        },
+        {
+          "name": "bh_baseline.py",
+          "sha256": "7222b32b51451d5b940c52cce37ba19f9d53aa2fb68be77379e41ee01dc0027c"
+        },
+        {
+          "name": "bh_check.py",
+          "sha256": "f060495c8c48ff6e6ab61cbc69ac58f1795087e2f1d63d810ce7193fb91c15ed"
+        },
+        {
+          "name": "bh_finish.py",
+          "sha256": "8bb70c9050970cc1a98832e451320d14528ae37e94307eab89447c5556b592b8"
+        },
+        {
+          "name": "bh_metric.py",
+          "sha256": "71371e42bdbdbf74e4595b0559dd3bcbb551edca09cbd8a84cc01310d72d6243"
+        },
+        {
+          "name": "bh_prebuild.py",
+          "sha256": "65fc2195a91fc16115bf3d5c52dbcbeb84c597aa0186e434f4fd14541e24e7c9"
+        },
+        {
+          "name": "bh_ridge.py",
+          "sha256": "43500657ddf2be0d9e32fb6bcf02d51fb593fb48a9679bf44946fc4c2d10341a"
+        },
+        {
+          "name": "bh_select.py",
+          "sha256": "07084443ad6804cd21b8aef3c5a82289f5c03fe447537bce340897b3143f25ea"
+        },
+        {
+          "name": "bh_threshold.py",
+          "sha256": "7d73956ea1c530f5af856269185374005e5767bdd666ac772d40056f47712548"
+        },
+        {
+          "name": "bh_metric_combine.log",
+          "sha256": "71c50e56947e299bc67857dc826a76e06f216d9ad33366ad88ea2f7d6edd474c"
+        },
+        {
+          "name": "bh_metric_cross.log",
+          "sha256": "75045a2402b5a58cdce44b80e0b1f215f4e4fc17ff4d116bcc38c84d33eef1ba"
+        },
+        {
+          "name": "bh_metric_new.log",
+          "sha256": "7681a91967cc8455c41a9b3cb815a28f8bf406fcdb7a83f281552313e7a4d9aa"
+        },
+        {
+          "name": "bh_projected_sha256.txt",
+          "sha256": "127f889c0307dc0d23a8bf44c93baae8d89a2a7426494d0e49c9b700e7574c5b"
+        }
+      ]
+    },
+    "BI": {
+      "sha256": "56917699df9020ceac051300aaf0dc503792f9bc02cd3df49d7fe1dc2573d2a7",
+      "selected": [
+        {
+          "name": "odd_old_ridge.py",
+          "sha256": "3f1a4709fc577258740862d985a3cae3cf6a76b3b480ef4b0b6f16d0fe35872c"
+        },
+        {
+          "name": "setup.py",
+          "sha256": "4295833a68a8af44c423a44b2b0ff805f7063710098e47d35dec36e47c78d691"
+        },
+        {
+          "name": "CR-INT-T1D-BI.md",
+          "sha256": "ef11ab17089d8a93025bc19688b88b26bd5726da418fe2a64646790e1c47cd2a"
+        },
+        {
+          "name": "bi_check.py",
+          "sha256": "53bc12d73d9f68c3f6d82f14595bbf7e4f7d102dbdae2212866f972a358278b6"
+        },
+        {
+          "name": "even/bi_select.py",
+          "sha256": "a6395d3269f8fd7afc10368a3e2ecabc7498f1083e518c487e8d82db81b9dab2"
+        },
+        {
+          "name": "even/metric_new.log",
+          "sha256": "7681a91967cc8455c41a9b3cb815a28f8bf406fcdb7a83f281552313e7a4d9aa"
+        },
+        {
+          "name": "even/metric_cross.log",
+          "sha256": "017c99b50b8308caeb9734d800c710fa441c4ee2284596c4d3ae38dd21ad919f"
+        },
+        {
+          "name": "even/bi_projected_sha256.txt",
+          "sha256": "88ea2652a62adeea685b874eb29ae8626f5cd60ad2358e8248ba4f9aa46592fc"
+        },
+        {
+          "name": "even/bi_threshold.py",
+          "sha256": "7c8d91bc0135aa4691feee793ad6ca002ba6ff1601dab738fe38ee2d0202dbd3"
+        },
+        {
+          "name": "even/metric_combine.log",
+          "sha256": "669b8b9b26f03329df430d267fc286ae71df0e6f3a52ebd10055ba9f0f120957"
+        },
+        {
+          "name": "even/bi_prebuild.py",
+          "sha256": "3d97763f72d9c836b6b6987df0c08bdf7833f54b12bf0c335064c7a6e746819c"
+        },
+        {
+          "name": "even/bi_finish.py",
+          "sha256": "16ecd1f207c22eee20de94ced016c9be101dcf501c6574625aec0bcbf9f5ea30"
+        },
+        {
+          "name": "even/bi_ridge.py",
+          "sha256": "43500657ddf2be0d9e32fb6bcf02d51fb593fb48a9679bf44946fc4c2d10341a"
+        },
+        {
+          "name": "even/bi_metric.py",
+          "sha256": "026ba2460e6ea5f1a8ea3b4d0e0b9bd1194f5e304cacf7ddd9cfcbe5bfcb49ac"
+        },
+        {
+          "name": "odd/bi_select.py",
+          "sha256": "c762bbaa9e1998b66bd4e3824a13d43fe32f17826ce346cbf5dde899886d4780"
+        },
+        {
+          "name": "odd/metric_new.log",
+          "sha256": "7681a91967cc8455c41a9b3cb815a28f8bf406fcdb7a83f281552313e7a4d9aa"
+        },
+        {
+          "name": "odd/metric_cross.log",
+          "sha256": "017c99b50b8308caeb9734d800c710fa441c4ee2284596c4d3ae38dd21ad919f"
+        },
+        {
+          "name": "odd/bi_projected_sha256.txt",
+          "sha256": "95798a6f8740c2fb8745623af45735c8471b206582a863a8d4ec8aedfd802a41"
+        },
+        {
+          "name": "odd/bi_threshold.py",
+          "sha256": "a24e28baf814c59b4641a7ca29ed4b7abbc07d83fbf97f305241d93c63b368d5"
+        },
+        {
+          "name": "odd/metric_combine.log",
+          "sha256": "5c4f88b1bf757109b10d5901d2b3177dc27f9778afe239c1d018feb92c24dd86"
+        },
+        {
+          "name": "odd/bi_prebuild.py",
+          "sha256": "0a6bb0387541780f1a2f3b33c241d8341a4102fd126ab87098abb60dbb7635c2"
+        },
+        {
+          "name": "odd/bi_finish.py",
+          "sha256": "9c23a130e757bc0351352ef313defb81e203e4c36ab2987722d893dc57e931db"
+        },
+        {
+          "name": "odd/bi_ridge.py",
+          "sha256": "3f1a4709fc577258740862d985a3cae3cf6a76b3b480ef4b0b6f16d0fe35872c"
+        },
+        {
+          "name": "odd/bi_metric.py",
+          "sha256": "4d9fa26f903acc3ce83ab1e2d8da2e2272a3e20794cb1dc388225044abc864ba"
+        }
+      ]
+    }
+  },
+  "standing_conditional_index": 202
+}

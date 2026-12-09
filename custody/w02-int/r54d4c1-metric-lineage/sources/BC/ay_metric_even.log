@@ -1,0 +1,22 @@
+AV cross 0 12619 5080 rho 4063/67108864 6.054341793060303e-05 etaM 4.0397047996520996e-05
+AV H constructed error 25/262144 9.5367431640625e-05
+AV trial norm 1171991/131072 8.941581726074219
+AV exact grid residual 114951868605/140737488355328 0.0008167821519933227 true residual 0.0017300612539443705 gain error 0.016086535911525132
+AV total error 297489404998167291/18446744073709551616 0.016126932959521653
+AM PASS: 16384 cells, 48 signed translations, exact upper ||A|| < 399/50 = 7.98
+min h 39499328 max h 100000000 max ratio (diagnostic) 7.9796475323000635
+mode 23744 certified floor 53/1000000
+mode 23800 certified floor 2409/1000000
+mode 24000 certified floor 10777/1000000
+mode 27400 certified floor 35817/250000
+AM PASS: conditional high coercivity >1/20000 at n>=23744; negative index <=23744 (<=11872 each parity).
+AY metric selected carriers 640
+AY arithmetic factors enclosed 640 errors 7.647275924682617e-05 8.484721183776855e-05
+AY metric trial error 0.3094043497148213 Z norm 160.7816834449768 L error 0.000888904427711168 D error 3.820657730102539e-05 gain error 1.2827575199969026
+AY proposal dimension 4148 max eigenvalue 0.6838109343252655
+Traceback (most recent call last):
+  File "/mnt/data/cr_int_t1d_ay/ay_metric.py", line 158, in <module>
+    res=exact_dot(M,Q)-Q*lam;eps=F(norm_bound(res),S*Qs);del res
+        ~~~~~~~~~^^^^^
+  File "<string>", line 34, in exact_dot
+AssertionError
