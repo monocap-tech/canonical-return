@@ -1,0 +1,139 @@
+{
+  "status": "PASS_LITERAL_DIRECTED_POLE_REPLAY",
+  "parity": "even",
+  "scope": "original directed pole and constant producer replay; no independent analytic or Lean acceptance",
+  "inputs": {
+    "aq_deficits.npz": "7f3e9054939bba17e97e220b3f3c4a6e1e2cfc24815d6a99127dc9e50120c659",
+    "as_surplus.npz": "28dc01f5b76cf7cc5be25ebd2069c86fc71c69ed1bb5d9e81c06fc5933ab2488",
+    "aw_low_bounds.npz": "415936696473c3a29d4a8ed6b74ad3b631623b77ce59f1de61d26b277d69d54e",
+    "az_carr.npy": "645bcc1e1c35fe2caadd79f96c31fac77f7c75347b7079e72092f4e8eecc4460"
+  },
+  "sources": {
+    "ax_arithmetic.py": "7e76c90ec87334199a05cc2be14c8122ee1a0bc63096091d4b54aa2d2190ccb0",
+    "aq_scan.py": "3fb25ac434407a7b93d5c64117ca96ac8b9e916498e420ad1c517656778e1aad",
+    "am_prime.py": "69e634c770c40f4182294db823954795e50833374558582596b2cc5ab313d0e9",
+    "am_high.py": "a3053c0873b5aba479e37dc9061e7ad32f8a345bd0aa958a49790a6ac9ba7f93",
+    "pole_vectors.py": "b8e8009aef4572138798d00e38d5c4428cfeb5bea0742c4d89c8b20e329852ab"
+  },
+  "fields": {
+    "a0hi": {
+      "literal_match": true,
+      "shape": [],
+      "dtype": "<U31"
+    },
+    "a0lo": {
+      "literal_match": true,
+      "shape": [],
+      "dtype": "<U28"
+    },
+    "b0": {
+      "literal_match": true,
+      "shape": [],
+      "dtype": "<U19"
+    },
+    "constP": {
+      "literal_match": true,
+      "shape": [
+        960
+      ],
+      "dtype": "int64"
+    },
+    "constPerr": {
+      "literal_match": true,
+      "shape": [],
+      "dtype": "<U9",
+      "exact_error": "1/2097152"
+    },
+    "constR": {
+      "literal_match": true,
+      "shape": [
+        12619
+      ],
+      "dtype": "int64"
+    },
+    "constRerr": {
+      "literal_match": true,
+      "shape": [],
+      "dtype": "<U11",
+      "exact_error": "79/67108864"
+    },
+    "constT": {
+      "literal_match": true,
+      "shape": [
+        5080
+      ],
+      "dtype": "int64"
+    },
+    "constTerr": {
+      "literal_match": true,
+      "shape": [],
+      "dtype": "<U11",
+      "exact_error": "51/67108864"
+    },
+    "gnormhi": {
+      "literal_match": true,
+      "shape": [],
+      "dtype": "<U31"
+    },
+    "gnormlo": {
+      "literal_match": true,
+      "shape": [],
+      "dtype": "<U31"
+    },
+    "poleP": {
+      "literal_match": true,
+      "shape": [
+        960
+      ],
+      "dtype": "int64"
+    },
+    "polePerr": {
+      "literal_match": true,
+      "shape": [],
+      "dtype": "<U9",
+      "exact_error": "1/2097152"
+    },
+    "poleR": {
+      "literal_match": true,
+      "shape": [
+        12619
+      ],
+      "dtype": "int64"
+    },
+    "poleRerr": {
+      "literal_match": true,
+      "shape": [],
+      "dtype": "<U12",
+      "exact_error": "113/67108864"
+    },
+    "poleT": {
+      "literal_match": true,
+      "shape": [
+        5080
+      ],
+      "dtype": "int64"
+    },
+    "poleTerr": {
+      "literal_match": true,
+      "shape": [],
+      "dtype": "<U9",
+      "exact_error": "9/8388608"
+    },
+    "s0hi": {
+      "literal_match": true,
+      "shape": [],
+      "dtype": "<U30"
+    },
+    "s0lo": {
+      "literal_match": true,
+      "shape": [],
+      "dtype": "<U30"
+    }
+  },
+  "standing_conditional_index": 202,
+  "original_sha256": "b890700e1ed8103df55ab857562843c64b4f05fbd565ecb113497b75abb4acb2",
+  "input_range_checks": "PASS",
+  "replayed_sha256": "b890700e1ed8103df55ab857562843c64b4f05fbd565ecb113497b75abb4acb2",
+  "vector_entries": 37318,
+  "all_fields_literal": true
+}
