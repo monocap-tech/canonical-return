@@ -1,0 +1,40 @@
+name: CR-INT R5.4d.4c1 metric source lineage
+on:
+  push:
+    branches: [research/cr-int-w02-r54d4c1-metric-lineage]
+    paths: ['.github/workflows/cr-int-w02-r54d4c1-metric-lineage.yml']
+permissions:
+  contents: write
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits
+            custody/T1D-archives/parts/CR-INT-T1D-BC-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BD-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BE-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BF-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BG-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BH-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BI-reproducibility.zip
+      - name: Recover historical metric lineage
+        run: python3 custody/w02-int/audits/w02_r54d4c1_metric_lineage.py custody/w02-int/r54d4c1-metric-lineage
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r54d4c1-metric-lineage
+          path: custody/w02-int/r54d4c1-metric-lineage
+      - name: Publish evidence
+        if: always()
+        run: |
+          p=custody/w02-int/r54d4c1-metric-lineage
+          test -f "$p/result.json"
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add --sparse -f "$p"
+          git commit -m "R5.4d.4c1 historical metric lineage evidence"
+          git push origin HEAD:refs/heads/research/cr-int-w02-r54d4c1-metric-lineage
