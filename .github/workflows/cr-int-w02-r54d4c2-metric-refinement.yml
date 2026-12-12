@@ -26,6 +26,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install numpy==2.2.6
+      - name: Compile replay driver
+        run: python -m py_compile custody/w02-int/audits/w02_r54d4c2_metric_refinement.py
       - name: Replay historical metric refinement with range guards
         run: python custody/w02-int/audits/w02_r54d4c2_metric_refinement.py custody/w02-int/r54d4c2-metric-refinement/${{ matrix.parity }} ${{ matrix.parity }}
       - uses: actions/upload-artifact@v4
