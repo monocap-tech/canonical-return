@@ -1,0 +1,70 @@
+{
+  "status": "PASS_PRIOR_BO_REPLAY_RECONCILIATION",
+  "scope": "reconciliation of native evidence, exact rational comparisons; not independent analytic proof or new execution",
+  "standing_conditional_index": 202,
+  "pins": {
+    "R438-even": {
+      "commit": "677f328555b432e2429b5f17549e216dc1877f5c",
+      "path": "custody/w02-int/r438-bo-lift-replay/even/result.json",
+      "blob": "eedfc213510376e168fc7665354ec0bfea89cb65",
+      "status": "PASS_BO_JOINT_REPLAY_NEW_RADIUS"
+    },
+    "R438-odd": {
+      "commit": "f001c75b9f20495c6ce52646610c34c52621e950",
+      "path": "custody/w02-int/r438-bo-lift-replay/odd/result.json",
+      "blob": "f359f9e57946c25334263ae686500d872cc2d163",
+      "status": "PASS_BO_JOINT_REPLAY"
+    },
+    "R439-even": {
+      "commit": "649f12dbc764355bff1ca24151084fdcaaf3a95a",
+      "path": "custody/w02-int/r439-normalization/even/result.json",
+      "blob": "ba3cadb59eeaddb13308c3098fd234258df3e7ab",
+      "status": "PASS_NORMALIZATION_REVISED_ALLOWANCE"
+    },
+    "R439-odd": {
+      "commit": "e0a88c31d6e499712744a81fcc4f3cd46cdf160a",
+      "path": "custody/w02-int/r439-normalization/odd/result.json",
+      "blob": "b536418f55c532c07b7cabe4d6b7d8339afd9588",
+      "status": "PASS_LITERAL_NORMALIZATION_TRANSFER"
+    },
+    "R440": {
+      "commit": "5597e8e3f48b36071d1ce4b9afa2e0bb46213467",
+      "path": "custody/w02-int/r440-even-radius/result.json",
+      "blob": "8051d10beed1e4476790da668d29ae5c194f7598",
+      "status": "PASS_ORIGINAL_EVEN_RADIUS"
+    }
+  },
+  "parities": {
+    "even": {
+      "archive_pins_match": 5,
+      "overlap_literal": true,
+      "signed_energy_entries": 19881,
+      "signed_energy_literal": true,
+      "normalization_map_unchanged": true,
+      "original_energy_allowance_sufficient": true,
+      "original_normalized_radius_sufficient": true,
+      "radius_ratio_diagnostic": 0.23709062964654742,
+      "coefficient_radius_receipt": "R440",
+      "moment_rows": 4,
+      "exceptional_dimension": 121
+    },
+    "odd": {
+      "archive_pins_match": 5,
+      "overlap_literal": true,
+      "signed_energy_entries": 19321,
+      "signed_energy_literal": true,
+      "normalization_map_unchanged": true,
+      "original_energy_allowance_sufficient": true,
+      "original_normalized_radius_sufficient": true,
+      "radius_ratio_diagnostic": 0.9999999998621079,
+      "coefficient_radius_receipt": "R439-odd",
+      "moment_rows": 4,
+      "exceptional_dimension": 119
+    }
+  },
+  "remaining": [
+    "analytical identity of BN signed kernel and physical overlap with original form; exact moment and corrector chain review",
+    "BB odd literal metric gate pending at readback",
+    "independent proof review and Lean certification"
+  ]
+}
