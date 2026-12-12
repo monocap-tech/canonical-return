@@ -2454,3 +2454,11 @@ jobs:
           done
           echo PASS_DR006A22_BATCH2_OVERLAP_GRAM_NO_ADMISSION
 
+
+      - name: Audit DR006-A2.2 eleven-mode receipt coverage
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C cr hash-object formalization/cr-alp/driver/tail_eleven_mode_coverage_audit.py)" = 394d2218fefa742eb554655a8794020ff3b894e2
+          python3 -B cr/formalization/cr-alp/driver/tail_eleven_mode_coverage_audit.py "$RUNNER_TEMP/tail-plan1.json" "$RUNNER_TEMP/tail-plan2.json" cr/custody/cr-alp-driver | tee "$RUNNER_TEMP/tail-eleven-mode-coverage.log"
+          grep -Fx PASS_DR006A22_ELEVEN_MODE_COVERAGE_NO_ADMISSION "$RUNNER_TEMP/tail-eleven-mode-coverage.log"
