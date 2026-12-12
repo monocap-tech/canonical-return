@@ -1,0 +1,16 @@
+AM PASS: 16384 cells, 48 signed translations, exact upper ||A|| < 399/50 = 7.98
+min h 39499328 max h 100000000 max ratio (diagnostic) 7.9796475323000635
+mode 23744 certified floor 53/1000000
+mode 23800 certified floor 2409/1000000
+mode 24000 certified floor 10777/1000000
+mode 27400 certified floor 35817/250000
+AM PASS: conditional high coercivity >1/20000 at n>=23744; negative index <=23744 (<=11872 each parity).
+BB metric PASS parity 0 carriers 960 cells 49 max full row interval width 80953/1000000000
+BB independent AX cross enclosure overlap PASS entries 921600
+BB D upper 373486397/62500000 Q upper 3194886573/200000000 K/c upper 122994267/31250000 D-K/c lower -135000681/100000000
+BB relative test 1/2 Gershgorin lower -505231513/500000000 not certified
+BB relative test 3/5 Gershgorin lower -834166993/1000000000 not certified
+BB relative test 7/10 Gershgorin lower -163128987/200000000 not certified
+BB relative test 4/5 Gershgorin lower -865290101/1000000000 not certified
+BB relative test 9/10 Gershgorin lower -1069365863/1000000000 not certified
+BB relative test 1 Gershgorin lower -135000681/100000000 not certified
