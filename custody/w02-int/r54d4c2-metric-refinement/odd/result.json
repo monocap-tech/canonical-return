@@ -1,0 +1,44 @@
+{
+  "status": "PASS_LITERAL_HISTORICAL_METRIC_REFINEMENT",
+  "parity": "odd",
+  "scope": "guarded historical hull/intersection replay; no new spectral or Lean acceptance",
+  "standing_conditional_index": 202,
+  "sources": {
+    "bb_metric.py": "374950fd6d9c13b3e4781e1f3ddf8abdd5998781ee5be9664a35520c2ed3814a",
+    "ax_arithmetic.py": "7e76c90ec87334199a05cc2be14c8122ee1a0bc63096091d4b54aa2d2190ccb0",
+    "aq_scan.py": "3fb25ac434407a7b93d5c64117ca96ac8b9e916498e420ad1c517656778e1aad",
+    "am_prime.py": "69e634c770c40f4182294db823954795e50833374558582596b2cc5ab313d0e9",
+    "am_high.py": "a3053c0873b5aba479e37dc9061e7ad32f8a345bd0aa958a49790a6ac9ba7f93"
+  },
+  "fields": {
+    "D": {
+      "literal": true,
+      "old_contains_new": 921600,
+      "overlap": 921600,
+      "entries": 921600
+    },
+    "Q": {
+      "literal": true,
+      "old_contains_new": 921600,
+      "overlap": 921600,
+      "entries": 921600
+    },
+    "K": {
+      "literal": true,
+      "old_contains_new": 921600,
+      "overlap": 921600,
+      "entries": 921600
+    }
+  },
+  "original_metric_sha256": "2ab1df5463a404479d424a65194d491a8543585a94b834ca26cb1f503b6b8ec5",
+  "carrier_sha256": "91eea5e3a1f72e22fab80b6a4fee8ec5d64fb6696c50df4b1e052345c2264f3c",
+  "historical_base_dimension": 640,
+  "refinement": "hull on original square prefix; intersect raw directional D/Q/K with transpose elsewhere; K computed before intersection on incremental blocks",
+  "guarded_source_sha256": {
+    "bb_metric.py": "72811e656303663d062d1dc675ba29975eebdfbaeb52ef45c5e990f6a2691b83",
+    "ax_arithmetic.py": "70a157307663baa9aee5fcc2d701ffe630e8b97887af7fb955cba8a50d0b2e34"
+  },
+  "replayed_sha256": "ead2e4653c61a1ac8152b90b16cdcfb351a04b9c78cc9570955f06e14cc791ee",
+  "all_original_enclosures_contain_replay": true,
+  "all_fields_literal": true
+}
