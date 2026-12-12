@@ -1,0 +1,701 @@
+{
+  "stage": "DR006-A2.2 third overlap low pairs",
+  "run_id": 48933093922,
+  "job_id": 150508414994,
+  "head_sha": "f9bdca0bae3410087ecc6ee83be1f272619a955a",
+  "workflow_blob": "409033354f12565f3e289ce5ac2cdfd05a7b2e44",
+  "generator_blob": "a7899ef9cd56191e8d812283014fbda5c36b8989",
+  "conclusion": "success",
+  "terminal_marker": "PASS_DR006A22_BATCH3_OVERLAP_LOW_NO_ADMISSION",
+  "frequencies": {
+    "sector1": [
+      107,
+      109,
+      111,
+      113
+    ],
+    "sector2": [
+      106,
+      108,
+      110,
+      112
+    ]
+  },
+  "low_pairs": 340,
+  "declarations": 32,
+  "CR_ALP_admitted": false,
+  "receipts": [
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 107,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "low_pairs": 43,
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "name": "CRALP.Driver.S1TailOverlapLow107Boxes",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "27d87827193d3127f61a3422c4560c6d25f0f52f6f685fb3217790131fd97705",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 107,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "low_pairs": 43,
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "name": "CRALP.Driver.S1TailOverlapLow107Entries",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "27d87827193d3127f61a3422c4560c6d25f0f52f6f685fb3217790131fd97705",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 107,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "low_pairs": 43,
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "name": "CRALP.Driver.S1TailOverlapLow107Ok",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "27d87827193d3127f61a3422c4560c6d25f0f52f6f685fb3217790131fd97705",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 107,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "low_pairs": 43,
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "name": "CRALP.Driver.S1TailOverlapLow107Sound",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "27d87827193d3127f61a3422c4560c6d25f0f52f6f685fb3217790131fd97705",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 109,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "low_pairs": 43,
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "name": "CRALP.Driver.S1TailOverlapLow109Boxes",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "5d965f05c9e0b28a0e8fc395ef2c88441ed00b26758ddca5bea02df051cd6230",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 109,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "low_pairs": 43,
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "name": "CRALP.Driver.S1TailOverlapLow109Entries",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "5d965f05c9e0b28a0e8fc395ef2c88441ed00b26758ddca5bea02df051cd6230",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 109,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "low_pairs": 43,
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "name": "CRALP.Driver.S1TailOverlapLow109Ok",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "5d965f05c9e0b28a0e8fc395ef2c88441ed00b26758ddca5bea02df051cd6230",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 109,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "low_pairs": 43,
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "name": "CRALP.Driver.S1TailOverlapLow109Sound",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "5d965f05c9e0b28a0e8fc395ef2c88441ed00b26758ddca5bea02df051cd6230",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 111,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "low_pairs": 43,
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "name": "CRALP.Driver.S1TailOverlapLow111Boxes",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "8bb026af6744012268cace7389203e174c8191f1916ed59b06651c49837ad295",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 111,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "low_pairs": 43,
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "name": "CRALP.Driver.S1TailOverlapLow111Entries",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "8bb026af6744012268cace7389203e174c8191f1916ed59b06651c49837ad295",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 111,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "low_pairs": 43,
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "name": "CRALP.Driver.S1TailOverlapLow111Ok",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "8bb026af6744012268cace7389203e174c8191f1916ed59b06651c49837ad295",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 111,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "low_pairs": 43,
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "name": "CRALP.Driver.S1TailOverlapLow111Sound",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "8bb026af6744012268cace7389203e174c8191f1916ed59b06651c49837ad295",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 113,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "low_pairs": 43,
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "name": "CRALP.Driver.S1TailOverlapLow113Boxes",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "05d5f30cae218270579bae7185ba6c65b5f2811bfb7e95b9c94aeffa5604530f",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 113,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "low_pairs": 43,
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "name": "CRALP.Driver.S1TailOverlapLow113Entries",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "05d5f30cae218270579bae7185ba6c65b5f2811bfb7e95b9c94aeffa5604530f",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 113,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "low_pairs": 43,
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "name": "CRALP.Driver.S1TailOverlapLow113Ok",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "05d5f30cae218270579bae7185ba6c65b5f2811bfb7e95b9c94aeffa5604530f",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 113,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "low_pairs": 43,
+      "lowphysical_sha256": "11cee933f262a75b8186bed1425ec4093dcad57aedcfdcb85374a57a8dd2bb50",
+      "name": "CRALP.Driver.S1TailOverlapLow113Sound",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "1",
+      "source_sha256": "05d5f30cae218270579bae7185ba6c65b5f2811bfb7e95b9c94aeffa5604530f",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "567ad50ae2ed417f8cbcd0a62e6a4e867f7bd1d5097a0164725252035094a2c0"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 106,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "low_pairs": 42,
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "name": "CRALP.Driver.S2TailOverlapLow106Boxes",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "27d209f6172e245163df549ed19dbc9626935bba2ecc0ad5322f13bda945a510",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 106,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "low_pairs": 42,
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "name": "CRALP.Driver.S2TailOverlapLow106Entries",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "27d209f6172e245163df549ed19dbc9626935bba2ecc0ad5322f13bda945a510",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 106,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "low_pairs": 42,
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "name": "CRALP.Driver.S2TailOverlapLow106Ok",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "27d209f6172e245163df549ed19dbc9626935bba2ecc0ad5322f13bda945a510",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 106,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "low_pairs": 42,
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "name": "CRALP.Driver.S2TailOverlapLow106Sound",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "27d209f6172e245163df549ed19dbc9626935bba2ecc0ad5322f13bda945a510",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 108,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "low_pairs": 42,
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "name": "CRALP.Driver.S2TailOverlapLow108Boxes",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "edcfe8bd54a12453d8a727db5f79c6392c52264d8f66ed1184131f6b6489ab62",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 108,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "low_pairs": 42,
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "name": "CRALP.Driver.S2TailOverlapLow108Entries",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "edcfe8bd54a12453d8a727db5f79c6392c52264d8f66ed1184131f6b6489ab62",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 108,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "low_pairs": 42,
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "name": "CRALP.Driver.S2TailOverlapLow108Ok",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "edcfe8bd54a12453d8a727db5f79c6392c52264d8f66ed1184131f6b6489ab62",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 108,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "low_pairs": 42,
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "name": "CRALP.Driver.S2TailOverlapLow108Sound",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "edcfe8bd54a12453d8a727db5f79c6392c52264d8f66ed1184131f6b6489ab62",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 110,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "low_pairs": 42,
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "name": "CRALP.Driver.S2TailOverlapLow110Boxes",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "8177131977ac030c0bb358a76644dffd19265ea17e82b2d896b6f32e3cb64f15",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 110,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "low_pairs": 42,
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "name": "CRALP.Driver.S2TailOverlapLow110Entries",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "8177131977ac030c0bb358a76644dffd19265ea17e82b2d896b6f32e3cb64f15",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 110,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "low_pairs": 42,
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "name": "CRALP.Driver.S2TailOverlapLow110Ok",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "8177131977ac030c0bb358a76644dffd19265ea17e82b2d896b6f32e3cb64f15",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 110,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "low_pairs": 42,
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "name": "CRALP.Driver.S2TailOverlapLow110Sound",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "8177131977ac030c0bb358a76644dffd19265ea17e82b2d896b6f32e3cb64f15",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 112,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "low_pairs": 42,
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "name": "CRALP.Driver.S2TailOverlapLow112Boxes",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "f4d49b81422698c26d9f069f13c5c6c74f22837ba2787724864294d63fde3b90",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 112,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "low_pairs": 42,
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "name": "CRALP.Driver.S2TailOverlapLow112Entries",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "f4d49b81422698c26d9f069f13c5c6c74f22837ba2787724864294d63fde3b90",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 112,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "low_pairs": 42,
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "name": "CRALP.Driver.S2TailOverlapLow112Ok",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "f4d49b81422698c26d9f069f13c5c6c74f22837ba2787724864294d63fde3b90",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    },
+    {
+      "CR_ALP_admitted": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequency": 112,
+      "generator_sha256": "1e0dea909fe42adf2c012818638d6a454280f6f19400230f990347377d7b0b2f",
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "low_pairs": 42,
+      "lowphysical_sha256": "e5b1c5d250e72368264c5d73118a8b2e68b8f438e0d2d6b280e2a1bb5fe1c787",
+      "name": "CRALP.Driver.S2TailOverlapLow112Sound",
+      "overlap_bank_modes": 1,
+      "residual_coefficients": 0,
+      "response_coefficients": 0,
+      "sector": "2",
+      "source_sha256": "f4d49b81422698c26d9f069f13c5c6c74f22837ba2787724864294d63fde3b90",
+      "status": "PASS_BATCH3_OVERLAP_LOW",
+      "typed_sha256": "851b100af1b90fcdd41822322d064d5d977225d8c6fb94a60e996e25d3188966"
+    }
+  ]
+}
