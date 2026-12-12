@@ -59,7 +59,24 @@ try:
         # Guard rowupper using the larger endpoint maximum (individual guards suffice).
         s=replace(s,'assert np.all(D[0]*S<=(d+e)*G)','_product(D[0],S);_product(D[1],S);_check(d,e);_product(d+e,G);_product(d-e,G)\n    _check(K[1],K[0]);_rows(K[1]-K[0])\n    assert np.all(D[0]*S<=(d+e)*G)')
         s=replace(s,'phase[n]=ar.phases(n,ids);a,b=','phase[n]=ar.phases(n,ids);assert all(_bound(x)<=G+4 for x in phase[n]);a,b=')
-        # The original square stage takes hull(D), hull(Q), then K. Later stages\n        # compute K on raw directed entries before intersecting with transposes.\n        oldline='D,Q=sym(D),sym(Q);K=add(scale(D,F(1,21)),scale(Q,F(8,35)))'\n        newlines='''rawD,rawQ=D,Q\n    rawK=add(scale(rawD,F(1,21)),scale(rawQ,F(8,35)))\n    D,Q=sym(D),sym(Q);K=add(scale(D,F(1,21)),scale(Q,F(8,35)))\n    base=640 if p else 832\n    def refine(hull,raw):\n        lo=np.maximum(raw[0],raw[0].T);hi=np.minimum(raw[1],raw[1].T)\n        lo[:base,:base]=hull[0][:base,:base];hi[:base,:base]=hull[1][:base,:base]\n        assert np.all(lo<=hi) and np.array_equal(lo,lo.T) and np.array_equal(hi,hi.T)\n        return lo,hi\n    D,Q,K=refine(D,rawD),refine(Q,rawQ),refine(K,rawK)'''\n        s=replace(s,oldline,newlines)\n        (w/'bb_metric.py').write_text(s);(out/'bb_metric_guarded.py').write_text(s)\n        r['historical_base_dimension']=640 if p else 832\n        r['refinement']='hull on original square prefix; intersect raw directional D/Q/K with transpose elsewhere; K computed before intersection on incremental blocks'
+        # The original square stage takes hull(D), hull(Q), then K. Later stages
+        # compute K on raw directed entries before intersecting with transposes.
+        oldline='D,Q=sym(D),sym(Q);K=add(scale(D,F(1,21)),scale(Q,F(8,35)))'
+        newlines='''rawD,rawQ=D,Q
+    rawK=add(scale(rawD,F(1,21)),scale(rawQ,F(8,35)))
+    D,Q=sym(D),sym(Q);K=add(scale(D,F(1,21)),scale(Q,F(8,35)))
+    base=640 if p else 832
+    def refine(hull,raw):
+        lo=np.maximum(raw[0],raw[0].T);hi=np.minimum(raw[1],raw[1].T)
+        lo[:base,:base]=hull[0][:base,:base];hi[:base,:base]=hull[1][:base,:base]
+        assert np.all(lo<=hi) and np.array_equal(lo,lo.T) and np.array_equal(hi,hi.T)
+        return lo,hi
+    D,Q,K=refine(D,rawD),refine(Q,rawQ),refine(K,rawK)'''
+        s=replace(s,oldline,newlines)
+        compile(s,'bb_metric_guarded.py','exec')
+        (w/'bb_metric.py').write_text(s);(out/'bb_metric_guarded.py').write_text(s)
+        r['historical_base_dimension']=640 if p else 832
+        r['refinement']='hull on original square prefix; intersect raw directional D/Q/K with transpose elsewhere; K computed before intersection on incremental blocks'
         s=(w/'ax_arithmetic.py').read_text()
         s=replace(s,'SAX=2**25','SAX=2**25'+guard)
         s=replace(s,'assert int(max(np.max(abs(lo)),np.max(abs(hi))))*int(max(np.max(abs(a)),np.max(abs(b))))<2**63','assert max(_bound(lo),_bound(hi))*max(_bound(a),_bound(b))<2**63')
@@ -68,6 +85,7 @@ try:
         s=replace(s,'al,ah=signed_interval(j,k,p);l=(l-ah)//4;h=ci(h-al,4)','al,ah=signed_interval(j,k,p);_check(l,ah);_check(h,al);l=(l-ah)//4;h=ci(h-al,4)')
         s=replace(s,'assert int(np.max(abs(a)))<100*G and int(np.max(abs(b)))<100*G','assert _bound(a)<100*G and _bound(b)<100*G\n        assert (100*100+200+1)*G<2**63 and G*G<2**63')
         s=replace(s,'lo=l*SAX//G;hi=ci(h*SAX,G);mid=(lo+hi)//2','lo=l*SAX//G;hi=ci(h*SAX,G);_check(lo,hi);mid=(lo+hi)//2\n    _check(mid,lo);_check(hi,mid)')
+        compile(s,'ax_arithmetic_guarded.py','exec')
         (w/'ax_arithmetic.py').write_text(s);(out/'ax_arithmetic_guarded.py').write_text(s)
         r['guarded_source_sha256']={n:sha((w/n).read_bytes()) for n in ('bb_metric.py','ax_arithmetic.py')};save()
         env=os.environ.copy();env.update(OPENBLAS_NUM_THREADS='1',PYTHONUNBUFFERED='1')
@@ -83,7 +101,8 @@ try:
                 assert np.all(lo<=hi) and np.all(l<=h)
                 r['fields'][k]={'literal':bool(np.array_equal(lo,l) and np.array_equal(hi,h)),'old_contains_new':int(np.count_nonzero((lo<=l)&(h<=hi))),'overlap':int(np.count_nonzero((lo<=h)&(l<=hi))),'entries':lo.size}
             r['all_original_enclosures_contain_replay']=all(v['old_contains_new']==v['entries'] for v in r['fields'].values())
-        r['all_fields_literal']=all(v['literal'] for v in r['fields'].values())\n        r['status']='PASS_LITERAL_HISTORICAL_METRIC_REFINEMENT' if r['all_fields_literal'] else 'STOP_METRIC_ATTACHMENT'
+        r['all_fields_literal']=all(v['literal'] for v in r['fields'].values())
+        r['status']='PASS_LITERAL_HISTORICAL_METRIC_REFINEMENT' if r['all_fields_literal'] else 'STOP_METRIC_ATTACHMENT'
         save()
         assert r['all_fields_literal']
 except Exception as e:
