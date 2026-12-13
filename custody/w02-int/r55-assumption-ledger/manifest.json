@@ -1,0 +1,370 @@
+{
+  "schema": "CR-INT-W02-R55-v1",
+  "status": "CONSOLIDATED_CONDITIONAL_ASSUMPTION_LEDGER",
+  "scope": "conditional fixed-window double-pole-null negative-index bound only",
+  "standing_conditional_index": 202,
+  "parities": {
+    "even": {
+      "exceptional": 121,
+      "rank": 5,
+      "residual": 116,
+      "terminal_lower": "1853597699/5000000000000"
+    },
+    "odd": {
+      "exceptional": 119,
+      "rank": 33,
+      "residual": 86,
+      "terminal_lower": "262800839/50000000000000"
+    }
+  },
+  "original_conditions": [
+    "Original signed Weil functional and analytical source, form-domain, and transport derivations are mathematically valid.",
+    "All inherited directed scalar and overlap enclosure proofs are valid, including historical continuous FFT/shift/derivative integration enclosures Gz and Gs.",
+    "Historical checked integer-dot operations obey ordinary exact-integer binary64 arithmetic and checked integer overflow conditions; no independent runtime guarantee is claimed.",
+    "Native receipts and their frozen source interfaces are accepted as computational evidence, not Lean proofs or independent expert verification."
+  ],
+  "original_receipts": [
+    {
+      "id": "rank",
+      "commit": "099b2ac1bc3f2fa28147f2eea693fd08997f8444",
+      "path": "custody/w02-int/r431-rank-reconciliation/result.json",
+      "blob": "999fc414c856aaf2a650e6ee259042c2f8fc4e3b",
+      "status": "PASS_CONDITIONAL_RANK_RECONCILIATION"
+    },
+    {
+      "id": "surplus",
+      "commit": "099b2ac1bc3f2fa28147f2eea693fd08997f8444",
+      "path": "custody/w02-int/r433-surplus-attachment/result.json",
+      "blob": "96baa41e54a80dd8da0cae4a1437246a61daec6f",
+      "status": "PASS_SURPLUS_ATTACHMENT"
+    },
+    {
+      "id": "gram-even",
+      "commit": "38d8ab8787016e013a7e6a7e852373f7cd70fed8",
+      "path": "custody/w02-int/r436-physical-gram/even/result.json",
+      "blob": "c338d53dbaef33644bee343703d9b86dcee486c1",
+      "status": "PASS_RECONSTRUCTED_PHYSICAL_GRAM"
+    },
+    {
+      "id": "gram-odd",
+      "commit": "ee5d6ae0c5de799d1a8b5544d344aeb0248cd497",
+      "path": "custody/w02-int/r436-physical-gram/odd/result.json",
+      "blob": "c729f01f6cc048ca7fd57aebc99accd20386a35e",
+      "status": "PASS_RECONSTRUCTED_PHYSICAL_GRAM"
+    },
+    {
+      "id": "lift-even",
+      "commit": "677f328555b432e2429b5f17549e216dc1877f5c",
+      "path": "custody/w02-int/r438-bo-lift-replay/even/result.json",
+      "blob": "eedfc213510376e168fc7665354ec0bfea89cb65",
+      "status": "PASS_BO_JOINT_REPLAY_NEW_RADIUS"
+    },
+    {
+      "id": "lift-odd",
+      "commit": "f001c75b9f20495c6ce52646610c34c52621e950",
+      "path": "custody/w02-int/r438-bo-lift-replay/odd/result.json",
+      "blob": "f359f9e57946c25334263ae686500d872cc2d163",
+      "status": "PASS_BO_JOINT_REPLAY"
+    },
+    {
+      "id": "energy-even",
+      "commit": "099b2ac1bc3f2fa28147f2eea693fd08997f8444",
+      "path": "custody/w02-int/r439-normalization/even/result.json",
+      "blob": "ba3cadb59eeaddb13308c3098fd234258df3e7ab",
+      "status": "PASS_NORMALIZATION_REVISED_ALLOWANCE"
+    },
+    {
+      "id": "norm-even",
+      "commit": "5597e8e3f48b36071d1ce4b9afa2e0bb46213467",
+      "path": "custody/w02-int/r440-even-radius/result.json",
+      "blob": "8051d10beed1e4476790da668d29ae5c194f7598",
+      "status": "PASS_ORIGINAL_EVEN_RADIUS"
+    },
+    {
+      "id": "norm-odd",
+      "commit": "e0a88c31d6e499712744a81fcc4f3cd46cdf160a",
+      "path": "custody/w02-int/r439-normalization/odd/result.json",
+      "blob": "b536418f55c532c07b7cabe4d6b7d8339afd9588",
+      "status": "PASS_LITERAL_NORMALIZATION_TRANSFER"
+    },
+    {
+      "id": "quotient",
+      "commit": "099b2ac1bc3f2fa28147f2eea693fd08997f8444",
+      "path": "custody/w02-int/r437a-quotient-rank-repair/result.json",
+      "blob": "46e666cc0e652a1cdeed4cb23c020c3f7b74bf84",
+      "status": "PASS_BILATERAL_TRIAL_QUOTIENT_RANK"
+    },
+    {
+      "id": "last-even",
+      "commit": "c1dac4c3566bc4354d69b938572a486638ff2f9d",
+      "path": "custody/w02-int/r441-corrector-replay/even/result.json",
+      "blob": "7bfd93952d071ca3133c54737d691b131ac94222",
+      "status": "PASS_CORRECTOR_EXTENSION_REPLAY"
+    },
+    {
+      "id": "last-odd",
+      "commit": "c5291a798214e2f4814fca4715f7ab4932b4c6a8",
+      "path": "custody/w02-int/r441-corrector-replay/odd/result.json",
+      "blob": "8cd813eaecfa52dd0d4cc50b5cca3e7d672ca4f3",
+      "status": "PASS_CORRECTOR_EXTENSION_REPLAY"
+    },
+    {
+      "id": "historical",
+      "commit": "099b2ac1bc3f2fa28147f2eea693fd08997f8444",
+      "path": "custody/w02-int/r442-historical-reconciliation/result.json",
+      "blob": "a0ed5aa13c62ec126b0b8b6ca03a13dcc48f6879",
+      "status": "PASS_R442_HISTORICAL_RECEIPT_RECONCILIATION"
+    },
+    {
+      "id": "initial-even",
+      "commit": "da5a565b9d415c027896ee3ac1adacbe489c0d9b",
+      "path": "custody/w02-int/r443-initial-correctors/even/result.json",
+      "blob": "aa2e1623266e34db59a74600341cbbddc2d9a786",
+      "status": "PASS_INITIAL_CORRECTOR_REPLAY"
+    },
+    {
+      "id": "initial-odd",
+      "commit": "508c36c59cc6155786076bc0dcb9cc383f7c688d",
+      "path": "custody/w02-int/r443-initial-correctors/odd/result.json",
+      "blob": "a67fd190eb53fb58fd4b37554bd74d95a4a4638d",
+      "status": "PASS_INITIAL_CORRECTOR_REPLAY"
+    },
+    {
+      "id": "historical-hashes",
+      "commit": "2b83e29a6d4351cd31de52cac20a487e6bca434b",
+      "path": "custody/w02-int/r444-receiver-radii/historical-hashes/result.json",
+      "blob": "b3bd245c7da4bd61c1de3716bc0990a8c5549d8f",
+      "status": "PASS_R442_INDEPENDENT_BINARY_HASHES"
+    },
+    {
+      "id": "tails",
+      "commit": "099b2ac1bc3f2fa28147f2eea693fd08997f8444",
+      "path": "custody/w02-int/r445-tail-reconciliation/result.json",
+      "blob": "2aead086a16d30db4bfd8080cc2f819670d80363",
+      "status": "PASS_BILATERAL_STRUCTURED_TAIL_RECONCILIATION"
+    },
+    {
+      "id": "finite",
+      "commit": "099b2ac1bc3f2fa28147f2eea693fd08997f8444",
+      "path": "custody/w02-int/r445b-full-reconciliation/result.json",
+      "blob": "060a2dd3cdeb42d8b2d2e5788d67f3aace82b7d1",
+      "status": "PASS_BILATERAL_FINITE_ACTION_RECONCILIATION"
+    },
+    {
+      "id": "census",
+      "commit": "099b2ac1bc3f2fa28147f2eea693fd08997f8444",
+      "path": "custody/w02-int/r446b-reconciliation/result.json",
+      "blob": "4c10fad6f286c13b338490d26d5e23b6dd442640",
+      "status": "PASS_CENSUS_AND_TAIL_CUSTODY_RECONCILIATION"
+    },
+    {
+      "id": "transport",
+      "commit": "099b2ac1bc3f2fa28147f2eea693fd08997f8444",
+      "path": "custody/w02-int/r446c-reconciliation/result.json",
+      "blob": "7e45ee6f4b13657f707d3861c4d19ecae456f0e1",
+      "status": "PASS_BILATERAL_TERMINAL_TRANSPORT_RECONCILIATION"
+    }
+  ],
+  "additional_receipts": [
+    {
+      "id": "continuous",
+      "commit": "20c171357d38c55777f77a62b7b2655068fcc77b",
+      "path": "custody/w02-int/r52-bilateral-reconciliation/result.json",
+      "blob": "207f3a39930666b04e5170e822a6509ba2969f11",
+      "status": "PASS_BILATERAL_CONTINUOUS_INTEGER_REPLAY"
+    },
+    {
+      "id": "physical-gram",
+      "commit": "20c171357d38c55777f77a62b7b2655068fcc77b",
+      "path": "custody/w02-int/r53a-bilateral-reconciliation/result.json",
+      "blob": "b029f5dbf1d2f11c3f4b8b07938f8bad9259e2ac",
+      "status": "PASS_BILATERAL_PHYSICAL_GRAM_INTEGER_REPLAY"
+    },
+    {
+      "id": "complement",
+      "commit": "20c171357d38c55777f77a62b7b2655068fcc77b",
+      "path": "custody/w02-int/r53b-bilateral-reconciliation/result.json",
+      "blob": "c7bb4f6fcaaeeca860bfbe95cb51da5d0f647590",
+      "status": "PASS_BILATERAL_INTEGER_FROZEN_COMPLEMENT_REPLAY"
+    },
+    {
+      "id": "archive",
+      "commit": "20c171357d38c55777f77a62b7b2655068fcc77b",
+      "path": "custody/w02-int/r54d2-archive-audit/result.json",
+      "blob": "454fd53a441848f2d7b664db5de94d11a1e0e8fc",
+      "status": "PASS_ARCHIVE_BYTE_AUDIT_WITH_OPEN_DEPENDENCIES"
+    },
+    {
+      "id": "projected",
+      "commit": "20c171357d38c55777f77a62b7b2655068fcc77b",
+      "path": "custody/w02-int/r54d3-projected-reconciliation/frozen-replay-reconciliation.json",
+      "blob": "b0be6a0fd0d2b9737ba229c59369ee7a3c25df30",
+      "status": "PASS_FROZEN_REPLAY_RECONCILIATION_WITH_OPEN_ANALYTIC_ATTACHMENT"
+    },
+    {
+      "id": "bo",
+      "commit": "20c171357d38c55777f77a62b7b2655068fcc77b",
+      "path": "custody/w02-int/r54d4d-bo-reconciliation/result.json",
+      "blob": "c814c98bd90fedc158fe5fa7035aa1fbf5e65be2",
+      "status": "PASS_PRIOR_BO_REPLAY_RECONCILIATION"
+    },
+    {
+      "id": "aq-as",
+      "commit": "4624887a0bec39b1e7d5429d1e03bdd4fc6014b5",
+      "path": "custody/w02-int/r54d4b-aq-as-replay/result.json",
+      "blob": "62a5f16205758aae2dabcec6b387909aaa4517a0",
+      "status": "PASS_LITERAL_AQ_AS_REPLAY"
+    },
+    {
+      "id": "bj-even",
+      "commit": "5d495607d0730103e6c01e231d4718fa3e30fdf4",
+      "path": "custody/w02-int/r54d4a-pole-replay/even/result.json",
+      "blob": "5e298f9676066abbd918685942723a8fee9e3a18",
+      "status": "PASS_LITERAL_DIRECTED_POLE_REPLAY"
+    },
+    {
+      "id": "bj-odd",
+      "commit": "9a1830f1eced2fcc8ff58342360c17ad0969c6e3",
+      "path": "custody/w02-int/r54d4a-pole-replay/odd/result.json",
+      "blob": "98678f79d6e49dd2635cf402015c06330582d5b9",
+      "status": "PASS_LITERAL_DIRECTED_POLE_REPLAY"
+    },
+    {
+      "id": "bb-even",
+      "commit": "585ce80261e804dc567df47c145796dd2a329a23",
+      "path": "custody/w02-int/r54d4c2-metric-refinement/even/result.json",
+      "blob": "8ddf1e0b26e431c00c86139be69a48cab89bb536",
+      "status": "PASS_LITERAL_HISTORICAL_METRIC_REFINEMENT"
+    },
+    {
+      "id": "bb-odd",
+      "commit": "d23b7baf43454ea61f57eb2a3e2e5b19f853d876",
+      "path": "custody/w02-int/r54d4c2-metric-refinement/odd/result.json",
+      "blob": "0be1bbbd0468ba63b43f9472cbddb38aad637828",
+      "status": "PASS_LITERAL_HISTORICAL_METRIC_REFINEMENT"
+    },
+    {
+      "id": "terminal",
+      "commit": "458a269892cd6aafb288dc40ffa0d21f4b70638b",
+      "path": "custody/w02-int/r447-terminal-admission/native/result.json",
+      "blob": "a7301da229aa764d40208c85a0d7756539c49b67",
+      "status": "PASS_CONDITIONAL_ADMISSION_REVIEW"
+    }
+  ],
+  "analytical_documents": [
+    {
+      "path": "custody/w02-int/r446-source-domain/SOURCE-DOMAIN.md",
+      "blob": "464eb12cc778ac4dc87faea39036eb31dbea9b80",
+      "commit": "20c171357d38c55777f77a62b7b2655068fcc77b"
+    },
+    {
+      "path": "custody/w02-int/r446-source-domain/SCALAR-MODEL-REVIEW.md",
+      "blob": "6a9d64c9e665c99945f59b04328149909669d111",
+      "commit": "20c171357d38c55777f77a62b7b2655068fcc77b"
+    },
+    {
+      "path": "custody/w02-int/r432-analytic-contract/ANALYTIC-CONTRACT.md",
+      "blob": "52e26011371fc60af1c6f7c45065e7d1d2685954",
+      "commit": "20c171357d38c55777f77a62b7b2655068fcc77b"
+    },
+    {
+      "path": "custody/w02-int/r54-assumption-review/CONTINUOUS-ENCLOSURES.md",
+      "blob": "9134043fd7a3af6a2731e2308666504b6bae8dc4",
+      "commit": "20c171357d38c55777f77a62b7b2655068fcc77b"
+    },
+    {
+      "path": "custody/w02-int/r54-assumption-review/LOWER-COMPARISON-SCALARS.md",
+      "blob": "d058d12bc8313b4890f9383933ebf36be6b3ec11",
+      "commit": "20c171357d38c55777f77a62b7b2655068fcc77b"
+    },
+    {
+      "path": "custody/w02-int/r54-assumption-review/COMPARATOR-PROOF.md",
+      "blob": "42e9a095f4978beaecaa701a5724c099e4c7c4e9",
+      "commit": "20c171357d38c55777f77a62b7b2655068fcc77b"
+    },
+    {
+      "path": "custody/w02-int/r54-assumption-review/RESIDUAL-PRODUCER-IDENTITIES.md",
+      "blob": "087af03ded27a879b7485ca6c65e3879e802d1db",
+      "commit": "20c171357d38c55777f77a62b7b2655068fcc77b"
+    }
+  ],
+  "classification": [
+    {
+      "id": "A1",
+      "status": "RETAINED_INTERNAL_DERIVATION",
+      "claim": "Original signed functional, pole-null domain, closed smooth core and transport",
+      "evidence": [
+        "R4.46a",
+        "R4.32",
+        "R5.4a-c"
+      ],
+      "remaining": "Independent mathematical verification or kernel proof; no unconditional admission."
+    },
+    {
+      "id": "A2",
+      "status": "PARTIALLY_DISCHARGED_COMPUTATIONAL_ONLY",
+      "claim": "Directed scalar, overlap, lower comparison, continuous and lift/normalization enclosure contracts",
+      "evidence": [
+        "R5.4a-e",
+        "AQ/AS",
+        "BJ",
+        "BB",
+        "BO"
+      ],
+      "remaining": "Validity of analytical identities and all reachable interval/range contracts; internal review is not proof acceptance."
+    },
+    {
+      "id": "A3a",
+      "status": "REPLACED_IN_SCOPED_EXECUTIONS",
+      "claim": "Identified binary64 acceptance contractions",
+      "evidence": [
+        "112 continuous integer products / 10 checkpoints",
+        "12 physical Gram products",
+        "526 frozen comparator products / exact prior beta"
+      ],
+      "remaining": "Do not generalize replacement to historical helper paths not covered by these runs."
+    },
+    {
+      "id": "A3b",
+      "status": "RETAINED_UNCLASSIFIED_REACHABLE_PATHS",
+      "claim": "Historical exact-dot and integer overflow/runtime contracts outside replacement coverage",
+      "evidence": [
+        "R4.46b AR ordinary exact-dot contract",
+        "R5.4a-e boundary"
+      ],
+      "remaining": "Reachable-call and dtype/range inventory; determine actual uncovered acceptance calls, then targeted integer replay or explicit retained assumption."
+    },
+    {
+      "id": "A4",
+      "status": "RETAINED_COMPUTATIONAL_EVIDENCE_NOT_PROOF",
+      "claim": "Native evidence and frozen source interfaces",
+      "evidence": [
+        "20 original pinned receipts",
+        "12 supplemental pinned receipts including original terminal admission",
+        "7 analytical documents"
+      ],
+      "remaining": "Independent verification, executable source-to-theorem audit and Lean certification."
+    }
+  ],
+  "counts": {
+    "original_receipts": 20,
+    "additional_receipts": 12,
+    "analytical_documents": 7,
+    "scoped_replacement_products": 650
+  },
+  "known_discrepancies": [
+    "Two original carrier-solve checkpoint bytes unavailable; replacement proposals with changed el/ed preserve literal frozen basis and pass threshold.",
+    "BB both numerical steps PASS, native jobs report failure because publication rejected; evidence branches restored. Literal arrays not NPZ byte identity.",
+    "AQ/AS auxiliary combined numerator bound corrected to 910D in 8d8ab02ca3b72212d0d957fd6b964c9290b723df.",
+    "BO prior native reconciliation only; original normalized coefficient allowances sufficient, no new mathematical acceptance.",
+    "Publication recovery does not alter historical workflow conclusions."
+  ],
+  "next": {
+    "id": "R5.6a",
+    "scope": "Static reachable acceptance dependency inventory from R4.47 roots through corrector, receiver, finite action, tail, quotient and archived helper sources; distinguish proposal-only floating calls, already replaced exact products and genuinely uncovered historical arithmetic.",
+    "dispatch_policy": "No bulk replay without identified uncovered acceptance operation."
+  },
+  "unconditional_admission": "NOT_CLAIMED",
+  "lean": "NOT_CLAIMED",
+  "independent_verification": "NOT_CLAIMED"
+}
