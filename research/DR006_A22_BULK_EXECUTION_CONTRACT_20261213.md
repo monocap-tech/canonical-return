@@ -19,9 +19,10 @@ For each bounded 16-mode chunk and sector, generate and compile all of the follo
 5. Full response rows.
 6. Frozen q contractions.
 7. Trial residual coefficients.
-8. Weighted residual-square prefix terms and Gram outer products.
+8. Weighted residual-square prefix terms.
+9. Gram outer products.
 
-Each generated source must record the frozen input SHA-256, generator blob, exact frequency, prior stage source SHA-256 values, declaration names and printed axioms. Native compilation must fail on errors, missing or duplicate declarations, forbidden placeholders or nonstandard axioms. A stage receipt is accepted only with a successful job, exact terminal marker, expected mode inventory and independent remote readback. A chunk coverage audit must match the set of eight stage receipts to the plan and prior custody, then count each mode once. It must reject partial chunks rather than infer closure from a successful subset.
+Each generated source must record the frozen input SHA-256, generator blob, exact frequency, prior stage source SHA-256 values, declaration names and printed axioms. Native compilation must fail on errors, missing or duplicate declarations, forbidden placeholders or nonstandard axioms. A stage receipt is accepted only with a successful job, exact terminal marker, expected mode inventory and independent remote readback. A chunk coverage audit must match the set of eight receiver-stage receipts and the inverse-weight batch to the plan and prior custody, then count each mode once. It must reject partial chunks rather than infer closure from a successful subset.
 
 ## Execution change
 
