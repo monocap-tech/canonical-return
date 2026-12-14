@@ -1,0 +1,120 @@
+{
+  "status": "FAILED",
+  "scope": "actual R5.3b source-variant reconciliation and AZ prepare/Gram fixed-width range proof on literal input arrays; no runtime or theorem certification",
+  "standing_conditional_index": 202,
+  "parities": {
+    "even": {
+      "receipt_commit": "a1c316f3a57487cb5ebbc9c583cf4b1a0667beab",
+      "receipt_blob": "209065d2bd89bb84162e19d76a269b8e64e45f2a",
+      "commands": [
+        [
+          "az_prepare.py"
+        ],
+        [
+          "az_spotcheck.py"
+        ],
+        [
+          "az_solve.py"
+        ],
+        [
+          "az_base.py"
+        ],
+        [
+          "r435_cross.py",
+          "select"
+        ],
+        [
+          "r435_cross.py",
+          "F"
+        ],
+        [
+          "r435_cross.py",
+          "G0"
+        ],
+        [
+          "r435_cross.py",
+          "G1"
+        ],
+        [
+          "r435_cross.py",
+          "G2"
+        ],
+        [
+          "r435_cross.py",
+          "G3"
+        ],
+        [
+          "bi_schur.py"
+        ],
+        [
+          "bi_prebuild.py"
+        ],
+        [
+          "bi_finish.py"
+        ],
+        [
+          "r435_frozen_basis.py"
+        ]
+      ],
+      "integer_dots": 281,
+      "source_matches": {
+        "az_prepare.py": {
+          "sha256": "c73498239f46882629ec1667c8fe11bb1a9e0bc3ee8b0f658a064a134dd1ee6d",
+          "blob": "03738a0ed7726c51fb72e3dee15d2bfae00ab804",
+          "path": "custody/w02-int/r53b-comparator-inventory/sources/BD/az_prepare.py",
+          "kind": "original_inventory"
+        },
+        "az_fast_gram.py": {
+          "sha256": "d38c290a40cfe645b77e759c8e85813f92df3c21b3e650e3a21a57c974f8bc0a",
+          "blob": "d207efc8c904392151e2a0ca6fb0f3c7880d595e",
+          "path": "custody/w02-int/r53b-comparator-inventory/sources/BD/az_fast_gram.py",
+          "kind": "original_inventory"
+        },
+        "az_spotcheck.py": {
+          "sha256": "5d4dce9e6b28c5ac93945e099ec71f2d3b531c7baa31b2e8172f807c3c0867c5",
+          "blob": "0f06b5758be4582ba5e57c8d3f534d98c8eb1ce1",
+          "path": "custody/w02-int/r53b-comparator-inventory/sources/BD/az_spotcheck.py",
+          "kind": "original_inventory"
+        },
+        "az_solve.py": {
+          "sha256": "1774ba8ab7f71453162c3f8caddb4ddffa7f8a32269eec575ae2426f3fff0c2e",
+          "blob": "4d738229aee1e42b9931429ab7cd0c55a1a54c13",
+          "path": "custody/w02-int/r53b-comparator-inventory/sources/BD/az_solve.py",
+          "kind": "original_inventory"
+        },
+        "az_base.py": {
+          "sha256": "30b9b5201b401c6a93d3bfe309816e6aa052689e26862cafa240e3ec18aa5baa",
+          "blob": "e289255f6ca52421d9eac18961943caf60c1da59",
+          "path": "custody/w02-int/r53b-exact-comparator/even/az_base.py",
+          "kind": "adapted_native_source"
+        },
+        "az_cross_checkpoint.py": {
+          "sha256": "e76c864c4a56a2936e42837253af07950464c4da6d1131d6f9c61a80754c138c",
+          "blob": "77c99fe20afe4d7f9c35b856f23aaf250c5e9e89",
+          "path": "custody/w02-int/r53b-comparator-inventory/sources/BD/az_cross_checkpoint.py",
+          "kind": "original_inventory"
+        },
+        "r435_cross.py": {
+          "sha256": "f744bd8dc96b9caae187ef13a75ef078464ed5fbfcf9d92115da4e823c38a88e",
+          "blob": "d8a3f72b748126ba454a5fe29aeb90cfab2cd04d",
+          "path": "custody/w02-int/r53b-exact-comparator/even/r435_cross.py",
+          "kind": "adapted_native_source"
+        },
+        "bi_schur.py": {
+          "sha256": "19d2baa28a00fd360d3a6ee5cb6d580185c7273c1c6c7ecd0fc3b26809210d5b",
+          "blob": "c05f979313a8bb1ce620aaeb4a9fd397496c0cbb",
+          "path": "custody/w02-int/r53b-comparator-inventory/sources/BI/even/bi_schur.py",
+          "kind": "original_inventory"
+        }
+      },
+      "range_bounds": {}
+    }
+  },
+  "input_sha256": {
+    "aq_deficits.npz": "7f3e9054939bba17e97e220b3f3c4a6e1e2cfc24815d6a99127dc9e50120c659",
+    "as_surplus.npz": "28dc01f5b76cf7cc5be25ebd2069c86fc71c69ed1bb5d9e81c06fc5933ab2488",
+    "aw_low_bounds.npz": "415936696473c3a29d4a8ed6b74ad3b631623b77ce59f1de61d26b277d69d54e"
+  },
+  "low_prefilter_absolute_bound": 4083233446,
+  "error": "FileNotFoundError(2, 'No such file or directory')"
+}
