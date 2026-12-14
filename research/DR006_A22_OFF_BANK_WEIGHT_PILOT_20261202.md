@@ -452,3 +452,9 @@ The eleven-mode audit [run 48928091527](https://github.com/monocap-tech/canonica
 ## Bulk tail execution contract checkpoint (2026-12-13 PST)
 
 [Bulk execution contract](https://github.com/monocap-tech/canonical-return/blob/66c1f96564ea6ffc272ef7d71a50920fbcc4285f/research/DR006_A22_BULK_EXECUTION_CONTRACT_20261213.md) records the 16-mode chunk promotion gate, nine dependency-ordered obligations (inverse weight and eight receiver stages), source/hash and coverage checks, and a single pinned upstream replay design. It is a design checkpoint only: the bulk orchestrator and workflow have not been implemented or verified. The current frozen q [run 49128174201](https://github.com/monocap-tech/canonical-return/actions/runs/49128174201) remains in progress at its unconditional row-soundness compilation step. Certified complete-mode coverage remains 11/981 and 11/982; no full-tail or CR-ALP admission claim follows.
+
+## Third overlap frozen q verified (2026-12-13 PST)
+
+[Native run 49128174201](https://github.com/monocap-tech/canonical-return/actions/runs/49128174201), job `151124743581`, passed eight original coincident-bank q scalars with 88 printed declarations for sector 1 frequencies 107, 109, 111, 113 and sector 2 frequencies 106, 108, 110, 112. Each q source matches the custodied low-source SHA-256 for its frequency, the frozen trial/input pins, and standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). Terminal marker `PASS_DR006A22_BATCH3_OVERLAP_Q_NO_ADMISSION` passed. [Permanent q receipts](https://github.com/monocap-tech/canonical-return/blob/977b2d00db2705102c30997729e0a9f94a8fec43/custody/cr-alp-driver/DR006A22-batch3-overlap-q-run-49128174201/receipts.json) passed exact remote readback.
+
+Trial residual, weighted prefix and Gram are still open for these eight modes. Certified complete-mode coverage remains 11/981 and 11/982; CR-ALP admission remains withheld.
