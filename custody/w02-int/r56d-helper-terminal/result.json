@@ -1,0 +1,200 @@
+{
+  "status": "PASS_LITERAL_INPUT_AND_HELPER_ARCHIVE_AUDIT_WITH_OPEN_TERMINAL_EDGES",
+  "scope": "archive helper identity, literal BB scale and terminal input ranges; conditional on R5.3b custody; no proposal conversion or theorem certification",
+  "standing_conditional_index": 202,
+  "parities": {
+    "even": {
+      "helpers": {
+        "ax_arithmetic.py": {
+          "sha256": "7e76c90ec87334199a05cc2be14c8122ee1a0bc63096091d4b54aa2d2190ccb0",
+          "blob": "1fe4d33b9cb4664ea9908363727170dd6bbd323c",
+          "archive": "BD",
+          "inventory_path": "custody/w02-int/r54d-input-custody/sources/BB/ax_arithmetic.py"
+        },
+        "aq_scan.py": {
+          "sha256": "3fb25ac434407a7b93d5c64117ca96ac8b9e916498e420ad1c517656778e1aad",
+          "blob": "e270760a1f06ac2952ac2110014b79d7e0dfe607",
+          "archive": "BD",
+          "inventory_path": "custody/w02-int/r54d-input-custody/sources/BB/aq_scan.py"
+        },
+        "am_prime.py": {
+          "sha256": "69e634c770c40f4182294db823954795e50833374558582596b2cc5ab313d0e9",
+          "blob": "2d61e7a2aefa8c299160a8aca60afbc13bfec809",
+          "archive": "BD",
+          "inventory_path": "custody/w02-int/r54d-input-custody/sources/BB/am_prime.py"
+        },
+        "am_high.py": {
+          "sha256": "a3053c0873b5aba479e37dc9061e7ad32f8a345bd0aa958a49790a6ac9ba7f93",
+          "blob": "300b2ea068e14adcd7c08838b793a14e8fcbda63",
+          "archive": "BD",
+          "inventory_path": "custody/w02-int/r54d-input-custody/sources/BB/am_high.py"
+        },
+        "au_exterior.py": {
+          "sha256": "bc82337f1d86bb4d7381223108334c1f2acdf23bd6a88ef4fbac8508bbc765a5",
+          "blob": "efb666b6da149ddacc070b5d80b110d5a2b9226d",
+          "archive": "BD",
+          "inventory_path": "custody/w02-int/r54d-input-custody/sources/BB/au_exterior.py"
+        }
+      },
+      "literal_inputs": {
+        "metric": {
+          "sha256": "c3df3e7432fd0783bcbfe76730a272dfa47a22870de69a1f8d1c6802f337081c",
+          "scale": 1000000000,
+          "endpoint_abs": 834995299
+        },
+        "M": {
+          "abs": 490644935,
+          "shape": [
+            5080,
+            5080
+          ]
+        },
+        "Lmat": {
+          "abs": 227096205,
+          "shape": [
+            960,
+            5080
+          ]
+        },
+        "Dmat": {
+          "abs": 55394580,
+          "shape": [
+            960,
+            960
+          ]
+        },
+        "carrier_max": 22020,
+        "frozen_E": {
+          "abs": 6692531,
+          "shape": [
+            5081,
+            121
+          ],
+          "dtype": "int32"
+        },
+        "pole": {
+          "T_abs": 239572266,
+          "R_abs": 503434,
+          "P_abs": 13098023
+        },
+        "const": {
+          "T_abs": 218178649,
+          "R_abs": 326258,
+          "P_abs": 29168207
+        },
+        "projection_co": 11926520
+      },
+      "derived_bounds": {
+        "pole_yr_minus_pv": 4398059609127,
+        "pole_residual_guard": 39582658172202,
+        "const_yr_minus_pv": 4398075679311,
+        "const_residual_guard": 39582636778585,
+        "const_preproduct": "OPEN_LITERAL_H_REQUIRED",
+        "pg_abs_before_square_guard": 5403553857337,
+        "ridge_add": 55460116,
+        "F3_sym_sum": 8796093022208,
+        "gain_abs": 13194139533312,
+        "gain_times_8": 105553116266496,
+        "M_after_gain": 3016293966835,
+        "projection_q_abs_after_square_guard": 137438953472,
+        "projection_r_abs_after_product_guard": 137438953472
+      }
+    },
+    "odd": {
+      "helpers": {
+        "ax_arithmetic.py": {
+          "sha256": "7e76c90ec87334199a05cc2be14c8122ee1a0bc63096091d4b54aa2d2190ccb0",
+          "blob": "1fe4d33b9cb4664ea9908363727170dd6bbd323c",
+          "archive": "BA",
+          "inventory_path": "custody/w02-int/r54d-input-custody/sources/BB/ax_arithmetic.py"
+        },
+        "aq_scan.py": {
+          "sha256": "3fb25ac434407a7b93d5c64117ca96ac8b9e916498e420ad1c517656778e1aad",
+          "blob": "e270760a1f06ac2952ac2110014b79d7e0dfe607",
+          "archive": "BA",
+          "inventory_path": "custody/w02-int/r54d-input-custody/sources/BB/aq_scan.py"
+        },
+        "am_prime.py": {
+          "sha256": "69e634c770c40f4182294db823954795e50833374558582596b2cc5ab313d0e9",
+          "blob": "2d61e7a2aefa8c299160a8aca60afbc13bfec809",
+          "archive": "BA",
+          "inventory_path": "custody/w02-int/r54d-input-custody/sources/BB/am_prime.py"
+        },
+        "am_high.py": {
+          "sha256": "a3053c0873b5aba479e37dc9061e7ad32f8a345bd0aa958a49790a6ac9ba7f93",
+          "blob": "300b2ea068e14adcd7c08838b793a14e8fcbda63",
+          "archive": "BA",
+          "inventory_path": "custody/w02-int/r54d-input-custody/sources/BB/am_high.py"
+        },
+        "au_exterior.py": {
+          "sha256": "bc82337f1d86bb4d7381223108334c1f2acdf23bd6a88ef4fbac8508bbc765a5",
+          "blob": "efb666b6da149ddacc070b5d80b110d5a2b9226d",
+          "archive": "BA",
+          "inventory_path": "custody/w02-int/r54d-input-custody/sources/BB/au_exterior.py"
+        }
+      },
+      "literal_inputs": {
+        "metric": {
+          "sha256": "2ab1df5463a404479d424a65194d491a8543585a94b834ca26cb1f503b6b8ec5",
+          "scale": 1000000000,
+          "endpoint_abs": 968100752
+        },
+        "M": {
+          "abs": 517837510,
+          "shape": [
+            5143,
+            5143
+          ]
+        },
+        "Lmat": {
+          "abs": 293490581,
+          "shape": [
+            960,
+            5143
+          ]
+        },
+        "Dmat": {
+          "abs": 64418011,
+          "shape": [
+            960,
+            960
+          ]
+        },
+        "carrier_max": 25877,
+        "frozen_E": {
+          "abs": 6224660,
+          "shape": [
+            5143,
+            119
+          ],
+          "dtype": "int32"
+        },
+        "pole": {
+          "T_abs": 187930325,
+          "R_abs": 231351,
+          "P_abs": 75305643
+        },
+        "projection_co": 41250536
+      },
+      "derived_bounds": {
+        "pole_yr_minus_pv": 4398121816747,
+        "pole_residual_guard": 39582606530261,
+        "pg_abs_before_square_guard": 5403502215396,
+        "ridge_add": 64549083,
+        "F3_sym_sum": 8796093022208,
+        "gain_abs": 13194139533312,
+        "gain_times_8": 105553116266496,
+        "M_after_gain": 3016321159410,
+        "projection_q_abs_after_square_guard": 137438953472,
+        "projection_r_abs_after_product_guard": 137438953472
+      }
+    }
+  },
+  "remaining": [
+    "exact dynamic runtime attachment beyond pinned archive extraction",
+    "AX phase analytic and BB builder arithmetic review",
+    "const residual scaling if conservative bound insufficient",
+    "proposal float-to-int ranges and Q*lam residual product",
+    "independent math/runtime and Lean"
+  ]
+}
