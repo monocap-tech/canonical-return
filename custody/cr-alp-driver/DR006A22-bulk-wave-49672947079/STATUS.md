@@ -1,0 +1,7 @@
+# DR006-A2.2 first bulk trial, 2026-12-15 PST
+
+Independent audit [49672764018](https://github.com/monocap-tech/canonical-return/actions/runs/49672764018), job 153001013541, matched local replay exactly. Verified coverage is 18/981 and 18/982. Boundary [49650591110](https://github.com/monocap-tech/canonical-return/actions/runs/49650591110) passed 9 markers, 50 source identities, 64 weight and 216 receiver declarations, standard axioms and dependency checks. Exact GitHub receipt readbacks were 089f6376f9b7af0699e6b4a7953eb417bd438cb9 and f9b317620aa62f82a46998ad063a5b3c3ccbc2a8. Initial checkpoint [3e6e8f2d81854574e51e0181e518c1791a1001ce9f979bb93456c97f74cf10cc](../bulk-checkpoints/3e6e8f2d81854574e51e0181e518c1791a1001ce9f979bb93456c97f74cf10cc.json) passed readback and preflight.
+
+[Trial 49672947079](https://github.com/monocap-tech/canonical-return/actions/runs/49672947079), job 153001650093, was in progress at readback on 507861c82d3dc2c9cfa3a3c7b56b726896bbab88. Workflow blob 6e11c3301199855faeb3e218cbf0bee4020973e4. Request blob 71f6a5846380480af641d43acbe96cb0cdebfa18. S1-overlap-001 only, one worker, initial attempt, zero retries. Do not redispatch. No trial modes counted.
+
+Recover the request commit and live run before advancing. Require native logs, candidate digest, source and dependency verification, exact declaration and axiom inventories, measured time and memory, independent receipt replay and exact readback before extending the immutable checkpoint. Preserve all finite-sum, numerical and admission holds.
