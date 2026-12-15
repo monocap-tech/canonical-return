@@ -1,5 +1,5 @@
 {
-  "status": "FAILED",
+  "status": "PASS_EXECUTED_SOURCE_AND_AZ_RANGE_AUDIT",
   "scope": "actual R5.3b source-variant reconciliation and AZ prepare/Gram fixed-width range proof on literal input arrays; no runtime or theorem certification",
   "standing_conditional_index": 202,
   "parities": {
@@ -105,9 +105,277 @@
           "blob": "c05f979313a8bb1ce620aaeb4a9fd397496c0cbb",
           "path": "custody/w02-int/r53b-comparator-inventory/sources/BI/even/bi_schur.py",
           "kind": "original_inventory"
+        },
+        "bi_prebuild.py": {
+          "sha256": "3d97763f72d9c836b6b6987df0c08bdf7833f54b12bf0c335064c7a6e746819c",
+          "blob": "826d476d18195a53c5699cb1e9cb9ac370d2315b",
+          "path": "custody/w02-int/r54d4c1-metric-lineage/sources/BI/even/bi_prebuild.py",
+          "kind": "original_inventory"
+        },
+        "bi_finish.py": {
+          "sha256": "16ecd1f207c22eee20de94ced016c9be101dcf501c6574625aec0bcbf9f5ea30",
+          "blob": "de5f03477c08ff821aaa1dcb1f0c926d7036fb42",
+          "path": "custody/w02-int/r54d4c1-metric-lineage/sources/BI/even/bi_finish.py",
+          "kind": "original_inventory"
+        },
+        "pole_update.py": {
+          "sha256": "46ce19960e44c9577c62fd35a1135d3ffce2a78582fb221ad8a15a24a3722232",
+          "blob": "b54a20eee85f3ed03965dd571fe760c393b6304a",
+          "path": "custody/w02-int/r54d-input-custody/sources/BJ/pole_update.py",
+          "kind": "original_inventory"
+        },
+        "r435_frozen_basis.py": {
+          "sha256": "13eca86f45c2b0478e9135baab2dc0637c5d5c5cb25538c8fd9fb4d317d08a07",
+          "blob": "3a6c3d908965778d53e7d5dc4cdf76acc5c8cc3f",
+          "path": "custody/w02-int/r53b-exact-comparator/even/r435_frozen_basis.py",
+          "kind": "adapted_native_source"
+        },
+        "ar_signed.py": {
+          "sha256": "9d58341fd656e4619798bc8f86a09dcd9919bfc3f1f03a1c18c149867b3076f7",
+          "blob": "dd9369b4cd72c21e437e5d4d72ea468e12657202",
+          "path": "custody/w02-int/r53b-exact-comparator/even/ar_signed.py",
+          "kind": "adapted_native_source"
+        },
+        "r53b_checked_product.py": {
+          "sha256": "65d04078df090dcfa39f31c96dd0794548fbd597e9dfa0f507e5e56ddf56714b",
+          "blob": "c2bd5ad1d7dc992de7bc7b7aa4d8964345c20619",
+          "path": "custody/w02-int/audits/r53b_checked_product.py",
+          "kind": "original_inventory"
         }
       },
-      "range_bounds": {}
+      "range_bounds": {
+        "M": {
+          "label_sum_difference": 14971528,
+          "root_product": 146287632022338244,
+          "ceildiv_negation": 146287632022338244,
+          "unscaled_weighted_endpoint": 1197086156932485727,
+          "scaled_endpoint_product": 803350921063956480,
+          "diagonal_product": 6710886400000000,
+          "grid_endpoint": 803350922,
+          "midpoint_sum": 1606701844,
+          "error_difference": 1606701844,
+          "row_or_column_error_sum": 1295400
+        },
+        "C": {
+          "label_sum_difference": 14971534,
+          "root_product": 37436272594889432,
+          "ceildiv_negation": 37436272594889432,
+          "unscaled_weighted_endpoint": 306344720010071962,
+          "scaled_endpoint_product": 205584461583089664,
+          "diagonal_product": 6710886400000000,
+          "grid_endpoint": 205584462,
+          "midpoint_sum": 411168924,
+          "error_difference": 411168924,
+          "row_or_column_error_sum": 3217845
+        },
+        "H": {
+          "label_sum_difference": 14971540,
+          "root_product": 9580266536714896,
+          "ceildiv_negation": 9580266536714896,
+          "unscaled_weighted_endpoint": 78396268788758742,
+          "scaled_endpoint_product": 52610845410066432,
+          "diagonal_product": 6710886400000000,
+          "grid_endpoint": 119719710,
+          "midpoint_sum": 239439420,
+          "error_difference": 239439420,
+          "row_or_column_error_sum": 3217845
+        }
+      },
+      "input_counts": {
+        "deficit": 5080,
+        "surplus": 12619,
+        "max_deficit_weight": 1462876314,
+        "max_surplus_weight": 95802665
+      },
+      "storage_contract": "original per-entry int32 midpoint / uint8 radius assertions; reduction <=255*max_dimension",
+      "excluded_prefixes": "AU after counts=[] import sys and AR after counts=[] are not executed by AZ imports"
+    },
+    "odd": {
+      "receipt_commit": "cfb0af4b9f2727c12dd8824091c466266b4ddae5",
+      "receipt_blob": "0b8582b32d40efcef2e7bd040528b2e534bfdbbd",
+      "commands": [
+        [
+          "az_prepare.py"
+        ],
+        [
+          "az_spotcheck.py"
+        ],
+        [
+          "az_solve.py"
+        ],
+        [
+          "az_base.py"
+        ],
+        [
+          "r435_cross.py",
+          "select"
+        ],
+        [
+          "r435_cross.py",
+          "F"
+        ],
+        [
+          "r435_cross.py",
+          "G0"
+        ],
+        [
+          "r435_cross.py",
+          "G1"
+        ],
+        [
+          "r435_cross.py",
+          "G2"
+        ],
+        [
+          "r435_cross.py",
+          "G3"
+        ],
+        [
+          "bi_schur.py"
+        ],
+        [
+          "bi_prebuild.py"
+        ],
+        [
+          "bi_finish.py"
+        ],
+        [
+          "r435_frozen_basis.py"
+        ]
+      ],
+      "integer_dots": 245,
+      "source_matches": {
+        "az_prepare.py": {
+          "sha256": "0302d47e667f2565c13fffd51b1930d7486f93f3311ef671a3680ec301704ccd",
+          "blob": "44c3db7441b9aaacefb1a2d6bd935f7fd64c9bc9",
+          "path": "custody/w02-int/r54d-input-custody/sources/BB/az_prepare.py",
+          "kind": "original_inventory"
+        },
+        "az_fast_gram.py": {
+          "sha256": "7a0e194b4a1155be6047a8a0c0cf694066a319660376e727bebf86bcdcc970a1",
+          "blob": "0cfa815d9dfb6198bbf9bd8c9397e624d9e0fff6",
+          "path": "custody/w02-int/r54d-input-custody/sources/BB/az_fast_gram.py",
+          "kind": "original_inventory"
+        },
+        "az_spotcheck.py": {
+          "sha256": "a9d9240a9e17579722759637e36d12b2a51e25bd4427dc8c9dfff054dc325f1d",
+          "blob": "dd1590c6db9d8447e5656ca1dd6e170ba42a4c54",
+          "path": "custody/w02-int/r54d-input-custody/sources/BB/az_spotcheck.py",
+          "kind": "original_inventory"
+        },
+        "az_solve.py": {
+          "sha256": "8b88e445aac54d58a267d3a8ce9cd6b2ecf1125c8e48fe92cea57208bc6b393b",
+          "blob": "57077d3749e9df7334b93f95f6c1678d5e9975b9",
+          "path": "custody/w02-int/r54d-input-custody/sources/BB/az_solve.py",
+          "kind": "original_inventory"
+        },
+        "az_base.py": {
+          "sha256": "85536d36349b2af58516619c65b87efb66c44942c596b839c5e41046d0de5e97",
+          "blob": "a9281f499e252bce8a3bbd71f8d4ae1657f51e1a",
+          "path": "custody/w02-int/r53b-exact-comparator/odd/az_base.py",
+          "kind": "adapted_native_source"
+        },
+        "az_cross_checkpoint.py": {
+          "sha256": "c152a1433107b6dd238ec465800120aebd637479b7bad6489d652fd848c773b9",
+          "blob": "e73be43a315de360ec36b8e7cf588e07026df352",
+          "path": "custody/w02-int/r54d-input-custody/sources/BB/az_cross_checkpoint.py",
+          "kind": "original_inventory"
+        },
+        "r435_cross.py": {
+          "sha256": "ede0efb5186f5c49182c431cf97e155d3a18fe117a8f16de960e5ec4693fa5b0",
+          "blob": "dc1582e0f7b35045b50a9eb47db38280d688eb26",
+          "path": "custody/w02-int/r53b-exact-comparator/odd/r435_cross.py",
+          "kind": "adapted_native_source"
+        },
+        "bi_schur.py": {
+          "sha256": "0498fb03f072be8e3be4129bdc704dfa946367b3dcea4619b6784ec74f840339",
+          "blob": "35810b8e5c6f58b3fe8feff64d2e6d7431023318",
+          "path": "custody/w02-int/r53b-comparator-inventory/sources/BI/odd/bi_schur.py",
+          "kind": "original_inventory"
+        },
+        "bi_prebuild.py": {
+          "sha256": "0a6bb0387541780f1a2f3b33c241d8341a4102fd126ab87098abb60dbb7635c2",
+          "blob": "de2021290a8f89cb6d39be75dbe3da31f771b816",
+          "path": "custody/w02-int/r54d4c1-metric-lineage/sources/BI/odd/bi_prebuild.py",
+          "kind": "original_inventory"
+        },
+        "bi_finish.py": {
+          "sha256": "9c23a130e757bc0351352ef313defb81e203e4c36ab2987722d893dc57e931db",
+          "blob": "43f9f890a2e9ee3bc2eca63b6534e63c850c0ef6",
+          "path": "custody/w02-int/r54d4c1-metric-lineage/sources/BI/odd/bi_finish.py",
+          "kind": "original_inventory"
+        },
+        "pole_update.py": {
+          "sha256": "46ce19960e44c9577c62fd35a1135d3ffce2a78582fb221ad8a15a24a3722232",
+          "blob": "b54a20eee85f3ed03965dd571fe760c393b6304a",
+          "path": "custody/w02-int/r54d-input-custody/sources/BJ/pole_update.py",
+          "kind": "original_inventory"
+        },
+        "r435_frozen_basis.py": {
+          "sha256": "97121c1c018482782b99a826bb15002d469c73ab27a153083f57fc459e432203",
+          "blob": "5d7718e79a7a33d6d2b5f73b3994b3d63e642783",
+          "path": "custody/w02-int/r53b-exact-comparator/odd/r435_frozen_basis.py",
+          "kind": "adapted_native_source"
+        },
+        "ar_signed.py": {
+          "sha256": "9d58341fd656e4619798bc8f86a09dcd9919bfc3f1f03a1c18c149867b3076f7",
+          "blob": "dd9369b4cd72c21e437e5d4d72ea468e12657202",
+          "path": "custody/w02-int/r53b-exact-comparator/odd/ar_signed.py",
+          "kind": "adapted_native_source"
+        },
+        "r53b_checked_product.py": {
+          "sha256": "65d04078df090dcfa39f31c96dd0794548fbd597e9dfa0f507e5e56ddf56714b",
+          "blob": "c2bd5ad1d7dc992de7bc7b7aa4d8964345c20619",
+          "path": "custody/w02-int/audits/r53b_checked_product.py",
+          "kind": "original_inventory"
+        }
+      },
+      "range_bounds": {
+        "M": {
+          "label_sum_difference": 4409986,
+          "root_product": 266592815026807824,
+          "ceildiv_negation": 266592815026807824,
+          "unscaled_weighted_endpoint": 2181555363994928937,
+          "scaled_endpoint_product": 1464017022311464960,
+          "diagonal_product": 6710886400000000,
+          "grid_endpoint": 1464017023,
+          "midpoint_sum": 2928034046,
+          "error_difference": 2928034046,
+          "row_or_column_error_sum": 1311465
+        },
+        "C": {
+          "label_sum_difference": 4409992,
+          "root_product": 50467983714806088,
+          "ceildiv_negation": 50467983714806088,
+          "unscaled_weighted_endpoint": 412984501204958306,
+          "scaled_endpoint_product": 277149207318495232,
+          "diagonal_product": 6710886400000000,
+          "grid_endpoint": 277149208,
+          "midpoint_sum": 554298416,
+          "error_difference": 554298416,
+          "row_or_column_error_sum": 3266805
+        },
+        "H": {
+          "label_sum_difference": 4409998,
+          "root_product": 9553961084741956,
+          "ceildiv_negation": 9553961084741956,
+          "unscaled_weighted_endpoint": 78181008281433957,
+          "scaled_endpoint_product": 52466386533875712,
+          "diagonal_product": 6710886400000000,
+          "grid_endpoint": 119575251,
+          "midpoint_sum": 239150502,
+          "error_difference": 239150502,
+          "row_or_column_error_sum": 3266805
+        }
+      },
+      "input_counts": {
+        "deficit": 5143,
+        "surplus": 12811,
+        "max_deficit_weight": 2665928146,
+        "max_surplus_weight": 95539610
+      },
+      "storage_contract": "original per-entry int32 midpoint / uint8 radius assertions; reduction <=255*max_dimension",
+      "excluded_prefixes": "AU after counts=[] import sys and AR after counts=[] are not executed by AZ imports"
     }
   },
   "input_sha256": {
@@ -116,5 +384,7 @@
     "aw_low_bounds.npz": "415936696473c3a29d4a8ed6b74ad3b631623b77ce59f1de61d26b277d69d54e"
   },
   "low_prefilter_absolute_bound": 4083233446,
-  "error": "FileNotFoundError(2, 'No such file or directory')"
+  "remaining": [
+    "Full dynamic helper closure outside R5.3b, AX/BI non-dot fixed-width accumulation, independent analytical and runtime verification, Lean."
+  ]
 }
