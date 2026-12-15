@@ -1,0 +1,70 @@
+{
+  "CR_ALP_admitted": false,
+  "baseline_sha256": "f84150a7e54eeba8c759d74cb507a0d5a2623d0148d9d23fbf1ccb94b7537ea8",
+  "boundary_sha256": "19f519d509790fad714185aa605cea1bcc9026afa5f8bd2a5cfcf12044c335a8",
+  "sectors": [
+    {
+      "CR_ALP_admitted": false,
+      "input_sha256": "c92babc07824d677dcf24a4f197a47b73c19ea6b4d07f80ad95a6f7e9b558a48",
+      "pending_modes": 963,
+      "sector": 1,
+      "tail_modes": 981,
+      "verified_frequencies": [
+        87,
+        851,
+        89,
+        91,
+        93,
+        95,
+        97,
+        99,
+        101,
+        103,
+        105,
+        107,
+        109,
+        111,
+        113,
+        115,
+        117,
+        119
+      ],
+      "verified_modes": 18
+    },
+    {
+      "CR_ALP_admitted": false,
+      "input_sha256": "ab36ab03de908f4b873107bc600fc39d0484aab866842bba7fffef1cbd4e5d92",
+      "pending_modes": 964,
+      "sector": 2,
+      "tail_modes": 982,
+      "verified_frequencies": [
+        86,
+        852,
+        88,
+        90,
+        92,
+        94,
+        96,
+        98,
+        100,
+        102,
+        104,
+        106,
+        108,
+        110,
+        112,
+        114,
+        116,
+        118
+      ],
+      "verified_modes": 18
+    }
+  ],
+  "head_sha": "485408c57d06f03656cba0f20a410e47fbafa495",
+  "workflow_blob": "f9f6b26a3797927873589a0d39c6deccc0d9c7ea",
+  "audit_blob": "6efce39a23125e2fbf4aa8ab70891c4c8b37b626",
+  "run_id": 49672764018,
+  "job_id": 153001013541,
+  "conclusion": "success",
+  "terminal_marker": "PASS_DR006A22_EIGHTEEN_MODE_COVERAGE_NO_ADMISSION"
+}
