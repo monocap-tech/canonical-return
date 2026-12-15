@@ -1,0 +1,10 @@
+{
+  "checkpoint_sha256": "3e6e8f2d81854574e51e0181e518c1791a1001ce9f979bb93456c97f74cf10cc",
+  "batches": [
+    "S1-overlap-001"
+  ],
+  "workers": 1,
+  "retries": 0,
+  "confirmed_transient_failures": [],
+  "CR_ALP_admitted": false
+}
