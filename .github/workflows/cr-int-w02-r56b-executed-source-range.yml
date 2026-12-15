@@ -13,10 +13,38 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            custody/w02-int/audits
-            custody/w02-int/r56a-acceptance-inventory
-            custody/w02-int/r53b-comparator-inventory/sources
             custody/T1D-archives/parts/CR-INT-T1D-BB-reproducibility.zip
+            custody/ee/generated/sources/cr_int_t1d_bq
+            custody/ef/generated/head-sources/BO/cr_int_t1d_bo
+            custody/ef/generated/head-sources/BP
+            custody/ef/generated/head-sources/recovered/cr_int_t1d_bs
+            custody/ef/generated/head-sources/recovered/cr_int_t1d_bu
+            custody/w02-int/audits
+            custody/w02-int/r419-even-capacity
+            custody/w02-int/r53b-comparator-inventory/sources/BA
+            custody/w02-int/r53b-comparator-inventory/sources/BD
+            custody/w02-int/r53b-comparator-inventory/sources/BI
+            custody/w02-int/r53b-comparator-inventory/sources/BI/even
+            custody/w02-int/r53b-comparator-inventory/sources/BI/odd
+            custody/w02-int/r53b-comparator-inventory/sources/BK
+            custody/w02-int/r53b-comparator-inventory/sources/BK/even
+            custody/w02-int/r53b-comparator-inventory/sources/BK/odd
+            custody/w02-int/r54d-input-custody/sources/AS
+            custody/w02-int/r54d-input-custody/sources/BB
+            custody/w02-int/r54d-input-custody/sources/BJ
+            custody/w02-int/r54d-input-custody/sources/BJ/even
+            custody/w02-int/r54d-input-custody/sources/BJ/odd
+            custody/w02-int/r54d-input-custody/sources/BO/cr_int_t1d_bo
+            custody/w02-int/r54d4c1-metric-lineage/sources/BC
+            custody/w02-int/r54d4c1-metric-lineage/sources/BD
+            custody/w02-int/r54d4c1-metric-lineage/sources/BE
+            custody/w02-int/r54d4c1-metric-lineage/sources/BF
+            custody/w02-int/r54d4c1-metric-lineage/sources/BG
+            custody/w02-int/r54d4c1-metric-lineage/sources/BH
+            custody/w02-int/r54d4c1-metric-lineage/sources/BI
+            custody/w02-int/r54d4c1-metric-lineage/sources/BI/even
+            custody/w02-int/r54d4c1-metric-lineage/sources/BI/odd
+            custody/w02-int/r56a-acceptance-inventory
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
