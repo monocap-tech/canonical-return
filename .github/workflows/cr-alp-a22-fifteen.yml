@@ -1,0 +1,34 @@
+name: DR006-A2.2 fifteen-mode custody replay
+on:
+  push:
+    branches: [research/cr-alp-122-fixed-collar-transfer-staged]
+    paths: [".github/workflows/cr-alp-a22-fifteen.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: cr-alp-a22-fifteen
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Replay immutable receipts for both sectors
+        shell: bash
+        run: |
+          set -euo pipefail
+          d=formalization/cr-alp/driver
+          root=custody/cr-alp-driver
+          test "$(git hash-object "$d/tail_coverage_audit.py")" = ade808335481c58c44288c93d1415f9e427900e7
+          test "$(git hash-object "$d/tail_three_mode_coverage_audit.py")" = 5aa0b8f4a4f366e53fbffc9f8c8890d9821e7010
+          test "$(git hash-object "$d/tail_seven_mode_coverage_audit.py")" = 659123303de32db0248ee6ed7b360b85a699c2d6
+          test "$(git hash-object "$d/tail_eleven_mode_coverage_audit.py")" = 394d2218fefa742eb554655a8794020ff3b894e2
+          test "$(git hash-object "$d/tail_fifteen_mode_coverage_audit.py")" = 96175550f959f086882c671df8726b2fa2a305da
+          test "$(git hash-object "$d/tail_bulk_plan.py")" = 7c3c7238f9a48c8bca8c0cc4e34f4a7efb9620c6
+          test "$(git hash-object "$root/DR006A22-batch3-overlap-gram-run-49637123705/receipts.json")" = a5aeba605e21bb292e0d98fb09307629e382a889
+          python3 -B "$d/tail_bulk_plan.py" "$root" "$RUNNER_TEMP"
+          python3 -B "$d/tail_fifteen_mode_coverage_audit.py" "$RUNNER_TEMP/tail-plan1.json" "$RUNNER_TEMP/tail-plan2.json" "$root" | tee "$RUNNER_TEMP/audit.log"
+          test "$(grep -Fxc PASS_DR006A22_FIFTEEN_MODE_COVERAGE_NO_ADMISSION "$RUNNER_TEMP/audit.log")" = 1
