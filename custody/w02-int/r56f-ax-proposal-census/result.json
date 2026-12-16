@@ -1,0 +1,604 @@
+{
+  "status": "PASS_AX_SCALAR_PREMISES_AND_PROPOSAL_CENSUS_WITH_OPEN_LAMBDA",
+  "scope": "independent rational AX seed/range premises and pinned terminal proposal-custody census; no full analytic or runtime certification",
+  "standing_conditional_index": 202,
+  "proposals": {
+    "even": {
+      "receipt_commit": "a1c316f3a57487cb5ebbc9c583cf4b1a0667beab",
+      "terminal_source_sha256": "13eca86f45c2b0478e9135baab2dc0637c5d5c5cb25538c8fd9fb4d317d08a07",
+      "committed_file_inventory": [
+        "custody/w02-int/r53b-exact-comparator/even/ar_signed.py",
+        "custody/w02-int/r53b-exact-comparator/even/az_base.log",
+        "custody/w02-int/r53b-exact-comparator/even/az_base.py",
+        "custody/w02-int/r53b-exact-comparator/even/az_prepare.log",
+        "custody/w02-int/r53b-exact-comparator/even/az_solve.log",
+        "custody/w02-int/r53b-exact-comparator/even/az_spotcheck.log",
+        "custody/w02-int/r53b-exact-comparator/even/bi_finish.log",
+        "custody/w02-int/r53b-exact-comparator/even/bi_prebuild.log",
+        "custody/w02-int/r53b-exact-comparator/even/bi_schur.log",
+        "custody/w02-int/r53b-exact-comparator/even/environment.txt",
+        "custody/w02-int/r53b-exact-comparator/even/exceptional-replay.npz",
+        "custody/w02-int/r53b-exact-comparator/even/pole_correction_1024.npz",
+        "custody/w02-int/r53b-exact-comparator/even/r435_cross-F.log",
+        "custody/w02-int/r53b-exact-comparator/even/r435_cross-G0.log",
+        "custody/w02-int/r53b-exact-comparator/even/r435_cross-G1.log",
+        "custody/w02-int/r53b-exact-comparator/even/r435_cross-G2.log",
+        "custody/w02-int/r53b-exact-comparator/even/r435_cross-G3.log",
+        "custody/w02-int/r53b-exact-comparator/even/r435_cross-select.log",
+        "custody/w02-int/r53b-exact-comparator/even/r435_cross.py",
+        "custody/w02-int/r53b-exact-comparator/even/r435_frozen_basis.log",
+        "custody/w02-int/r53b-exact-comparator/even/r435_frozen_basis.py",
+        "custody/w02-int/r53b-exact-comparator/even/r53b_checked_product.py",
+        "custody/w02-int/r53b-exact-comparator/even/reconstruction.log",
+        "custody/w02-int/r53b-exact-comparator/even/result.json"
+      ],
+      "authenticated_output_hashes": {
+        "exceptional-replay.npz": "799e98fc84e9ff0221a09a9c0b979713e284b11c67a62cdd97d68fb225a71986",
+        "pole_correction_1024.npz": "5fae409165e9e853c957dbd4b220502131d89f1a8b692bc3288f7eede7bbff8f"
+      },
+      "lambda_abs_cap": 1098969581376,
+      "standalone_Q_or_lambda_artifacts": [],
+      "retained_fields": {
+        "exceptional-replay.npz": [
+          "E",
+          "scale",
+          "parity",
+          "k",
+          "beta",
+          "rho",
+          "delta",
+          "dE",
+          "cross",
+          "eps",
+          "central_norm",
+          "eta"
+        ],
+        "pole_correction_1024.npz": [
+          "pg",
+          "eg",
+          "coef",
+          "pe",
+          "eta",
+          "const_cross",
+          "const_cross_error",
+          "const_diag"
+        ]
+      },
+      "lambda_witness_status": "OPEN_NO_Q_LAMBDA_FIELDS_IN_RETAINED_OUTPUTS"
+    },
+    "odd": {
+      "receipt_commit": "cfb0af4b9f2727c12dd8824091c466266b4ddae5",
+      "terminal_source_sha256": "97121c1c018482782b99a826bb15002d469c73ab27a153083f57fc459e432203",
+      "committed_file_inventory": [
+        "custody/w02-int/r53b-exact-comparator/odd/ar_signed.py",
+        "custody/w02-int/r53b-exact-comparator/odd/az_base.log",
+        "custody/w02-int/r53b-exact-comparator/odd/az_base.py",
+        "custody/w02-int/r53b-exact-comparator/odd/az_prepare.log",
+        "custody/w02-int/r53b-exact-comparator/odd/az_solve.log",
+        "custody/w02-int/r53b-exact-comparator/odd/az_spotcheck.log",
+        "custody/w02-int/r53b-exact-comparator/odd/bi_finish.log",
+        "custody/w02-int/r53b-exact-comparator/odd/bi_prebuild.log",
+        "custody/w02-int/r53b-exact-comparator/odd/bi_schur.log",
+        "custody/w02-int/r53b-exact-comparator/odd/environment.txt",
+        "custody/w02-int/r53b-exact-comparator/odd/exceptional-replay.npz",
+        "custody/w02-int/r53b-exact-comparator/odd/pole_correction_512.npz",
+        "custody/w02-int/r53b-exact-comparator/odd/r435_cross-F.log",
+        "custody/w02-int/r53b-exact-comparator/odd/r435_cross-G0.log",
+        "custody/w02-int/r53b-exact-comparator/odd/r435_cross-G1.log",
+        "custody/w02-int/r53b-exact-comparator/odd/r435_cross-G2.log",
+        "custody/w02-int/r53b-exact-comparator/odd/r435_cross-G3.log",
+        "custody/w02-int/r53b-exact-comparator/odd/r435_cross-select.log",
+        "custody/w02-int/r53b-exact-comparator/odd/r435_cross.py",
+        "custody/w02-int/r53b-exact-comparator/odd/r435_frozen_basis.log",
+        "custody/w02-int/r53b-exact-comparator/odd/r435_frozen_basis.py",
+        "custody/w02-int/r53b-exact-comparator/odd/r53b_checked_product.py",
+        "custody/w02-int/r53b-exact-comparator/odd/reconstruction.log",
+        "custody/w02-int/r53b-exact-comparator/odd/result.json"
+      ],
+      "authenticated_output_hashes": {
+        "exceptional-replay.npz": "df7eb80e56d345693deabf25eee4009f07d3ccec92fbf53017c6370dbd335eef",
+        "pole_correction_512.npz": "0113e8da99b4a50e9cdd1d34732ca20488dce73c7bd078f3175a900dca499874"
+      },
+      "lambda_abs_cap": 1099014226436,
+      "standalone_Q_or_lambda_artifacts": [],
+      "retained_fields": {
+        "exceptional-replay.npz": [
+          "E",
+          "scale",
+          "parity",
+          "k",
+          "beta",
+          "rho",
+          "delta",
+          "dE",
+          "cross",
+          "eps",
+          "central_norm",
+          "eta"
+        ],
+        "pole_correction_512.npz": [
+          "pg",
+          "eg",
+          "coef",
+          "pe",
+          "eta"
+        ]
+      },
+      "lambda_witness_status": "OPEN_NO_Q_LAMBDA_FIELDS_IN_RETAINED_OUTPUTS"
+    }
+  },
+  "AX_scalar_premises": {
+    "prime_powers": 24,
+    "seed_pairs": 48,
+    "seed_components": 96,
+    "seeds": [
+      {
+        "n": 2,
+        "stride": 1,
+        "c": 96318222280707,
+        "s": 26884941076452
+      },
+      {
+        "n": 2,
+        "stride": 8192,
+        "c": 77591783377697,
+        "s": -63083398388709
+      },
+      {
+        "n": 3,
+        "stride": 1,
+        "c": 90837118883205,
+        "s": 41816478008060
+      },
+      {
+        "n": 3,
+        "stride": 8192,
+        "c": -99782114270735,
+        "s": 6597701998571
+      },
+      {
+        "n": 4,
+        "stride": 1,
+        "c": 85543998866314,
+        "s": 51790194612108
+      },
+      {
+        "n": 4,
+        "stride": 8192,
+        "c": 20409696954629,
+        "s": -97895067650113
+      },
+      {
+        "n": 5,
+        "stride": 1,
+        "c": 80683295819212,
+        "s": 59077963537596
+      },
+      {
+        "n": 5,
+        "stride": 8192,
+        "c": 97958921544803,
+        "s": 20100987283690
+      },
+      {
+        "n": 7,
+        "stride": 1,
+        "c": 72196582074885,
+        "s": 69192872007920
+      },
+      {
+        "n": 7,
+        "stride": 8192,
+        "c": -34462119586040,
+        "s": 93874183424611
+      },
+      {
+        "n": 8,
+        "stride": 1,
+        "c": 68470695671017,
+        "s": 72881848455750
+      },
+      {
+        "n": 8,
+        "stride": 8192,
+        "c": -45919287679536,
+        "s": -88833659268343
+      },
+      {
+        "n": 9,
+        "stride": 1,
+        "c": 65027643340029,
+        "s": 75969767681901
+      },
+      {
+        "n": 9,
+        "stride": 8192,
+        "c": 99129406566761,
+        "s": -13166653094913
+      },
+      {
+        "n": 11,
+        "stride": 1,
+        "c": 58845372376343,
+        "s": 80853089921719
+      },
+      {
+        "n": 11,
+        "stride": 8192,
+        "c": -17267383146224,
+        "s": -98497905963942
+      },
+      {
+        "n": 13,
+        "stride": 1,
+        "c": 53418474131899,
+        "s": 84536776739001
+      },
+      {
+        "n": 13,
+        "stride": 8192,
+        "c": -2557618574938,
+        "s": 99967287585615
+      },
+      {
+        "n": 16,
+        "stride": 1,
+        "c": 46355514840800,
+        "s": 88606806983687
+      },
+      {
+        "n": 16,
+        "stride": 8192,
+        "c": -91668885404404,
+        "s": -39960173281835
+      },
+      {
+        "n": 17,
+        "stride": 1,
+        "c": 44233095008362,
+        "s": 89685190003597
+      },
+      {
+        "n": 17,
+        "stride": 8192,
+        "c": -78926013429795,
+        "s": -61405898772674
+      },
+      {
+        "n": 19,
+        "stride": 1,
+        "c": 40274865430814,
+        "s": 91531061473851
+      },
+      {
+        "n": 19,
+        "stride": 8192,
+        "c": -94556038929372,
+        "s": -32544669332890
+      },
+      {
+        "n": 23,
+        "stride": 1,
+        "c": 33300683562365,
+        "s": 94292441236184
+      },
+      {
+        "n": 23,
+        "stride": 8192,
+        "c": -69833883609621,
+        "s": 71576732951413
+      },
+      {
+        "n": 25,
+        "stride": 1,
+        "c": 30195884485010,
+        "s": 95332096170009
+      },
+      {
+        "n": 25,
+        "stride": 8192,
+        "c": 91919006204419,
+        "s": 39381420725922
+      },
+      {
+        "n": 27,
+        "stride": 1,
+        "c": 27301356492252,
+        "s": 96201018360945
+      },
+      {
+        "n": 27,
+        "stride": 8192,
+        "c": -98044721201959,
+        "s": 19678227675024
+      },
+      {
+        "n": 29,
+        "stride": 1,
+        "c": 24591381583666,
+        "s": 96929169767447
+      },
+      {
+        "n": 29,
+        "stride": 8192,
+        "c": 93988717106332,
+        "s": 34148514707172
+      },
+      {
+        "n": 31,
+        "stride": 1,
+        "c": 22044698461355,
+        "s": 97539895784996
+      },
+      {
+        "n": 31,
+        "stride": 8192,
+        "c": 30034738895849,
+        "s": 95382988312687
+      },
+      {
+        "n": 32,
+        "stride": 1,
+        "c": 20826919976438,
+        "s": 97807154157020
+      },
+      {
+        "n": 32,
+        "stride": 8192,
+        "c": -96335758295933,
+        "s": 26822037087955
+      },
+      {
+        "n": 37,
+        "stride": 1,
+        "c": 15219837161362,
+        "s": 98834996619526
+      },
+      {
+        "n": 37,
+        "stride": 8192,
+        "c": 24851506182766,
+        "s": -96862803182893
+      },
+      {
+        "n": 41,
+        "stride": 1,
+        "c": 11224295830741,
+        "s": 99368079296643
+      },
+      {
+        "n": 41,
+        "stride": 8192,
+        "c": -58217029622843,
+        "s": 81306687682459
+      },
+      {
+        "n": 43,
+        "stride": 1,
+        "c": 9363911013048,
+        "s": 99560620581331
+      },
+      {
+        "n": 43,
+        "stride": 8192,
+        "c": -9749041041278,
+        "s": -99523646430260
+      },
+      {
+        "n": 47,
+        "stride": 1,
+        "c": 5881294102686,
+        "s": 99826902083946
+      },
+      {
+        "n": 47,
+        "stride": 8192,
+        "c": -15998364978436,
+        "s": 98711966437797
+      },
+      {
+        "n": 49,
+        "stride": 1,
+        "c": 4246929265913,
+        "s": 99909777258336
+      },
+      {
+        "n": 49,
+        "stride": 8192,
+        "c": -76247246272749,
+        "s": -64702066704416
+      },
+      {
+        "n": 53,
+        "stride": 1,
+        "c": 1166607363076,
+        "s": 99993194904755
+      },
+      {
+        "n": 53,
+        "stride": 8192,
+        "c": 24540054510556,
+        "s": -96942177222398
+      }
+    ],
+    "weights": [
+      {
+        "n": 2,
+        "weight_lo": 490129071,
+        "weight_hi": 490129072,
+        "length_lo": 3306852819,
+        "length_hi": 3306852820
+      },
+      {
+        "n": 3,
+        "weight_lo": 634284100,
+        "weight_hi": 634284101,
+        "length_lo": 2901387711,
+        "length_hi": 2901387712
+      },
+      {
+        "n": 4,
+        "weight_lo": 346573590,
+        "weight_hi": 346573591,
+        "length_lo": 2613705638,
+        "length_hi": 2613705639
+      },
+      {
+        "n": 5,
+        "weight_lo": 719762515,
+        "weight_hi": 719762516,
+        "length_lo": 2390562087,
+        "length_hi": 2390562088
+      },
+      {
+        "n": 7,
+        "weight_lo": 735484904,
+        "weight_hi": 735484905,
+        "length_lo": 2054089850,
+        "length_hi": 2054089851
+      },
+      {
+        "n": 8,
+        "weight_lo": 245064535,
+        "weight_hi": 245064536,
+        "length_lo": 1920558458,
+        "length_hi": 1920558459
+      },
+      {
+        "n": 9,
+        "weight_lo": 366204096,
+        "weight_hi": 366204097,
+        "length_lo": 1802775422,
+        "length_hi": 1802775423
+      },
+      {
+        "n": 11,
+        "weight_lo": 722992627,
+        "weight_hi": 722992628,
+        "length_lo": 1602104727,
+        "length_hi": 1602104728
+      },
+      {
+        "n": 13,
+        "weight_lo": 711388955,
+        "weight_hi": 711388956,
+        "length_lo": 1435050642,
+        "length_hi": 1435050643
+      },
+      {
+        "n": 16,
+        "weight_lo": 173286795,
+        "weight_hi": 173286796,
+        "length_lo": 1227411277,
+        "length_hi": 1227411278
+      },
+      {
+        "n": 17,
+        "weight_lo": 687155169,
+        "weight_hi": 687155170,
+        "length_lo": 1166786655,
+        "length_hi": 1166786656
+      },
+      {
+        "n": 19,
+        "weight_lo": 675500629,
+        "weight_hi": 675500630,
+        "length_lo": 1055561020,
+        "length_hi": 1055561021
+      },
+      {
+        "n": 23,
+        "weight_lo": 653795739,
+        "weight_hi": 653795740,
+        "length_lo": 864505784,
+        "length_hi": 864505785
+      },
+      {
+        "n": 25,
+        "weight_lo": 321887582,
+        "weight_hi": 321887583,
+        "length_lo": 781124175,
+        "length_hi": 781124176
+      },
+      {
+        "n": 27,
+        "weight_lo": 211428033,
+        "weight_hi": 211428034,
+        "length_lo": 704163133,
+        "length_hi": 704163134
+      },
+      {
+        "n": 29,
+        "weight_lo": 625291137,
+        "weight_hi": 625291138,
+        "length_lo": 632704170,
+        "length_hi": 632704171
+      },
+      {
+        "n": 31,
+        "weight_lo": 616762309,
+        "weight_hi": 616762310,
+        "length_lo": 566012795,
+        "length_hi": 566012796
+      },
+      {
+        "n": 32,
+        "weight_lo": 122532267,
+        "weight_hi": 122532268,
+        "length_lo": 534264097,
+        "length_hi": 534264098
+      },
+      {
+        "n": 37,
+        "weight_lo": 593631248,
+        "weight_hi": 593631249,
+        "length_lo": 389082087,
+        "length_hi": 389082088
+      },
+      {
+        "n": 41,
+        "weight_lo": 579962519,
+        "weight_hi": 579962520,
+        "length_lo": 286427933,
+        "length_hi": 286427934
+      },
+      {
+        "n": 43,
+        "weight_lo": 573577640,
+        "weight_hi": 573577641,
+        "length_lo": 238799884,
+        "length_hi": 238799885
+      },
+      {
+        "n": 47,
+        "weight_lo": 561601747,
+        "weight_hi": 561601748,
+        "length_lo": 149852398,
+        "length_hi": 149852399
+      },
+      {
+        "n": 49,
+        "weight_lo": 277987164,
+        "weight_hi": 277987165,
+        "length_lo": 108179701,
+        "length_hi": 108179702
+      },
+      {
+        "n": 53,
+        "weight_lo": 545361536,
+        "weight_hi": 545361537,
+        "length_lo": 29708086,
+        "length_hi": 29708087
+      }
+    ],
+    "phase_error_upper": "31573486332221/9536743164062500000000",
+    "target": "4/1000000000",
+    "phase_grid_abs_cap": 1000000004,
+    "proof_scope": "conditional on rational log/atan series, Taylor remainder, unit-circle recurrence and source attachment; analytic proof not machine formalized"
+  },
+  "remaining": [
+    "actual Q/lambda witness or guarded terminal replay; no inference from exact eigenvalue bound alone",
+    "full AX/BB enclosure and dynamic source review",
+    "independent mathematical verification and Lean"
+  ]
+}
