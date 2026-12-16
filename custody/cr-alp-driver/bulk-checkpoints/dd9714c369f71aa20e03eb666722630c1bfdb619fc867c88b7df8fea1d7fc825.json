@@ -1,0 +1,42 @@
+{
+  "boundary_sha256": "19f519d509790fad714185aa605cea1bcc9026afa5f8bd2a5cfcf12044c335a8",
+  "audit_sha256": "4c3cff5dc48af5fc952b606e111bd6dc01af30cb74a527fd8edbc2e54626abe2",
+  "receipts": [
+    {
+      "run_id": 49672947079,
+      "sha256": "9b79116f079dbe2ca6add83d2ec9223d52089f3342f3180a67adb656af72b81e"
+    },
+    {
+      "run_id": 49691537348,
+      "sha256": "db32cd5c28fb09d803c81cdce7b75563a14cfac0b98562e7efbbc2489fcf7780"
+    },
+    {
+      "run_id": 49704825728,
+      "sha256": "158cd22f2fba4cbd6df996414bb84a4e0b83ca8be4fc981fc63169030bdd2b43"
+    },
+    {
+      "run_id": 49725041382,
+      "sha256": "494b06bdb51ffd9833fc69a97cde87f74676163da20a84951e06ed7873446c2c"
+    },
+    {
+      "run_id": 49743069219,
+      "sha256": "b2e88db10ff506cc6481ff5ad02d1fea1eff7d732c98c0b6f04b033d9233c3df"
+    },
+    {
+      "run_id": 49762808956,
+      "sha256": "ccd489cd5c2a760bd465712a58a7584b28d6d5730bf5487e1e8190e232ae51d4"
+    },
+    {
+      "run_id": 49784388025,
+      "sha256": "a985d8ffeb7db189db6bd12863e1a3f8eb2cfd967cd6e6072ed405e5a4f6c8e1"
+    },
+    {
+      "run_id": 49805520336,
+      "sha256": "aa35f161613d0298103600f07b06a0b991241e4296b31d1b3d8cc37ae8bf1a76"
+    },
+    {
+      "run_id": 49830297307,
+      "sha256": "29396cc2d2acb5d540b4d36cf821d80ae60ece8a803f357802d96f41cb243c98"
+    }
+  ]
+}
