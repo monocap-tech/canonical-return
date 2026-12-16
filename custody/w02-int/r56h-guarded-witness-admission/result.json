@@ -1,0 +1,56 @@
+{
+  "status": "PASS_GUARDED_WITNESS_ADMISSION_AND_SCALAR_RECOMPOSITION",
+  "scope": "guarded proposal witness admission and exact terminal scalar recomposition under inherited enclosure model",
+  "promotion": "WITHHELD",
+  "standing_conditional_index": 202,
+  "parities": {
+    "even": {
+      "guarded_receipt_commit": "dc35fe371588cbd9e888291f87e98caac7329449",
+      "receipt_blob": "31a7a80100eb71270858f85a5bf7428b6a8cb698",
+      "historical_receipt_commit": "a1c316f3a57487cb5ebbc9c583cf4b1a0667beab",
+      "identical_integer_dot_receipts": 281,
+      "authenticated_output_count": 3,
+      "Q_shape": [
+        5081,
+        4960
+      ],
+      "Q_abs": 8388607,
+      "lambda_abs": 66211429,
+      "Q_column_square_max": 70368761485680,
+      "E_column_square_max": 70368757834631,
+      "Qlambda_residual_bound_from_cauchy": 5101337454098351,
+      "beta": "465054648093571476664509777251138959763767106724013616551471558693990093967968377334743400909260480258985764138211004489635673/466655596710108545498415092087426550528627194008034188990969005336072728097305048478002524602984254925568579993600000000000000",
+      "required_beta": "4983/5000",
+      "coercivity_slack": "14319587722699779210703523190340493062754824393256196928152023939986853805833978433915110073628199835882683410755510364327/933311193420217090996830184174853101057254388016068377981938010672145456194610096956005049205968509851137159987200000000000000",
+      "scalar_recomposition": "PASS",
+      "exceptional_dimension": 121
+    },
+    "odd": {
+      "guarded_receipt_commit": "d16f4e8205e624c67b08996a13be08c23b95b376",
+      "receipt_blob": "93325c11be252fc0e7e1beb16e93d26ef4a59854",
+      "historical_receipt_commit": "cfb0af4b9f2727c12dd8824091c466266b4ddae5",
+      "identical_integer_dot_receipts": 245,
+      "authenticated_output_count": 3,
+      "Q_shape": [
+        5143,
+        5024
+      ],
+      "Q_abs": 8388600,
+      "lambda_abs": 65671940,
+      "Q_column_square_max": 70368761054217,
+      "E_column_square_max": 70368756566246,
+      "Qlambda_residual_bound_from_cauchy": 4722301475549571,
+      "beta": "161190364012508237263180967122769085786470060715555835150111379758192434796233583087494100524368166778228393901083/162934450505916353483474591526720804986323436943971131242404534082554936476651518333276555180658725020869905612800",
+      "required_beta": "4947/5000",
+      "coercivity_slack": "424532951135071834219843344211966674958694920230052528091656577185483844135728786243079284389393935507267805533/8146722525295817674173729576336040249316171847198556562120226704127746823832575916663827759032936251043495280640000",
+      "scalar_recomposition": "PASS",
+      "exceptional_dimension": 119
+    }
+  },
+  "remaining": [
+    "full dynamic helper closure and unreviewed historical arithmetic paths",
+    "independent AX/BB analytic enclosure review",
+    "source/form and lift/action-chain obligations",
+    "Lean certification"
+  ]
+}
