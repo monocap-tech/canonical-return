@@ -36,6 +36,13 @@ class Replay(unittest.TestCase):
             def replay(raw):
                 return reconstruct(root, req, raw, 1, "a"*40)
             self.assertEqual(replay(log)[0], data)
+            interleaved = lines[:-1]
+            interleaved.insert(-4, lines[-1])
+            self.assertEqual(replay("\n".join(interleaved))[0], data)
+            for bad in [interleaved + [lines[-1]], [lines[-1]] + lines[:-1],
+                        lines[:-1] + ["##[group]Upload", lines[-1]]]:
+                with self.assertRaises((AssertionError, ValueError)):
+                    replay("\n".join(bad))
             for old, new in [(lines[2], ""), (lines[2], lines[2]+"\n"+lines[2]),
                              (chunk["marker"], "missing"), (END, END+"\n"+END),
                              ("BULK_CANDIDATE_SHA256 ", "BULK_CANDIDATE_SHA256 0"),
