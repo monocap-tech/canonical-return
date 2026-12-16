@@ -81,8 +81,14 @@ def reconstruct(root, request, log, run, head):
     data = (json.dumps(report, sort_keys=True, separators=(",", ":"))+"\n").encode()
     checksum = hashlib.sha256(data).hexdigest()
     assert list(it) == ["BULK_CANDIDATE_SHA256 "+checksum]
-    measurement, = [x for x in lines[lines.index(END)+1:] if x.startswith("WAVE_WALL=")]
-    assert re.fullmatch(r"WAVE_WALL=[0-9.]+ MAX_RSS_KB=[1-9]\d*", measurement)
+    # GNU time writes stderr. GitHub may deliver it amid buffered stdout rows.
+    first = lines.index(start) + 1
+    stop = next((i for i in range(lines.index(END)+1, len(lines))
+                 if lines[i].startswith("##[group]")), len(lines))
+    pos, = [i for i in range(first, stop) if lines[i].startswith("WAVE_WALL=")]
+    assert any(x.startswith("BULK_ROW ") for x in lines[first:pos])
+    measurement = lines[pos]
+    assert re.fullmatch(r"WAVE_WALL=[0-9]+(?:\.[0-9]+)? MAX_RSS_KB=[1-9]\d*", measurement)
     return data, dict(candidate_sha256=checksum, sources=len(names),
                       declarations=len(expected), measurement=measurement)
 
