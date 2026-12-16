@@ -1,0 +1,80 @@
+{
+  "status": "PASS_RECEIPT_TERMINAL_RANGES_WITH_OPEN_PROPOSAL_CONVERSION",
+  "scope": "conditional receipt-ordered terminal range audit; no float proposal or mathematical admission",
+  "standing_conditional_index": 202,
+  "parities": {
+    "even": {
+      "receipt_commit": "a1c316f3a57487cb5ebbc9c583cf4b1a0667beab",
+      "receipt_blob": "209065d2bd89bb84162e19d76a269b8e64e45f2a",
+      "dot_count": 98,
+      "ranges": {
+        "F1": 9629203523,
+        "F2": 3278688176,
+        "F3": 9641666976,
+        "gain": 28900074022,
+        "M_after_gain": 7096376141,
+        "pole": {
+          "vr": 5981446,
+          "yr": 4242191,
+          "zr": 675139820,
+          "residual_abs": 399871386
+        },
+        "const": {
+          "vr": 3876308,
+          "yr": 2749174,
+          "zr": 1315989979,
+          "residual_abs": 522852667
+        },
+        "constant_scale_product": 79271362835288398,
+        "pg_abs": 712704029,
+        "pg_square": 507947032952832841,
+        "projection_q_times_co": 90271837226736320,
+        "M_after_projection": 8441531339,
+        "Q_abs": 8388609,
+        "M_norm_bound_if_receipt_valid": 38628338719,
+        "gram_diagonal_subtraction": 140737505663344,
+        "E_gram_diagonal_subtraction": 140737502012295,
+        "lambda_abs_sufficient_cap": 1098969581376,
+        "Qlambda_residual_if_lambda_le_norm_plus_one": 328583945638949428
+      },
+      "remaining": [
+        "prove actual lambda conversion and magnitude <= sufficient cap (not inferred from exact eigenvalue bound)",
+        "validate float proposal casts or replace by guarded integer witnesses",
+        "independent analytic AX/BB builder review and full dynamic closure"
+      ]
+    },
+    "odd": {
+      "receipt_commit": "cfb0af4b9f2727c12dd8824091c466266b4ddae5",
+      "receipt_blob": "0b8582b32d40efcef2e7bd040528b2e534bfdbbd",
+      "dot_count": 56,
+      "ranges": {
+        "F1": 11888283221,
+        "F2": 2891900305,
+        "F3": 11913770970,
+        "gain": 35690337412,
+        "M_after_gain": 8675628919,
+        "pole": {
+          "vr": 4245177,
+          "yr": 3265885,
+          "zr": 3863882259,
+          "residual_abs": 1075348590
+        },
+        "pg_abs": 1075348590,
+        "pg_square": 1156374590014988100,
+        "projection_q_times_co": 710801357878503512,
+        "M_after_projection": 19267394530,
+        "Q_abs": 8388609,
+        "M_norm_bound_if_receipt_valid": 35661594267,
+        "gram_diagonal_subtraction": 140737505231881,
+        "E_gram_diagonal_subtraction": 140737500743910,
+        "lambda_abs_sufficient_cap": 1099014226436,
+        "Qlambda_residual_if_lambda_le_norm_plus_one": 303322576470558783
+      },
+      "remaining": [
+        "prove actual lambda conversion and magnitude <= sufficient cap (not inferred from exact eigenvalue bound)",
+        "validate float proposal casts or replace by guarded integer witnesses",
+        "independent analytic AX/BB builder review and full dynamic closure"
+      ]
+    }
+  }
+}
