@@ -1,8 +1,8 @@
 {
-  "checkpoint_sha256": "34d7d4a9b85a3a6a1784a903b7e613d6961b3cdd2e56a0e4c231a44a2881d247",
+  "checkpoint_sha256": "dd9714c369f71aa20e03eb666722630c1bfdb619fc867c88b7df8fea1d7fc825",
   "batches": [
-    "S2-overlap-009",
-    "S1-overlap-010"
+    "S2-overlap-010",
+    "S1-overlap-011"
   ],
   "workers": 1,
   "retries": 0,
