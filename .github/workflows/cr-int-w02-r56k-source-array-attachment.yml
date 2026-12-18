@@ -1,0 +1,43 @@
+name: CR-INT R5.6k source array attachment
+on:
+  push:
+    branches: [research/cr-int-w02-r56b-executed-source-range]
+    paths: ['.github/workflows/cr-int-w02-r56k-source-array-attachment.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits
+            custody/w02-int/r56b-executed-source-range
+            custody/w02-int/r56j-variational-attachment
+            custody/w02-int/r56k-source-array-attachment
+            custody/w02-int/r54d-input-custody/sources/AS
+            custody/T1D-archives/parts/CR-INT-T1D-BB-reproducibility.zip
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6
+      - run: python -m py_compile custody/w02-int/audits/w02_r56k_source_array_attachment.py
+      - name: Verify source array replay and partition
+        run: python custody/w02-int/audits/w02_r56k_source_array_attachment.py custody/w02-int/r56k-source-array-attachment
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r56k-source-array-attachment
+          path: custody/w02-int/r56k-source-array-attachment
+      - name: Publish evidence
+        if: always()
+        run: |
+          p=custody/w02-int/r56k-source-array-attachment
+          test -f "$p/result.json"
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add --sparse -f "$p"
+          git commit -m "R5.6k source array replay evidence"
+          git push origin HEAD:refs/heads/research/cr-int-w02-r56b-executed-source-range
