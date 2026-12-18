@@ -1,0 +1,25 @@
+AM PASS: 16384 cells, 48 signed translations, exact upper ||A|| < 399/50 = 7.98
+min h 39499328 max h 100000000 max ratio (diagnostic) 7.9796475323000635
+mode 23744 certified floor 53/1000000
+mode 23800 certified floor 2409/1000000
+mode 24000 certified floor 10777/1000000
+mode 27400 certified floor 35817/250000
+AM PASS: conditional high coercivity >1/20000 at n>=23744; negative index <=23744 (<=11872 each parity).
+AQ tail cutoff certified 56000000 Gamma floor at cutoff 15.055326880026241 threshold 15.0413167448
+AQ scanned band 10 positive deficits [338, 346]
+AQ scanned band 11 positive deficits [838, 860]
+AQ scanned band 12 positive deficits [1493, 1532]
+AQ scanned band 13 positive deficits [2263, 2292]
+AQ scanned band 14 positive deficits [3024, 3050]
+AQ scanned band 15 positive deficits [3660, 3720]
+AQ scanned band 16 positive deficits [4136, 4192]
+AQ scanned band 17 positive deficits [4440, 4479]
+AQ scanned band 18 positive deficits [4566, 4616]
+AQ scanned band 19 positive deficits [4617, 4673]
+AQ scanned band 20 positive deficits [4624, 4690]
+AQ scanned band 21 positive deficits [4627, 4691]
+AQ scanned band 22 positive deficits [4628, 4691]
+AQ scanned band 23 positive deficits [4628, 4691]
+AQ scanned band 24 positive deficits [4628, 4691]
+AQ scanned band 25 positive deficits [4628, 4691]
+AQ exact deficit scan complete [4628, 4691]
