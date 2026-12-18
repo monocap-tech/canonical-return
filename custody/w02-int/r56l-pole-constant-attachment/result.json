@@ -1,0 +1,107 @@
+{
+  "status": "PASS_INDEPENDENT_POLE_CONSTANT_VECTOR_ENCLOSURES",
+  "scope": "independent literal pole and constant enclosure under stated physical model",
+  "promotion": "WITHHELD",
+  "standing_conditional_index": 202,
+  "parities": {
+    "even": {
+      "archive_pole_sha256": "b890700e1ed8103df55ab857562843c64b4f05fbd565ecb113497b75abb4acb2",
+      "carrier_sha256": "645bcc1e1c35fe2caadd79f96c31fac77f7c75347b7079e72092f4e8eecc4460",
+      "vectors": {
+        "poleT": {
+          "entries": 5080,
+          "independent_L2_upper": "42069569762823998713/67108864000000000000000000",
+          "archived_error": "9/8388608"
+        },
+        "poleR": {
+          "entries": 12619,
+          "independent_L2_upper": "16910592821026008283/16777216000000000000000000",
+          "archived_error": "113/67108864"
+        },
+        "poleP": {
+          "entries": 960,
+          "independent_L2_upper": "8852391643046353709/33554432000000000000000000",
+          "archived_error": "1/2097152"
+        },
+        "constT": {
+          "entries": 5080,
+          "independent_L2_upper": "5901815910069425971/13421772800000000000000000",
+          "archived_error": "51/67108864"
+        },
+        "constR": {
+          "entries": 12619,
+          "independent_L2_upper": "22800312558351476477/33554432000000000000000000",
+          "archived_error": "79/67108864"
+        },
+        "constP": {
+          "entries": 960,
+          "independent_L2_upper": "17503856772068499671/67108864000000000000000000",
+          "archived_error": "1/2097152"
+        }
+      },
+      "scalar_intervals": {
+        "gnorm": [
+          "562686040784701/100000000000000",
+          "562686040784703/100000000000000"
+        ],
+        "a0": [
+          "11296063260601/5000000000000",
+          "225921265212021/100000000000000"
+        ],
+        "s0": [
+          "265502940546681/25000000000000",
+          "265502940546687/25000000000000"
+        ]
+      },
+      "retained_projection": {
+        "sha256": "5fae409165e9e853c957dbd4b220502131d89f1a8b692bc3288f7eede7bbff8f",
+        "pg_norm_upper": "783813615/67108864",
+        "coef": "1490815/8388608",
+        "eg_inherited": "19013595470767311719893627/112589990684262400000000000000",
+        "pe_recomposed": "60828779739151467924589176065185527976292700828195215129/71328929734077219178944183927219265300175257600000000000000",
+        "standing": "PASS_SCALAR_RECOMPOSITION"
+      }
+    },
+    "odd": {
+      "archive_pole_sha256": "da298a72f28b599d8430568a0fff4d7c96b98fe35af514940f64913696ee2f9c",
+      "carrier_sha256": "91eea5e3a1f72e22fab80b6a4fee8ec5d64fb6696c50df4b1e052345c2264f3c",
+      "vectors": {
+        "poleT": {
+          "entries": 5143,
+          "independent_L2_upper": "10336793317401926299/16777216000000000000000000",
+          "archived_error": "9/8388608"
+        },
+        "poleR": {
+          "entries": 12811,
+          "independent_L2_upper": "32715597346118789377/33554432000000000000000000",
+          "archived_error": "57/33554432"
+        },
+        "poleP": {
+          "entries": 960,
+          "independent_L2_upper": "3497813529347229301/13421772800000000000000000",
+          "archived_error": "1/2097152"
+        }
+      },
+      "scalar_intervals": {
+        "gnorm": [
+          "162686040784701/100000000000000",
+          "162686040784703/100000000000000"
+        ]
+      },
+      "retained_projection": {
+        "sha256": "0113e8da99b4a50e9cdd1d34732ca20488dce73c7bd078f3175a900dca499874",
+        "pg_norm_upper": "22992177/67108864",
+        "coef": "5156317/8388608",
+        "eg_inherited": "770091787790631/5764607523034234880",
+        "pe_recomposed": "921932377782966535887666124222759221819499/4399553221322249198736225218598243264037388288",
+        "standing": "PASS_SCALAR_RECOMPOSITION"
+      }
+    }
+  },
+  "remaining": [
+    "physical source normalization and outer lift/action chain",
+    "independent dense trial-action error and norm attachment",
+    "remaining dynamic and original BB metric lineage",
+    "later exceptional reduction 240 to 202 and Lean"
+  ]
+}
