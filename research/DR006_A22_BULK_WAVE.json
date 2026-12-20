@@ -1,8 +1,8 @@
 {
-  "checkpoint_sha256": "1248da058eb594540478eff25d75a5e676a93ed8ae09377eed05bc8ea641c8ff",
+  "checkpoint_sha256": "94d31143de0dc636209960170fcda2fe50b613a1eb0346d507b63ce7280ab1ce",
   "batches": [
-    "S2-off_bank-030",
-    "S1-off_bank-031"
+    "S2-off_bank-031",
+    "S1-off_bank-032"
   ],
   "workers": 1,
   "retries": 0,
