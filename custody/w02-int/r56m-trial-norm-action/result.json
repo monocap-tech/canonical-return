@@ -1,0 +1,71 @@
+{
+  "status": "PASS_TARGETED_Z_NORM_AND_POLE_ACTION_SCALAR_RECONCILIATION",
+  "scope": "independent targeted Z norm reconstruction and retained pole-action scalar reconciliation; V/Y actions inherited",
+  "promotion": "WITHHELD",
+  "standing_conditional_index": 202,
+  "parities": {
+    "even": {
+      "Z_shape": [
+        960,
+        5080
+      ],
+      "Z_abs": 52518495,
+      "row_square_max": 7701857745995742,
+      "column_square_max": 7849925428781320,
+      "gram_row_abs_max": 47749470486782893,
+      "Z_row_abs_max": 669419122,
+      "Z_column_abs_max": 630086318,
+      "norm_upper": "218516523/2097152",
+      "receipt_fingerprint_match": true,
+      "retained_Z_sha256": "1941efe4047fa6c50f880748ddac579139037abb73fc4ca7828ba242efed031b",
+      "channels": {
+        "pole": {
+          "raw_residual_error": "15575731377471951/92233720368547758080",
+          "status": "PASS_SCALAR_RECOMPOSITION_WITH_INHERITED_V_Y"
+        },
+        "const": {
+          "raw_residual_error": "16207763335122027/129127208515966861312",
+          "status": "PASS_SCALAR_RECOMPOSITION_WITH_INHERITED_V_Y",
+          "raw_cross_norm": "133949241/33554432",
+          "scaled_cross_error": "3676007107437352088274994432743/12912720851596686131200000000000000",
+          "unique_raw_cross_recovered": 5080
+        }
+      },
+      "inherited_nv": "3811419/1048576",
+      "inherited_ny": "3580331/1048576",
+      "projection_error": "60828779739151467924589176065185527976292700828195215129/71328929734077219178944183927219265300175257600000000000000",
+      "pole_action_error": "19013595470767311719893627/112589990684262400000000000000"
+    },
+    "odd": {
+      "Z_shape": [
+        960,
+        5143
+      ],
+      "Z_abs": 37842250,
+      "row_square_max": 4623227812622102,
+      "column_square_max": 4719433028766914,
+      "gram_row_abs_max": 31529145719447068,
+      "Z_row_abs_max": 526416800,
+      "Z_column_abs_max": 541345322,
+      "norm_upper": "44391121/524288",
+      "receipt_fingerprint_match": true,
+      "retained_Z_sha256": "da2654c70d6bb83d399a082090838ba420536e74776ee19cb0030ae1ac2b873c",
+      "channels": {
+        "pole": {
+          "raw_residual_error": "770091787790631/5764607523034234880",
+          "status": "PASS_SCALAR_RECOMPOSITION_WITH_INHERITED_V_Y"
+        }
+      },
+      "inherited_nv": "3856253/1048576",
+      "inherited_ny": "1685833/524288",
+      "projection_error": "921932377782966535887666124222759221819499/4399553221322249198736225218598243264037388288",
+      "pole_action_error": "770091787790631/5764607523034234880"
+    }
+  },
+  "remaining": [
+    "independent V/Y norm and actual dense trial-action contractions",
+    "original BB metric and remaining dynamic acceptance paths",
+    "original signed Weil normalization and outer lift/action chain",
+    "later exceptional-sector reduction to 202 and Lean"
+  ]
+}
