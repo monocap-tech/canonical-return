@@ -1,0 +1,58 @@
+name: CR-INT R5.6n VY action attachment
+on:
+  push:
+    branches: [research/cr-int-w02-r56b-executed-source-range]
+    paths: ['.github/workflows/cr-int-w02-r56n-vy-action-attachment.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        parity: [even, odd]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      OPENBLAS_NUM_THREADS: '4'
+      NUMBA_NUM_THREADS: '4'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits
+            custody/w02-int/r434-bk-replay-preflight
+            custody/w02-int/r56l-pole-constant-attachment
+            custody/w02-int/r56m-trial-norm-action
+            custody/w02-int/r56n-vy-action-attachment
+            custody/T1D-archives/parts/CR-INT-T1D-BA-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BD-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BK-reproducibility.zip
+            custody/T1D-archives/parts/CR-INT-T1D-BI-${{ matrix.parity }}-projected-checkpoint.zip
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 numba==0.61.2
+      - run: python -m py_compile custody/w02-int/audits/w02_r56n_vy_action_attachment.py
+      - name: Reconstruct V Y norms and replay literal actions
+        run: |
+          python custody/w02-int/audits/w02_r56n_vy_action_attachment.py custody/w02-int/r56n-vy-action-attachment/${{ matrix.parity }} ${{ matrix.parity }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r56n-vy-action-${{ matrix.parity }}
+          path: custody/w02-int/r56n-vy-action-attachment/${{ matrix.parity }}
+      - name: Publish parity evidence
+        if: always()
+        run: |
+          p=custody/w02-int/r56n-vy-action-attachment/${{ matrix.parity }}
+          test -f "$p/result.json"
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="research/cr-int-w02-r56n-vy-action-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${{ matrix.parity }}"
+          git switch -c "$branch"
+          git add --sparse -f "$p"
+          git commit -m "R5.6n VY action evidence ${{ matrix.parity }}"
+          git push origin "HEAD:refs/heads/$branch"
