@@ -62,7 +62,7 @@ def check(k, ac, ak, al):
     BW=L["whitening_matrix"]
     assert A["coordinate_order"] and sorted(perm)==list(range(n))
     assert len(LL)==n and all(len(row)==n for row in LL)
-    assert all(LL[i][i]==1 and all(LL[i][j]==0 for j>i) for i in range(n))
+    assert all(LL[i][i]==1 and all(LL[i][j]==0 for j in range(i+1,n)) for i in range(n))
     assert len(roots)==n and all(w>0 for w in roots)
     assert len(bank)==bank_n and bank==list(range(87 if k=="1" else 86,851,2))
     assert len(Q)==bank_n and all(len(row)==n for row in Q)
