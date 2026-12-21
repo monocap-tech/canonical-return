@@ -1,0 +1,21 @@
+name: CR-ALP native Checks source preflight
+on:
+  push:
+    branches:
+      - formalization/cr-alp-native-checks-closure
+    paths:
+      - formalization/cr-alp/native_checks_preflight.py
+      - .github/workflows/cr-alp-native-checks-preflight.yml
+      - custody/cr-alp-123ap3-high-precision/result.json
+      - custody/cr-alp-123aq2-frozen-response/result.json
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  authenticate-index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Authenticate exact AP3/AQ2 data and align source indices
+        run: python3 formalization/cr-alp/native_checks_preflight.py
