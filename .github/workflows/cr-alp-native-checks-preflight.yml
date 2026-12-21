@@ -5,6 +5,7 @@ on:
       - formalization/cr-alp-native-checks-closure
     paths:
       - formalization/cr-alp/native_checks_preflight.py
+      - formalization/cr-alp/native_coordinate_transform_preflight.py
       - .github/workflows/cr-alp-native-checks-preflight.yml
       - custody/cr-alp-123ap3-high-precision/result.json
       - custody/cr-alp-123aq2-frozen-response/result.json
@@ -19,3 +20,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: Authenticate exact AP3/AQ2 data and align source indices
         run: python3 formalization/cr-alp/native_checks_preflight.py
+      - name: Authenticate AC/AK/AL and check rational coordinate-map structure
+        run: python3 formalization/cr-alp/native_coordinate_transform_preflight.py
