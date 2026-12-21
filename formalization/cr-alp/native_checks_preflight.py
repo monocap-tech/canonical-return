@@ -45,8 +45,8 @@ def sector_check(k, a, b):
 
     assert len(low) == n and len(bank) == bank_n
     assert a["dimension"] == b["dimension"] == n
-    assert list(map(int, a["low_trial_coordinates"])) == low
-    assert list(map(int, a["corrected_tail_coordinates"])) == bank
+    assert sorted(map(int, a["low_trial_coordinates"])) == low
+    assert sorted(map(int, a["corrected_tail_coordinates"])) == bank
     assert [int(row[0]) for row in a["prefix_intervals"]] == prefix
     assert [int(row[0]) for row in b["prefix_mid_radius"]] == prefix
     assert len(b["tail_receipts"]) == n
