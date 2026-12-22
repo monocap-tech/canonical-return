@@ -65,7 +65,8 @@ theorem transform_interval
         transform rational perm L j +
           (∑ k : Fin n, radius (perm k) * |L k j|) := by
   have h := transform_error_le physical rational radius perm L hraw j
-  constructor <;> dsimp at * <;> (first | exact (abs_le.mp h).1 |> (by linarith) | linarith [abs_le.mp h])
+  rcases abs_le.mp h with ⟨hlo, hhi⟩
+  constructor <;> linarith
 
 #print axioms CRALP.NativeCoordinateEnclosure.transform_error_le
 #print axioms CRALP.NativeCoordinateEnclosure.transform_interval
