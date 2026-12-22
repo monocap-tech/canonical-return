@@ -27,6 +27,14 @@ row i (physicalColumn F perm LDL j)
 
 This is a *proposed* equality requiring exact original 049 row semantics. The source 049 V matrix has been verified as point-rational by AQ2; that alone does **not** show it equals a literal L² pairing against `Short.projEl`. If the historical V data are approximations, use rational interval enclosure rather than equality, with error propagated through the transformation and whitening.
 
+## Source clarification (subsequent audit)
+
+The original CR-ALP-049 GitHub research record explicitly calls `V` a **rational finite trial inverse**, with `X = F Y` and a finite energy congruence accuracy bound. Therefore `V049[i,p]` cannot be unconditionally equated to `row_i(Short.projEl F p)`: it belongs to a Galerkin trial/normalization construction, and a physical-row functional of matching type has not been identified.
+
+The formula `row_i(projEl F p) = V049[i,p]` above is a **candidate hypothesis only**, not an adopted mathematical requirement or a proved equality. The correct initial source-to-native obligation is a *typed* dictionary specifying which 049 matrix object, if any, represents the physical `projEl` column. For any rational approximation, the first admissible proof is an entrywise enclosure, propagated using `NativeCoordinateEnclosure.transform_error_le`. That standalone lemma does not assert source physical attachment.
+
+The standalone enclosure kernel CI is `cr-alp-coordinate-enclosure-kernel.yml`, run [51162544917](https://github.com/monocap-tech/canonical-return/actions/runs/51162544917). Do not claim PASS without inspecting its terminal job and named axiom output.
+
 ## Kernel execution and failures
 
 - Commit `9dfff439616158a0e4dfd5ed1e6289773b24d2c6`; run [51108790073](https://github.com/monocap-tech/canonical-return/actions/runs/51108790073) failed **before compilation**: invalid generated `lakefile.toml` Lake DSL.
