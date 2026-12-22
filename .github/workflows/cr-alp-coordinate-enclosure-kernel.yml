@@ -1,0 +1,56 @@
+name: CR-ALP source-faithful coordinate enclosure kernel
+on:
+  push:
+    branches:
+      - formalization/cr-alp-native-checks-closure
+    paths:
+      - formalization/cr-alp/NativeCoordinateEnclosure.lean
+      - .github/workflows/cr-alp-coordinate-enclosure-kernel.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  coordinate-enclosure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.34.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.34.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check independent enclosure transport
+        shell: bash
+        working-directory: formalization/cr-alp
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          printf '%s\n' 'leanprover/lean4:v4.34.0' > lean-toolchain
+          cat > lakefile.lean <<'LAKE'
+          import Lake
+          open Lake DSL
+          package cralp_enclosure where
+          require mathlib from git
+            "https://github.com/leanprover-community/mathlib4" @ "5ed2965256430c3649e86755f9576b54eca72435"
+          @[default_target]
+          lean_lib NativeCoordinateEnclosure where
+            srcDir := "."
+          LAKE
+          lake update
+          lake exe cache get
+          lake build NativeCoordinateEnclosure 2>&1 | tee coordinate-enclosure-build.log
+          lake env lean NativeCoordinateEnclosure.lean 2>&1 | tee coordinate-enclosure-axioms.log
+          if grep -Eq 'sorryAx|sorry|error:|unknown constant' coordinate-enclosure-build.log coordinate-enclosure-axioms.log; then
+            echo 'FAIL: Lean enclosure kernel or axiom check' >&2
+            exit 1
+          fi
+          grep -F 'axioms CRALP.NativeCoordinateEnclosure.transform_error_le' coordinate-enclosure-axioms.log
+          grep -F 'axioms CRALP.NativeCoordinateEnclosure.transform_interval' coordinate-enclosure-axioms.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cr-alp-coordinate-enclosure-kernel-stdout
+          path: formalization/cr-alp/coordinate-enclosure-*.log
+          if-no-files-found: warn
