@@ -1,0 +1,61 @@
+name: CR-ALP first coordinate correspondence Lean kernel
+
+on:
+  push:
+    branches:
+      - formalization/cr-alp-native-checks-closure
+    paths:
+      - formalization/cr-alp/NativeCoordinateBridge.lean
+      - .github/workflows/cr-alp-coordinate-bridge-kernel.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  physical-column-bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean 4 toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.34.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build actual Short.Frame coordinate bridge under pinned mathlib
+        shell: bash
+        working-directory: formalization/cr-alp
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          printf '%s\n' 'leanprover/lean4:v4.34.0' > lean-toolchain
+          cat > lakefile.toml <<'LAKE'
+          import Lake
+          open Lake DSL
+
+          package cralp where
+
+          require mathlib from git
+            "https://github.com/leanprover-community/mathlib4" @ "5ed2965256430c3649e86755f9576b54eca72435"
+
+          @[default_target]
+          lean_lib NativeCoordinateBridge where
+            srcDir := "."
+          LAKE
+          lake update
+          lake exe cache get
+          lake build NativeCoordinateBridge 2>&1 | tee coordinate-lean-build.log
+          lake env lean NativeCoordinateBridge.lean 2>&1 | tee coordinate-lean-axioms.log
+          if grep -Eq 'sorryAx|unknown constant|error:' coordinate-lean-build.log coordinate-lean-axioms.log; then
+            echo 'FAIL: banned axiom or kernel error in bridge output' >&2
+            exit 1
+          fi
+      - name: Retain raw compiler/axiom stdout, including failures
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cr-alp-coordinate-bridge-kernel-stdout
+          path: formalization/cr-alp/coordinate-lean-*.log
+          if-no-files-found: warn
