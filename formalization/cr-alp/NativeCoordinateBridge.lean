@@ -1,4 +1,4 @@
-import Checks
+import Short
 
 /-!
 # AP3/AQ2 to Short.Frame: first exact coordinate-transfer lemma
