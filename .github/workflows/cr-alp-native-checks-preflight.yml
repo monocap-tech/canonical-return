@@ -6,6 +6,7 @@ on:
     paths:
       - formalization/cr-alp/native_checks_preflight.py
       - formalization/cr-alp/native_coordinate_transform_preflight.py
+      - formalization/cr-alp/native_whitening_inverse_witness.py
       - .github/workflows/cr-alp-native-checks-preflight.yml
       - custody/cr-alp-123ap3-high-precision/result.json
       - custody/cr-alp-123aq2-frozen-response/result.json
@@ -22,3 +23,11 @@ jobs:
         run: python3 formalization/cr-alp/native_checks_preflight.py
       - name: Authenticate AC/AK/AL and check rational coordinate-map structure
         run: python3 formalization/cr-alp/native_coordinate_transform_preflight.py
+      - name: Construct and check exact two-sided AL whitening inverse
+        run: python3 formalization/cr-alp/native_whitening_inverse_witness.py /tmp/al-inverse-witness.json
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: cr-alp-al-exact-whitening-inverse
+          path: /tmp/al-inverse-witness.json
+          if-no-files-found: error
