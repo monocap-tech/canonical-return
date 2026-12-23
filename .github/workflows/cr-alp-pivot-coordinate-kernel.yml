@@ -48,6 +48,7 @@ jobs:
           fi
           grep -F "'CRALP.NativePivotCoordinate.weighted_adjusted' depends on axioms: [propext, Classical.choice, Quot.sound]" pivot-coordinate-axioms.log
           grep -F "'CRALP.NativePivotCoordinate.aq2_pivot_moment_null' depends on axioms: [propext, Classical.choice, Quot.sound]" pivot-coordinate-axioms.log
+          grep -F "'CRALP.NativePivotCoordinate.physicalColumn_moment_null' depends on axioms: [propext, Classical.choice, Quot.sound]" pivot-coordinate-axioms.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
