@@ -72,5 +72,33 @@ theorem aq2_pivot_moment_null
   field_simp
   ring
 
+
+/-- Abstract, *typed* physical-column assembly. To instantiate this with
+    Short.Frame, use E = paritySub D F.s, basis = Short.lowEl F,
+    pole = Short.poleEl F, and moment = Short.m F. This module does not
+    assert the missing upstream physical-mode/data identifications. -/
+noncomputable def physicalColumn {E : Type*} [AddCommMonoid E] [Module ℝ E]
+    (basis : Fin n → E) (pole : E) (x c : Fin n → ℝ)
+    (pivot : Fin n) (B : ℝ) : E :=
+  (∑ i, adjusted x c pivot i • basis i) + sourcePole x c pivot B • pole
+
+/-- Linear physical moment vanishes for the exact AQ2 pivot/pole recipe,
+    provided the physical moment of every basis column and pole equals
+    the source c and B. This isolates the first actual attachment
+    assumptions without treating 049 trial rationals as physical rows. -/
+theorem physicalColumn_moment_null
+    {E : Type*} [AddCommMonoid E] [Module ℝ E]
+    (basis : Fin n → E) (pole : E) (moment : E →ₗ[ℝ] ℝ)
+    (x c : Fin n → ℝ) (pivot : Fin n) (B : ℝ)
+    (hc : c pivot ≠ 0) (hB : B ≠ 0)
+    (h_basis : ∀ i, moment (basis i) = c i)
+    (h_pole : moment pole = B) :
+    moment (physicalColumn basis pole x c pivot B) = 0 := by
+  unfold physicalColumn
+  rw [map_add, map_sum, map_smul, h_pole]
+  simp only [map_smul, smul_eq_mul, h_basis]
+  exact aq2_pivot_moment_null x c pivot B hc hB
+
 #print axioms CRALP.NativePivotCoordinate.weighted_adjusted
 #print axioms CRALP.NativePivotCoordinate.aq2_pivot_moment_null
+#print axioms CRALP.NativePivotCoordinate.physicalColumn_moment_null
