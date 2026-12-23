@@ -21,10 +21,10 @@ variable {n : ℕ}
 def otherMoment (x c : Fin n → ℝ) (pivot : Fin n) : ℝ :=
   ∑ i ∈ Finset.univ.filter (· ≠ pivot), x i * c i
 
-def adjusted (x c : Fin n → ℝ) (pivot : Fin n) : Fin n → ℝ :=
+noncomputable def adjusted (x c : Fin n → ℝ) (pivot : Fin n) : Fin n → ℝ :=
   fun i => if i = pivot then x i - otherMoment x c pivot / c pivot else x i
 
-def sourcePole (x c : Fin n → ℝ) (pivot : Fin n) (B : ℝ) : ℝ :=
+noncomputable def sourcePole (x c : Fin n → ℝ) (pivot : Fin n) (B : ℝ) : ℝ :=
   -(x pivot * c pivot) / B
 
 theorem weighted_adjusted
@@ -35,8 +35,9 @@ theorem weighted_adjusted
       (∑ i : Fin n, adjusted x c pivot i * c i)
         = adjusted x c pivot pivot * c pivot
           + ∑ i ∈ Finset.univ.filter (· ≠ pivot), adjusted x c pivot i * c i := by
-    rw [← Finset.sum_erase_add (Finset.mem_univ pivot)]
-    simp only [Finset.filter_ne', Finset.univ_eq_attach]
+    rw [← Finset.sum_erase_add (Finset.univ : Finset (Fin n)) (Finset.mem_univ pivot)]
+    simp only [Finset.erase_eq_filter]
+    ring
   have hrest :
       (∑ i ∈ Finset.univ.filter (· ≠ pivot), adjusted x c pivot i * c i)
         = S := by
@@ -46,7 +47,7 @@ theorem weighted_adjusted
     have hip : i ≠ pivot := (Finset.mem_filter.mp hi).2
     simp [adjusted, hip]
   rw [hsplit, hrest]
-  simp only [adjusted, if_pos rfl]
+  simp only [adjusted, ite_true]
   dsimp [S]
   field_simp
   ring
