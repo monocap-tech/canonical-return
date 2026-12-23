@@ -35,9 +35,19 @@ theorem weighted_adjusted
       (∑ i : Fin n, adjusted x c pivot i * c i)
         = adjusted x c pivot pivot * c pivot
           + ∑ i ∈ Finset.univ.filter (· ≠ pivot), adjusted x c pivot i * c i := by
+    have hset :
+        (Finset.univ : Finset (Fin n)).erase pivot =
+          Finset.univ.filter (· ≠ pivot) := by
+      ext i
+      simp
     have hs := Finset.sum_erase_add (Finset.univ : Finset (Fin n))
       (fun i => adjusted x c pivot i * c i) (Finset.mem_univ pivot)
-    simpa [Finset.erase_eq_filter, add_comm] using hs.symm
+    rw [hset] at hs
+    calc
+      (∑ i : Fin n, adjusted x c pivot i * c i) =
+          (∑ i ∈ Finset.univ.filter (· ≠ pivot), adjusted x c pivot i * c i)
+            + adjusted x c pivot pivot * c pivot := hs.symm
+      _ = _ := by ring
   have hrest :
       (∑ i ∈ Finset.univ.filter (· ≠ pivot), adjusted x c pivot i * c i)
         = S := by
