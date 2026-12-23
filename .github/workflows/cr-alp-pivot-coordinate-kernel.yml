@@ -1,0 +1,56 @@
+name: CR-ALP AQ2 pivot normalization kernel
+on:
+  push:
+    branches:
+      - formalization/cr-alp-native-checks-closure
+    paths:
+      - formalization/cr-alp/NativePivotCoordinate.lean
+      - .github/workflows/cr-alp-pivot-coordinate-kernel.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pivot-coordinate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.34.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.34.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check independent enclosure transport
+        shell: bash
+        working-directory: formalization/cr-alp
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          printf '%s\n' 'leanprover/lean4:v4.34.0' > lean-toolchain
+          cat > lakefile.lean <<'LAKE'
+          import Lake
+          open Lake DSL
+          package cralp_enclosure where
+          require mathlib from git
+            "https://github.com/leanprover-community/mathlib4" @ "5ed2965256430c3649e86755f9576b54eca72435"
+          @[default_target]
+          lean_lib NativePivotCoordinate where
+            srcDir := "."
+          LAKE
+          lake update
+          lake exe cache get
+          lake build NativePivotCoordinate 2>&1 | tee pivot-coordinate-build.log
+          lake env lean NativePivotCoordinate.lean 2>&1 | tee pivot-coordinate-axioms.log
+          if grep -Eq 'sorryAx|sorry|error:|unknown constant' pivot-coordinate-build.log pivot-coordinate-axioms.log; then
+            echo 'FAIL: Lean enclosure kernel or axiom check' >&2
+            exit 1
+          fi
+          grep -F "'CRALP.NativePivotCoordinate.transform_error_le' depends on axioms: [propext, Classical.choice, Quot.sound]" pivot-coordinate-axioms.log
+          grep -F "'CRALP.NativePivotCoordinate.transform_interval' depends on axioms: [propext, Classical.choice, Quot.sound]" pivot-coordinate-axioms.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cr-alp-pivot-coordinate-kernel-stdout
+          path: formalization/cr-alp/pivot-coordinate-*.log
+          if-no-files-found: warn
