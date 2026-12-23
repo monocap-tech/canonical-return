@@ -21,7 +21,7 @@ jobs:
           set -euo pipefail
           curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.34.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Kernel-check independent enclosure transport
+      - name: Kernel-check source AQ2 pivot moment normalization
         shell: bash
         working-directory: formalization/cr-alp
         run: |
@@ -43,11 +43,11 @@ jobs:
           lake build NativePivotCoordinate 2>&1 | tee pivot-coordinate-build.log
           lake env lean NativePivotCoordinate.lean 2>&1 | tee pivot-coordinate-axioms.log
           if grep -Eq 'sorryAx|sorry|error:|unknown constant' pivot-coordinate-build.log pivot-coordinate-axioms.log; then
-            echo 'FAIL: Lean enclosure kernel or axiom check' >&2
+            echo 'FAIL: Lean pivot kernel or axiom check' >&2
             exit 1
           fi
-          grep -F "'CRALP.NativePivotCoordinate.transform_error_le' depends on axioms: [propext, Classical.choice, Quot.sound]" pivot-coordinate-axioms.log
-          grep -F "'CRALP.NativePivotCoordinate.transform_interval' depends on axioms: [propext, Classical.choice, Quot.sound]" pivot-coordinate-axioms.log
+          grep -F "'CRALP.NativePivotCoordinate.weighted_adjusted' depends on axioms: [propext, Classical.choice, Quot.sound]" pivot-coordinate-axioms.log
+          grep -F "'CRALP.NativePivotCoordinate.aq2_pivot_moment_null' depends on axioms: [propext, Classical.choice, Quot.sound]" pivot-coordinate-axioms.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
