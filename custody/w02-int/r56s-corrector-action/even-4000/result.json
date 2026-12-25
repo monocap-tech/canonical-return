@@ -1,5 +1,5 @@
 {
-  "status": "FAILED",
+  "status": "PASS_BQ_SIGNED_ACTION_ROWS_MATCH_WEIL_LINE_FORM",
   "parity": "even",
   "tile_start": 4000,
   "scope": "BQ rectangular signed action rows vs the Weil line form",
@@ -28,7 +28,15 @@
       "log_2pi": 7.718290364670865e-10,
       "primes_halved": 0.2164058996198511
     },
-    "seconds": 488.4
+    "seconds": 383.3,
+    "gram_block_max": 3.5255481395596658e-12,
+    "discrimination_checks": [
+      "primes_halved"
+    ]
   },
-  "error": "AssertionError()"
+  "remaining": [
+    "corrector coefficient solves and right-inverse residuals (replayed exactly by R4.41-R4.43) on these rows",
+    "rows outside the tested tiles; directed (not floating) independent enclosure",
+    "finite action, tails, terminal transport; exceptional-sector reduction 240 to 202 and Lean"
+  ]
 }
