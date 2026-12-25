@@ -127,12 +127,10 @@ theorem basis_gram (p : Fin F.n) (hc : c F (F.idx p) ≠ 0) (i j : Fin F.n) :
     simp only [hj, eq_self_iff_true, if_true, if_false, ne_eq, not_true_eq_false, not_false_eq_true,
       and_true, true_and, and_false, false_and, and_self, sub_zero, add_zero, bsub1, bsub2,
       bsmul1, bsmul2, proj_gram]
-    ring
   · subst hj
     simp only [hi, eq_self_iff_true, if_true, if_false, ne_eq, not_true_eq_false, not_false_eq_true,
       and_true, true_and, and_false, false_and, and_self, sub_zero, add_zero, bsub1, bsub2,
       bsmul1, bsmul2, proj_gram]
-    ring
   · simp only [hi, hj, eq_self_iff_true, if_true, if_false, ne_eq, not_true_eq_false, not_false_eq_true,
       and_true, true_and, and_false, false_and, and_self, sub_zero, add_zero, bsub1, bsub2,
       bsmul1, bsmul2, proj_gram]
