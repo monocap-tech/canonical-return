@@ -2,7 +2,8 @@
 
 - item: CR-ALP native checks closure (owner asked for this lane on 2026-12-25 17:51 UTC, in parallel with IV106)
 - branch: formalization/cr-alp-native-checks-closure
-- status: IN-PROGRESS
+- status: OPEN (next step below)
+- finished_utc: 2026-12-25T18:38:22Z
 - claimed_utc: 2026-12-25T17:56:58Z
 - base head: e5ac62ed3552094fd21ee73ab9d0bf6a9cbd7c42 (2026-12-22 18:29 PST)
 
@@ -33,4 +34,28 @@ then NativePivotCoordinate, NativeCoordinateBridge, NativePhysicalPivot, with th
 named axiom audit (allowed: propext, Classical.choice, Quot.sound).
 No weil-lab change; no placeholder modules.
 
-Result: pending first run.
+## Result
+
+Kernel run 51829122872 at source e809b8f: NATIVE_SHORT_IMPORT_PASS. 25-module
+Short/Checks closure plus NativePivotCoordinate, NativeCoordinateBridge,
+NativePhysicalPivot compiled; job log and named axiom report read; each named
+declaration uses only [propext, Classical.choice, Quot.sound]; no sorryAx.
+Checked in Lean (run 51829122872). Receipt:
+formalization/cr-alp/NATIVE_SHORT_IMPORT_KERNEL_RECEIPT_20261225.md.
+
+Exact statements obtained (all conditional, INDEPENDENT of GRH):
+- NativePhysicalPivot.aq2Physical_moment_null: for every Short.Frame F, x : Fin F.n -> R,
+  pivot with c F (F.idx pivot) /= 0, m F (aq2Physical F x pivot) = 0.
+- NativeCoordinateBridge.producerColumn_eq_physical: for linear row functionals with
+  row i (projEl F p) = raw i p for all i p, row i (physicalColumn F perm LDL j)
+  = sum_k raw i (perm k) * LDL k j. The attachment hypothesis is NOT supplied.
+
+Failed runs on the way: 51825452473 (RETURN109-L staging left out), 51827225986
+(paritySub not opened). Repairs: open CRALP.Assembly in the two native modules;
+old single-module bridge workflow set to manual-only.
+
+Unchecked: artifact bytes (download host blocked); CR-ALP-049 row semantics.
+
+next_permitted_operation: identify the CR-ALP-049 physical row functionals and
+prove raw_entry_attachment, or an entrywise one-sided enclosure, against
+Short.projEl (blocker stop item 3). Checks/PSD stay HALTED.
