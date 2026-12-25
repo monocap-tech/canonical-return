@@ -1,0 +1,62 @@
+name: CR-INT R5.6q BN signed energy
+on:
+  push:
+    branches: [research/cr-int-w02-r56b-executed-source-range]
+    paths: ['.github/workflows/cr-int-w02-r56q-bn-signed-energy.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        parity: [even, odd]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '4'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            custody/w02-int/audits
+            custody/w02-int/r434-bk-replay-preflight
+            custody/w02-int/r54d2-archive-audit
+            custody/w02-int/r56q-bn-signed-energy
+            custody/T1D-archives/parts/CR-INT-T1D-BN-reproducibility.zip
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3
+      - run: python -m py_compile custody/w02-int/audits/w02_r56q_bn_signed_energy.py
+      - name: BN signed energy against the Weil line form
+        run: |
+          set -o pipefail
+          p=custody/w02-int/r56q-bn-signed-energy/${{ matrix.parity }}
+          mkdir -p "$p"
+          python custody/w02-int/audits/w02_r56q_bn_signed_energy.py "$p" ${{ matrix.parity }} 2>&1 | tee "$RUNNER_TEMP/metric.log"
+          tail -c 20000 "$RUNNER_TEMP/metric.log" > "$p/metric.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r56q-bn-energy-${{ matrix.parity }}
+          path: custody/w02-int/r56q-bn-signed-energy/${{ matrix.parity }}
+      - name: Publish parity evidence
+        if: always()
+        run: |
+          p=custody/w02-int/r56q-bn-signed-energy/${{ matrix.parity }}
+          lane=research/cr-int-w02-r56b-executed-source-range
+          test -f "$p/result.json"
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add --sparse -f "$p"
+          git commit -m "R5.6q BN signed energy evidence ${{ matrix.parity }} run ${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          for i in 1 2 3 4 5 6; do
+            git fetch --no-tags --depth=50 origin "+refs/heads/$lane:refs/remotes/origin/$lane"
+            if git rebase "origin/$lane" && git push origin "HEAD:refs/heads/$lane"; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i*10))
+          done
+          exit 1

@@ -1,0 +1,9 @@
+# R5.6q — BN signed Neumann energy against the Weil line form
+
+Parent R5.6p 5a743314 (native run 51836729817): on the pole-null source, q0 with Re psi(1/4+i xi/2) - log pi and kappa_n=log p/sqrt n (n<=54) is the Weil explicit-formula functional.
+
+The outer lift chain starts from BN's "complete original Neumann Gamma-minus-prime matrix": the signed energy Q on the pole-null Neumann lifts v_i = e_{n_i} - r_i e_p, e_n(x)=cos(n pi (x+2)/4) on (-2,2), r_i=(1/4+w_p^2)/(1/4+w_i^2), w=n pi/4, p=0 even / 1 odd. BN builds Q from the AF Neumann identity (Gamma divided differences, exponential image terms, 24 signed arithmetic matrices) on a 10^-110 grid; BO's joint lifts and energy congruence (R4.38-R4.40) consume it. R5.4d.4d left "analytical identity of BN signed kernel and physical overlap with original form" open.
+
+Test: compute q0(v_i,v_j) directly on the line, without the Neumann identity: (1/pi) int_0^R m_Gamma(r) Re(fhat_i conj fhat_j) dr with closed-form fhat (R=2e5, 10-point Gauss–Legendre panels of width 1/4) plus the analytic tail (2/pi)(1-r_i)(1-r_j)(log(R/2pi)+1)/R from the 1/r leading term of fhat, minus the 24 translation pairings integrated on [-2, 2-log n]. Compare with the center of every archived BN interval (141x141 even, 139x139 odd). Accept if every entry agrees within 1e-7 and replacing log pi by log 2pi or halving the prime term misses by more than 1e-3. The archived BN energy file and bn_energy.py are authenticated by the R5.4d.2 BN manifest; the pole moments of the lifts are checked to vanish.
+
+Scope: floating-point falsification test that the signed energy entering the BO lifts is the Weil form on those lifts. It does not check BO's lifts, congruence normalization, coefficient allowances, correctors, action, tails or transport, the 240-to-202 reduction, or Lean. No promotion; standing conditional index <=202.
