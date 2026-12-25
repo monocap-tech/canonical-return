@@ -1,0 +1,62 @@
+name: CR-ALP 046/049 pivoted basis kernel (Mathlib only)
+on:
+  push:
+    branches:
+      - formalization/cr-alp-native-checks-closure
+    paths:
+      - formalization/cr-alp/NativePivotBasis.lean
+      - .github/workflows/cr-alp-pivot-basis-kernel.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pivot-basis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.34.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.34.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check source AQ2 pivot moment normalization
+        shell: bash
+        working-directory: formalization/cr-alp
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          printf '%s\n' 'leanprover/lean4:v4.34.0' > lean-toolchain
+          cat > lakefile.lean <<'LAKE'
+          import Lake
+          open Lake DSL
+          package cralp_pivot_basis where
+          require mathlib from git
+            "https://github.com/leanprover-community/mathlib4" @ "5ed2965256430c3649e86755f9576b54eca72435"
+          @[default_target]
+          lean_lib NativePivotBasis where
+            roots := #[`NativePivotCoordinate, `NativePivotBasis]
+            srcDir := "."
+          LAKE
+          lake update
+          lake exe cache get
+          lake build NativePivotBasis 2>&1 | tee pivot-basis-build.log
+          lake env lean NativePivotBasis.lean 2>&1 | tee pivot-basis-axioms.log
+          cat pivot-basis-axioms.log | tail -60
+          if grep -Eq 'sorryAx|sorry|error:|unknown constant' pivot-basis-build.log pivot-basis-axioms.log; then
+            echo 'FAIL: Lean pivot kernel or axiom check' >&2
+            exit 1
+          fi
+          grep -Eq "^'CRALP\.NativePivotBasis\.pivotVec_of_proj' (depends on axioms: \[((propext|Classical\.choice|Quot\.sound)(, )?)*\]|does not depend on any axioms)$" pivot-basis-axioms.log
+          grep -Eq "^'CRALP\.NativePivotBasis\.pivotVec_moment_null' (depends on axioms: \[((propext|Classical\.choice|Quot\.sound)(, )?)*\]|does not depend on any axioms)$" pivot-basis-axioms.log
+          grep -Eq "^'CRALP\.NativePivotBasis\.physicalColumn_eq_sum' (depends on axioms: \[((propext|Classical\.choice|Quot\.sound)(, )?)*\]|does not depend on any axioms)$" pivot-basis-axioms.log
+          grep -Eq "^'CRALP\.NativePivotBasis\.transformed_column' (depends on axioms: \[((propext|Classical\.choice|Quot\.sound)(, )?)*\]|does not depend on any axioms)$" pivot-basis-axioms.log
+          grep -Eq "^'CRALP\.NativePivotBasis\.source_index' (depends on axioms: \[((propext|Classical\.choice|Quot\.sound)(, )?)*\]|does not depend on any axioms)$" pivot-basis-axioms.log
+          grep -Eq "^'CRALP\.NativePivotBasis\.source_order_column' (depends on axioms: \[((propext|Classical\.choice|Quot\.sound)(, )?)*\]|does not depend on any axioms)$" pivot-basis-axioms.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cr-alp-pivot-basis-kernel-stdout
+          path: formalization/cr-alp/pivot-basis-*.log
+          if-no-files-found: warn
