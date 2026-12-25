@@ -1,0 +1,121 @@
+{
+  "status": "PASS_SOURCE_NORMALIZATION_MATCHES_WEIL_EXPLICIT_FORMULA",
+  "scope": "Weil explicit-formula normalization test of q0 and AQ/AS/AW diagonal semantics",
+  "grade": "floating-point falsification test; not an enclosure or proof",
+  "promotion": "WITHHELD",
+  "standing_conditional_index": 202,
+  "lane_prime_powers": "24 prime powers n<=e^4 with kappa_n=log(p)/sqrt(n), equal to am_prime.pp",
+  "zeros": {
+    "count": 414,
+    "height": 700.0,
+    "seconds": 98.4,
+    "source": "mpmath 1.3.0 zetazero, imaginary parts"
+  },
+  "explicit_formula": {
+    "even_2.0": {
+      "support_half_width": 2.0,
+      "pole_moment": -4.163336342344337e-16,
+      "fhat_at_height": -3.011479954295737e-15,
+      "q0_line": 0.0006439680950420801,
+      "q0_circle_plus_image": 0.0006439681016893357,
+      "q0_zero_sum": 0.0006439681016873167,
+      "image_term": 4.857275895024858e-07,
+      "line_minus_zeros": -6.645236661287357e-12,
+      "circle_minus_zeros": 2.0190012856025064e-15,
+      "wrong_normalization_minus_zeros": {
+        "primes_halved": -0.5840371642330994,
+        "log_2pi": -0.6931471805665906,
+        "psi_shift_1/2": -0.010508684506083884
+      }
+    },
+    "even_1.7": {
+      "support_half_width": 1.7,
+      "pole_moment": 1.3877787807814457e-16,
+      "fhat_at_height": 1.407728100755179e-15,
+      "q0_line": 0.0012172734888005188,
+      "q0_circle_plus_image": 0.0012172734920232258,
+      "q0_zero_sum": 0.0012172734920222388,
+      "image_term": 1.3200505056691928e-07,
+      "line_minus_zeros": -3.2217199828071807e-12,
+      "circle_minus_zeros": 9.870576578308032e-16,
+      "wrong_normalization_minus_zeros": {
+        "primes_halved": -0.4848317560411767,
+        "log_2pi": -0.6931471805631668,
+        "psi_shift_1/2": -0.015016155803390293
+      }
+    },
+    "odd_2.0": {
+      "support_half_width": 2.0,
+      "pole_moment": 3.3306690738754696e-16,
+      "fhat_at_height": 5.967448757360216e-16,
+      "q0_line": 0.0002188562241989267,
+      "q0_circle_plus_image": 0.00021885622448351147,
+      "q0_zero_sum": 0.00021885622448626076,
+      "image_term": 2.1093184349378936e-07,
+      "line_minus_zeros": -2.8733406712971865e-13,
+      "circle_minus_zeros": -2.74929276393443e-15,
+      "wrong_normalization_minus_zeros": {
+        "primes_halved": -0.40443104847294475,
+        "log_2pi": -0.6931471805602325,
+        "psi_shift_1/2": -0.01920313454087786
+      }
+    },
+    "odd_1.7": {
+      "support_half_width": 1.7,
+      "pole_moment": -2.914335439641036e-16,
+      "fhat_at_height": -1.8370721610594387e-15,
+      "q0_line": 0.0004915435483168196,
+      "q0_circle_plus_image": 0.000491543548875991,
+      "q0_zero_sum": 0.0004915435488755321,
+      "image_term": 4.375905470777241e-08,
+      "line_minus_zeros": -5.587125814082716e-13,
+      "circle_minus_zeros": 4.588343593958655e-16,
+      "wrong_normalization_minus_zeros": {
+        "primes_halved": -0.3191675036516337,
+        "log_2pi": -0.6931471805605037,
+        "psi_shift_1/2": -0.014376559740226273
+      }
+    }
+  },
+  "diagonal_semantics": {
+    "aw_low_gap": [
+      0.002667076711873051,
+      0.017862867777955316
+    ],
+    "even": {
+      "deficits": 4628,
+      "deficit_gap": [
+        0.01560404867955606,
+        0.016552651067573088
+      ],
+      "surpluses": 12560,
+      "surplus_gap": [
+        0.015601860375538568,
+        0.01657349558919652
+      ],
+      "unlisted_checked": 27982300,
+      "unlisted_min_d": 0.517040359384147,
+      "sampled_min_d_above_N": 4.582470344551666
+    },
+    "odd": {
+      "deficits": 4691,
+      "deficit_gap": [
+        0.015610577347088261,
+        0.016578871745474122
+      ],
+      "surpluses": 12751,
+      "surplus_gap": [
+        0.015610348476645663,
+        0.016572847580262007
+      ],
+      "unlisted_checked": 27982046,
+      "unlisted_min_d": 0.5157882373580147,
+      "sampled_min_d_above_N": 4.375879439339904
+    }
+  },
+  "remaining": [
+    "proof-grade (not floating) statement of the explicit-formula identification",
+    "outer lift/action chain (BO lifts, normalization, correctors, transport) attachment",
+    "later exceptional-sector reduction to 202 and Lean"
+  ]
+}
