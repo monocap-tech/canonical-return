@@ -185,25 +185,25 @@ theorem qp_encl (m : ℕ) : Encl (qp m) (q ^ (4*m+1)) := by
     rw [e] at h
     exact h
 
-theorem scale16 : logScale / 16 * 16 = logScale := by unfold logScale; decide
+theorem scale4 : logScale / 4 * 4 = logScale := by unfold logScale; decide
 
-theorem scale16_pos : 0 < logScale / 16 := by unfold logScale; decide
+theorem scale4_pos : 0 < logScale / 4 := by unfold logScale; decide
 
-/-- `bm m ^ 2 = (4m+1)^2/16`, exactly on the grid. -/
+/-- `bm m ^ 2 = (4m+1)^2/4`, exactly on the grid. -/
 def bmsq (m : ℕ) : Grid :=
-  ⟨((4*(m:ℤ)+1)^2) * (logScale/16), ((4*(m:ℤ)+1)^2) * (logScale/16)⟩
+  ⟨((4*(m:ℤ)+1)^2) * (logScale/4), ((4*(m:ℤ)+1)^2) * (logScale/4)⟩
 
 theorem bmsq_encl (m : ℕ) : Encl (bmsq m) (bm m ^ 2) := by
-  have hT : ((logScale / 16 : ℤ) : ℝ) * 16 = (logScale : ℝ) := by exact_mod_cast scale16
-  have hT0 : ((logScale / 16 : ℤ) : ℝ) ≠ 0 := by exact_mod_cast scale16_pos.ne'
-  have hv : GridTrace.val (((4*(m:ℤ)+1)^2) * (logScale/16)) = bm m ^ 2 := by
+  have hT : ((logScale / 4 : ℤ) : ℝ) * 4 = (logScale : ℝ) := by exact_mod_cast scale4
+  have hT0 : ((logScale / 4 : ℤ) : ℝ) ≠ 0 := by exact_mod_cast scale4_pos.ne'
+  have hv : GridTrace.val (((4*(m:ℤ)+1)^2) * (logScale/4)) = bm m ^ 2 := by
     unfold GridTrace.val bm
     rw [← hT]
     push_cast
     field_simp
     ring
-  show GridTrace.val (((4*(m:ℤ)+1)^2) * (logScale/16)) ≤ bm m ^ 2
-    ∧ bm m ^ 2 ≤ GridTrace.val (((4*(m:ℤ)+1)^2) * (logScale/16))
+  show GridTrace.val (((4*(m:ℤ)+1)^2) * (logScale/4)) ≤ bm m ^ 2
+    ∧ bm m ^ 2 ≤ GridTrace.val (((4*(m:ℤ)+1)^2) * (logScale/4))
   rw [hv]
   exact ⟨le_rfl, le_rfl⟩
 
@@ -217,9 +217,9 @@ theorem den_encl {U : Grid} {u : ℝ} (hU : Encl U u) (m : ℕ) :
 
 theorem den_lo_pos {U : Grid} (h0 : 0 ≤ U.lo) (hle : U.lo ≤ U.hi) (m : ℕ) :
     0 < (den U m).lo := by
-  have h1 : 0 < ((4*(m:ℤ)+1)^2) * (logScale/16) := by
+  have h1 : 0 < ((4*(m:ℤ)+1)^2) * (logScale/4) := by
     have : (0:ℤ) < (4*(m:ℤ)+1)^2 := by positivity
-    exact mul_pos this scale16_pos
+    exact mul_pos this scale4_pos
   have hh : 0 ≤ U.hi := h0.trans hle
   have h2 : 0 ≤ (gmul U U).lo := by
     show 0 ≤ fl (lo4 (U.lo*U.lo) (U.lo*U.hi) (U.hi*U.lo) (U.hi*U.hi)) logScale
@@ -227,7 +227,7 @@ theorem den_lo_pos {U : Grid} (h0 : 0 ≤ U.lo) (hle : U.lo ≤ U.hi) (m : ℕ) 
     apply Int.ediv_nonneg _ scalePos.le
     exact le_min (le_min (mul_nonneg h0 h0) (mul_nonneg h0 hh))
       (le_min (mul_nonneg hh h0) (mul_nonneg hh hh))
-  show 0 < ((4*(m:ℤ)+1)^2) * (logScale/16) + (gmul U U).lo
+  show 0 < ((4*(m:ℤ)+1)^2) * (logScale/4) + (gmul U U).lo
   linarith
 
 theorem den_pos {U : Grid} {u : ℝ} (hU : Encl U u) (h0 : 0 ≤ U.lo) (m : ℕ) :
