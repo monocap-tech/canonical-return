@@ -1,0 +1,35 @@
+{
+  "status": "PASS_BN_SIGNED_ENERGY_MATCHES_WEIL_LINE_FORM",
+  "parity": "odd",
+  "scope": "BN complete signed Neumann energy on the pole-null extension lifts vs the Weil line form",
+  "grade": "floating-point falsification test; not an enclosure or proof",
+  "promotion": "WITHHELD",
+  "standing_conditional_index": 202,
+  "inputs": {
+    "archive_sha256": "bbacffd4300d895415b7506d69bd51cbc8437e6017b2851e2f62879ee35b3d5a",
+    "energy_sha256": "7569e0921d95196acde584e27860bcf217a745dec20d8c7c5eddd037d45e71c2",
+    "bn_energy_py_sha256": "11f2e6aadec7f1997366b50a081bd49e80a4f368b478c41bbec740d629190efa",
+    "lifts": 139,
+    "max_index": 5185,
+    "archived_max_interval_width": 3.4811095454110616e-73
+  },
+  "pole_moment_max": 5.989384769394812e-12,
+  "seconds": 118.4,
+  "comparison": {
+    "entries": 19321,
+    "max_abs_difference": 9.43636457861885e-09,
+    "median_abs_difference": 2.3853534772411145e-10,
+    "max_abs_archived": 14.497156220144658,
+    "tolerance": 1e-07,
+    "tail_coefficient": 3.618609040905023e-05,
+    "wrong_normalization_max_difference": {
+      "log_2pi": 1.4172429048507358,
+      "primes_halved": 3.7497423835151564
+    }
+  },
+  "remaining": [
+    "BO joint lifts, energy normalization congruence and coefficient allowances (R4.38-R4.40 receipts) beyond this energy identity",
+    "correctors, finite action, tails and terminal transport attachment",
+    "exceptional-sector reduction 240 to 202 and Lean"
+  ]
+}
