@@ -1,0 +1,38 @@
+{
+  "status": "PASS_BQ_SIGNED_ACTION_ROWS_MATCH_WEIL_LINE_FORM",
+  "parity": "odd",
+  "tile_start": 1,
+  "scope": "BQ rectangular signed action rows vs the Weil line form",
+  "grade": "floating-point falsification test; not an enclosure or proof",
+  "promotion": "WITHHELD",
+  "standing_conditional_index": 202,
+  "sources": {
+    "archive": "CR-INT-T1D-BQ-reproducibility.zip",
+    "archive_sha256": "214242be17ed53736fbd624312b11addab1a908961c56c958cfd063a9098402a",
+    "bq_action_sha256": "8d5442f03fb67a51f968925110d64ffa365b9a56ba2b3136e2be9467a2705d75",
+    "bn_energy_sha256": "11f2e6aadec7f1997366b50a081bd49e80a4f368b478c41bbec740d629190efa",
+    "corrector_sha256": "e7973152082e96310e427b8983abf0cd6c901a65c9065dd4d603a771839b2140"
+  },
+  "comparison": {
+    "rows": 256,
+    "m_first": 1,
+    "m_last": 511,
+    "lifts": 155,
+    "entries": 39680,
+    "R": 100000.0,
+    "max_abs_difference": 2.51906895976442e-08,
+    "median_abs_difference": 2.748217686407428e-10,
+    "max_abs_entry": 7.977075540459054,
+    "tolerance": 1e-07,
+    "wrong_normalization_max_difference": {
+      "log_2pi": 0.9802581434554908,
+      "primes_halved": 2.387756960137639
+    },
+    "seconds": 168.7
+  },
+  "remaining": [
+    "corrector coefficient solves and right-inverse residuals (replayed exactly by R4.41-R4.43) on these rows",
+    "rows outside the tested tiles; directed (not floating) independent enclosure",
+    "finite action, tails, terminal transport; exceptional-sector reduction 240 to 202 and Lean"
+  ]
+}
