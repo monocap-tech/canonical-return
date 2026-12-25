@@ -15,7 +15,7 @@ native-checks modules that import Short, with the same named axiom audit
 (only propext, Classical.choice, Quot.sound; no sorry/admit/axiom/native_decide).
 No module is replaced by a placeholder; any failure stops the run.
 """
-import json,shutil,subprocess,sys,time
+import json,re,shutil,subprocess,sys,time
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import bulk_trig_ci as T
@@ -47,7 +47,11 @@ for mod,count in list(CLOSURE.items())+list(NATIVE.items()):
         for line in log.splitlines():
             if "depends on axioms" in line or "does not depend on any axioms" in line:print("  ",line)
     if result[mod]["status"]!="PASS":
-        print("LOG TAIL",mod);print(log[-12000:],flush=True);ok=False;break
+        print("ERRORS",mod);keep=False
+        for line in log.splitlines():
+            if re.match(r"^\S+\.lean:\d+:\d+: ",line):keep=": error" in line
+            if keep:print("  "+line)
+        sys.stdout.flush();ok=False;break
 for x in ("lean-toolchain","lake-manifest.json"):shutil.copy(wl/x,out)
 shutil.copy(F/"native_short_import_ci.py",out)
 head=subprocess.run(["git","rev-parse","HEAD"],cwd=wl,capture_output=True,text=True).stdout.strip()

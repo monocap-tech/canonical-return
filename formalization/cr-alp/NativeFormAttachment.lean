@@ -63,23 +63,36 @@ variable (F : Frame)
 
 theorem proj_gram (i j : Fin F.n) :
     Bs F (projEl F i) (projEl F j) = hproj046 F.even (F.idx i) (F.idx j) := by
-  have hl : ∀ k, lowEl F k = gen F (Sum.inl (Sum.inl k)) := fun k => rfl
-  have hp : poleEl F = gen F (Sum.inr ()) := rfl
   have hci := c_mode F (F.idx i) (F.idx_par i)
   have hcj := c_mode F (F.idx j) (F.idx_par j)
   have hB := Bp_eq F
-  have hBpos : 0 < CRALP.PoleGamma.Bm F.even := by rw [← hB]; exact Bp_pos F
-  have hB0 : CRALP.PoleGamma.Bm F.even ≠ 0 := hBpos.ne'
-  unfold projEl
-  rw [hl i, hl j, hp]
-  simp only [map_sub, map_smul, LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul,
-    gram_B]
-  simp only [lab, Sum.elim_inl, Sum.elim_inr]
-  rw [hci, hcj, hB]
+  have hB0 : CRALP.PoleGamma.Bm F.even ≠ 0 := by rw [← hB]; exact (Bp_pos F).ne'
+  have g : ∀ g h : Gen F, Bs F (gen F g) (gen F h) = bE F.even (lab F g) (lab F h) :=
+    gram_B F
+  have e1 : Bs F (projEl F i) (projEl F j)
+      = (Bs F (lowEl F i) (lowEl F j) - (c F (F.idx j) / Bp F) * Bs F (lowEl F i) (poleEl F))
+        - (c F (F.idx i) / Bp F) * (Bs F (poleEl F) (lowEl F j)
+          - (c F (F.idx j) / Bp F) * Bs F (poleEl F) (poleEl F)) := by
+    unfold projEl
+    simp only [map_sub, map_smul, LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul]
+  have e2 : Bs F (lowEl F i) (lowEl F j) = bE F.even (some (F.idx i)) (some (F.idx j)) :=
+    g (Sum.inl (Sum.inl i)) (Sum.inl (Sum.inl j))
+  have e3 : Bs F (lowEl F i) (poleEl F) = bMP F.even (F.idx i) :=
+    g (Sum.inl (Sum.inl i)) (Sum.inr ())
+  have e4 : Bs F (poleEl F) (lowEl F j) = bMP F.even (F.idx j) :=
+    g (Sum.inr ()) (Sum.inl (Sum.inl j))
+  have e5 : Bs F (poleEl F) (poleEl F) = bPP F.even := g (Sum.inr ()) (Sum.inr ())
+  rw [e1, e2, e3, e4, e5, hci, hcj, hB]
   unfold hproj046 hss046 hb046 hbb046
-  simp only [bE]
-  field_simp
-  ring
+  have hb1 : bE F.even (some (F.idx j)) none = bMP F.even (F.idx j) := rfl
+  have hb2 : bE F.even (some (F.idx i)) none = bMP F.even (F.idx i) := rfl
+  have hb3 : bE F.even none none = bPP F.even := rfl
+  rw [hb1, hb2, hb3]
+  have hα : CRALP.GammaEntries.cm F.even (F.idx i) / CRALP.PoleGamma.Bm F.even
+      * CRALP.PoleGamma.Bm F.even = CRALP.GammaEntries.cm F.even (F.idx i) :=
+    div_mul_cancel₀ _ hB0
+  linear_combination (2 * CRALP.Entries.sg F.even * CRALP.GammaEntries.cm F.even (F.idx j)
+    * ((CRALP.PoleGamma.Bm F.even)⁻¹ * CRALP.PoleGamma.Bm F.even - 1)) * hα
 
 theorem basis_gram (p : Fin F.n) (hc : c F (F.idx p) ≠ 0) (i j : Fin F.n) :
     Bs F (basis049 F p i) (basis049 F p j)
@@ -114,6 +127,7 @@ theorem column_gram (x y : Fin F.n → ℝ) (p : Fin F.n) :
   rw [aq2Physical_eq_basis049, aq2Physical_eq_basis049]
   simp only [map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply, smul_eq_mul,
     Finset.mul_sum]
+  rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   ring
 
