@@ -66,12 +66,13 @@ jobs:
         with:
           path: wl/.lake/build
           key: cr-alp-native-short-5a9e4d57-v1
-      - name: Build pinned RETURN modules
+      - name: Build RETURN modules and stage RETURN109-L with its own audit (as T032)
         shell: bash
         working-directory: wl
         run: |
           set -euo pipefail
           lake build WeilDefect.MasterReturn.LogCarrierBoundedAnalysis
+          python3 "$RUNNER_TEMP/return109l/audit_l.py" "$RUNNER_TEMP/return109l" return109l-evidence | tail -40
           lake build WeilDefect.Arithmetic.ActualZetaArchimedeanCoordinates
       - uses: actions/cache/save@v4
         continue-on-error: true

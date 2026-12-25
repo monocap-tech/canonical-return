@@ -46,7 +46,8 @@ for mod,count in list(CLOSURE.items())+list(NATIVE.items()):
     if mod in NATIVE:
         for line in log.splitlines():
             if "depends on axioms" in line or "does not depend on any axioms" in line:print("  ",line)
-    if result[mod]["status"]!="PASS":ok=False;break
+    if result[mod]["status"]!="PASS":
+        print("LOG TAIL",mod);print(log[-12000:],flush=True);ok=False;break
 for x in ("lean-toolchain","lake-manifest.json"):shutil.copy(wl/x,out)
 shutil.copy(F/"native_short_import_ci.py",out)
 head=subprocess.run(["git","rev-parse","HEAD"],cwd=wl,capture_output=True,text=True).stdout.strip()
