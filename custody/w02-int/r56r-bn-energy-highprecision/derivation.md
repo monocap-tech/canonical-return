@@ -1,0 +1,9 @@
+# R5.6r — BN signed energy intervals at the precision BO's normalizer needs
+
+Parent R5.6q c9de0537/31bebae7 (native run 51840244243): BN's complete signed Neumann energy on the pole-null extension lifts equals the Weil line form within 1e-8 in every entry.
+
+BO's joint lifts and energy congruence (bo_normalize.py; replayed literally by R4.38-R4.40) take the BN intervals as the true energy. BO's normalizer has Frobenius norm up to about 1.8e28 even and 7.1e28 odd, so its acceptance error eta*||Z||_F^2 relies on interval radii near 1e-73. A 1e-8 check cannot reach that scale, and R4.39 regenerated the intervals with the same bn_energy.py, so R4.38 recorded "independent BN signed-energy enclosure acceptance" as open.
+
+Test: evaluate BN's formula (AF Neumann identity: Re psi(1/4+iw/2)-log pi diagonal mass terms, nonexponential divided differences of w^2 S(w) with S(w)=Im psi(1/4+iw/2)/(2w) and S(0)=psi_1(1/4)/4, the 24 signed arithmetic matrices with weights log p/sqrt n, the pole-null congruence with r_i=(1/4+w_p^2)/(1/4+w_i^2), and the signed exponential image terms for k=1..89) at 140 decimal digits with mpmath's own digamma, trigamma, logarithm, trigonometric and exponential functions, independently of bn_energy.py's Euler–Maclaurin, Machin and Taylor interval code. Check every lower-triangle entry (10011 even, 9730 odd) against the archived 10^-110 directed interval. As a discrimination test, the same values without the exponential image terms, or with log 2pi in place of log pi, must land outside almost all intervals.
+
+Scope: high-precision floating falsification of the BN enclosure, not itself a directed enclosure and not a proof of the AF Neumann identity (which R5.6q tested at 1e-8 against the line form). Together with R4.39/R4.40 it supports the BO normalization input. Correctors, finite action, tails, terminal transport, the 240-to-202 reduction and Lean remain open. No promotion; standing conditional index <=202.
