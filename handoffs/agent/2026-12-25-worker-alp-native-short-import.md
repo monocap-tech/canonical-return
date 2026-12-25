@@ -3,7 +3,7 @@
 - item: CR-ALP native checks closure (owner asked for this lane on 2026-12-25 17:51 UTC, in parallel with IV106)
 - branch: formalization/cr-alp-native-checks-closure
 - status: OPEN (next step below)
-- finished_utc: 2026-12-25T20:58:40Z (third step; earlier steps 18:38:22Z, 19:27:27Z)
+- finished_utc: 2026-12-25T22:00:08Z (fourth step; earlier steps 18:38:22Z, 19:27:27Z, 20:58:40Z)
 - claimed_utc: 2026-12-25T17:56:58Z
 - base head: e5ac62ed3552094fd21ee73ab9d0bf6a9cbd7c42 (2026-12-22 18:29 PST)
 
@@ -104,3 +104,21 @@ Unchecked: that 046's interval numbers enclose hss046/hb046/hbb046.
 next_permitted_operation: Lean interval enclosure of hss046/hb046/hbb046 for the
 85 low modes (reuse the DigammaBound, bulk trig/log/psi receivers), then the
 049 energy congruence in Lean. Checks/PSD HALTED.
+
+## Step 4 (owner asked 2026-12-25 21:04 UTC: "All four", item 4 = numeric enclosure)
+
+Milestone 1 of the enclosure. Kernel run 51852235475 at source de0f3bd:
+NATIVE_SHORT_IMPORT_PASS. Checked in Lean; job log and named axiom report read;
+standard axioms only; no sorryAx. Failed runs: 51848590560, 51850329242.
+Receipt: formalization/cr-alp/RESOLVENT_ENCLOSURE_KERNEL_RECEIPT_20261225.md.
+
+Exact statements obtained (INDEPENDENT of GRH): for every real u and grid box U
+with 0 <= U.lo enclosing u, esBox U encloses GammaEntries.Es u and e2sBox U
+encloses GammaEntries.E2s u (256 rows plus proved 10^-340 tail; q box from the
+exponential series).
+
+Unchecked: no frequency box has been evaluated in Lean yet.
+
+next_permitted_operation: v_j boxes from the pi box, then digamma (Rs, R2s,
+gammaBracket) and prime boxes at j = 1..85 (regenerate the Nov 28-29 accepted
+modules or build them generically), then assemble hss046 boxes. Checks/PSD HALTED.
