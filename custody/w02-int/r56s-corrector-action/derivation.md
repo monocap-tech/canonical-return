@@ -1,0 +1,9 @@
+# R5.6s — Corrector rows: BQ signed action against the Weil line form
+
+Parents R5.6q (BN signed energy = Weil line form within 1e-8) and R5.6r (BN intervals hold at 140 digits).
+
+The corrector, receiver and head stages (R4.41-R4.44, BQ/BU/BY/BZ/CA) solve and certify exact rational systems whose rows are the signed rectangular action produced by bq_action.py: for orthonormal Neumann rows e_m/sqrt(mass_m), m of the lift parity, and the pole-null lifts v_i = e_{n_i} - r_i e_p of the corrector archive, the row entry is R_mi + (X T)_mi, where R holds the nonexponential divided differences (fast Euler–Maclaurin digamma for m>256, interval complex phase recurrence reseeded every 32 rows) and X T the factored exponential image terms k=1..39. R4.41-R4.43 replayed those systems exactly on the frozen rows; no record compares the rows themselves with the source form.
+
+Test: execute the pinned bq_action.py (authenticated through custody/ce/evidence/archive-sha256.tsv: BU archive even, BQ archive odd) on one 256-row tile, capture its interval centers of R, X and T before the corrector coefficients are applied, and compare every entry of R + X T with q0(e_m/sqrt(mass_m), v_i) computed on the line (Plancherel Re psi(1/4+ir/2) - log pi integral to height R with closed-form transforms and the analytic 1/r^2 tail, minus the 24 translation pairings). Tiles: m from 0/1 (direct digamma) and from 4000/4001 (fast digamma and recurrence). Accept if every entry agrees within 1e-7 and log 2pi or halved primes miss by more than 1e-3.
+
+Scope: floating-point falsification test of the evaluator on two tiles per parity, not every row up to the 65536 cutoff, not a directed enclosure, and not a re-check of the corrector solves themselves (already exact replays). Action and tail acceptance (R4.45), terminal transport (R4.46c), the 240-to-202 reduction and Lean remain open. No promotion; standing conditional index <=202.
