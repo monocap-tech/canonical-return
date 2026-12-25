@@ -3,7 +3,7 @@
 - item: CR-ALP native checks closure (owner asked for this lane on 2026-12-25 17:51 UTC, in parallel with IV106)
 - branch: formalization/cr-alp-native-checks-closure
 - status: OPEN (next step below)
-- finished_utc: 2026-12-25T18:38:22Z
+- finished_utc: 2026-12-25T19:27:27Z (second step; first step 18:38:22Z)
 - claimed_utc: 2026-12-25T17:56:58Z
 - base head: e5ac62ed3552094fd21ee73ab9d0bf6a9cbd7c42 (2026-12-22 18:29 PST)
 
@@ -59,3 +59,26 @@ Unchecked: artifact bytes (download host blocked); CR-ALP-049 row semantics.
 next_permitted_operation: identify the CR-ALP-049 physical row functionals and
 prove raw_entry_attachment, or an entrywise one-sided enclosure, against
 Short.projEl (blocker stop item 3). Checks/PSD stay HALTED.
+
+## Step 2 (owner asked 2026-12-25 18:39 UTC: "Start row matching")
+
+Kernel runs 51831662895 (pinned Short closure, 30 modules PASS) and 51831663014
+(Mathlib only), source b509f14. Checked in Lean; job logs and named axiom
+reports read; standard axioms only; no sorryAx. Receipt:
+formalization/cr-alp/NATIVE_ROW_ATTACHMENT_KERNEL_RECEIPT_20261225.md.
+
+Finding: CR-ALP-049 V is a coefficient matrix in 046's pivoted pole-null basis
+(w_j = e_j - (c_j/c_k) e_k, u_k = e_k - (c_k/B) b), saved order [k+2,...,k] with
+the pivot last. The Dec 22 candidate row_i(projEl F p) = V049[i,p] is withdrawn.
+
+Exact statements obtained (INDEPENDENT of GRH):
+- source_column_even/odd: aq2Physical F (x o finRotate^-1) 0
+  = sum_q x q * basis049 F 0 (finRotate q), basis049 built from Short.lowEl,
+  Short.poleEl, Short.c, Short.Bp.
+- column_moment_null_even/odd: for all x, m F (aq2Physical F x 0) = 0, no hypothesis.
+- transformed_column: Vt = V*perm*LDL columns are LDL combinations of V columns.
+
+Unchecked: whether 046 interval H encloses the literal form on basis049.
+
+next_permitted_operation: attach 046 H entries (Hss, Hb, Hbb, convert) to the
+Lean closed-form Assemble.Bs on basis049, entrywise enclosure. Checks/PSD HALTED.
