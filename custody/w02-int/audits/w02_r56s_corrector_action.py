@@ -72,7 +72,11 @@ try:
         'max_abs_difference':float(np.abs(d).max()),'median_abs_difference':float(np.median(np.abs(d))),'max_abs_entry':float(np.abs(act).max()),
         'tolerance':TOL,'wrong_normalization_max_difference':wrong,'seconds':round(time.time()-t,1)}
     save()
-    assert np.abs(d).max()<TOL and all(v>1e-3 for v in wrong.values())
+    # The log 2pi shift moves q0 by -log2 <e_m/sqrt(mass_m), v_i>; on tiles where no row index meets a lift index
+    # that Gram block is zero, so the test is only informative where the block is nonzero.
+    gmax=float(np.abs(G).max());res['comparison']['gram_block_max']=gmax
+    checks=['primes_halved']+(['log_2pi'] if gmax>1e-3 else []);res['comparison']['discrimination_checks']=checks;save()
+    assert np.abs(d).max()<TOL and all(wrong[k]>1e-3 for k in checks)
     res['status']='PASS_BQ_SIGNED_ACTION_ROWS_MATCH_WEIL_LINE_FORM'
     res['remaining']=['corrector coefficient solves and right-inverse residuals (replayed exactly by R4.41-R4.43) on these rows','rows outside the tested tiles; directed (not floating) independent enclosure','finite action, tails, terminal transport; exceptional-sector reduction 240 to 202 and Lean']
     save()

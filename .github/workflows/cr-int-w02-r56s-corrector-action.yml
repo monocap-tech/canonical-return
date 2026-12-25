@@ -1,4 +1,5 @@
 name: CR-INT R5.6s corrector action
+# attempt 2: discrimination check applies log 2pi only where the Gram block is nonzero
 on:
   push:
     branches: [research/cr-int-w02-r56b-executed-source-range]
