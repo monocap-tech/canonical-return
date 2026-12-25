@@ -47,12 +47,20 @@ jobs:
       - name: Publish parity evidence
         if: always()
         run: |
+          # Publish to the lane branch, as R5.6m does. A new per-run branch was refused
+          # (workflows-scope check timed out on ref creation, run 50698120061).
+          # Parity jobs run in parallel and write disjoint folders, so rebase and retry.
           p=custody/w02-int/r56n-vy-action-attachment/${{ matrix.parity }}
+          lane=research/cr-int-w02-r56b-executed-source-range
           test -f "$p/result.json"
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          branch="research/cr-int-w02-r56n-vy-action-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${{ matrix.parity }}"
-          git switch -c "$branch"
           git add --sparse -f "$p"
-          git commit -m "R5.6n VY action evidence ${{ matrix.parity }}"
-          git push origin "HEAD:refs/heads/$branch"
+          git commit -m "R5.6n VY action evidence ${{ matrix.parity }} run ${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          for i in 1 2 3 4 5 6; do
+            git fetch --no-tags --depth=50 origin "+refs/heads/$lane:refs/remotes/origin/$lane"
+            if git rebase "origin/$lane" && git push origin "HEAD:refs/heads/$lane"; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i*10))
+          done
+          exit 1

@@ -19,7 +19,9 @@ def sha(path):
 def get(c,path):
     if subprocess.run(['git','cat-file','-e',c+'^{commit}'],capture_output=True).returncode:
         subprocess.run(['git','fetch','--no-tags','--depth=1','origin',c],check=True)
-    return subprocess.check_output(['git','show',c+':'+str(path)])
+    # git show needs a repository-relative path; an absolute runner path is not a tree path.
+    rel=Path(path).resolve().relative_to(root.resolve()).as_posix()
+    return subprocess.check_output(['git','show',c+':'+rel])
 def arc(name,pin,tmp):
     parts=sorted((root/'custody/T1D-archives/parts'/name).glob('part-*.bin'));assert parts
     if len(pin)==40:
