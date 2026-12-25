@@ -1,0 +1,25 @@
+{
+  "status": "PASS_BN_ENERGY_INTERVALS_CONTAIN_INDEPENDENT_HIGH_PRECISION_VALUES",
+  "parity": "even",
+  "scope": "BN signed Neumann energy intervals vs independent 140-digit evaluation",
+  "grade": "high-precision floating falsification test; not a directed enclosure or proof",
+  "promotion": "WITHHELD",
+  "standing_conditional_index": 202,
+  "comparison": {
+    "lifts": 141,
+    "entries_checked": 10011,
+    "inside": 10011,
+    "min_margin_fraction": 0.4985073749567696,
+    "archived_max_width": "3.4532382192369388750939557456526632584e-73",
+    "dps": 140,
+    "exp_terms": 89,
+    "without_exponential_terms_inside": 0,
+    "log_2pi_inside": 0,
+    "seconds": 7.4
+  },
+  "remaining": [
+    "directed (not floating) independent enclosure; proof of the AF Neumann identity (tested at 1e-8 by R5.6q)",
+    "BO congruence normalization already replayed literally by R4.39/R4.40 on these intervals; corrector, action, tail and transport links",
+    "exceptional-sector reduction 240 to 202 and Lean"
+  ]
+}
