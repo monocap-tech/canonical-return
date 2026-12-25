@@ -61,6 +61,22 @@ noncomputable def conv046 {n : ℕ} (X : Fin n → Fin n → ℝ) (lam : Fin n �
 
 variable (F : Frame)
 
+lemma bsub1 (x y z : paritySub D F.s) : Bs F (x - y) z = Bs F x z - Bs F y z := by
+  have h : Bs F (x - y) = Bs F x - Bs F y := LinearMap.map_sub (Bs F) x y
+  rw [h]
+  rfl
+
+lemma bsub2 (x y z : paritySub D F.s) : Bs F x (y - z) = Bs F x y - Bs F x z :=
+  LinearMap.map_sub (Bs F x) y z
+
+lemma bsmul1 (r : ℝ) (x z : paritySub D F.s) : Bs F (r • x) z = r * Bs F x z := by
+  have h : Bs F (r • x) = r • Bs F x := LinearMap.map_smul (Bs F) r x
+  rw [h]
+  rfl
+
+lemma bsmul2 (r : ℝ) (x z : paritySub D F.s) : Bs F x (r • z) = r * Bs F x z :=
+  LinearMap.map_smul (Bs F x) r z
+
 theorem proj_gram (i j : Fin F.n) :
     Bs F (projEl F i) (projEl F j) = hproj046 F.even (F.idx i) (F.idx j) := by
   have hci := c_mode F (F.idx i) (F.idx_par i)
@@ -74,7 +90,8 @@ theorem proj_gram (i j : Fin F.n) :
         - (c F (F.idx i) / Bp F) * (Bs F (poleEl F) (lowEl F j)
           - (c F (F.idx j) / Bp F) * Bs F (poleEl F) (poleEl F)) := by
     unfold projEl
-    simp only [map_sub, map_smul, LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul]
+    simp only [bsub1, bsub2, bsmul1, bsmul2]
+    ring
   have e2 : Bs F (lowEl F i) (lowEl F j) = bE F.even (some (F.idx i)) (some (F.idx j)) :=
     g (Sum.inl (Sum.inl i)) (Sum.inl (Sum.inl j))
   have e3 : Bs F (lowEl F i) (poleEl F) = bMP F.even (F.idx i) :=
@@ -104,21 +121,21 @@ theorem basis_gram (p : Fin F.n) (hc : c F (F.idx p) ≠ 0) (i j : Fin F.n) :
   · subst hi
     subst hj
     simp only [eq_self_iff_true, if_true, if_false, ne_eq, not_true_eq_false, not_false_eq_true,
-      and_true, true_and, and_false, false_and, and_self, sub_zero, add_zero, map_sub, map_smul,
-      LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul, proj_gram]
+      and_true, true_and, and_false, false_and, and_self, sub_zero, add_zero, bsub1, bsub2,
+      bsmul1, bsmul2, proj_gram]
   · subst hi
     simp only [hj, eq_self_iff_true, if_true, if_false, ne_eq, not_true_eq_false, not_false_eq_true,
-      and_true, true_and, and_false, false_and, and_self, sub_zero, add_zero, map_sub, map_smul,
-      LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul, proj_gram]
+      and_true, true_and, and_false, false_and, and_self, sub_zero, add_zero, bsub1, bsub2,
+      bsmul1, bsmul2, proj_gram]
     ring
   · subst hj
     simp only [hi, eq_self_iff_true, if_true, if_false, ne_eq, not_true_eq_false, not_false_eq_true,
-      and_true, true_and, and_false, false_and, and_self, sub_zero, add_zero, map_sub, map_smul,
-      LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul, proj_gram]
+      and_true, true_and, and_false, false_and, and_self, sub_zero, add_zero, bsub1, bsub2,
+      bsmul1, bsmul2, proj_gram]
     ring
   · simp only [hi, hj, eq_self_iff_true, if_true, if_false, ne_eq, not_true_eq_false, not_false_eq_true,
-      and_true, true_and, and_false, false_and, and_self, sub_zero, add_zero, map_sub, map_smul,
-      LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul, proj_gram]
+      and_true, true_and, and_false, false_and, and_self, sub_zero, add_zero, bsub1, bsub2,
+      bsmul1, bsmul2, proj_gram]
     ring
 
 theorem column_gram (x y : Fin F.n → ℝ) (p : Fin F.n) :
