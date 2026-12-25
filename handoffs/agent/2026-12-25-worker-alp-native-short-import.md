@@ -3,7 +3,7 @@
 - item: CR-ALP native checks closure (owner asked for this lane on 2026-12-25 17:51 UTC, in parallel with IV106)
 - branch: formalization/cr-alp-native-checks-closure
 - status: OPEN (next step below)
-- finished_utc: 2026-12-25T19:27:27Z (second step; first step 18:38:22Z)
+- finished_utc: 2026-12-25T20:58:40Z (third step; earlier steps 18:38:22Z, 19:27:27Z)
 - claimed_utc: 2026-12-25T17:56:58Z
 - base head: e5ac62ed3552094fd21ee73ab9d0bf6a9cbd7c42 (2026-12-22 18:29 PST)
 
@@ -82,3 +82,25 @@ Unchecked: whether 046 interval H encloses the literal form on basis049.
 
 next_permitted_operation: attach 046 H entries (Hss, Hb, Hbb, convert) to the
 Lean closed-form Assemble.Bs on basis049, entrywise enclosure. Checks/PSD HALTED.
+
+## Step 3 (owner asked 2026-12-25 19:55 UTC: "Start H attachment")
+
+Kernel run 51845447318 at source 3dffac2: NATIVE_SHORT_IMPORT_PASS, 31 modules.
+Checked in Lean; job log and named axiom report read; standard axioms only; no
+sorryAx. Failed runs on the way: 51840050598, 51842104074, 51843984801 (proof
+script errors). Receipt:
+formalization/cr-alp/NATIVE_FORM_ATTACHMENT_KERNEL_RECEIPT_20261225.md.
+
+Finding: 046's Hss/Hb/Hbb are Lean's literal entries bD/bN, bMP, bPP minus the
+pole rank-one term 2 sg m(f) m(g), which vanishes on 046's pole-null basis.
+
+Exact statements obtained (INDEPENDENT of GRH):
+- proj_gram: Bs F (projEl i) (projEl j) = hproj046 (idx i) (idx j).
+- column_gram_even/odd: Bs F (aq2Physical x) (aq2Physical y) = sum x_i y_j
+  conv046(hproj046)_{ij}, no hypothesis.
+
+Unchecked: that 046's interval numbers enclose hss046/hb046/hbb046.
+
+next_permitted_operation: Lean interval enclosure of hss046/hb046/hbb046 for the
+85 low modes (reuse the DigammaBound, bulk trig/log/psi receivers), then the
+049 energy congruence in Lean. Checks/PSD HALTED.
