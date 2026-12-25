@@ -1,12 +1,8 @@
 name: CR-ALP first coordinate correspondence Lean kernel
 
+# Superseded 2026-12-25 by cr-alp-native-short-import-kernel.yml: this single-module
+# project cannot see Short (run 51108983056, unknown module prefix 'Short').
 on:
-  push:
-    branches:
-      - formalization/cr-alp-native-checks-closure
-    paths:
-      - formalization/cr-alp/NativeCoordinateBridge.lean
-      - .github/workflows/cr-alp-coordinate-bridge-kernel.yml
   workflow_dispatch:
 
 permissions:

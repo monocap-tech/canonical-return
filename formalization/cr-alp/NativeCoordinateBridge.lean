@@ -14,7 +14,7 @@ a native Lean physical coordinate. No PSD result follows from this file.
 
 namespace CRALP.NativeCoordinateBridge
 
-open Finset CRALP.Attachment CRALP.Short
+open Finset CRALP.Assembly CRALP.Attachment CRALP.Short
 
 variable (F : Frame)
 variable (perm : Equiv.Perm (Fin F.n))

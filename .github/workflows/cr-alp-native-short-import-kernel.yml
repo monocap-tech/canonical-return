@@ -7,6 +7,9 @@ on:
     paths:
       - .github/workflows/cr-alp-native-short-import-kernel.yml
       - formalization/cr-alp/native_short_import_ci.py
+      - formalization/cr-alp/NativePivotCoordinate.lean
+      - formalization/cr-alp/NativeCoordinateBridge.lean
+      - formalization/cr-alp/NativePhysicalPivot.lean
   workflow_dispatch:
 permissions:
   contents: read

@@ -15,7 +15,7 @@ does not manufacture any missing 049 entry enclosure, and proves no PSD.
 
 namespace CRALP.NativePhysicalPivot
 
-open CRALP.Attachment CRALP.Short CRALP.NativePivotCoordinate
+open CRALP.Assembly CRALP.Attachment CRALP.Short CRALP.NativePivotCoordinate
 
 variable (F : Frame)
 
