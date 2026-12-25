@@ -1,0 +1,34 @@
+{
+  "status": "FAILED",
+  "parity": "even",
+  "tile_start": 4000,
+  "scope": "BQ rectangular signed action rows vs the Weil line form",
+  "grade": "floating-point falsification test; not an enclosure or proof",
+  "promotion": "WITHHELD",
+  "standing_conditional_index": 202,
+  "sources": {
+    "archive": "CR-INT-T1D-BU-reproducibility.zip",
+    "archive_sha256": "55ab94bd18a384b019fd66d0de0989076b0a1a726556469db1418fab93800bb2",
+    "bq_action_sha256": "8d5442f03fb67a51f968925110d64ffa365b9a56ba2b3136e2be9467a2705d75",
+    "bn_energy_sha256": "11f2e6aadec7f1997366b50a081bd49e80a4f368b478c41bbec740d629190efa",
+    "corrector_sha256": "6c524bf3c5f36bc8b41815e4ab3c5fbeefeb34a34525e0097234ac02c705ff10"
+  },
+  "comparison": {
+    "rows": 256,
+    "m_first": 4000,
+    "m_last": 4510,
+    "lifts": 157,
+    "entries": 40192,
+    "R": 400000.0,
+    "max_abs_difference": 7.74164237490188e-10,
+    "median_abs_difference": 3.131794531823981e-10,
+    "max_abs_entry": 0.4326346693330484,
+    "tolerance": 1e-07,
+    "wrong_normalization_max_difference": {
+      "log_2pi": 7.718290364670865e-10,
+      "primes_halved": 0.2164058996198511
+    },
+    "seconds": 488.4
+  },
+  "error": "AssertionError()"
+}
