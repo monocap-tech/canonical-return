@@ -150,7 +150,7 @@ theorem eBox_lo_pos : 0 < eBox.lo := by
     simp [elo, fl, expNum, expDen]
   have hs : elo 0 ≤ ∑ i ∈ range 400, elo i :=
     Finset.single_le_sum (fun i _ => elo_nonneg i) (Finset.mem_range.mpr (by norm_num))
-  have h1 : (1 : ℤ) < logScale := by unfold logScale; norm_num
+  have h1 : (1 : ℤ) < logScale := by unfold logScale; decide
   show 0 < (∑ i ∈ range 400, elo i) - 1
   linarith
 
@@ -174,7 +174,10 @@ def qp : ℕ → Grid
 
 theorem qp_encl (m : ℕ) : Encl (qp m) (q ^ (4*m+1)) := by
   induction m with
-  | zero => simpa using qBox_encl
+  | zero =>
+    show Encl qBox (q ^ (4*0+1))
+    rw [show 4*0+1 = 1 from rfl, pow_one]
+    exact qBox_encl
   | succ m ih =>
     have h := gmulSound ih (gmulSound (gmulSound qBox_encl qBox_encl)
       (gmulSound qBox_encl qBox_encl))
@@ -182,9 +185,9 @@ theorem qp_encl (m : ℕ) : Encl (qp m) (q ^ (4*m+1)) := by
     rw [e] at h
     exact h
 
-theorem scale16 : logScale / 16 * 16 = logScale := by unfold logScale; norm_num
+theorem scale16 : logScale / 16 * 16 = logScale := by unfold logScale; decide
 
-theorem scale16_pos : 0 < logScale / 16 := by unfold logScale; norm_num
+theorem scale16_pos : 0 < logScale / 16 := by unfold logScale; decide
 
 /-- `bm m ^ 2 = (4m+1)^2/16`, exactly on the grid. -/
 def bmsq (m : ℕ) : Grid :=
@@ -193,14 +196,14 @@ def bmsq (m : ℕ) : Grid :=
 theorem bmsq_encl (m : ℕ) : Encl (bmsq m) (bm m ^ 2) := by
   have hT : ((logScale / 16 : ℤ) : ℝ) * 16 = (logScale : ℝ) := by exact_mod_cast scale16
   have hT0 : ((logScale / 16 : ℤ) : ℝ) ≠ 0 := by exact_mod_cast scale16_pos.ne'
-  have hv : val (((4*(m:ℤ)+1)^2) * (logScale/16)) = bm m ^ 2 := by
-    unfold val bm
+  have hv : GridTrace.val (((4*(m:ℤ)+1)^2) * (logScale/16)) = bm m ^ 2 := by
+    unfold GridTrace.val bm
     rw [← hT]
     push_cast
     field_simp
     ring
-  show val (((4*(m:ℤ)+1)^2) * (logScale/16)) ≤ bm m ^ 2
-    ∧ bm m ^ 2 ≤ val (((4*(m:ℤ)+1)^2) * (logScale/16))
+  show GridTrace.val (((4*(m:ℤ)+1)^2) * (logScale/16)) ≤ bm m ^ 2
+    ∧ bm m ^ 2 ≤ GridTrace.val (((4*(m:ℤ)+1)^2) * (logScale/16))
   rw [hv]
   exact ⟨le_rfl, le_rfl⟩
 
@@ -253,7 +256,7 @@ theorem split (c : ℕ → ℝ) (hc : ∀ m, |c m| ≤ 100) :
   have hs' : Summable (fun m => q ^ (4*m+1) * c m) :=
     (summable_nat_add_iff (f := fun m => q ^ (4*m+1) * c m) 256).mp hs
   refine ⟨∑' m, q ^ (4*(m+256)+1) * c (m+256), ht, ?_⟩
-  exact (sum_add_tsum_nat_add 256 hs').symm
+  exact (hs'.sum_add_tsum_nat_add 256).symm
 
 theorem es_split (u : ℝ) :
     ∃ t : ℝ, |t| ≤ 1/10^340 ∧
@@ -298,11 +301,11 @@ theorem e2s_split (u : ℝ) :
 def tailBox : Grid := ⟨-1, 1⟩
 
 theorem tailBox_encl {t : ℝ} (ht : |t| ≤ 1/10^340) : Encl tailBox t := by
-  have e : ∀ z : ℤ, val z = (z : ℝ) / 10^340 := by
+  have e : ∀ z : ℤ, GridTrace.val z = (z : ℝ) / 10^340 := by
     intro z
-    simp [val, logScale]
+    simp [GridTrace.val, logScale]
   have h := abs_le.mp ht
-  show val (-1) ≤ t ∧ t ≤ val 1
+  show GridTrace.val (-1) ≤ t ∧ t ≤ GridTrace.val 1
   rw [e, e]
   push_cast
   constructor
