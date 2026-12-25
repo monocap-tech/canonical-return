@@ -1,0 +1,43 @@
+{
+  "status": "PASS_VY_NORMS_AND_LITERAL_POLE_ACTIONS",
+  "parity": "odd",
+  "scope": "targeted V/Y norm and literal pole action replay",
+  "promotion": "WITHHELD",
+  "standing_conditional_index": 202,
+  "source_receipt": "d16f4e8205e624c67b08996a13be08c23b95b376",
+  "grid_sha256": {
+    "az_M.npy": "f71cabcdb7b71388ae2858c6cdabcdb841fe5f6e868dc2ba80ff027a2da2b1d2",
+    "az_C.npy": "e523e1a838200db88087842942bd23e00f27e7b78ad3aa1227ec64d95e40c7da",
+    "az_H.npy": "ddd05d21e47b8b27517a7d5528d579e874baaff49e2868f0b31b3cfe7b5a0c11"
+  },
+  "V_sha256": "1b2b57a8cf54d43ebe69ad1c00eab8569253165f2446a3d7509e7bc6e7c42768",
+  "V_norm": {
+    "norm": "3856253/1048576",
+    "column_square_max": 24013885940565,
+    "row_abs_max": 16268702,
+    "column_abs_max": 22602395,
+    "gram_row_abs_max": 59482737395645,
+    "max_abs": 3471604
+  },
+  "Y_norm": {
+    "norm": "1685833/524288",
+    "column_square_max": 14212567108624,
+    "row_abs_max": 15706960,
+    "column_abs_max": 16512518,
+    "gram_row_abs_max": 45472525211524,
+    "max_abs": 3206500
+  },
+  "channels": {
+    "pole": {
+      "coordinates": 5143,
+      "literal_match": true,
+      "error_allowance": "770091787790631/5764607523034234880"
+    }
+  },
+  "action_witness_sha256": "c085f19bd8d9f500abe0480ae414f1ad15df4c07cc1e051401fd2445c006d5ad",
+  "remaining": [
+    "original BB metric and remaining dynamic paths",
+    "original signed Weil normalization and outer lift/action chain",
+    "later exceptional-sector reduction to 202 and Lean"
+  ]
+}
