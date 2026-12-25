@@ -13,6 +13,7 @@ on:
       - formalization/cr-alp/NativePivotBasis.lean
       - formalization/cr-alp/NativeRowAttachment.lean
       - formalization/cr-alp/NativeFormAttachment.lean
+      - formalization/cr-alp/ResolventEnclosure.lean
   workflow_dispatch:
 permissions:
   contents: read
@@ -97,7 +98,7 @@ jobs:
           python3 - "$OUT/receipts.json" <<'PY'
           import json,sys
           r=json.load(open(sys.argv[1]))
-          for m in ("NativePivotCoordinate","NativeCoordinateBridge","NativePhysicalPivot","NativePivotBasis","NativeRowAttachment","NativeFormAttachment"):
+          for m in ("NativePivotCoordinate","NativeCoordinateBridge","NativePhysicalPivot","NativePivotBasis","NativeRowAttachment","NativeFormAttachment","ResolventEnclosure"):
               print(m, json.dumps(r["modules"].get(m,{}).get("declarations")))
           assert r['status']=='NATIVE_SHORT_IMPORT_PASS',r['status']
           PY
