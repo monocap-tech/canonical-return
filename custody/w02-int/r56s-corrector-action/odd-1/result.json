@@ -20,15 +20,20 @@
     "lifts": 155,
     "entries": 39680,
     "R": 100000.0,
-    "max_abs_difference": 2.51906895976442e-08,
-    "median_abs_difference": 2.748217686407428e-10,
+    "max_abs_difference": 2.5190689601547328e-08,
+    "median_abs_difference": 2.7482177384491324e-10,
     "max_abs_entry": 7.977075540459054,
     "tolerance": 1e-07,
     "wrong_normalization_max_difference": {
-      "log_2pi": 0.9802581434554908,
-      "primes_halved": 2.387756960137639
+      "log_2pi": 0.9802581434554898,
+      "primes_halved": 2.3877569601376383
     },
-    "seconds": 168.7
+    "seconds": 129.0,
+    "gram_block_max": 1.4142135623748489,
+    "discrimination_checks": [
+      "primes_halved",
+      "log_2pi"
+    ]
   },
   "remaining": [
     "corrector coefficient solves and right-inverse residuals (replayed exactly by R4.41-R4.43) on these rows",
