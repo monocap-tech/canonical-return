@@ -1,0 +1,9 @@
+# R5.6o — Fresh BB carrier metric on the literal frozen carriers
+
+Parent R5.6n 9b039441 (native run 51828350336, both parities PASS_VY_NORMS_AND_LITERAL_POLE_ACTIONS). R5.4c records "actual BB metric receipt on frozen carriers" as an open source obligation: R5.3b and later stages reused the archived metric array, and the archived 960-carrier metric was assembled incrementally (BC 640 odd, later 64-carrier expansions, BI 896+64), never executed in one run on the literal carriers.
+
+1. Authenticate the BI reproducibility archive (sha256 pinned by R5.4d.4c1), the BI projected checkpoint per parity (R5.6n pin), the helper archive (BD even, BA odd, as in R5.6n) and ax_arithmetic.py (blob 1fe4d33b, the R5.4c-reviewed source). Check az_carr.npy, the archived metric (bb_metric_0.npz even, bb_metric_1.npz odd) and bb_metric_input.npz against the R4.34 manifest, and that bi_finish.py reads Klo/Khi from that metric file.
+2. Execute the pinned BI evaluate_rect once on all 960 x 960 carrier pairs with the same directed G=10^9 arithmetic and the same min/max symmetrization as BI's own new/cross modes. Its internal AX overlap assertion runs on all 921600 entries.
+3. Accept only if, for each of D, Q and K and every entry, the archived interval contains the fresh interval. Then the archived intervals that bi_finish rescaled to 2^26 and turned into the K center and etaK contain whatever the fresh enclosure contains. Record etaK from both, and byte identity per block.
+
+Scope: execution receipt for the BB metric on the frozen carriers, conditional on the R5.4c/R5.6i review of the enclosure formula (cell endpoints, product-to-sum integrals, directed frequencies) and the exact int64 arithmetic model with the source range assertions. It does not re-derive that formula, the original BB normalization, the BJ pole-vector generator, the outer lift/action chain, or the 240-to-202 exceptional-sector reduction. No promotion; standing conditional index <=202.
