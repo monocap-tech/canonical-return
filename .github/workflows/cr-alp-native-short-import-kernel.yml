@@ -1,0 +1,102 @@
+name: CR-ALP native checks Short.Frame import kernel
+# Reuses the weil-lab preparation of cr-alp-tail-wire.yml T032 (run 46350052150, NATIVE_TAIL_WIRE_PASS).
+on:
+  push:
+    branches:
+      - formalization/cr-alp-native-checks-closure
+    paths:
+      - .github/workflows/cr-alp-native-short-import-kernel.yml
+      - formalization/cr-alp/native_short_import_ci.py
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cr-alp-native-short-import
+  cancel-in-progress: false
+jobs:
+  short-import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: cr
+          fetch-depth: 1
+      - uses: actions/checkout@v4
+        with:
+          repository: monocap-tech/weil-lab
+          ref: 5a9e4d5752d7a16b60380d68a5901e7b3c01f719
+          path: wl
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Assemble the RETURN closure with its own scripts (as T032)
+        shell: bash
+        working-directory: wl
+        run: |
+          set -euo pipefail
+          test "$(git hash-object research/return109f/transport.py)" = a15351f3878a1a46600b8b22e8985f56f70420ac
+          cp -r research/return109f "$RUNNER_TEMP/return109f"
+          cp -r research/return109l "$RUNNER_TEMP/return109l"
+          test "$(git hash-object "$RUNNER_TEMP/return109l/audit_l.py")" = e665848fbd8d1141d3f67c70de7f14bc9dfb20ff
+          F="$RUNNER_TEMP/return109f"
+          python3 "$F/transport.py" research/return108w/assemble_closure.py "$F/assembled.py" "$F/plan.json"
+          python3 "$F/test_f6r.py"
+          git fetch --no-tags --depth=1 origin f2e8ec89ae4bf8687a652b299b730d6d1baa43f7 d3067677cad7a0a583ef14b5466018dfad5f0afe
+          git checkout --detach f2e8ec89ae4bf8687a652b299b730d6d1baa43f7
+          python3 "$F/assembled.py"
+      - name: Install Elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve pinned dependencies
+        shell: bash
+        working-directory: wl
+        run: |
+          set -euo pipefail
+          lake update
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          packages = json.loads(Path("lake-manifest.json").read_text())["packages"]
+          assert [p["rev"] for p in packages if p["name"] == "mathlib"] == ["5ed2965256430c3649e86755f9576b54eca72435"]
+          PY
+          grep -qx 'leanprover/lean4:v4.34.0' lean-toolchain
+          lake exe cache get
+      - uses: actions/cache/restore@v4
+        with:
+          path: wl/.lake/build
+          key: cr-alp-native-short-5a9e4d57-v1
+      - name: Build pinned RETURN modules
+        shell: bash
+        working-directory: wl
+        run: |
+          set -euo pipefail
+          lake build WeilDefect.MasterReturn.LogCarrierBoundedAnalysis
+          lake build WeilDefect.Arithmetic.ActualZetaArchimedeanCoordinates
+      - uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: wl/.lake/build
+          key: cr-alp-native-short-5a9e4d57-v1
+      - name: Compile Short closure and native-checks modules with named axiom audit
+        shell: bash
+        working-directory: cr
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/native-short-import"
+          python3 formalization/cr-alp/native_short_import_ci.py "$GITHUB_WORKSPACE/wl" "$OUT"
+          printf '%s\n' "$GITHUB_SHA" > "$OUT/source-head.txt"
+          (cd "$OUT"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          python3 - "$OUT/receipts.json" <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1]))
+          for m in ("NativePivotCoordinate","NativeCoordinateBridge","NativePhysicalPivot"):
+              print(m, json.dumps(r["modules"].get(m,{}).get("declarations")))
+          assert r['status']=='NATIVE_SHORT_IMPORT_PASS',r['status']
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cr-alp-native-short-import
+          path: ${{ runner.temp }}/native-short-import
+          if-no-files-found: warn

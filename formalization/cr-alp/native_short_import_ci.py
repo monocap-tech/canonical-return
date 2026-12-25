@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""Close the Short.Frame import gate for the native-checks modules.
+
+  native_short_import_ci.py WL OUT   (run from the canonical-return root)
+
+WL is the weil-lab checkout prepared exactly as in cr-alp-tail-wire.yml
+(T032, run 46350052150): ref 5a9e4d5752d7a16b60380d68a5901e7b3c01f719, RETURN
+closure assembled at f2e8ec89ae4bf8687a652b299b730d6d1baa43f7, and the modules
+WeilDefect.MasterReturn.LogCarrierBoundedAnalysis and
+WeilDefect.Arithmetic.ActualZetaArchimedeanCoordinates built with lake.
+
+Step 1 recompiles the 25-module Short/Checks closure in the T032 order and
+checks each source hash against the T032 receipt. Step 2 compiles the
+native-checks modules that import Short, with the same named axiom audit
+(only propext, Classical.choice, Quot.sound; no sorry/admit/axiom/native_decide).
+No module is replaced by a placeholder; any failure stops the run.
+"""
+import json,shutil,subprocess,sys,time
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import bulk_trig_ci as T
+
+F=T.F
+T032="custody/cr-alp-tail-wire/T032-run-46350052150-attempt-1/receipts.json"
+CLOSURE={"Receiver":6,"Assembly":11,"ReturnBridge":7,"Attachment":10,"DigammaBound":4,"CoefficientSeries":7,"GammaSine":5,"BoundaryBound":4,"PrimeNorm":3,"Comparator":4,"TailCore":3,"TailWire":4,"Short":8,"Reduce":5,"Entries":14,"GammaEntries":5,"PoleGamma":7,"Assemble":8,"Represent":10,"FarCoeff":5,"FarSeries":7,"FarOsc":3,"FarPole":7,"FarMatrix":3,"Checks":4}
+NATIVE={"NativePivotCoordinate":3,"NativeCoordinateBridge":2,"NativePhysicalPivot":1}
+
+wl,out=Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve()
+out.mkdir(parents=True,exist_ok=True);(out/"logs").mkdir(exist_ok=True)
+work=wl/"cralp";work.mkdir(exist_ok=True)
+pinned=json.loads(Path(T032).read_text())
+assert pinned["status"]=="NATIVE_TAIL_WIRE_PASS"
+assert list(pinned["modules"])==list(CLOSURE),"closure order differs from T032"
+result={};ok=True
+for mod,count in list(CLOSURE.items())+list(NATIVE.items()):
+    src=F/(mod+".lean")
+    if mod in CLOSURE and T.sha(src)!=pinned["modules"][mod]["source_sha256"]:
+        result[mod]={"status":"FAIL","issues":["source differs from T032 receipt"]};ok=False;print(mod,"FAIL source differs from T032");break
+    shutil.copy(src,work);shutil.copy(src,out)
+    start=time.time()
+    cmd=f'LEAN_PATH="{work}:$LEAN_PATH" timeout 40m lean -R cralp -o cralp/{mod}.olean cralp/{mod}.lean'
+    r=subprocess.run(["lake","env","bash","-c",cmd],cwd=wl,capture_output=True,text=True)
+    log=r.stdout+r.stderr;(out/"logs"/(mod+".log")).write_text(log)
+    result[mod]=dict(T.audit((work/(mod+".lean")).read_text(),log,r.returncode,count),seconds=round(time.time()-start,1),source_sha256=T.sha(src))
+    print(mod,result[mod]["status"],result[mod]["issues"][:5],flush=True)
+    if mod in NATIVE:
+        for line in log.splitlines():
+            if "depends on axioms" in line or "does not depend on any axioms" in line:print("  ",line)
+    if result[mod]["status"]!="PASS":ok=False;break
+for x in ("lean-toolchain","lake-manifest.json"):shutil.copy(wl/x,out)
+shutil.copy(F/"native_short_import_ci.py",out)
+head=subprocess.run(["git","rev-parse","HEAD"],cwd=wl,capture_output=True,text=True).stdout.strip()
+status="NATIVE_SHORT_IMPORT_PASS" if ok and all(result.get(m,{}).get("status")=="PASS" for m in list(CLOSURE)+list(NATIVE)) else "FAILED"
+(out/"receipts.json").write_text(json.dumps({"status":status,"weil_lab_head":head,"pinned_closure_receipt":T032,"modules":result,
+    "scope":"Kernel check of the genuine Short.lean import closure (TailWire, Attachment, ReturnBridge and pinned WeilDefect modules) and of the native-checks modules that import it. Conditional lemmas only: no CR-ALP-049 V entry is equated with a physical pairing, no Checks object is attached, no PSD claim. No admission."},indent=1)+"\n")
+print(status,"weil-lab HEAD",head)
