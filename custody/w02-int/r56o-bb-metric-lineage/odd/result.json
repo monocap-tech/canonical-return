@@ -1,0 +1,53 @@
+{
+  "status": "PASS_FRESH_BB_METRIC_ENCLOSED_BY_ARCHIVED",
+  "parity": "odd",
+  "scope": "fresh directed BB carrier metric on the literal frozen carriers, compared with the archived metric consumed by bi_finish",
+  "promotion": "WITHHELD",
+  "standing_conditional_index": 202,
+  "sources": {
+    "helper_archive": "BA",
+    "ax_arithmetic_blob": "1fe4d33b9cb4664ea9908363727170dd6bbd323c",
+    "bi_metric_sha256": "4d9fa26f903acc3ce83ab1e2d8da2e2272a3e20794cb1dc388225044abc864ba",
+    "bi_finish_sha256": "9c23a130e757bc0351352ef313defb81e203e4c36ab2987722d893dc57e931db",
+    "inputs_sha256": {
+      "az_carr.npy": "91eea5e3a1f72e22fab80b6a4fee8ec5d64fb6696c50df4b1e052345c2264f3c",
+      "bb_metric_1.npz": "2ab1df5463a404479d424a65194d491a8543585a94b834ca26cb1f503b6b8ec5",
+      "bb_metric_input.npz": "cf9873874d70e5552066f0b2ba9887b5a14c53dcd41ce260246ce461fd3caab2"
+    }
+  },
+  "elapsed_seconds": 83.6,
+  "blocks": {
+    "D": {
+      "entries": 921600,
+      "byte_identical": false,
+      "entries_differing": 406930,
+      "archived_contains_fresh": true,
+      "fresh_max_row_width": "109599/1000000000",
+      "archived_max_row_width": "4877/40000000"
+    },
+    "Q": {
+      "entries": 921600,
+      "byte_identical": true,
+      "entries_differing": 0,
+      "archived_contains_fresh": true,
+      "fresh_max_row_width": "19411/62500000",
+      "archived_max_row_width": "19411/62500000"
+    },
+    "K": {
+      "entries": 921600,
+      "byte_identical": false,
+      "entries_differing": 178978,
+      "archived_contains_fresh": true,
+      "fresh_max_row_width": "19549/250000000",
+      "archived_max_row_width": "78849/1000000000"
+    }
+  },
+  "etaK_archived": "3317/67108864",
+  "etaK_fresh": "3289/67108864",
+  "fresh_metric_sha256": "4c1b01f752c774e3511369fff88f2302181edc1bfc46bea02aa80868c22e6eaa",
+  "remaining": [
+    "original BB source normalization and remaining dynamic paths",
+    "original signed Weil normalization and outer lift/action chain",
+    "later exceptional-sector reduction to 202 and Lean"
+  ]
+}
