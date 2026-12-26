@@ -23,7 +23,9 @@ import bulk_trig_ci as T
 F=T.F
 T032="custody/cr-alp-tail-wire/T032-run-46350052150-attempt-1/receipts.json"
 CLOSURE={"Receiver":6,"Assembly":11,"ReturnBridge":7,"Attachment":10,"DigammaBound":4,"CoefficientSeries":7,"GammaSine":5,"BoundaryBound":4,"PrimeNorm":3,"Comparator":4,"TailCore":3,"TailWire":4,"Short":8,"Reduce":5,"Entries":14,"GammaEntries":5,"PoleGamma":7,"Assemble":8,"Represent":10,"FarCoeff":5,"FarSeries":7,"FarOsc":3,"FarPole":7,"FarMatrix":3,"Checks":4}
-NATIVE={"NativePivotCoordinate":3,"NativeCoordinateBridge":2,"NativePhysicalPivot":1,"NativePivotBasis":6,"NativeRowAttachment":16,"NativeFormAttachment":5,"AnalyticGuards":25,"DirectedInterval":14,"ElementarySeries":15,"TrigSeries":6,"DirectedEvaluation":14,"RationalTrace":7,"GridTrace":14,"ResolventEnclosure":8}
+C2="custody/cr-alp-lean-03b2b1-constant-traces/run-46099447047-attempt-1/"
+GEN={"ConstAtan5":C2,"ConstAtan239":C2,"ConstPi":C2}
+NATIVE={"NativePivotCoordinate":3,"NativeCoordinateBridge":2,"NativePhysicalPivot":1,"NativePivotBasis":6,"NativeRowAttachment":16,"NativeFormAttachment":5,"AnalyticGuards":25,"DirectedInterval":14,"ElementarySeries":15,"TrigSeries":6,"DirectedEvaluation":14,"RationalTrace":7,"GridTrace":14,"ResolventEnclosure":8,"ConstAtan5":4,"ConstAtan239":4,"ConstPi":3,"FrequencyBoxes":6}
 
 wl,out=Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve()
 out.mkdir(parents=True,exist_ok=True);(out/"logs").mkdir(exist_ok=True)
@@ -34,6 +36,10 @@ assert list(pinned["modules"])==list(CLOSURE),"closure order differs from T032"
 result={};ok=True
 for mod,count in list(CLOSURE.items())+list(NATIVE.items()):
     src=F/(mod+".lean")
+    if mod in GEN:
+        src=Path(GEN[mod])/(mod+".lean")
+        pins=dict((l.split()[1],l.split()[0]) for l in (Path(GEN[mod])/"SHA256SUMS").read_text().splitlines())
+        assert T.sha(src)==pins["./"+mod+".lean"],"custody source differs from its SHA256SUMS: "+mod
     if mod in CLOSURE and T.sha(src)!=pinned["modules"][mod]["source_sha256"]:
         result[mod]={"status":"FAIL","issues":["source differs from T032 receipt"]};ok=False;print(mod,"FAIL source differs from T032");break
     shutil.copy(src,work);shutil.copy(src,out)
