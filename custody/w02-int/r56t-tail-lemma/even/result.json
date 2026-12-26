@@ -1,0 +1,262 @@
+{
+  "status": "PASS_TAIL_LEMMA_BOUNDS_ACTUAL_ACTION_ROWS",
+  "parity": "even",
+  "scope": "structured tail lemma bound vs actual normalized action rows beyond the cutoff",
+  "grade": "high-precision floating falsification test; not an enclosure or proof",
+  "promotion": "WITHHELD",
+  "standing_conditional_index": 202,
+  "sources": {
+    "archive": "CR-INT-T1D-BU-reproducibility.zip",
+    "bq_action_sha256": "8d5442f03fb67a51f968925110d64ffa365b9a56ba2b3136e2be9467a2705d75",
+    "bq_tail_sha256": "4bd131e9a81210db78786aa613d2e866ecbc60be4b915b91fd81ebfdaca23199",
+    "corrector_sha256": "6c524bf3c5f36bc8b41815e4ab3c5fbeefeb34a34525e0097234ac02c705ff10"
+  },
+  "lemma": {
+    "A": "65.0238629106",
+    "constraint_rows_M0_H0_M1_H1": [
+      "3.37754e-54",
+      "4.23895e-54",
+      "7.9389e-55",
+      "3.23571e-54"
+    ],
+    "M2": "0.22680689",
+    "H2": "0.27826312"
+  },
+  "rows": [
+    {
+      "m": 16386,
+      "action_row_norm": "3.6454399e-7",
+      "lemma_bound": "7.4851697e-6",
+      "ratio": 0.04870216763565537,
+      "raw_entry_scale": "0.00928959"
+    },
+    {
+      "m": 16388,
+      "action_row_norm": "9.8338172e-8",
+      "lemma_bound": "7.4803572e-6",
+      "ratio": 0.013146186571757963,
+      "raw_entry_scale": "0.00289702"
+    },
+    {
+      "m": 16390,
+      "action_row_norm": "2.5334808e-7",
+      "lemma_bound": "7.4755486e-6",
+      "ratio": 0.03389023224039162,
+      "raw_entry_scale": "0.00496246"
+    },
+    {
+      "m": 16392,
+      "action_row_norm": "7.7047476e-7",
+      "lemma_bound": "7.4707436e-6",
+      "ratio": 0.10313227130004576,
+      "raw_entry_scale": "0.0183299"
+    },
+    {
+      "m": 16394,
+      "action_row_norm": "3.8295708e-7",
+      "lemma_bound": "7.4659424e-6",
+      "ratio": 0.051293870253015336,
+      "raw_entry_scale": "0.00971393"
+    },
+    {
+      "m": 16396,
+      "action_row_norm": "1.0497646e-7",
+      "lemma_bound": "7.4611449e-6",
+      "ratio": 0.014069752233408601,
+      "raw_entry_scale": "0.00271269"
+    },
+    {
+      "m": 16398,
+      "action_row_norm": "2.6177375e-7",
+      "lemma_bound": "7.4563512e-6",
+      "ratio": 0.035107486536529495,
+      "raw_entry_scale": "0.00514554"
+    },
+    {
+      "m": 16400,
+      "action_row_norm": "2.4965686e-7",
+      "lemma_bound": "7.4515611e-6",
+      "ratio": 0.03350396733640911,
+      "raw_entry_scale": "0.00675974"
+    },
+    {
+      "m": 65536,
+      "action_row_norm": "7.5297285e-10",
+      "lemma_bound": "6.4410164e-9",
+      "ratio": 0.11690279973193878,
+      "raw_entry_scale": "0.00468869"
+    },
+    {
+      "m": 65538,
+      "action_row_norm": "7.4559311e-11",
+      "lemma_bound": "6.4400298e-9",
+      "ratio": 0.011577479177432057,
+      "raw_entry_scale": "0.000420188"
+    },
+    {
+      "m": 65540,
+      "action_row_norm": "2.0680193e-10",
+      "lemma_bound": "6.4390434e-9",
+      "ratio": 0.032116871328293814,
+      "raw_entry_scale": "0.00136954"
+    },
+    {
+      "m": 65542,
+      "action_row_norm": "2.8674837e-10",
+      "lemma_bound": "6.4380572e-9",
+      "ratio": 0.04453958004188555,
+      "raw_entry_scale": "0.00187361"
+    },
+    {
+      "m": 65544,
+      "action_row_norm": "1.1337066e-10",
+      "lemma_bound": "6.4370712e-9",
+      "ratio": 0.017612149199350405,
+      "raw_entry_scale": "0.000660286"
+    },
+    {
+      "m": 65546,
+      "action_row_norm": "1.2412825e-9",
+      "lemma_bound": "6.4360854e-9",
+      "ratio": 0.19286296350565965,
+      "raw_entry_scale": "0.00789791"
+    },
+    {
+      "m": 65548,
+      "action_row_norm": "2.9213864e-10",
+      "lemma_bound": "6.4350997e-9",
+      "ratio": 0.04539768615237937,
+      "raw_entry_scale": "0.00190826"
+    },
+    {
+      "m": 65550,
+      "action_row_norm": "1.8311139e-10",
+      "lemma_bound": "6.4341142e-9",
+      "ratio": 0.02845945527197612,
+      "raw_entry_scale": "0.00122099"
+    },
+    {
+      "m": 262144,
+      "action_row_norm": "5.2780239e-13",
+      "lemma_bound": "6.2234078e-12",
+      "ratio": 0.0848092241757927,
+      "raw_entry_scale": "0.000861387"
+    },
+    {
+      "m": 262146,
+      "action_row_norm": "1.1242492e-13",
+      "lemma_bound": "6.2231703e-12",
+      "ratio": 0.018065538133989124,
+      "raw_entry_scale": "0.000186604"
+    },
+    {
+      "m": 262148,
+      "action_row_norm": "2.3523281e-14",
+      "lemma_bound": "6.2229328e-12",
+      "ratio": 0.003780095657473304,
+      "raw_entry_scale": "3.48675e-5"
+    },
+    {
+      "m": 262150,
+      "action_row_norm": "9.5360749e-13",
+      "lemma_bound": "6.2226953e-12",
+      "ratio": 0.15324669410375757,
+      "raw_entry_scale": "0.00155331"
+    },
+    {
+      "m": 262152,
+      "action_row_norm": "4.5894838e-14",
+      "lemma_bound": "6.2224579e-12",
+      "ratio": 0.0073756767793595425,
+      "raw_entry_scale": "7.09305e-5"
+    },
+    {
+      "m": 262154,
+      "action_row_norm": "2.7528794e-13",
+      "lemma_bound": "6.2222204e-12",
+      "ratio": 0.04424271711022655,
+      "raw_entry_scale": "0.00045122"
+    },
+    {
+      "m": 262156,
+      "action_row_norm": "1.1525648e-13",
+      "lemma_bound": "6.221983e-12",
+      "ratio": 0.018524075268840076,
+      "raw_entry_scale": "0.000183498"
+    },
+    {
+      "m": 262158,
+      "action_row_norm": "2.1594442e-13",
+      "lemma_bound": "6.2217455e-12",
+      "ratio": 0.03470801208187555,
+      "raw_entry_scale": "0.000347082"
+    },
+    {
+      "m": 1048576,
+      "action_row_norm": "9.1313121e-16",
+      "lemma_bound": "6.0688815e-15",
+      "ratio": 0.15046120304964883,
+      "raw_entry_scale": "0.000380166"
+    },
+    {
+      "m": 1048578,
+      "action_row_norm": "2.6050353e-16",
+      "lemma_bound": "6.0688236e-15",
+      "ratio": 0.042924880463825636,
+      "raw_entry_scale": "0.00010863"
+    },
+    {
+      "m": 1048580,
+      "action_row_norm": "8.158313e-16",
+      "lemma_bound": "6.0687657e-15",
+      "ratio": 0.13443117357331316,
+      "raw_entry_scale": "0.000339688"
+    },
+    {
+      "m": 1048582,
+      "action_row_norm": "2.7604605e-16",
+      "lemma_bound": "6.0687078e-15",
+      "ratio": 0.04548679108677722,
+      "raw_entry_scale": "0.000114615"
+    },
+    {
+      "m": 1048584,
+      "action_row_norm": "3.4431586e-16",
+      "lemma_bound": "6.06865e-15",
+      "ratio": 0.05673681303125283,
+      "raw_entry_scale": "0.000143021"
+    },
+    {
+      "m": 1048586,
+      "action_row_norm": "4.6534706e-16",
+      "lemma_bound": "6.0685921e-15",
+      "ratio": 0.0766812227765956,
+      "raw_entry_scale": "0.000193865"
+    },
+    {
+      "m": 1048588,
+      "action_row_norm": "1.8761074e-16",
+      "lemma_bound": "6.0685342e-15",
+      "ratio": 0.03091533012640873,
+      "raw_entry_scale": "7.8305e-5"
+    },
+    {
+      "m": 1048590,
+      "action_row_norm": "5.0481055e-17",
+      "lemma_bound": "6.0684763e-15",
+      "ratio": 0.008318571717671796,
+      "raw_entry_scale": "2.12492e-5"
+    }
+  ],
+  "summary": {
+    "rows_tested": 32,
+    "max_ratio_action_over_bound": 0.19286296350565965,
+    "all_within_bound": true,
+    "constraints_small": true
+  },
+  "remaining": [
+    "rows between tested points; directed enclosure of the action rows beyond the cutoff",
+    "the squared-tail integration N B_N^2/18 itself",
+    "terminal transport (R4.46c); exceptional-sector reduction 240 to 202 and Lean"
+  ]
+}
