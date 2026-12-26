@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Close the Short.Frame import gate for the native-checks modules.
 
-  native_short_import_ci.py WL OUT   (run from the canonical-return root)
+  native_short_import_ci.py WL OUT [DIGAMMA_SHARDS]   (run from the canonical-return root)
 
 WL is the weil-lab checkout prepared exactly as in cr-alp-tail-wire.yml
 (T032, run 46350052150): ref 5a9e4d5752d7a16b60380d68a5901e7b3c01f719, RETURN
@@ -14,22 +14,57 @@ checks each source hash against the T032 receipt. Step 2 compiles the
 native-checks modules that import Short, with the same named axiom audit
 (only propext, Classical.choice, Quot.sound; no sorry/admit/axiom/native_decide).
 No module is replaced by a placeholder; any failure stops the run.
+
+DIGAMMA_SHARDS holds the artifacts of the digamma job of the same workflow: for each
+shard K, digamma-shard-K (the audit record written by bulk_digamma_ci.py compile) and
+digamma-oleans-K (its compiled modules). Before DigammaBoxes is compiled, the D001
+inputs are regenerated and checked by bulk_digamma_ci.py prepare, every shard is audited
+by bulk_digamma_ci.py collect (status must be NATIVE_DIGAMMA_PASS), and DigammaBoxes.lean
+must equal the output of generate_digamma_boxes.py. Modules of this run take precedence
+over the shard modules on the search path.
 """
 import json,re,shutil,subprocess,sys,time
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import bulk_trig_ci as T
+import tempfile
 
 F=T.F
 T032="custody/cr-alp-tail-wire/T032-run-46350052150-attempt-1/receipts.json"
 CLOSURE={"Receiver":6,"Assembly":11,"ReturnBridge":7,"Attachment":10,"DigammaBound":4,"CoefficientSeries":7,"GammaSine":5,"BoundaryBound":4,"PrimeNorm":3,"Comparator":4,"TailCore":3,"TailWire":4,"Short":8,"Reduce":5,"Entries":14,"GammaEntries":5,"PoleGamma":7,"Assemble":8,"Represent":10,"FarCoeff":5,"FarSeries":7,"FarOsc":3,"FarPole":7,"FarMatrix":3,"Checks":4}
 C2="custody/cr-alp-lean-03b2b1-constant-traces/run-46099447047-attempt-1/"
-GEN={"ConstAtan5":C2,"ConstAtan239":C2,"ConstPi":C2}
-NATIVE={"NativePivotCoordinate":3,"NativeCoordinateBridge":2,"NativePhysicalPivot":1,"NativePivotBasis":6,"NativeRowAttachment":16,"NativeFormAttachment":5,"AnalyticGuards":25,"DirectedInterval":14,"ElementarySeries":15,"TrigSeries":6,"DirectedEvaluation":14,"RationalTrace":7,"GridTrace":14,"ResolventEnclosure":8,"ConstAtan5":4,"ConstAtan239":4,"ConstPi":3,"FrequencyBoxes":6}
+LP="custody/cr-alp-lean-03b2b2b1-log-pi/run-46104602405-attempt-1/"
+GEN={"ConstAtan5":C2,"ConstAtan239":C2,"ConstPi":C2,"Log2Actual":LP,"LogPiActual":LP}
+NEEDS_DIG={"DigammaBoxes"}
+NATIVE={"NativePivotCoordinate":3,"NativeCoordinateBridge":2,"NativePhysicalPivot":1,"NativePivotBasis":6,"NativeRowAttachment":16,"NativeFormAttachment":5,"AnalyticGuards":25,"DirectedInterval":14,"ElementarySeries":15,"TrigSeries":6,"DirectedEvaluation":14,"RationalTrace":7,"GridTrace":14,"ResolventEnclosure":8,"ConstAtan5":4,"ConstAtan239":4,"ConstPi":3,"FrequencyBoxes":6,"Log2Actual":4,"LogPiActual":16,"DigammaBoxes":262}
 
 wl,out=Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve()
 out.mkdir(parents=True,exist_ok=True);(out/"logs").mkdir(exist_ok=True)
 work=wl/"cralp";work.mkdir(exist_ok=True)
+dig=Path(sys.argv[3]).resolve() if len(sys.argv)>3 else None
+digolean=wl/"digolean"
+
+def digamma_chain():
+    """Authenticate and audit the digamma shards; stage their modules. Returns issues."""
+    import bulk_digamma_ci as Dg
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp=Path(tmp)
+        Dg.prepare(tmp/"p",tmp/"e");Dg.collect(dig,tmp/"e",tmp/"c")
+        r=json.loads((tmp/"c"/"receipts.json").read_text())
+        shutil.copy(tmp/"c"/"receipts.json",out/"digamma-receipts.json")
+        if r["status"]!="NATIVE_DIGAMMA_PASS":return ["digamma chain: "+r["status"]]+r["issues"][:10]
+    own=set(CLOSURE)|set(NATIVE)
+    digolean.mkdir(exist_ok=True);n=0
+    for d in sorted(dig.glob("digamma-oleans-*")):
+        for f in d.glob("*.olean"):
+            if f.stem not in own:shutil.copy(f,digolean);n+=1
+    print("staged",n,"digamma-chain module files",flush=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        g=Path(tmp)/"DigammaBoxes.lean"
+        subprocess.run([sys.executable,str(F/"generate_digamma_boxes.py"),str(g)],check=True)
+        if g.read_text()!=(F/"DigammaBoxes.lean").read_text():return ["DigammaBoxes.lean differs from generate_digamma_boxes.py output"]
+    return []
+
 pinned=json.loads(Path(T032).read_text())
 assert pinned["status"]=="NATIVE_TAIL_WIRE_PASS"
 assert list(pinned["modules"])==list(CLOSURE),"closure order differs from T032"
@@ -42,9 +77,14 @@ for mod,count in list(CLOSURE.items())+list(NATIVE.items()):
         assert T.sha(src)==pins["./"+mod+".lean"],"custody source differs from its SHA256SUMS: "+mod
     if mod in CLOSURE and T.sha(src)!=pinned["modules"][mod]["source_sha256"]:
         result[mod]={"status":"FAIL","issues":["source differs from T032 receipt"]};ok=False;print(mod,"FAIL source differs from T032");break
+    if mod in NEEDS_DIG:
+        issues=["no digamma shards given"] if dig is None else digamma_chain()
+        if issues:
+            result[mod]={"status":"FAIL","issues":issues};ok=False;print(mod,"FAIL",issues,flush=True);break
     shutil.copy(src,work);shutil.copy(src,out)
     start=time.time()
-    cmd=f'LEAN_PATH="{work}:$LEAN_PATH" timeout 40m lean -R cralp -o cralp/{mod}.olean cralp/{mod}.lean'
+    extra=f":{digolean}" if mod in NEEDS_DIG else ""
+    cmd=f'LEAN_PATH="{work}{extra}:$LEAN_PATH" timeout 60m lean -R cralp -o cralp/{mod}.olean cralp/{mod}.lean'
     r=subprocess.run(["lake","env","bash","-c",cmd],cwd=wl,capture_output=True,text=True)
     log=r.stdout+r.stderr;(out/"logs"/(mod+".log")).write_text(log)
     result[mod]=dict(T.audit((work/(mod+".lean")).read_text(),log,r.returncode,count),seconds=round(time.time()-start,1),source_sha256=T.sha(src))

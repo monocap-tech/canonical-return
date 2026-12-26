@@ -15,6 +15,8 @@ on:
       - formalization/cr-alp/NativeFormAttachment.lean
       - formalization/cr-alp/ResolventEnclosure.lean
       - formalization/cr-alp/FrequencyBoxes.lean
+      - formalization/cr-alp/DigammaBoxes.lean
+      - formalization/cr-alp/generate_digamma_boxes.py
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,9 +24,73 @@ concurrency:
   group: cr-alp-native-short-import
   cancel-in-progress: false
 jobs:
-  short-import:
+  digamma:
+    # Batch D001 (Nov 29, run 46236187656) rerun with its own scripts on this branch:
+    # inputs authenticated and regenerated, generated hashes checked against the reviewed
+    # manifests, then compiled and audited per shard. Compiled modules are cached by the
+    # pinned input manifests and handed to the short-import job, which audits every shard.
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Authenticate inputs, regenerate and check hashes (D001 prepare)
+        run: python3 formalization/cr-alp/bulk_digamma_ci.py prepare "$RUNNER_TEMP/project" "$RUNNER_TEMP/prepared"
+      - id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/chain
+          key: cr-alp-digamma-chain-v1-${{ matrix.shard }}-${{ hashFiles('formalization/cr-alp/bulk/D001.inputs', 'formalization/cr-alp/bulk/D001.sha256', 'formalization/cr-alp/bulk/F001.inputs', 'formalization/cr-alp/bulk/F001.sha256', 'formalization/cr-alp/bulk/R001.inputs', 'formalization/cr-alp/bulk/R001.sha256') }}
+      - name: Install pinned Lean and Mathlib
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$RUNNER_TEMP/project"
+          lean --version; lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5ed2965256430c3649e86755f9576b54eca72435
+      - name: Compile and audit this shard (D001 compile)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/chain/evidence" "$RUNNER_TEMP/chain/oleans"
+          cp -a "$RUNNER_TEMP/prepared/." "$RUNNER_TEMP/chain/evidence/"
+          python3 formalization/cr-alp/bulk_digamma_ci.py compile "$RUNNER_TEMP/project" "$RUNNER_TEMP/chain/evidence" ${{ matrix.shard }}
+          cp "$RUNNER_TEMP/project/.lake/build/lib/lean/"*.olean "$RUNNER_TEMP/chain/oleans/"
+          python3 - "$RUNNER_TEMP/chain/evidence/shard.json" <<'PY'
+          import json,sys
+          m=json.load(open(sys.argv[1]))["modules"]
+          bad=[k for k,v in m.items() if v.get("status")!="PASS"]
+          print(len(m),"modules audited;",len(bad),"not passed",bad[:10])
+          assert not bad
+          PY
+      - uses: actions/cache/save@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/chain
+          key: cr-alp-digamma-chain-v1-${{ matrix.shard }}-${{ hashFiles('formalization/cr-alp/bulk/D001.inputs', 'formalization/cr-alp/bulk/D001.sha256', 'formalization/cr-alp/bulk/F001.inputs', 'formalization/cr-alp/bulk/F001.sha256', 'formalization/cr-alp/bulk/R001.inputs', 'formalization/cr-alp/bulk/R001.sha256') }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: digamma-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/chain/evidence/
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: digamma-oleans-${{ matrix.shard }}
+          path: ${{ runner.temp }}/chain/oleans/
+          retention-days: 30
+  short-import:
+    needs: [digamma]
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
         with:
@@ -87,20 +153,26 @@ jobs:
         with:
           path: wl/.lake/build
           key: cr-alp-native-short-5a9e4d57-v1
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: digamma-*
+          path: ${{ runner.temp }}/digamma
       - name: Compile Short closure and native-checks modules with named axiom audit
         shell: bash
         working-directory: cr
         run: |
           set -euo pipefail
           OUT="$RUNNER_TEMP/native-short-import"
-          python3 formalization/cr-alp/native_short_import_ci.py "$GITHUB_WORKSPACE/wl" "$OUT"
+          python3 formalization/cr-alp/native_short_import_ci.py "$GITHUB_WORKSPACE/wl" "$OUT" "$RUNNER_TEMP/digamma"
           printf '%s\n' "$GITHUB_SHA" > "$OUT/source-head.txt"
           (cd "$OUT"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
           python3 - "$OUT/receipts.json" <<'PY'
           import json,sys
           r=json.load(open(sys.argv[1]))
-          for m in ("NativePivotCoordinate","NativeCoordinateBridge","NativePhysicalPivot","NativePivotBasis","NativeRowAttachment","NativeFormAttachment","ResolventEnclosure","FrequencyBoxes"):
+          for m in ("NativePivotCoordinate","NativeCoordinateBridge","NativePhysicalPivot","NativePivotBasis","NativeRowAttachment","NativeFormAttachment","ResolventEnclosure","FrequencyBoxes","LogPiActual"):
               print(m, json.dumps(r["modules"].get(m,{}).get("declarations")))
+          d=r["modules"].get("DigammaBoxes",{})
+          print("DigammaBoxes", d.get("status"), len(d.get("declarations") or {}), "declarations", sorted({a for v in (d.get("declarations") or {}).values() for a in v}))
           assert r['status']=='NATIVE_SHORT_IMPORT_PASS',r['status']
           PY
       - uses: actions/upload-artifact@v4
