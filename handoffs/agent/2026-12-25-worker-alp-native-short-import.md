@@ -3,7 +3,7 @@
 - item: CR-ALP native checks closure (owner asked for this lane on 2026-12-25 17:51 UTC, in parallel with IV106)
 - branch: formalization/cr-alp-native-checks-closure
 - status: OPEN (next step below)
-- finished_utc: 2026-12-26T20:45:00Z (seventh step; earlier steps 2026-12-25 18:38:22Z, 19:27:27Z, 20:58:40Z, 22:00:08Z, 2026-12-26 04:30:51Z, 13:40:58Z)
+- finished_utc: 2026-12-26T22:10:00Z (eighth step; earlier steps 2026-12-25 18:38:22Z, 19:27:27Z, 20:58:40Z, 22:00:08Z, 2026-12-26 04:30:51Z, 13:40:58Z, 20:45:00Z)
 - claimed_utc: 2026-12-25T17:56:58Z
 - base head: e5ac62ed3552094fd21ee73ab9d0bf6a9cbd7c42 (2026-12-22 18:29 PST)
 
@@ -171,3 +171,16 @@ every shard audited by collect), prime logs from custody (SHA256SUMS-checked).
 next_permitted_operation: pole prime terms and pole quantities (P e values,
 cm, Bm, b0, EsP, Kh, jtail, Lam), then bD/bN/bMP/bPP and hss046 assembly.
 Checks/PSD HALTED.
+
+## Step 8 (2026-12-26, continuing item 4 after step 7)
+
+Kernel run 52006733649: NATIVE_SHORT_IMPORT_PASS, first try. Job log and named
+axiom report read; no sorryAx. Receipt:
+formalization/cr-alp/POLE_BOXES_KERNEL_RECEIPT_20261226.md.
+
+Exact statements obtained (INDEPENDENT of GRH): boxes enclosing P e (-a),
+P' e (-a), P e (log n - a), Bm e, sqrt a, cm e j (j = 1..85, both parities),
+pMP e j and pPP e.
+
+next_permitted_operation: pole series Kh, jtail (S1c, S2c, S4c, gpp), EsP
+(Ib, ec) and Lam, then bD/bN/bMP/bPP and hss046 assembly. Checks/PSD HALTED.
