@@ -1,0 +1,73 @@
+{
+  "status": "PASS_TERMINAL_RECEIVER_SURPLUS_AVERAGES_AND_GS_HOLD",
+  "parity": "even",
+  "scope": "terminal receiver and surplus cell averages PV, PS, coefficients SC and smooth variance Gs",
+  "grade": "float64 evaluation of exact closed forms; falsification test, not an enclosure or proof",
+  "promotion": "WITHHELD",
+  "standing_conditional_index": 202,
+  "inputs": {
+    "terminal_record": "8ee191f8028afa6b69b89878b2eaf1269e1f21f1:custody/w02-int/r429-even-refined-terminal/result.json",
+    "receiver": "8c40f199da27b62f2bf3dad62374d66b3a50df44:custody/w02-int/r423-even-receiver/receiver.npz",
+    "receiver_sha256": "bda3b374da5258668f4403f12729810332812c24f6275c691c4e6c1a76427e3d",
+    "proposal_sha256": "051ab60ebd917df2738d8cda480b258ea6a21169a46cc0711c85ac5a67abf5ff",
+    "residual_checkpoint_sha256": "f426cf83168555b8f3be2460b5620bdb3ac603c8eb7bdd8a03558d9caa09aca3",
+    "averages_sha256": {
+      "averages-PV.npz": "2f56e107bed7a4eab075c503ae41a9b5872a133b17e0aaf829fac717d7c520b0",
+      "averages-PS.npz": "9134f6960650f41f1192a7354a5027c0512a05dc3480570c8b5506c46f189f88",
+      "averages-SC.npz": "3ce11e5bc926b1e72498d2208e617d22984b548e1d8311d3be922cf23818fb90"
+    }
+  },
+  "basis": {
+    "neumann": 8193,
+    "trig": 5081,
+    "surplus": 1890,
+    "cells": 262144,
+    "columns": 5,
+    "max_label": 7485764
+  },
+  "surplus_coefficients": {
+    "max_abs_diff": 2.168404344971009e-18,
+    "max_abs": 0.0017789388915995226,
+    "relative": 1.2189313276642689e-15,
+    "coefficient_error_claimed": 4.800063282568051e-37,
+    "wrong_weight_alpha_diff": 0.0015667822835995853
+  },
+  "PS": {
+    "operator_norm_error": 2.308209331155527e-12,
+    "claimed": 4.4721359549995794e-12,
+    "pointwise_max": 1.0000021644085422e-12,
+    "pointwise_claimed": 1e-12,
+    "floor_window_in_grid_units": [
+      1.395910297075087e-06,
+      1.0000021644085422
+    ],
+    "wrong_model_operator_norm_error": 0.004816256583725076
+  },
+  "PV": {
+    "operator_norm_error": 4.545759505469835e-12,
+    "claimed": 8.944271909999159e-12,
+    "pointwise_max": 1.9971385656347707e-12,
+    "pointwise_claimed": 2e-12,
+    "floor_window_in_grid_units": [
+      0.0008664943762504151,
+      1.9971385656347707
+    ],
+    "wrong_model_operator_norm_error": 0.06530062163277361
+  },
+  "smooth_variance": {
+    "Gs_max_eig": 3.190240365393854e-06,
+    "true_variance_max_eig": 1.9094919822364068e-07,
+    "true_variance_min_eig": 1.4684261858190826e-09,
+    "min_eig_Gs_minus_true_variance": 4.176173224196174e-07,
+    "min_eig_Gs_minus_h3sq_derivative": 4.1021442406008325e-07,
+    "min_eig_poincare_hpi_derivative_minus_variance": 3.1749071945603094e-10,
+    "max_eig_true_over_Gs": 0.05985417283755887,
+    "derivative_gram_max_eig": 9851.91090690721,
+    "s_gram_max_eig": 0.006094855122580095
+  },
+  "remaining": [
+    "surplus weights alpha (AS producer) and receiver coefficients taken as given inputs",
+    "the terminal Sylvester comparison (replayed exactly by R4.46c) and the 240-to-202 bookkeeping (R4.47)",
+    "directed (not float) independent enclosure; Lean"
+  ]
+}
