@@ -73,14 +73,16 @@ def bmB (m : ℕ) : Grid := gdiv (point (4 * (m : ℤ) + 1)) (point 2)
 theorem bmB_encl (m : ℕ) : Encl (bmB m) (CRALP.Coefficients.bm m) := by
   have h := gdivSound (pointSound (4 * (m : ℤ) + 1)) (pointSound 2) CRALP.PoleBoxes.two_pos
   convert h using 1
-  (unfold CRALP.Coefficients.bm; push_cast) <;> ring
+  · rfl
+  · (unfold CRALP.Coefficients.bm; push_cast) <;> ring
 
 def dB (m : ℕ) : Grid := point (2 * (m : ℤ) * (2 * (m : ℤ) + 1))
 
 theorem dB_encl (m : ℕ) : Encl (dB m) (CRALP.Coefficients.bm m ^ 2 - 1/4) := by
   have h := pointSound (2 * (m : ℤ) * (2 * (m : ℤ) + 1))
   convert h using 1
-  (unfold CRALP.Coefficients.bm; push_cast) <;> ring
+  · rfl
+  · (unfold CRALP.Coefficients.bm; push_cast) <;> ring
 
 theorem dB_pos (n : ℕ) : 0 < (dB (n+1)).lo ∧ 0 < (dB (n+1)).hi := by
   have hz : (0 : ℤ) < 2 * ((n+1 : ℕ) : ℤ) * (2 * ((n+1 : ℕ) : ℤ) + 1) := by positivity
@@ -140,7 +142,8 @@ theorem ddB_encl (m : ℕ) : Encl (ddB m)
     ((CRALP.Coefficients.bm m ^ 2 - 1/4) * (CRALP.Coefficients.bm m ^ 2 - 1/4)) := by
   have h := pointSound ((2 * (m : ℤ) * (2 * (m : ℤ) + 1)) * (2 * (m : ℤ) * (2 * (m : ℤ) + 1)))
   convert h using 1
-  (unfold CRALP.Coefficients.bm; push_cast) <;> ring
+  · rfl
+  · (unfold CRALP.Coefficients.bm; push_cast) <;> ring
 
 theorem ddB_pos (n : ℕ) : 0 < (ddB (n+1)).lo ∧ 0 < (ddB (n+1)).hi := by
   have hz : (0 : ℤ) < 2 * ((n+1 : ℕ) : ℤ) * (2 * ((n+1 : ℕ) : ℤ) + 1) := by positivity
@@ -238,7 +241,8 @@ theorem jt_encl (e : Bool) : Encl (jtB e) (CRALP.PoleGamma.jtail e) := by
         ⟨by decide +kernel, by decide +kernel⟩) (gmulSound hb1 hb1))) s4c_encl))
     (gmulSound (gmulSound (pointSound 2) (sg_encl e)) (gs_encl e))
   convert h using 1
-  (unfold CRALP.PoleGamma.jtail; push_cast) <;> ring
+  · rfl
+  · (unfold CRALP.PoleGamma.jtail; push_cast) <;> ring
 
 /-! ## EsP e j -/
 
@@ -272,7 +276,8 @@ theorem es_box (e : Bool) {j : ℕ} {rs lam : Grid} (hrs : Encl rs (CRALP.GammaE
       hvq hvq')
     (ecs_encl e (vBox_encl j) (vBox_lo_nonneg j))
   convert h using 1
-  (unfold CRALP.PoleGamma.EsP; push_cast) <;> ring
+  · rfl
+  · (unfold CRALP.PoleGamma.EsP; push_cast) <;> ring
 
 theorem vqPos001 : 0 < (vq 1).lo := by decide +kernel
 theorem v2Pos001 : 0 < (gmul (point 2) (gmul (vBox 1) (vBox 1))).lo := by decide +kernel

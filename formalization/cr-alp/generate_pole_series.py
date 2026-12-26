@@ -36,7 +36,8 @@ def s1cBox : Grid := minus (point 1) lg2
 theorem s1c_encl : Encl s1cBox {PG}.S1c := by
   have h := minusSound (pointSound 1) lg2_encl
   convert h using 1
-  (unfold {PG}.S1c; push_cast) <;> ring
+  · rfl
+  · (unfold {PG}.S1c; push_cast) <;> ring
 
 def s4cBox : Grid :=
   minus (minus (gdiv (gmul piBox piBox) (point 6)) (point 1)) (gmul (point 2) (minus (point 1) lg2))
@@ -46,7 +47,8 @@ theorem s4c_encl : Encl s4cBox {PG}.S4c := by
     ⟨by decide +kernel, by decide +kernel⟩) (pointSound 1))
     (gmulSound (pointSound 2) (minusSound (pointSound 1) lg2_encl))
   convert h using 1
-  (unfold {PG}.S4c; push_cast) <;> ring
+  · rfl
+  · (unfold {PG}.S4c; push_cast) <;> ring
 
 def s2cBox : Grid :=
   minus (minus (gmul (point 2) CRALP.DigammaFinal.RealArgs.outA5) CRALP.DigammaFinal.RealArgs.outA4)
@@ -65,7 +67,8 @@ theorem s2c_encl : Encl s2cBox {PG}.S2c := by
   have h := minusSound (minusSound (gmulSound (pointSound 2) CRALP.DigammaFinal.RealArgs.digammaA5)
     CRALP.DigammaFinal.RealArgs.digammaA4) CRALP.DigammaFinal.RealArgs.digammaA6
   convert h using 1
-  (unfold {PG}.S2c; rw [p5, p1, p6]; push_cast) <;> ring
+  · rfl
+  · (unfold {PG}.S2c; rw [p5, p1, p6]; push_cast) <;> ring
 
 /-! ## exp(2a) and Kh -/
 
@@ -107,7 +110,8 @@ theorem kh_encl (e : Bool) : Encl (khBox e) ({PG}.Kh e) := by
     (gmulSound (gmulSound hc2 hc2) (minusSound (pointSound 1)
       (gmulSound (plusSound twoA_encl (pointSound 1)) iE4_encl))))
   convert h using 1
-  (unfold {PG}.Kh; rw [exp_neg_half, Real.exp_neg]; push_cast) <;> ring
+  · rfl
+  · (unfold {PG}.Kh; rw [exp_neg_half, Real.exp_neg]; push_cast) <;> ring
 
 /-! ## The resonant integral Ib e (1/2) -/
 
@@ -153,7 +157,8 @@ theorem ib_encl (e : Bool) : Encl (ibBox e) ({PG}.Ib e (1/2)) := by
     (gmulSound (sg_encl e) (minusSound E2_encl iE2_encl)))
   rw [Ib_half]
   convert h using 1
-  simp only [Real.exp_neg]
+  · rfl
+  · simp only [Real.exp_neg]
 
 /-! ## Lam j -/
 
@@ -161,7 +166,7 @@ theorem ib_encl (e : Bool) : Encl (ibBox e) ({PG}.Ib e (1/2)) := by
 cnames=["s1c_encl","s4c_encl","s2c_encl","E4_encl","iE4_encl","kh_encl","Ib_half","ib_encl"]
 for j in JS:
     t=f"{j:03d}"
-    const+=f"""def lamBox{t} : Grid := minus (minus d{t}.re logPiBox) (minus CRALP.DigammaFinal.RealArgs.outA1 logPiBox)
+    const+=f"""noncomputable def lamBox{t} : Grid := minus (minus d{t}.re logPiBox) (minus CRALP.DigammaFinal.RealArgs.outA1 logPiBox)
 theorem lam{t} : Encl lamBox{t} ({PG}.Lam {j}) := by
   unfold {PG}.Lam
   exact minusSound gb{t} gb0
@@ -245,14 +250,16 @@ def bmB (m : ℕ) : Grid := gdiv (point (4 * (m : ℤ) + 1)) (point 2)
 theorem bmB_encl (m : ℕ) : Encl (bmB m) (CRALP.Coefficients.bm m) := by
   have h := gdivSound (pointSound (4 * (m : ℤ) + 1)) (pointSound 2) CRALP.PoleBoxes.two_pos
   convert h using 1
-  (unfold CRALP.Coefficients.bm; push_cast) <;> ring
+  · rfl
+  · (unfold CRALP.Coefficients.bm; push_cast) <;> ring
 
 def dB (m : ℕ) : Grid := point (2 * (m : ℤ) * (2 * (m : ℤ) + 1))
 
 theorem dB_encl (m : ℕ) : Encl (dB m) (CRALP.Coefficients.bm m ^ 2 - 1/4) := by
   have h := pointSound (2 * (m : ℤ) * (2 * (m : ℤ) + 1))
   convert h using 1
-  (unfold CRALP.Coefficients.bm; push_cast) <;> ring
+  · rfl
+  · (unfold CRALP.Coefficients.bm; push_cast) <;> ring
 
 theorem dB_pos (n : ℕ) : 0 < (dB (n+1)).lo ∧ 0 < (dB (n+1)).hi := by
   have hz : (0 : ℤ) < 2 * ((n+1 : ℕ) : ℤ) * (2 * ((n+1 : ℕ) : ℤ) + 1) := by positivity
@@ -312,7 +319,8 @@ theorem ddB_encl (m : ℕ) : Encl (ddB m)
     ((CRALP.Coefficients.bm m ^ 2 - 1/4) * (CRALP.Coefficients.bm m ^ 2 - 1/4)) := by
   have h := pointSound ((2 * (m : ℤ) * (2 * (m : ℤ) + 1)) * (2 * (m : ℤ) * (2 * (m : ℤ) + 1)))
   convert h using 1
-  (unfold CRALP.Coefficients.bm; push_cast) <;> ring
+  · rfl
+  · (unfold CRALP.Coefficients.bm; push_cast) <;> ring
 
 theorem ddB_pos (n : ℕ) : 0 < (ddB (n+1)).lo ∧ 0 < (ddB (n+1)).hi := by
   have hz : (0 : ℤ) < 2 * ((n+1 : ℕ) : ℤ) * (2 * ((n+1 : ℕ) : ℤ) + 1) := by positivity
@@ -410,7 +418,8 @@ theorem jt_encl (e : Bool) : Encl (jtB e) ({PG}.jtail e) := by
         ⟨by decide +kernel, by decide +kernel⟩) (gmulSound hb1 hb1))) s4c_encl))
     (gmulSound (gmulSound (pointSound 2) (sg_encl e)) (gs_encl e))
   convert h using 1
-  (unfold {PG}.jtail; push_cast) <;> ring
+  · rfl
+  · (unfold {PG}.jtail; push_cast) <;> ring
 
 /-! ## EsP e j -/
 
@@ -444,7 +453,8 @@ theorem es_box (e : Bool) {{j : ℕ}} {{rs lam : Grid}} (hrs : Encl rs (CRALP.Ga
       hvq hvq')
     (ecs_encl e (vBox_encl j) (vBox_lo_nonneg j))
   convert h using 1
-  (unfold {PG}.EsP; push_cast) <;> ring
+  · rfl
+  · (unfold {PG}.EsP; push_cast) <;> ring
 
 """
 snames=["encl_abs","b0_le","b1_le","q4_bounds","X_le","bmB_encl","dB_encl","dB_pos","ddB_encl","ddB_pos","q4B_encl","xB_encl",
