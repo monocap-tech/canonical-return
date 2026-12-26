@@ -3,7 +3,7 @@
 - item: CR-ALP native checks closure (owner asked for this lane on 2026-12-25 17:51 UTC, in parallel with IV106)
 - branch: formalization/cr-alp-native-checks-closure
 - status: OPEN (next step below)
-- finished_utc: 2026-12-25T22:00:08Z (fourth step; earlier steps 18:38:22Z, 19:27:27Z, 20:58:40Z)
+- finished_utc: 2026-12-26T04:30:51Z (fifth step; earlier steps 2026-12-25 18:38:22Z, 19:27:27Z, 20:58:40Z, 22:00:08Z)
 - claimed_utc: 2026-12-25T17:56:58Z
 - base head: e5ac62ed3552094fd21ee73ab9d0bf6a9cbd7c42 (2026-12-22 18:29 PST)
 
@@ -122,3 +122,18 @@ Unchecked: no frequency box has been evaluated in Lean yet.
 next_permitted_operation: v_j boxes from the pi box, then digamma (Rs, R2s,
 gammaBracket) and prime boxes at j = 1..85 (regenerate the Nov 28-29 accepted
 modules or build them generically), then assemble hss046 boxes. Checks/PSD HALTED.
+
+## Step 5 (2026-12-26, continuing item 4 on a refresh)
+
+Kernel run 51895677032 at source fd887c9: NATIVE_SHORT_IMPORT_PASS, first try.
+Checked in Lean; job log and named axiom report read; no sorryAx. Receipt:
+formalization/cr-alp/FREQUENCY_BOXES_KERNEL_RECEIPT_20261226.md.
+
+Exact statements obtained (INDEPENDENT of GRH): for every natural j, vBox j
+encloses GammaSine.v j with nonnegative lower end, and esBox (vBox j),
+e2sBox (vBox j) enclose Es (v j), E2s (v j). pi box = accepted ConstPi (custody,
+SHA256SUMS-checked).
+
+next_permitted_operation: digamma boxes at j = 1..85 (generic from
+Digamma.digamma_shift, or regenerate the Nov 28-29 pipeline), then prime boxes,
+then hss046 assembly. Checks/PSD HALTED.
