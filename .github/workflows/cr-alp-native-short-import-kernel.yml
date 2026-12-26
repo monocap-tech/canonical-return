@@ -17,6 +17,9 @@ on:
       - formalization/cr-alp/FrequencyBoxes.lean
       - formalization/cr-alp/DigammaBoxes.lean
       - formalization/cr-alp/generate_digamma_boxes.py
+      - formalization/cr-alp/PrimeBoxes.lean
+      - formalization/cr-alp/generate_prime_boxes.py
+      - formalization/cr-alp/native_trig_chain.py
   workflow_dispatch:
 permissions:
   contents: read
@@ -87,8 +90,89 @@ jobs:
           name: digamma-oleans-${{ matrix.shard }}
           path: ${{ runner.temp }}/chain/oleans/
           retention-days: 30
+  trig:
+    # Accepted Nov 28 sine/cosine batches B001 (run 46196995982) and B002 (run 46199444787)
+    # rerun with bulk_trig_ci.py through native_trig_chain.py (batch configuration from each
+    # batch's custody). Cached by the batch's pinned input and generated-hash manifests.
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {batch: B001, shard: 0}
+          - {batch: B001, shard: 1}
+          - {batch: B001, shard: 2}
+          - {batch: B002, shard: 0}
+          - {batch: B002, shard: 1}
+          - {batch: B002, shard: 2}
+          - {batch: B002, shard: 3}
+          - {batch: B002, shard: 4}
+          - {batch: B002, shard: 5}
+          - {batch: B002, shard: 6}
+          - {batch: B002, shard: 7}
+          - {batch: B002, shard: 8}
+          - {batch: B002, shard: 9}
+          - {batch: B002, shard: 10}
+          - {batch: B002, shard: 11}
+          - {batch: B002, shard: 12}
+          - {batch: B002, shard: 13}
+          - {batch: B002, shard: 14}
+          - {batch: B002, shard: 15}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Authenticate inputs, regenerate, replay and check hashes (batch prepare)
+        run: python3 formalization/cr-alp/native_trig_chain.py ${{ matrix.batch }} prepare "$RUNNER_TEMP/project" "$RUNNER_TEMP/prepared"
+      - id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/chain
+          key: cr-alp-trig-chain-v1-${{ matrix.batch }}-${{ matrix.shard }}-${{ hashFiles(format('formalization/cr-alp/bulk/{0}.inputs', matrix.batch), format('formalization/cr-alp/bulk/{0}.sha256', matrix.batch)) }}
+      - name: Install pinned Lean and Mathlib
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$RUNNER_TEMP/project"
+          lean --version; lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5ed2965256430c3649e86755f9576b54eca72435
+      - name: Compile and audit this shard (batch compile)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/chain/evidence" "$RUNNER_TEMP/chain/oleans"
+          cp -a "$RUNNER_TEMP/prepared/." "$RUNNER_TEMP/chain/evidence/"
+          python3 formalization/cr-alp/native_trig_chain.py ${{ matrix.batch }} compile "$RUNNER_TEMP/project" "$RUNNER_TEMP/chain/evidence" ${{ matrix.shard }}
+          cp "$RUNNER_TEMP/project/.lake/build/lib/lean/"*.olean "$RUNNER_TEMP/chain/oleans/"
+          python3 - "$RUNNER_TEMP/chain/evidence/shard.json" <<'PY'
+          import json,sys
+          m=json.load(open(sys.argv[1]))["modules"]
+          bad=[k for k,v in m.items() if v.get("status")!="PASS"]
+          print(len(m),"modules audited;",len(bad),"not passed",bad[:10])
+          assert not bad
+          PY
+      - uses: actions/cache/save@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/chain
+          key: cr-alp-trig-chain-v1-${{ matrix.batch }}-${{ matrix.shard }}-${{ hashFiles(format('formalization/cr-alp/bulk/{0}.inputs', matrix.batch), format('formalization/cr-alp/bulk/{0}.sha256', matrix.batch)) }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trig-${{ matrix.batch }}-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/chain/evidence/
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trig-${{ matrix.batch }}-oleans-${{ matrix.shard }}
+          path: ${{ runner.temp }}/chain/oleans/
+          retention-days: 30
   short-import:
-    needs: [digamma]
+    needs: [digamma, trig]
     runs-on: ubuntu-latest
     timeout-minutes: 240
     steps:
@@ -156,14 +240,22 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           pattern: digamma-*
-          path: ${{ runner.temp }}/digamma
+          path: ${{ runner.temp }}/chains/digamma
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: trig-B001-*
+          path: ${{ runner.temp }}/chains/trig-B001
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: trig-B002-*
+          path: ${{ runner.temp }}/chains/trig-B002
       - name: Compile Short closure and native-checks modules with named axiom audit
         shell: bash
         working-directory: cr
         run: |
           set -euo pipefail
           OUT="$RUNNER_TEMP/native-short-import"
-          python3 formalization/cr-alp/native_short_import_ci.py "$GITHUB_WORKSPACE/wl" "$OUT" "$RUNNER_TEMP/digamma"
+          python3 formalization/cr-alp/native_short_import_ci.py "$GITHUB_WORKSPACE/wl" "$OUT" "$RUNNER_TEMP/chains"
           printf '%s\n' "$GITHUB_SHA" > "$OUT/source-head.txt"
           (cd "$OUT"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
           python3 - "$OUT/receipts.json" <<'PY'
@@ -171,8 +263,9 @@ jobs:
           r=json.load(open(sys.argv[1]))
           for m in ("NativePivotCoordinate","NativeCoordinateBridge","NativePhysicalPivot","NativePivotBasis","NativeRowAttachment","NativeFormAttachment","ResolventEnclosure","FrequencyBoxes","LogPiActual"):
               print(m, json.dumps(r["modules"].get(m,{}).get("declarations")))
-          d=r["modules"].get("DigammaBoxes",{})
-          print("DigammaBoxes", d.get("status"), len(d.get("declarations") or {}), "declarations", sorted({a for v in (d.get("declarations") or {}).values() for a in v}))
+          for m in ("DigammaBoxes","PrimeBoxes"):
+              d=r["modules"].get(m,{})
+              print(m, d.get("status"), len(d.get("declarations") or {}), "declarations", sorted({a for v in (d.get("declarations") or {}).values() for a in v}))
           assert r['status']=='NATIVE_SHORT_IMPORT_PASS',r['status']
           PY
       - uses: actions/upload-artifact@v4
