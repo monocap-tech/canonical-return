@@ -129,7 +129,7 @@ names=["vY","zv_eq","gb_eq","gb_box","rs_box","r2s_box","gb0"]
 for j in JS:
     t=f"{j:03d}";D=f"CRALP.DigammaFinal.J{t}"
     body+=f'''
-def d{t} : DigAt {j} :=
+noncomputable def d{t} : DigAt {j} :=
   mk (vY {j} {j} (by norm_num)) {D}.outRe {D}.outIm {D}.outTr {D}.digammaActual
 theorem gb{t} : Encl (minus d{t}.re logPiBox) (CRALP.Assembly.gammaBracket (CRALP.GammaSine.v {j})) :=
   gb_box d{t}
