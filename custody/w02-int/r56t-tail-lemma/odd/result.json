@@ -1,0 +1,206 @@
+{
+  "status": "PASS_TAIL_LEMMA_BOUNDS_ACTUAL_ACTION_ROWS",
+  "parity": "odd",
+  "scope": "structured tail lemma bound vs actual normalized action rows beyond the cutoff",
+  "grade": "high-precision floating falsification test; not an enclosure or proof",
+  "promotion": "WITHHELD",
+  "standing_conditional_index": 202,
+  "sources": {
+    "archive": "CR-INT-T1D-BQ-reproducibility.zip",
+    "bq_action_sha256": "8d5442f03fb67a51f968925110d64ffa365b9a56ba2b3136e2be9467a2705d75",
+    "bq_tail_sha256": "4bd131e9a81210db78786aa613d2e866ecbc60be4b915b91fd81ebfdaca23199",
+    "corrector_sha256": "e7973152082e96310e427b8983abf0cd6c901a65c9065dd4d603a771839b2140"
+  },
+  "lemma": {
+    "A": "64.2286211044",
+    "constraint_rows_M0_H0_M1_H1": [
+      "3.68614e-54",
+      "4.55232e-54",
+      "8.68622e-55",
+      "3.63716e-54"
+    ],
+    "M2": "0.15620453",
+    "H2": "0.43521974"
+  },
+  "rows": [
+    {
+      "m": 65537,
+      "action_row_norm": "5.8616414e-10",
+      "lemma_bound": "4.4695101e-9",
+      "ratio": 0.13114729140230114,
+      "raw_entry_scale": "0.00493344"
+    },
+    {
+      "m": 65539,
+      "action_row_norm": "4.5438816e-10",
+      "lemma_bound": "4.4688244e-9",
+      "ratio": 0.10167957310221434,
+      "raw_entry_scale": "0.00375662"
+    },
+    {
+      "m": 65541,
+      "action_row_norm": "4.33949e-11",
+      "lemma_bound": "4.4681388e-9",
+      "ratio": 0.009712075091208576,
+      "raw_entry_scale": "0.00015647"
+    },
+    {
+      "m": 65543,
+      "action_row_norm": "3.2998355e-10",
+      "lemma_bound": "4.4674533e-9",
+      "ratio": 0.07386390638684427,
+      "raw_entry_scale": "0.00324723"
+    },
+    {
+      "m": 65545,
+      "action_row_norm": "4.0591624e-10",
+      "lemma_bound": "4.466768e-9",
+      "ratio": 0.09087470754963733,
+      "raw_entry_scale": "0.00332486"
+    },
+    {
+      "m": 65547,
+      "action_row_norm": "3.3496749e-10",
+      "lemma_bound": "4.4660828e-9",
+      "ratio": 0.07500252618671548,
+      "raw_entry_scale": "0.00329251"
+    },
+    {
+      "m": 65549,
+      "action_row_norm": "3.9947951e-10",
+      "lemma_bound": "4.4653977e-9",
+      "ratio": 0.08946112714837559,
+      "raw_entry_scale": "0.00326823"
+    },
+    {
+      "m": 65551,
+      "action_row_norm": "1.6370809e-10",
+      "lemma_bound": "4.4647127e-9",
+      "ratio": 0.03666710539148043,
+      "raw_entry_scale": "0.00175885"
+    },
+    {
+      "m": 262145,
+      "action_row_norm": "2.9374852e-13",
+      "lemma_bound": "4.293633e-12",
+      "ratio": 0.06841491033575568,
+      "raw_entry_scale": "0.000657379"
+    },
+    {
+      "m": 262147,
+      "action_row_norm": "2.3978116e-13",
+      "lemma_bound": "4.2934691e-12",
+      "ratio": 0.05584788308139358,
+      "raw_entry_scale": "0.000533156"
+    },
+    {
+      "m": 262149,
+      "action_row_norm": "2.0262089e-13",
+      "lemma_bound": "4.2933052e-12",
+      "ratio": 0.047194617277468,
+      "raw_entry_scale": "0.000485193"
+    },
+    {
+      "m": 262151,
+      "action_row_norm": "2.6807195e-13",
+      "lemma_bound": "4.2931413e-12",
+      "ratio": 0.06244191220135451,
+      "raw_entry_scale": "0.000598326"
+    },
+    {
+      "m": 262153,
+      "action_row_norm": "3.0777148e-13",
+      "lemma_bound": "4.2929774e-12",
+      "ratio": 0.07169184795640988,
+      "raw_entry_scale": "0.000727328"
+    },
+    {
+      "m": 262155,
+      "action_row_norm": "2.2947392e-13",
+      "lemma_bound": "4.2928135e-12",
+      "ratio": 0.05345536697933806,
+      "raw_entry_scale": "0.000509492"
+    },
+    {
+      "m": 262157,
+      "action_row_norm": "6.4328499e-13",
+      "lemma_bound": "4.2926496e-12",
+      "ratio": 0.14985732587303452,
+      "raw_entry_scale": "0.0014623"
+    },
+    {
+      "m": 262159,
+      "action_row_norm": "3.5799879e-13",
+      "lemma_bound": "4.2924857e-12",
+      "ratio": 0.08340127603679176,
+      "raw_entry_scale": "0.000805467"
+    },
+    {
+      "m": 1048577,
+      "action_row_norm": "8.5015092e-17",
+      "lemma_bound": "4.1815016e-15",
+      "ratio": 0.020331234994482653,
+      "raw_entry_scale": "4.89444e-5"
+    },
+    {
+      "m": 1048579,
+      "action_row_norm": "4.4651371e-16",
+      "lemma_bound": "4.1814617e-15",
+      "ratio": 0.10678411963944942,
+      "raw_entry_scale": "0.000264418"
+    },
+    {
+      "m": 1048581,
+      "action_row_norm": "1.1296923e-16",
+      "lemma_bound": "4.1814218e-15",
+      "ratio": 0.02701694060412306,
+      "raw_entry_scale": "6.54263e-5"
+    },
+    {
+      "m": 1048583,
+      "action_row_norm": "5.3619716e-16",
+      "lemma_bound": "4.181382e-15",
+      "ratio": 0.1282344355323619,
+      "raw_entry_scale": "0.000314948"
+    },
+    {
+      "m": 1048585,
+      "action_row_norm": "5.9907264e-17",
+      "lemma_bound": "4.1813421e-15",
+      "ratio": 0.01432728119075594,
+      "raw_entry_scale": "3.41424e-5"
+    },
+    {
+      "m": 1048587,
+      "action_row_norm": "7.8500006e-17",
+      "lemma_bound": "4.1813022e-15",
+      "ratio": 0.01877405705896309,
+      "raw_entry_scale": "4.51051e-5"
+    },
+    {
+      "m": 1048589,
+      "action_row_norm": "2.8053505e-16",
+      "lemma_bound": "4.1812623e-15",
+      "ratio": 0.0670933873225634,
+      "raw_entry_scale": "0.000164222"
+    },
+    {
+      "m": 1048591,
+      "action_row_norm": "4.4590905e-16",
+      "lemma_bound": "4.1812224e-15",
+      "ratio": 0.10664561869010826,
+      "raw_entry_scale": "0.000261725"
+    }
+  ],
+  "summary": {
+    "rows_tested": 24,
+    "max_ratio_action_over_bound": 0.14985732587303452,
+    "all_within_bound": true,
+    "constraints_small": true
+  },
+  "remaining": [
+    "rows between tested points; directed enclosure of the action rows beyond the cutoff",
+    "the squared-tail integration N B_N^2/18 itself",
+    "terminal transport (R4.46c); exceptional-sector reduction 240 to 202 and Lean"
+  ]
+}
