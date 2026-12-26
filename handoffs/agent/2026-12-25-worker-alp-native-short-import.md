@@ -3,7 +3,7 @@
 - item: CR-ALP native checks closure (owner asked for this lane on 2026-12-25 17:51 UTC, in parallel with IV106)
 - branch: formalization/cr-alp-native-checks-closure
 - status: OPEN (next step below)
-- finished_utc: 2026-12-26T13:40:58Z (sixth step; earlier steps 2026-12-25 18:38:22Z, 19:27:27Z, 20:58:40Z, 22:00:08Z, 2026-12-26 04:30:51Z)
+- finished_utc: 2026-12-26T20:45:00Z (seventh step; earlier steps 2026-12-25 18:38:22Z, 19:27:27Z, 20:58:40Z, 22:00:08Z, 2026-12-26 04:30:51Z, 13:40:58Z)
 - claimed_utc: 2026-12-25T17:56:58Z
 - base head: e5ac62ed3552094fd21ee73ab9d0bf6a9cbd7c42 (2026-12-22 18:29 PST)
 
@@ -155,3 +155,19 @@ box (custody, SHA256SUMS-checked).
 next_permitted_operation: prime boxes (trig table B001/B002 regenerated the same
 way; W n from prime logs and square-root boxes), then bD/bN/bMP/bPP and hss046
 assembly. Checks/PSD HALTED.
+
+## Step 7 (owner asked 2026-12-26 18:18 UTC: "Prime term boxes check, in progress?")
+
+Kernel run 52002552810 at source f740092: NATIVE_SHORT_IMPORT_PASS, after two
+driver/proof-script fixes (runs 51989427793, 51999636693). Job log and named
+axiom report read; no sorryAx. Receipt:
+formalization/cr-alp/PRIME_BOXES_KERNEL_RECEIPT_20261226.md.
+
+Exact statements obtained (INDEPENDENT of GRH): boxes enclosing W n for n in
+PrimeNorm.S, th j and pD j for j = 1..85. Inputs: Nov 28 trig batches B001/B002
+rerun on this branch with their own script (hashes equal the reviewed manifests;
+every shard audited by collect), prime logs from custody (SHA256SUMS-checked).
+
+next_permitted_operation: pole prime terms and pole quantities (P e values,
+cm, Bm, b0, EsP, Kh, jtail, Lam), then bD/bN/bMP/bPP and hss046 assembly.
+Checks/PSD HALTED.
