@@ -4,7 +4,8 @@ Format: monocap-tech/provenance (private) protocols/PROVIDER_NEUTRAL_CONTINUATIO
 
 ```yaml
 packet_id: CR-INT-R56T-TAIL-20261226-1
-status: IN-PROGRESS
+status: SUBMITTED
+submitted_utc: 2026-12-26T06:50:00Z
 claimed_utc: 2026-12-26T06:46:16Z
 role: worker (owner-directed session; owner ask Dec 26 06:43 UTC "Go on": finite action and tails)
 repository: monocap-tech/canonical-return
@@ -18,6 +19,24 @@ standing: CONDITIONAL, promotion WITHHELD, standing conditional index <=202 (unc
 local_preflight: >
   Local run 2026-12-26 odd, rows 65537-65551: constraint rows M0,H0,M1,H1 = 1e-54; action row norms 4e-11 to 5.9e-10
   against a bound of 4.47e-9 (ratio at most 0.131); raw uncancelled entry scale about 5e-3.
-next_permitted_operation: read the native run's jobs and custodied result.json files; record the result here.
-unchecked: native run; even parity; far rows; artifact download (blocked by network).
+run:
+  run: https://github.com/monocap-tech/canonical-return/actions/runs/51911170051
+  attempt: 1
+  head_sha: 897c3cfd
+  jobs: 160496557583 audit (even) success; 160496557768 audit (odd) success
+  evidence_commits: e3bca8ac (even), 18bb674d (odd)
+  result: >
+    Both parities PASS_TAIL_LEMMA_BOUNDS_ACTUAL_ACTION_ROWS. Constraint rows M0,H0,M1,H1 at 1e-54 for the archived
+    corrector coefficients. Even: 32 rows at m=16386, 65536, 262144, 1048576 (8 each); odd: 24 rows at m=65537,
+    262145, 1048577. Every actual row norm is below the lemma bound: largest ratio 0.193 even, 0.150 odd
+    (e.g. even m=16386 3.6e-7 vs 7.5e-6; odd m=1048577 8.5e-17 vs 4.2e-15). Raw uncancelled entry scale 3e-5 to 1e-2,
+    so without the moment cancellation the bound would fail by many orders.
+statement_obtained: >
+  At every sampled row past the head cutoff, the actual normalized signed action (pinned bq_action rows, validated
+  against the Weil line form by R5.6s) lies within the structured tail lemma's pointwise bound, with the moment rows
+  and A recomputed independently at 120 digits. High-precision floating evidence, not an enclosure, not Lean.
+grh: INDEPENDENT
+remaining_per_lane: rows between samples; proof of the lemma and the squared-tail integration; terminal transport (R4.46c); exceptional-sector reduction 240 to 202 and Lean
+next_permitted_operation: terminal transport to the 202 bound (R4.46c); not yet derived; owner decides whether to start. Audit of this packet.
+unchecked: rows between samples; artifact zips (download blocked; result.json read from git); the lemma is tested, not proved; independent audit pending.
 ```
