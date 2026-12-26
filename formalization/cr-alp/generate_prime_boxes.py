@@ -32,7 +32,8 @@ The sine and cosine boxes are the accepted Nov 28 table (`BulkTrig.J<j>N<n>.sinA
 
 namespace CRALP.PrimeBoxes
 
-open CRALP.GridTrace CRALP.DirectedInterval CRALP.ResolventEnclosure CRALP.FrequencyBoxes
+open CRALP.GridTrace CRALP.DirectedInterval CRALP.DirectedEvaluation CRALP.ResolventEnclosure
+  CRALP.FrequencyBoxes
 
 set_option maxRecDepth 200000
 set_option maxHeartbeats 0
