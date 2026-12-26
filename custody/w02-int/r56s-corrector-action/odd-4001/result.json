@@ -1,5 +1,5 @@
 {
-  "status": "FAILED",
+  "status": "PASS_BQ_SIGNED_ACTION_ROWS_MATCH_WEIL_LINE_FORM",
   "parity": "odd",
   "tile_start": 4001,
   "scope": "BQ rectangular signed action rows vs the Weil line form",
@@ -20,15 +20,23 @@
     "lifts": 155,
     "entries": 39680,
     "R": 400000.0,
-    "max_abs_difference": 7.881427134190377e-10,
-    "median_abs_difference": 3.1791270215853797e-10,
+    "max_abs_difference": 7.88142696071803e-10,
+    "median_abs_difference": 3.1791270145380655e-10,
     "max_abs_entry": 0.023772546274996222,
     "tolerance": 1e-07,
     "wrong_normalization_max_difference": {
-      "log_2pi": 7.858227651521247e-10,
-      "primes_halved": 0.011810841107763662
+      "log_2pi": 7.858227479176167e-10,
+      "primes_halved": 0.011810841107763656
     },
-    "seconds": 446.1
+    "seconds": 645.0,
+    "gram_block_max": 3.521483424957436e-12,
+    "discrimination_checks": [
+      "primes_halved"
+    ]
   },
-  "error": "AssertionError()"
+  "remaining": [
+    "corrector coefficient solves and right-inverse residuals (replayed exactly by R4.41-R4.43) on these rows",
+    "rows outside the tested tiles; directed (not floating) independent enclosure",
+    "finite action, tails, terminal transport; exceptional-sector reduction 240 to 202 and Lean"
+  ]
 }
