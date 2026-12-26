@@ -3,7 +3,7 @@
 - item: CR-ALP native checks closure (owner asked for this lane on 2026-12-25 17:51 UTC, in parallel with IV106)
 - branch: formalization/cr-alp-native-checks-closure
 - status: OPEN (next step below)
-- finished_utc: 2026-12-26T21:19:24Z (eighth step; earlier steps 2026-12-25 18:38:22Z, 19:27:27Z, 20:58:40Z, 22:00:08Z, 2026-12-26 04:30:51Z, 13:40:58Z, 20:45:00Z)
+- finished_utc: 2026-12-26T23:41:40Z (ninth step; earlier steps 2026-12-25 18:38:22Z, 19:27:27Z, 20:58:40Z, 22:00:08Z, 2026-12-26 04:30:51Z, 13:40:58Z, 20:45:00Z, 2026-12-26 21:19:24Z)
 - claimed_utc: 2026-12-25T17:56:58Z
 - base head: e5ac62ed3552094fd21ee73ab9d0bf6a9cbd7c42 (2026-12-22 18:29 PST)
 
@@ -184,3 +184,16 @@ pMP e j and pPP e.
 
 next_permitted_operation: pole series Kh, jtail (S1c, S2c, S4c, gpp), EsP
 (Ib, ec) and Lam, then bD/bN/bMP/bPP and hss046 assembly. Checks/PSD HALTED.
+
+## Step 9 (owner asked 2026-12-26 22:04 UTC: "pole series, continue")
+
+Kernel run 52022982741: NATIVE_SHORT_IMPORT_PASS, after two proof-script fixes
+(runs 52016249384, 52019758991). Job log and named axiom report read; no sorryAx.
+Receipt: formalization/cr-alp/POLE_SERIES_KERNEL_RECEIPT_20261226.md.
+
+Exact statements obtained (INDEPENDENT of GRH): boxes enclosing S1c, S2c, S4c,
+Kh e, Ib e (1/2) (closed form proved), Lam j, the gpp and ec series (256 rows
+plus proved 10^-340 remainder), jtail e and EsP e j for j = 1..85.
+
+next_permitted_operation: assemble bD/bN/bMP/bPP boxes, then hss046/hb046/hbb046,
+then the 049 energy congruence. Checks/PSD HALTED.
