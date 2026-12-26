@@ -30,10 +30,10 @@ theorem encl_abs {b : Grid} {x : ℝ} (h : Encl b x) (K : ℤ) (hl : -(K * logSc
   have hl' : ((-(K * logScale) : ℤ) : ℝ) ≤ (b.lo : ℝ) := by exact_mod_cast hl
   have hh' : (b.hi : ℝ) ≤ ((K * logScale : ℤ) : ℝ) := by exact_mod_cast hh
   push_cast at hl' hh'
-  have h1 : -(K : ℝ) ≤ val b.lo := by
-    unfold val; rw [le_div_iff₀ hS]; linarith
-  have h2 : val b.hi ≤ (K : ℝ) := by
-    unfold val; rw [div_le_iff₀ hS]; linarith
+  have h1 : -(K : ℝ) ≤ GridTrace.val b.lo := by
+    unfold GridTrace.val; rw [le_div_iff₀ hS]; linarith
+  have h2 : GridTrace.val b.hi ≤ (K : ℝ) := by
+    unfold GridTrace.val; rw [div_le_iff₀ hS]; linarith
   exact abs_le.mpr ⟨h1.trans h.1, h.2.trans h2⟩
 
 theorem b0_le (e : Bool) : |CRALP.PoleGamma.b0 e| ≤ 2 := by
