@@ -43,7 +43,7 @@ GEN={"ConstAtan5":C2,"ConstAtan239":C2,"ConstPi":C2,"Log2Actual":LP,"LogPiActual
      "PrimeLog3":C3,"PrimeLog5":C3,"PrimeLog7":C3,"PrimeLog9":C3,"PrimeLogs":C3}
 NATIVE={"NativePivotCoordinate":3,"NativeCoordinateBridge":2,"NativePhysicalPivot":1,"NativePivotBasis":6,"NativeRowAttachment":16,"NativeFormAttachment":5,"AnalyticGuards":25,"DirectedInterval":14,"ElementarySeries":15,"TrigSeries":6,"DirectedEvaluation":14,"RationalTrace":7,"GridTrace":14,"ResolventEnclosure":8,"ConstAtan5":4,"ConstAtan239":4,"ConstPi":3,"FrequencyBoxes":6,"Log2Actual":4,"LogPiActual":16,
         "PrimeLogTrace":3,"PrimeLog3":4,"PrimeLog5":4,"PrimeLog7":4,"PrimeLog9":4,"PrimeLogs":21,
-        "DigammaBoxes":262,"PrimeBoxes":203}
+        "DigammaBoxes":262,"PrimeBoxes":203,"PoleBoxes":377}
 
 wl,out=Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve()
 out.mkdir(parents=True,exist_ok=True);(out/"logs").mkdir(exist_ok=True)
@@ -99,7 +99,13 @@ def digamma_chain():
     if not generated_equal("generate_digamma_boxes.py","DigammaBoxes"):return ["DigammaBoxes.lean differs from generate_digamma_boxes.py output"]
     return []
 
-CHAIN={"DigammaBoxes":digamma_chain,"PrimeBoxes":trig_chain}
+def pole_boxes():
+    """PoleBoxes imports PrimeBoxes, whose chain modules trig_chain has already staged."""
+    if not (digolean/"TrigJ001N2.olean").exists():return ["trig chain not staged"]
+    if not generated_equal("generate_pole_boxes.py","PoleBoxes"):return ["PoleBoxes.lean differs from generate_pole_boxes.py output"]
+    return []
+
+CHAIN={"DigammaBoxes":digamma_chain,"PrimeBoxes":trig_chain,"PoleBoxes":pole_boxes}
 
 pinned=json.loads(Path(T032).read_text())
 assert pinned["status"]=="NATIVE_TAIL_WIRE_PASS"

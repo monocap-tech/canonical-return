@@ -20,6 +20,8 @@ on:
       - formalization/cr-alp/PrimeBoxes.lean
       - formalization/cr-alp/generate_prime_boxes.py
       - formalization/cr-alp/native_trig_chain.py
+      - formalization/cr-alp/PoleBoxes.lean
+      - formalization/cr-alp/generate_pole_boxes.py
   workflow_dispatch:
 permissions:
   contents: read
@@ -263,7 +265,7 @@ jobs:
           r=json.load(open(sys.argv[1]))
           for m in ("NativePivotCoordinate","NativeCoordinateBridge","NativePhysicalPivot","NativePivotBasis","NativeRowAttachment","NativeFormAttachment","ResolventEnclosure","FrequencyBoxes","LogPiActual"):
               print(m, json.dumps(r["modules"].get(m,{}).get("declarations")))
-          for m in ("DigammaBoxes","PrimeBoxes"):
+          for m in ("DigammaBoxes","PrimeBoxes","PoleBoxes"):
               d=r["modules"].get(m,{})
               print(m, d.get("status"), len(d.get("declarations") or {}), "declarations", sorted({a for v in (d.get("declarations") or {}).values() for a in v}))
           assert r['status']=='NATIVE_SHORT_IMPORT_PASS',r['status']
