@@ -1,0 +1,6 @@
+[   17.7s] inputs authenticated (32768, 503)
+[   18.4s] deficit weights {'labels': 5143, 'min_margin_b_minus_true_deficit': 0.005335306143059881, 'at_label': 1, 'median_margin': 0.03186792159476526, 'labels_with_d_at_least_t': 82, 'wrong_sign_failures': 344}
+[   30.7s] census {'labels_scanned': 28000000, 'labels_with_d_below_t': 5061, 'missing_from_dictionary': 0, 'min_d_minus_t_outside_dictionary': 0.015631491134306508, 'tail_lower_bound_d_at_N': 0.5269567923971792}
+[   30.9s] surplus {'labels': 1882, 'min_d_minus_t': 0.015631491134306508, 'min_margin_alpha': 0.00025829807976485153, 'at_label': 5035, 'max_alpha_over_one_minus_alpha_vs_s_over_t': 0.9968277736684555}
+[   34.0s] assembly {'neumann_rows': 32768, 'neumann_max_relative_diff': 8.839600596174647e-16, 'trig_rows': 5143, 'trig_max_relative_diff': 3.0249985957994376e-16, 'pole_coefficients_exact': True, 'columns': 33, 'permuted_columns_neumann_diff': 1.000259778977417}
+[   34.0s] PASS
