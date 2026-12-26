@@ -1,0 +1,57 @@
+{
+  "status": "PASS_TERMINAL_RECEIVER_INPUTS_HOLD",
+  "parity": "even",
+  "scope": "terminal receiver inputs: surplus weights, deficit dictionary weights and census, receiver coefficient assembly",
+  "grade": "float64 evaluation with exact phase reduction; falsification test, not an enclosure or proof",
+  "promotion": "WITHHELD",
+  "standing_conditional_index": 202,
+  "inputs": {
+    "terminal_record": "8ee191f8028afa6b69b89878b2eaf1269e1f21f1",
+    "receiver": "8c40f199da27b62f2bf3dad62374d66b3a50df44:custody/w02-int/r423-even-receiver/receiver.npz",
+    "receiver_sha256": "bda3b374da5258668f4403f12729810332812c24f6275c691c4e6c1a76427e3d",
+    "coordinates_sha256": "592597da454f68eab1116361f89f02a79f53c5fe2b0290fd2dff30ca583bdf1b",
+    "action_shape": [
+      8193,
+      249
+    ]
+  },
+  "symbol_controls": {
+    "gamma_asymptotic_max_error": 0.0,
+    "arith_phase_max_error": 3.552713678800501e-15
+  },
+  "deficit_weights": {
+    "labels": 5081,
+    "min_margin_b_minus_true_deficit": 0.005334153423746102,
+    "at_label": 0,
+    "median_margin": 0.03165586411420218,
+    "labels_with_d_at_least_t": 71,
+    "wrong_sign_failures": 312
+  },
+  "deficit_census": {
+    "labels_scanned": 28000000,
+    "labels_with_d_below_t": 5010,
+    "missing_from_dictionary": 0,
+    "min_d_minus_t_outside_dictionary": 0.016393439425923084,
+    "tail_lower_bound_d_at_N": 0.5269567923971792
+  },
+  "surplus_weights": {
+    "labels": 1890,
+    "min_d_minus_t": 0.016393439425923084,
+    "min_margin_alpha": 0.00022308155472261504,
+    "at_label": 6796,
+    "max_alpha_over_one_minus_alpha_vs_s_over_t": 0.9971213436021342
+  },
+  "assembly": {
+    "neumann_rows": 8193,
+    "neumann_max_relative_diff": 9.97529315418247e-16,
+    "trig_rows": 5081,
+    "trig_max_relative_diff": 2.1442357560864187e-16,
+    "pole_coefficients_exact": true,
+    "columns": 5,
+    "permuted_columns_neumann_diff": 1.4100245807964564
+  },
+  "remaining": [
+    "semantics of the action rows Y beyond the R5.6s tiles and R5.6t tails; exceptional basis E and coordinates are choices (any trial is admissible)",
+    "directed (not float) independent enclosure; Lean"
+  ]
+}
