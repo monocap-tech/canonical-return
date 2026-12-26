@@ -1,0 +1,10 @@
+[    5.6s] projecting U on surplus modes
+[    8.6s] surplus coefficients {'max_abs_diff': 1.734723475976807e-18, 'max_abs': 0.0018113858727515485, 'relative': 9.57677489966128e-16, 'coefficient_error_claimed': 3.22789681096699e-38, 'wrong_weight_alpha_diff': 0.0015722939326605918}
+[    8.6s] surplus cell averages
+[   11.7s] receiver cell averages
+[   87.4s] PS {'operator_norm_error': 5.773476009537918e-12, 'claimed': 1.1489125293076057e-11, 'pointwise_max': 1.000002055988325e-12, 'pointwise_claimed': np.float64(1e-12), 'floor_window_in_grid_units': [-2.6020852139652106e-06, 1.000002055988325], 'wrong_model_operator_norm_error': 0.007504458392696061}
+[   87.4s] PV {'operator_norm_error': 1.1518026016143598e-11, 'claimed': 2.2978250586152114e-11, 'pointwise_max': 2.0000806566500273e-12, 'pointwise_claimed': np.float64(2e-12), 'floor_window_in_grid_units': [-0.00039898639947466563, 2.0000806566500273], 'wrong_model_operator_norm_error': 0.14836649180339756}
+[   87.4s] Gram of s on I
+[  154.4s] derivative Gram of s on I
+[  222.1s] {'Gs_max_eig': 0.00044633949193548407, 'true_variance_max_eig': 2.8393249925941844e-06, 'true_variance_min_eig': 9.71838676859071e-13, 'min_eig_Gs_minus_true_variance': 2.8193378467700393e-09, 'min_eig_Gs_minus_h3sq_derivative': 2.6890490957178436e-09, 'min_eig_poincare_hpi_derivative_minus_variance': 2.6181227138288435e-13, 'max_eig_true_over_Gs': 0.006361357316337568, 'derivative_gram_max_eig': 36993.97760761647, 's_gram_max_eig': 0.00563825974109055}
+[  222.1s] PASS
