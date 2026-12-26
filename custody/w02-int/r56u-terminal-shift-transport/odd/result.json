@@ -1,0 +1,29 @@
+{
+  "status": "PASS_TERMINAL_SHIFT_ACTION_MEANS_AND_GZ_HOLD",
+  "parity": "odd",
+  "scope": "terminal shift-action cell means and within-cell variance Gram vs archived Zbar and Gz",
+  "grade": "float64 evaluation of exact closed forms; falsification test, not an enclosure or proof",
+  "promotion": "WITHHELD",
+  "standing_conditional_index": 202,
+  "inputs": {
+    "terminal_record": "6de0f57e81c694695cb05ba84b3487c795ed04c3:custody/w02-int/r33b-continuous/result.json",
+    "residual_checkpoint_sha256": "9df34562ad6b01ae261003678abe36964cb95eb49ea1c804fecc1ade32bb32f4",
+    "proposal_sha256": "cdc1f9d2318796b3611f203dfeb60bade6103a1addd7389cbe160797f1059641"
+  },
+  "comparison": {
+    "cells": 131072,
+    "columns": 33,
+    "shifts": 48,
+    "mean_error_operator_norm": 9.687969740939388e-11,
+    "eZbar": 5.786659239336279e-10,
+    "min_eig_Gz_minus_true": 2.3238622520134318e-12,
+    "max_eig_true_over_Gz": 0.9999988191174796,
+    "Gz_max_eig": 1.96792655041287e-06,
+    "wrong_factor_1_mean_error": 0.010965651269637836
+  },
+  "remaining": [
+    "Gs (receiver and surplus smooth-part integration) and the PV/PS cell averages",
+    "the terminal Sylvester comparison (replayed exactly by R4.46c) and the 240-to-202 bookkeeping (R4.47)",
+    "directed (not float) independent enclosure; Lean"
+  ]
+}
