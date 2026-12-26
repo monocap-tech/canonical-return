@@ -3,7 +3,7 @@
 - item: CR-ALP native checks closure (owner asked for this lane on 2026-12-25 17:51 UTC, in parallel with IV106)
 - branch: formalization/cr-alp-native-checks-closure
 - status: OPEN (next step below)
-- finished_utc: 2026-12-26T04:30:51Z (fifth step; earlier steps 2026-12-25 18:38:22Z, 19:27:27Z, 20:58:40Z, 22:00:08Z)
+- finished_utc: 2026-12-26T14:05:00Z (sixth step; earlier steps 2026-12-25 18:38:22Z, 19:27:27Z, 20:58:40Z, 22:00:08Z, 2026-12-26 04:30:51Z)
 - claimed_utc: 2026-12-25T17:56:58Z
 - base head: e5ac62ed3552094fd21ee73ab9d0bf6a9cbd7c42 (2026-12-22 18:29 PST)
 
@@ -137,3 +137,21 @@ SHA256SUMS-checked).
 next_permitted_operation: digamma boxes at j = 1..85 (generic from
 Digamma.digamma_shift, or regenerate the Nov 28-29 pipeline), then prime boxes,
 then hss046 assembly. Checks/PSD HALTED.
+
+## Step 6 (2026-12-26, continuing item 4 on a refresh)
+
+Kernel run 51953477651 at source 74b854f: NATIVE_SHORT_IMPORT_PASS. Run
+51944509946 at a9a4b2b rebuilt the D001 digamma chain 85/85 and elaborated all
+262 declarations; it failed only on code generation for the per-frequency
+records (marked noncomputable in 74b854f). Job log and named axiom report read;
+no sorryAx. Receipt: formalization/cr-alp/DIGAMMA_BOXES_KERNEL_RECEIPT_20261226.md.
+
+Exact statements obtained (INDEPENDENT of GRH): for j = 1..85, explicit grid
+boxes enclose gammaBracket (v j), Rs (v j) and R2s (v j); a box encloses
+gammaBracket 0. Inputs: D001 rerun on this branch with its own scripts (hashes
+equal the reviewed manifests; every shard audited by collect), accepted log pi
+box (custody, SHA256SUMS-checked).
+
+next_permitted_operation: prime boxes (trig table B001/B002 regenerated the same
+way; W n from prime logs and square-root boxes), then bD/bN/bMP/bPP and hss046
+assembly. Checks/PSD HALTED.
