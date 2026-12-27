@@ -473,8 +473,8 @@ order). For column `p`, `colT p` is the literal Short.Frame vector with coeffici
 namespace CRALP.Congruence049
 
 open Finset CRALP.GridTrace CRALP.DirectedInterval CRALP.DirectedEvaluation CRALP.ResolventEnclosure
-  CRALP.C49Prims CRALP.Congruence049H CRALP.Short CRALP.Attachment CRALP.Assembly CRALP.NativeRowAttachment
-  CRALP.NativeFormAttachment CRALP.NativePhysicalPivot
+  CRALP.C49Prims CRALP.Congruence049H CRALP.Assembly CRALP.Attachment CRALP.Short CRALP.Assemble
+  CRALP.NativeRowAttachment CRALP.NativeFormAttachment CRALP.NativePhysicalPivot
 
 set_option maxRecDepth 200000
 set_option maxHeartbeats 0
@@ -483,10 +483,12 @@ set_option maxHeartbeats 0
 
 theorem vpt_encl (z : ℤ) : Encl ⟨z * 10 ^ 285, z * 10 ^ 285⟩ ((z : ℝ) / 10 ^ 55) := by
   have h : CRALP.GridTrace.val (z * 10 ^ 285) = (z : ℝ) / 10 ^ 55 := by
-    unfold CRALP.GridTrace.val logScale
-    push_cast
-    rw [div_eq_div_iff (by positivity) (by positivity)]
-    ring
+    have e : ((logScale : ℤ) : ℝ) = (10 : ℝ) ^ 55 * (10 : ℝ) ^ 285 := by
+      rw [← pow_add]; unfold logScale; norm_num
+    unfold CRALP.GridTrace.val
+    rw [e, Int.cast_mul, Int.cast_pow]
+    simp only [Int.cast_ofNat]
+    exact mul_div_mul_right _ _ (by positivity)
   show Contains (CRALP.GridTrace.val (z * 10 ^ 285)) (CRALP.GridTrace.val (z * 10 ^ 285)) _
   rw [h]
   unfold Contains
@@ -536,7 +538,7 @@ theorem conv046_eq {{n : ℕ}} (X : Fin n → Fin n → ℝ) (lam : Fin n → �
   have hfp : f p = k := (hf p).1 rfl
   unfold conv046 convR
   rw [hX a b, hX p b, hX a p, hX p p, hl a, hl b, hfp]
-  split_ifs <;> first | ring | (exfalso; tauto)
+  by_cases ha : a = p <;> by_cases hb : b = p <;> simp [ha, hb, ← hf a, ← hf b, hfp] <;> ring
 
 """
 def wrows(T,n):
@@ -591,28 +593,34 @@ theorem row_bound{T} (p : ℕ) (hp : p < {n}) :
   have h2 : ((row{T} p).hi : ℝ) ≤ (10 : ℝ) ^ 328 := by exact_mod_cast r{T} p hp
   unfold CRALP.GridTrace.val
   rw [div_le_iff₀ scalePosReal]
-  rw [show (1 : ℝ) / 10 ^ 12 * ((logScale : ℤ) : ℝ) = 10 ^ 328 by unfold logScale; push_cast; norm_num]
+  have e3 : ((logScale : ℤ) : ℝ) = (10 : ℝ) ^ 328 * (10 : ℝ) ^ 12 := by
+    rw [← pow_add]; unfold logScale; norm_num
+  rw [e3, one_div, inv_mul_eq_div, mul_div_assoc, div_self (pow_ne_zero 12 (by norm_num : (10:ℝ) ≠ 0)), mul_one]
   exact h2
 
 theorem conv_saved{T} (q r : Fin {n}) :
     conv046 (fun a b => hproj046 {e} ({frame}.idx a) ({frame}.idx b))
         (fun a => c {frame} ({frame}.idx a) / c {frame} ({frame}.idx {p0}))
         {p0} (finRotate {n} q) (finRotate {n} r) = Hs{T}R q r := by
-  have hidx : ∀ a : Fin {n}, {frame}.idx a = 2 * (a : ℕ) + {k} := fun a => rfl
-  rw [conv046_eq _ _ {p0} _ _ (hproj046 {e}) (fun m => CRALP.GammaEntries.cm {e} m / CRALP.GammaEntries.cm {e} {k})
-    {frame}.idx {k}]
-  · unfold Hs{T}R mode{T}
-    rw [{srcidx} q, {srcidx} r]
-  · intro x
+  have hidx : ∀ a : Fin {frame}.n, {frame}.idx a = 2 * (a : ℕ) + {k} := fun a => rfl
+  have hf : ∀ x : Fin {frame}.n, x = {p0} ↔ {frame}.idx x = {k} := by
+    intro x
     rw [hidx]
     constructor
     · rintro rfl; rfl
     · intro h; apply Fin.ext; show (x : ℕ) = 0; omega
-  · intro x y; rfl
-  · intro x
+  have hX : ∀ x y : Fin {frame}.n, (fun a b => hproj046 {e} ({frame}.idx a) ({frame}.idx b)) x y
+      = hproj046 {e} ({frame}.idx x) ({frame}.idx y) := fun _ _ => rfl
+  have hl : ∀ x : Fin {frame}.n, (fun a => c {frame} ({frame}.idx a) / c {frame} ({frame}.idx {p0})) x
+      = (fun m => CRALP.GammaEntries.cm {e} m / CRALP.GammaEntries.cm {e} {k}) ({frame}.idx x) := by
+    intro x
     show c {frame} ({frame}.idx x) / c {frame} ({frame}.idx {p0}) = _
     rw [{ceq} _ ({frame}.idx_par x), {ceq} _ ({frame}.idx_par {p0})]
     rfl
+  refine (conv046_eq _ _ {p0} (finRotate {n} q) (finRotate {n} r) (hproj046 {e})
+    (fun m => CRALP.GammaEntries.cm {e} m / CRALP.GammaEntries.cm {e} {k}) {frame}.idx {k} hf hX hl).trans ?_
+  exact congrArg₂ (convR (hproj046 {e}) (fun m => CRALP.GammaEntries.cm {e} m / CRALP.GammaEntries.cm {e} {k}) {k})
+    ({srcidx} q) ({srcidx} r)
 
 /-- The 049 column `p` (saved-order coefficients `V[·,p]`) as a literal Short.Frame vector. -/
 noncomputable def col{T} (p : ℕ) :=

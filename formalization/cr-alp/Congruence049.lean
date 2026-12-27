@@ -15,8 +15,8 @@ order). For column `p`, `colT p` is the literal Short.Frame vector with coeffici
 namespace CRALP.Congruence049
 
 open Finset CRALP.GridTrace CRALP.DirectedInterval CRALP.DirectedEvaluation CRALP.ResolventEnclosure
-  CRALP.C49Prims CRALP.Congruence049H CRALP.Short CRALP.Attachment CRALP.Assembly CRALP.NativeRowAttachment
-  CRALP.NativeFormAttachment CRALP.NativePhysicalPivot
+  CRALP.C49Prims CRALP.Congruence049H CRALP.Assembly CRALP.Attachment CRALP.Short CRALP.Assemble
+  CRALP.NativeRowAttachment CRALP.NativeFormAttachment CRALP.NativePhysicalPivot
 
 set_option maxRecDepth 200000
 set_option maxHeartbeats 0
@@ -25,10 +25,12 @@ set_option maxHeartbeats 0
 
 theorem vpt_encl (z : ℤ) : Encl ⟨z * 10 ^ 285, z * 10 ^ 285⟩ ((z : ℝ) / 10 ^ 55) := by
   have h : CRALP.GridTrace.val (z * 10 ^ 285) = (z : ℝ) / 10 ^ 55 := by
-    unfold CRALP.GridTrace.val logScale
-    push_cast
-    rw [div_eq_div_iff (by positivity) (by positivity)]
-    ring
+    have e : ((logScale : ℤ) : ℝ) = (10 : ℝ) ^ 55 * (10 : ℝ) ^ 285 := by
+      rw [← pow_add]; unfold logScale; norm_num
+    unfold CRALP.GridTrace.val
+    rw [e, Int.cast_mul, Int.cast_pow]
+    simp only [Int.cast_ofNat]
+    exact mul_div_mul_right _ _ (by positivity)
   show Contains (CRALP.GridTrace.val (z * 10 ^ 285)) (CRALP.GridTrace.val (z * 10 ^ 285)) _
   rw [h]
   unfold Contains
@@ -78,7 +80,7 @@ theorem conv046_eq {n : ℕ} (X : Fin n → Fin n → ℝ) (lam : Fin n → ℝ)
   have hfp : f p = k := (hf p).1 rfl
   unfold conv046 convR
   rw [hX a b, hX p b, hX a p, hX p p, hl a, hl b, hfp]
-  split_ifs <;> first | ring | (exfalso; tauto)
+  by_cases ha : a = p <;> by_cases hb : b = p <;> simp [ha, hb, ← hf a, ← hf b, hfp] <;> ring
 
 /-! ## Sector T (evenFrame) -/
 
@@ -339,28 +341,34 @@ theorem row_boundT (p : ℕ) (hp : p < 43) :
   have h2 : ((rowT p).hi : ℝ) ≤ (10 : ℝ) ^ 328 := by exact_mod_cast rT p hp
   unfold CRALP.GridTrace.val
   rw [div_le_iff₀ scalePosReal]
-  rw [show (1 : ℝ) / 10 ^ 12 * ((logScale : ℤ) : ℝ) = 10 ^ 328 by unfold logScale; push_cast; norm_num]
+  have e3 : ((logScale : ℤ) : ℝ) = (10 : ℝ) ^ 328 * (10 : ℝ) ^ 12 := by
+    rw [← pow_add]; unfold logScale; norm_num
+  rw [e3, one_div, inv_mul_eq_div, mul_div_assoc, div_self (pow_ne_zero 12 (by norm_num : (10:ℝ) ≠ 0)), mul_one]
   exact h2
 
 theorem conv_savedT (q r : Fin 43) :
     conv046 (fun a b => hproj046 true (evenFrame.idx a) (evenFrame.idx b))
         (fun a => c evenFrame (evenFrame.idx a) / c evenFrame (evenFrame.idx p0e))
         p0e (finRotate 43 q) (finRotate 43 r) = HsTR q r := by
-  have hidx : ∀ a : Fin 43, evenFrame.idx a = 2 * (a : ℕ) + 1 := fun a => rfl
-  rw [conv046_eq _ _ p0e _ _ (hproj046 true) (fun m => CRALP.GammaEntries.cm true m / CRALP.GammaEntries.cm true 1)
-    evenFrame.idx 1]
-  · unfold HsTR modeT
-    rw [even_source_index q, even_source_index r]
-  · intro x
+  have hidx : ∀ a : Fin evenFrame.n, evenFrame.idx a = 2 * (a : ℕ) + 1 := fun a => rfl
+  have hf : ∀ x : Fin evenFrame.n, x = p0e ↔ evenFrame.idx x = 1 := by
+    intro x
     rw [hidx]
     constructor
     · rintro rfl; rfl
     · intro h; apply Fin.ext; show (x : ℕ) = 0; omega
-  · intro x y; rfl
-  · intro x
+  have hX : ∀ x y : Fin evenFrame.n, (fun a b => hproj046 true (evenFrame.idx a) (evenFrame.idx b)) x y
+      = hproj046 true (evenFrame.idx x) (evenFrame.idx y) := fun _ _ => rfl
+  have hl : ∀ x : Fin evenFrame.n, (fun a => c evenFrame (evenFrame.idx a) / c evenFrame (evenFrame.idx p0e)) x
+      = (fun m => CRALP.GammaEntries.cm true m / CRALP.GammaEntries.cm true 1) (evenFrame.idx x) := by
+    intro x
     show c evenFrame (evenFrame.idx x) / c evenFrame (evenFrame.idx p0e) = _
     rw [c_even _ (evenFrame.idx_par x), c_even _ (evenFrame.idx_par p0e)]
     rfl
+  refine (conv046_eq _ _ p0e (finRotate 43 q) (finRotate 43 r) (hproj046 true)
+    (fun m => CRALP.GammaEntries.cm true m / CRALP.GammaEntries.cm true 1) evenFrame.idx 1 hf hX hl).trans ?_
+  exact congrArg₂ (convR (hproj046 true) (fun m => CRALP.GammaEntries.cm true m / CRALP.GammaEntries.cm true 1) 1)
+    (even_source_index q) (even_source_index r)
 
 /-- The 049 column `p` (saved-order coefficients `V[·,p]`) as a literal Short.Frame vector. -/
 noncomputable def colT (p : ℕ) :=
@@ -640,28 +648,34 @@ theorem row_boundF (p : ℕ) (hp : p < 42) :
   have h2 : ((rowF p).hi : ℝ) ≤ (10 : ℝ) ^ 328 := by exact_mod_cast rF p hp
   unfold CRALP.GridTrace.val
   rw [div_le_iff₀ scalePosReal]
-  rw [show (1 : ℝ) / 10 ^ 12 * ((logScale : ℤ) : ℝ) = 10 ^ 328 by unfold logScale; push_cast; norm_num]
+  have e3 : ((logScale : ℤ) : ℝ) = (10 : ℝ) ^ 328 * (10 : ℝ) ^ 12 := by
+    rw [← pow_add]; unfold logScale; norm_num
+  rw [e3, one_div, inv_mul_eq_div, mul_div_assoc, div_self (pow_ne_zero 12 (by norm_num : (10:ℝ) ≠ 0)), mul_one]
   exact h2
 
 theorem conv_savedF (q r : Fin 42) :
     conv046 (fun a b => hproj046 false (oddFrame.idx a) (oddFrame.idx b))
         (fun a => c oddFrame (oddFrame.idx a) / c oddFrame (oddFrame.idx p0o))
         p0o (finRotate 42 q) (finRotate 42 r) = HsFR q r := by
-  have hidx : ∀ a : Fin 42, oddFrame.idx a = 2 * (a : ℕ) + 2 := fun a => rfl
-  rw [conv046_eq _ _ p0o _ _ (hproj046 false) (fun m => CRALP.GammaEntries.cm false m / CRALP.GammaEntries.cm false 2)
-    oddFrame.idx 2]
-  · unfold HsFR modeF
-    rw [odd_source_index q, odd_source_index r]
-  · intro x
+  have hidx : ∀ a : Fin oddFrame.n, oddFrame.idx a = 2 * (a : ℕ) + 2 := fun a => rfl
+  have hf : ∀ x : Fin oddFrame.n, x = p0o ↔ oddFrame.idx x = 2 := by
+    intro x
     rw [hidx]
     constructor
     · rintro rfl; rfl
     · intro h; apply Fin.ext; show (x : ℕ) = 0; omega
-  · intro x y; rfl
-  · intro x
+  have hX : ∀ x y : Fin oddFrame.n, (fun a b => hproj046 false (oddFrame.idx a) (oddFrame.idx b)) x y
+      = hproj046 false (oddFrame.idx x) (oddFrame.idx y) := fun _ _ => rfl
+  have hl : ∀ x : Fin oddFrame.n, (fun a => c oddFrame (oddFrame.idx a) / c oddFrame (oddFrame.idx p0o)) x
+      = (fun m => CRALP.GammaEntries.cm false m / CRALP.GammaEntries.cm false 2) (oddFrame.idx x) := by
+    intro x
     show c oddFrame (oddFrame.idx x) / c oddFrame (oddFrame.idx p0o) = _
     rw [c_odd _ (oddFrame.idx_par x), c_odd _ (oddFrame.idx_par p0o)]
     rfl
+  refine (conv046_eq _ _ p0o (finRotate 42 q) (finRotate 42 r) (hproj046 false)
+    (fun m => CRALP.GammaEntries.cm false m / CRALP.GammaEntries.cm false 2) oddFrame.idx 2 hf hX hl).trans ?_
+  exact congrArg₂ (convR (hproj046 false) (fun m => CRALP.GammaEntries.cm false m / CRALP.GammaEntries.cm false 2) 2)
+    (odd_source_index q) (odd_source_index r)
 
 /-- The 049 column `p` (saved-order coefficients `V[·,p]`) as a literal Short.Frame vector. -/
 noncomputable def colF (p : ℕ) :=
