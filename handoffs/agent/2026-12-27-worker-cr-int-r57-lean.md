@@ -4,7 +4,8 @@ Format: monocap-tech/provenance (private) protocols/PROVIDER_NEUTRAL_CONTINUATIO
 
 ```yaml
 packet_id: CR-INT-R57-LEAN-INDEX-20261227-1
-status: IN-PROGRESS
+status: SUBMITTED
+submitted_utc: 2026-12-27T23:15:00Z
 claimed_utc: 2026-12-27T22:06:00Z
 role: worker (owner-directed session; owner message Dec 27 22:05 UTC "Start CR-INT's Lean work"; 22:11 UTC "Install and build" for a local Lean/Mathlib build)
 repository: monocap-tech/canonical-return
@@ -39,13 +40,22 @@ local_build: >
   Kernel check times: even 0.4 s, odd 24 s (odd data file elaborates in about 70 s). PrintAxioms: propext,
   Classical.choice, Quot.sound for all four headline theorems.
 ci: >
-  .github/workflows/cr-int-w02-r57-lean.yml, workflow_dispatch only (no push trigger). One job: Mathlib cache,
-  re-export + git diff of the terminal data, lake build CrInt, axiom print, sorry/axiom grep. Not dispatched;
-  waits on owner yes.
+  .github/workflows/cr-int-w02-r57-lean.yml (push on its own path, or manual dispatch). One job: Mathlib cache,
+  re-export + git diff of the terminal data, lake build CrInt, axiom print, sorry/axiom grep. Launched on owner
+  yes (Dec 27 23:07 UTC "Launch CI").
+run:
+  run: https://github.com/monocap-tech/canonical-return/actions/runs/52185819542
+  attempt: 1
+  head_sha: 25bfe77c
+  jobs: 161373749023 build success (about 5 min)
+  result: >
+    All steps PASS. Re-exported terminal data byte-identical to the committed files; lake build CrInt success
+    (1712 jobs); crInt_negativeIndex_le_202, Leven_posDef, Lodd_posDef, coercive_of_comparison depend only on
+    propext, Classical.choice, Quot.sound; no sorry, axiom or native_decide.
 unchecked:
   - The named hypotheses themselves (signed Weil identity on the pole-null core, AP/AQ/AW/AY lower comparison,
     BK beta, BO/BQ lift construction, continuous inverse and FFT/shift transport enclosures, reflection parity).
   - That the Lean ParityInputs fields match the archived objects beyond their R4.32 description.
   - The Python CRT products that produced L (computational boundary, as before).
-next: owner yes for one CI dispatch; on PASS set status SUBMITTED with run and job ids.
+next: Auditor pass (plan step 7). The named analytic hypotheses stay open; standing unchanged.
 ```
