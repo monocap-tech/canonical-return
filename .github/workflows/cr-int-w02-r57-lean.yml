@@ -1,0 +1,43 @@
+name: CR-INT W02 R5.7 Lean index bound
+# Manual dispatch only: nothing runs on push.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cr-int-r57-lean-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+        working-directory: lean/cr-int
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib cache (pinned by lake-manifest.json)
+        run: lake exe cache get
+      - name: Re-export terminal certificates and compare with the committed data
+        working-directory: .
+        run: |
+          python3 -m pip install --quiet numpy==2.3.5
+          git fetch --depth 1 origin 8ee191f8028afa6b69b89878b2eaf1269e1f21f1 6de0f57e81c694695cb05ba84b3487c795ed04c3
+          python3 custody/w02-int/r57a-lean-terminal/export_terminal_lean.py lean/cr-int/CrInt/Terminal
+          git diff --exit-code -- lean/cr-int/CrInt/Terminal
+      - name: Build
+        run: lake build CrInt
+      - name: Axioms
+        run: |
+          lake env lean scripts/PrintAxioms.lean | tee axioms.txt
+          if grep -E "sorryAx|ofReduceBool|ofReduceNat" axioms.txt; then exit 1; fi
+      - name: Reject unfinished or project-axiom declarations
+        run: |
+          if grep -R -nE '^[[:space:]]*(axiom|sorry|admit)\b|native_decide' CrInt CrInt.lean; then
+            echo "Unfinished or project-axiom declaration found."; exit 1
+          fi
