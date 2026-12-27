@@ -76,10 +76,15 @@ for k in (1,2):
                      hb=lit1((prim[k]['Hb'][j].l,prim[k]['Hb'][j].h)),cm=lit1((prim[k]['c'][j].l,prim[k]['c'][j].h)))
 hbbL={k:lit1((prim[k]['Hbb'].l,prim[k]['Hbb'].h)) for k in (1,2)}
 bmL={k:lit1((prim[k]['B'].l,prim[k]['B'].h)) for k in (1,2)}
+# frame order: frame index a is mode 2a+1 (parity 1) or 2a+2 (parity 2); bank and V are in saved order
+PERM={}
+for bl in bank:
+    k=bl['parity'];PERM[k]=[bl['ids'].index(2*a+k) for a in range(len(bl['ids']))]
+V={k:[V[k][PERM[k][a]] for a in range(len(PERM[k]))] for k in (1,2)}
 HL={};WL={}
 for bl in bank:
-    k=bl['parity'];n=len(bl['ids'])
-    HL[k]=[[(l//U2-M2,ce(h,U2)+M2) for l,h in r] for r in bl['H']]
+    k=bl['parity'];n=len(bl['ids']);P_=PERM[k]
+    HL[k]=[[(bl['H'][P_[a]][P_[b]][0]//U2-M2,ce(bl['H'][P_[a]][P_[b]][1],U2)+M2) for b in range(n)] for a in range(n)]
     Hg=[[(a*U2,b*U2) for a,b in r] for r in HL[k]]
     Vg=[[(v*10**285,)*2 for v in r] for r in V[k]]
     W=[[gsum(gmul(Hg[q][r],Vg[r][s]) for r in range(n)) for s in range(n)] for q in range(n)]
@@ -330,15 +335,15 @@ theorem conv_encl {{hp : ℕ → ℕ → Grid}} {{hpR : ℕ → ℕ → ℝ}} {{
 
 /-! ## The two sectors in saved order -/
 
-def modeT (q : ℕ) : ℕ := if q = 42 then 1 else 2 * q + 3
-def modeF (q : ℕ) : ℕ := if q = 41 then 2 else 2 * q + 4
+def modeT (q : ℕ) : ℕ := 2 * q + 1
+def modeF (q : ℕ) : ℕ := 2 * q + 2
 abbrev goodT (j : ℕ) : Prop := 1 ≤ j ∧ j ≤ 85 ∧ j % 2 = 1
 abbrev goodF (j : ℕ) : Prop := 1 ≤ j ∧ j ≤ 85 ∧ j % 2 = 0
 
 theorem modeT_good (q : ℕ) (hq : q < 43) : goodT (modeT q) := by
-  unfold goodT modeT; split_ifs <;> omega
+  unfold goodT modeT; omega
 theorem modeF_good (q : ℕ) (hq : q < 42) : goodF (modeF q) := by
-  unfold goodF modeF; split_ifs <;> omega
+  unfold goodF modeF; omega
 
 theorem haiT (j : ℕ) (h : goodT j) : Encl (aiLit j) ({GE}.AI true j) :=
   widen_encl (ai_T j h.1 h.2.1 h.2.2) (ai_sub j h.1 h.2.1)
@@ -381,7 +386,7 @@ noncomputable def HsFR (q r : ℕ) : ℝ :=
 theorem HsT_encl (q r : ℕ) (hq : q < 43) (hr : r < 43) : Encl (HsT q r) (HsTR q r) := by
   have g1 := modeT_good q hq
   have g2 := modeT_good r hr
-  have gk : goodT 1 := ⟨le_refl _, by norm_num, by norm_num⟩
+  have gk : goodT 1 := modeT_good 0 (by norm_num)
   have hp : ∀ {{i j : ℕ}}, goodT i → goodT j → Encl (hpL true i j) ({NF}.hproj046 true i j) :=
     fun hi hj => hp_encl true goodT haiT hdgT hhbT hcmT hbbLT hbmLT hdvvT hBT hBBT hi hj
   unfold HsT HsTR
@@ -391,7 +396,7 @@ theorem HsT_encl (q r : ℕ) (hq : q < 43) (hr : r < 43) : Encl (HsT q r) (HsTR 
 theorem HsF_encl (q r : ℕ) (hq : q < 42) (hr : r < 42) : Encl (HsF q r) (HsFR q r) := by
   have g1 := modeF_good q hq
   have g2 := modeF_good r hr
-  have gk : goodF 2 := ⟨by norm_num, by norm_num, by norm_num⟩
+  have gk : goodF 2 := modeF_good 0 (by norm_num)
   have hp : ∀ {{i j : ℕ}}, goodF i → goodF j → Encl (hpL false i j) ({NF}.hproj046 false i j) :=
     fun hi hj => hp_encl false goodF haiF hdgF hhbF hcmF hbbLF hbmLF hdvvF hBF hBBF hi hj
   unfold HsF HsFR
@@ -461,9 +466,11 @@ C=f"""import Congruence049H
 /-!
 # CR-ALP-049 energy congruence, part 2: VᵀHV ≈ I on the literal form
 
-`V` is 049's rational trial inverse (entries `VtabT`, `VtabF` over `10^55`, saved
-order). For column `p`, `colT p` is the literal Short.Frame vector with coefficients
-`V[·,p]` in 046's pivoted pole-null basis (`NativeRowAttachment.source_column_even`).
+`V` is 049's rational trial inverse (entries `VtabT`, `VtabF` over `10^55`), with its rows
+put in frame order (row `a` is mode `2a+1`, resp. `2a+2`; 049 saves them with the pivot mode
+last). For column `p`, `colT p` is the literal Short.Frame vector with coefficients `V[·,p]`
+in 046's pivoted pole-null basis; it is 049's saved-order column by
+`NativeRowAttachment.source_column_even`/`_odd`.
 
 * `congruence_even`, `congruence_odd`: for every column `p`,
   `∑ s |Bs F (col p) (col s) - δ p s| ≤ 1/10^12`, with `Bs` the literal form.
@@ -555,7 +562,7 @@ def rrows(T,n):
   exacts [{", ".join(f"r{T}S{p:02d}" for p in range(n))}]
 
 """
-def sector(T,n,k,frame,p0,ceq,srcidx,e):
+def sector(T,n,k,frame,p0,ceq,e):
     Vt=V[1 if T=="T" else 2]
     return f"""/-! ## Sector {T} ({frame}) -/
 
@@ -598,10 +605,10 @@ theorem row_bound{T} (p : ℕ) (hp : p < {n}) :
   rw [e3, one_div, inv_mul_eq_div, mul_div_assoc, div_self (pow_ne_zero 12 (by norm_num : (10:ℝ) ≠ 0)), mul_one]
   exact h2
 
-theorem conv_saved{T} (q r : Fin {n}) :
+theorem conv_framed{T} (a b : Fin {frame}.n) :
     conv046 (fun a b => hproj046 {e} ({frame}.idx a) ({frame}.idx b))
         (fun a => c {frame} ({frame}.idx a) / c {frame} ({frame}.idx {p0}))
-        {p0} (finRotate {n} q) (finRotate {n} r) = Hs{T}R q r := by
+        {p0} a b = Hs{T}R a b := by
   have hidx : ∀ a : Fin {frame}.n, {frame}.idx a = 2 * (a : ℕ) + {k} := fun a => rfl
   have hf : ∀ x : Fin {frame}.n, x = {p0} ↔ {frame}.idx x = {k} := by
     intro x
@@ -617,28 +624,29 @@ theorem conv_saved{T} (q r : Fin {n}) :
     show c {frame} ({frame}.idx x) / c {frame} ({frame}.idx {p0}) = _
     rw [{ceq} _ ({frame}.idx_par x), {ceq} _ ({frame}.idx_par {p0})]
     rfl
-  refine (conv046_eq _ _ {p0} (finRotate {n} q) (finRotate {n} r) (hproj046 {e})
-    (fun m => CRALP.GammaEntries.cm {e} m / CRALP.GammaEntries.cm {e} {k}) {frame}.idx {k} hf hX hl).trans ?_
-  exact congrArg₂ (convR (hproj046 {e}) (fun m => CRALP.GammaEntries.cm {e} m / CRALP.GammaEntries.cm {e} {k}) {k})
-    ({srcidx} q) ({srcidx} r)
+  exact conv046_eq _ _ {p0} a b (hproj046 {e})
+    (fun m => CRALP.GammaEntries.cm {e} m / CRALP.GammaEntries.cm {e} {k}) {frame}.idx {k} hf hX hl
 
-/-- The 049 column `p` (saved-order coefficients `V[·,p]`) as a literal Short.Frame vector. -/
+/-- The 049 column `p` as a literal Short.Frame vector: coefficients `V[·,p]` in 046's
+    pivoted pole-null basis, indexed by frame position (mode `2a+{k}`). -/
 noncomputable def col{T} (p : ℕ) :=
-  aq2Physical {frame} ((fun q : Fin {n} => Vr{T} q p) ∘ (finRotate {n}).symm) {p0}
+  aq2Physical {frame} (fun a : Fin {frame}.n => Vr{T} (a : ℕ) p) {p0}
 
 theorem bs_col{T} (p s : ℕ) : Bs {frame} (col{T} p) (col{T} s) = MR{T} p s := by
   unfold col{T}
   rw [column_gram_{'even' if T=='T' else 'odd'}]
-  calc _ = ∑ q : Fin {n}, ∑ r : Fin {n}, Vr{T} q p * Vr{T} r s * Hs{T}R q r := by
-        refine (Fintype.sum_equiv (finRotate {n}) _ _ (fun q => ?_)).symm
-        refine Fintype.sum_equiv (finRotate {n}) _ _ (fun r => ?_)
-        simp only [Function.comp_apply, Equiv.symm_apply_apply]
-        rw [conv_saved{T}]
-    _ = MR{T} p s := by
-        unfold MR{T} WR{T}
-        simp only [← Fin.sum_univ_eq_sum_range, Finset.mul_sum]
-        refine Finset.sum_congr rfl fun q _ => Finset.sum_congr rfl fun r _ => ?_
-        ring
+  simp only [conv_framed{T}]
+  show ∑ a : Fin {n}, ∑ b : Fin {n}, Vr{T} (a : ℕ) p * Vr{T} (b : ℕ) s * Hs{T}R a b = _
+  unfold MR{T} WR{T}
+  first
+  | (simp only [← Fin.sum_univ_eq_sum_range, Finset.mul_sum]
+     refine Finset.sum_congr rfl fun q _ => Finset.sum_congr rfl fun r _ => ?_
+     ring)
+  | (rw [← Fin.sum_univ_eq_sum_range (fun q => Vr{T} q p * ∑ r ∈ range {n}, Hs{T}R q r * Vr{T} r s) {n}]
+     refine Finset.sum_congr rfl fun q _ => ?_
+     rw [← Fin.sum_univ_eq_sum_range (fun r => Hs{T}R (q : ℕ) r * Vr{T} r s) {n}, Finset.mul_sum]
+     refine Finset.sum_congr rfl fun r _ => ?_
+     ring)
 
 /-- CR-ALP-049's energy congruence on the literal form, sector {T}. -/
 theorem congruence_{'even' if T=='T' else 'odd'} (p : ℕ) (hp : p < {n}) :
@@ -647,10 +655,10 @@ theorem congruence_{'even' if T=='T' else 'odd'} (p : ℕ) (hp : p < {n}) :
   exact row_bound{T} p hp
 
 """
-C+=sector("T",43,1,"evenFrame","p0e","c_even","even_source_index","true")
-C+=sector("F",42,2,"oddFrame","p0o","c_odd","odd_source_index","false")
+C+=sector("T",43,1,"evenFrame","p0e","c_even","true")
+C+=sector("F",42,2,"oddFrame","p0o","c_odd","false")
 C+="end CRALP.Congruence049\n\n"
-CN=["vpt_encl","absBox_encl","delta_encl","conv046_eq","wT_sub","rT","row_boundT","conv_savedT","bs_colT","congruence_even","wF_sub","rF","row_boundF","conv_savedF","bs_colF","congruence_odd"]
+CN=["vpt_encl","absBox_encl","delta_encl","conv046_eq","wT_sub","rT","row_boundT","conv_framedT","bs_colT","congruence_even","wF_sub","rF","row_boundF","conv_framedF","bs_colF","congruence_odd"]
 C+="".join(f"#print axioms CRALP.Congruence049.{n}\n" for n in CN)
 (out/"Congruence049.lean").write_text(C)
 print(len(PN),"C49Prims;",len(HN),"Congruence049H;",len(CN),"Congruence049 declarations")
