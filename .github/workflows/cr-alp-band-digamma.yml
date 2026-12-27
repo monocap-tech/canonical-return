@@ -1,5 +1,5 @@
 name: CR-ALP 049 band digamma values (compact custody)
-# D002
+# D002 (rerun 2: collect fix 35099b3)
 on:
   push:
     branches: ['formalization/cr-alp-native-checks-closure']
