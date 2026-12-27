@@ -33,11 +33,11 @@ theorem widen_encl {a b : Grid} {x : ℝ} (h : Encl a x) (hs : inBox a b) : Encl
   have hS : (0:ℝ) < (logScale : ℝ) := scalePosReal
   constructor
   · refine le_trans ?_ h1
-    unfold val
+    unfold CRALP.GridTrace.val
     rw [div_le_div_iff₀ hS hS]
     exact mul_le_mul_of_nonneg_right (by exact_mod_cast s1) hS.le
   · refine le_trans h2 ?_
-    unfold val
+    unfold CRALP.GridTrace.val
     rw [div_le_div_iff₀ hS hS]
     exact mul_le_mul_of_nonneg_right (by exact_mod_cast s2) hS.le
 

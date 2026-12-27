@@ -24,12 +24,12 @@ set_option maxHeartbeats 0
 /-! ## Generic lemmas -/
 
 theorem vpt_encl (z : ℤ) : Encl ⟨z * 10 ^ 285, z * 10 ^ 285⟩ ((z : ℝ) / 10 ^ 55) := by
-  have h : val (z * 10 ^ 285) = (z : ℝ) / 10 ^ 55 := by
-    unfold val logScale
+  have h : CRALP.GridTrace.val (z * 10 ^ 285) = (z : ℝ) / 10 ^ 55 := by
+    unfold CRALP.GridTrace.val logScale
     push_cast
     rw [div_eq_div_iff (by positivity) (by positivity)]
     ring
-  show Contains (val (z * 10 ^ 285)) (val (z * 10 ^ 285)) _
+  show Contains (CRALP.GridTrace.val (z * 10 ^ 285)) (CRALP.GridTrace.val (z * 10 ^ 285)) _
   rw [h]
   unfold Contains
   exact ⟨le_rfl, le_rfl⟩
@@ -45,10 +45,10 @@ theorem absBox_encl {g : Grid} {x : ℝ} (h : Encl g x) : Encl (absBox g) |x| :=
     have := le_max_left |g.lo| |g.hi|
     linarith
   have e2 : g.hi ≤ max |g.lo| |g.hi| := le_trans (le_abs_self _) (le_max_right _ _)
-  show val 0 ≤ |x| ∧ |x| ≤ val (max |g.lo| |g.hi|)
+  show CRALP.GridTrace.val 0 ≤ |x| ∧ |x| ≤ CRALP.GridTrace.val (max |g.lo| |g.hi|)
   constructor
-  · unfold val; rw [Int.cast_zero, zero_div]; exact abs_nonneg x
-  · unfold val at h1 h2 ⊢
+  · unfold CRALP.GridTrace.val; rw [Int.cast_zero, zero_div]; exact abs_nonneg x
+  · unfold CRALP.GridTrace.val at h1 h2 ⊢
     refine abs_le.mpr ⟨?_, ?_⟩
     · have : ((-(max |g.lo| |g.hi|) : ℤ) : ℝ) / logScale ≤ (g.lo : ℝ) / logScale := by
         rw [div_le_div_iff₀ hS hS]
@@ -337,7 +337,7 @@ theorem row_boundT (p : ℕ) (hp : p < 43) :
   unfold Encl Contains at h
   refine le_trans h.2 ?_
   have h2 : ((rowT p).hi : ℝ) ≤ (10 : ℝ) ^ 328 := by exact_mod_cast rT p hp
-  unfold val
+  unfold CRALP.GridTrace.val
   rw [div_le_iff₀ scalePosReal]
   rw [show (1 : ℝ) / 10 ^ 12 * ((logScale : ℤ) : ℝ) = 10 ^ 328 by unfold logScale; push_cast; norm_num]
   exact h2
@@ -638,7 +638,7 @@ theorem row_boundF (p : ℕ) (hp : p < 42) :
   unfold Encl Contains at h
   refine le_trans h.2 ?_
   have h2 : ((rowF p).hi : ℝ) ≤ (10 : ℝ) ^ 328 := by exact_mod_cast rF p hp
-  unfold val
+  unfold CRALP.GridTrace.val
   rw [div_le_iff₀ scalePosReal]
   rw [show (1 : ℝ) / 10 ^ 12 * ((logScale : ℤ) : ℝ) = 10 ^ 328 by unfold logScale; push_cast; norm_num]
   exact h2
