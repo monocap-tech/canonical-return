@@ -3,7 +3,7 @@
 - item: CR-ALP native checks closure (owner asked for this lane on 2026-12-25 17:51 UTC, in parallel with IV106)
 - branch: formalization/cr-alp-native-checks-closure
 - status: OPEN (next step below)
-- finished_utc: 2026-12-26T23:41:40Z (ninth step; earlier steps 2026-12-25 18:38:22Z, 19:27:27Z, 20:58:40Z, 22:00:08Z, 2026-12-26 04:30:51Z, 13:40:58Z, 20:45:00Z, 2026-12-26 21:19:24Z)
+- finished_utc: 2026-12-27T01:20:42Z (tenth step; earlier steps 2026-12-25 18:38:22Z, 19:27:27Z, 20:58:40Z, 22:00:08Z, 2026-12-26 04:30:51Z, 13:40:58Z, 20:45:00Z, 2026-12-26 21:19:24Z, 2026-12-26 23:41:40Z)
 - claimed_utc: 2026-12-25T17:56:58Z
 - base head: e5ac62ed3552094fd21ee73ab9d0bf6a9cbd7c42 (2026-12-22 18:29 PST)
 
@@ -197,3 +197,18 @@ plus proved 10^-340 remainder), jtail e and EsP e j for j = 1..85.
 
 next_permitted_operation: assemble bD/bN/bMP/bPP boxes, then hss046/hb046/hbb046,
 then the 049 energy congruence. Checks/PSD HALTED.
+
+## Step 10 (owner asked 2026-12-27 00:47 UTC: "entry boxes")
+
+Kernel run 52033922817: NATIVE_SHORT_IMPORT_PASS, first try. Job log and named
+axiom report read; no sorryAx. Receipt:
+formalization/cr-alp/ENTRY_BOXES_KERNEL_RECEIPT_20261227.md.
+
+Exact statements obtained (INDEPENDENT of GRH): grid boxes enclosing hss046 e j j
+(85), hss046 e i j for all 1764 same-parity pairs i < j, hb046 e j (85) and
+hbb046 e (2), each mode in its parity frame.
+
+Unchecked: no box compared with 046's recorded numbers; widths not read in Lean.
+
+next_permitted_operation: the CR-ALP-049 energy congruence from these boxes and
+the H attachment. Checks/PSD HALTED.
