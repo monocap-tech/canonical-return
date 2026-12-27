@@ -43,7 +43,7 @@ GEN={"ConstAtan5":C2,"ConstAtan239":C2,"ConstPi":C2,"Log2Actual":LP,"LogPiActual
      "PrimeLog3":C3,"PrimeLog5":C3,"PrimeLog7":C3,"PrimeLog9":C3,"PrimeLogs":C3}
 NATIVE={"NativePivotCoordinate":3,"NativeCoordinateBridge":2,"NativePhysicalPivot":1,"NativePivotBasis":6,"NativeRowAttachment":16,"NativeFormAttachment":5,"AnalyticGuards":25,"DirectedInterval":14,"ElementarySeries":15,"TrigSeries":6,"DirectedEvaluation":14,"RationalTrace":7,"GridTrace":14,"ResolventEnclosure":8,"ConstAtan5":4,"ConstAtan239":4,"ConstPi":3,"FrequencyBoxes":6,"Log2Actual":4,"LogPiActual":16,
         "PrimeLogTrace":3,"PrimeLog3":4,"PrimeLog5":4,"PrimeLog7":4,"PrimeLog9":4,"PrimeLogs":21,
-        "DigammaBoxes":262,"PrimeBoxes":203,"PoleBoxes":377,"PoleConst":93,"PoleSeries":195,"EntryBoxes":262,"EntryPairs":1765,"Congruence049H":16,"Congruence049":16}
+        "DigammaBoxes":262,"PrimeBoxes":203,"PoleBoxes":377,"PoleConst":93,"PoleSeries":195,"EntryBoxes":262,"EntryPairs":1765,"C49Probe":43}
 
 wl,out=Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve()
 out.mkdir(parents=True,exist_ok=True);(out/"logs").mkdir(exist_ok=True)
@@ -143,7 +143,7 @@ def congruence049():
 
 CHAIN={"DigammaBoxes":digamma_chain,"PrimeBoxes":trig_chain,"PoleBoxes":pole_boxes,
        "PoleConst":pole_series,"PoleSeries":pole_series,"EntryBoxes":entry_boxes,"EntryPairs":entry_boxes,
-       "Congruence049H":congruence049,"Congruence049":congruence049}
+       "Congruence049H":congruence049,"Congruence049":congruence049,"C49Probe":entry_boxes}
 
 pinned=json.loads(Path(T032).read_text())
 assert pinned["status"]=="NATIVE_TAIL_WIRE_PASS"
@@ -169,6 +169,10 @@ for mod,count in list(CLOSURE.items())+list(NATIVE.items()):
     log=r.stdout+r.stderr;(out/"logs"/(mod+".log")).write_text(log)
     result[mod]=dict(T.audit((work/(mod+".lean")).read_text(),log,r.returncode,count),seconds=round(time.time()-start,1),source_sha256=T.sha(src))
     print(mod,result[mod]["status"],result[mod]["issues"][:5],flush=True)
+    if mod.startswith(("C49","Congruence")):
+        print("PROFILE",mod,flush=True)
+        for line in log.splitlines():
+            if " took " in line or ": error" in line:print("  "+line[:300])
     if mod in NATIVE:
         for line in log.splitlines():
             if "depends on axioms" in line or "does not depend on any axioms" in line:print("  ",line)

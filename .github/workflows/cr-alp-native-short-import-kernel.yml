@@ -29,6 +29,7 @@ on:
       - formalization/cr-alp/EntryPairs.lean
       - formalization/cr-alp/generate_entry_boxes.py
       - formalization/cr-alp/Congruence049H.lean
+      - formalization/cr-alp/C49Probe.lean
       - formalization/cr-alp/Congruence049.lean
       - formalization/cr-alp/generate_congruence049.py
       - formalization/cr-alp/congruence049_V.json
