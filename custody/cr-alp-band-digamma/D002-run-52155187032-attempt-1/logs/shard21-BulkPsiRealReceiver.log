@@ -1,0 +1,9 @@
+BulkPsiRealReceiver.lean:34:24: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+BulkPsiRealReceiver.lean:34:24: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'CRALP.BulkPsiReal.sxASound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.BulkPsiReal.hASound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.BulkPsiReal.realSound' depends on axioms: [propext, Classical.choice, Quot.sound]

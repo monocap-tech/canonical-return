@@ -1,0 +1,4 @@
+BulkLogReceiver.lean:16:69: warning: exponent 340 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'CRALP.BulkLog.shiftSqSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.BulkLog.logFromSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.BulkLog.logPair' depends on axioms: [propext, Classical.choice, Quot.sound]

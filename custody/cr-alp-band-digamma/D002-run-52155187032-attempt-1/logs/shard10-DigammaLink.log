@@ -1,0 +1,5 @@
+DigammaLink.lean:232:12: warning: exponent 290 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'CRALP.DigammaLink.psiFreq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.DigammaLink.psiRealLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.DigammaLink.freqEncl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CRALP.DigammaLink.realEncl' depends on axioms: [propext, Classical.choice, Quot.sound]
