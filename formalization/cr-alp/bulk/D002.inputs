@@ -35,7 +35,7 @@ d909b4fba1f837131c2eb300b9ff1978f44a40ec  formalization/cr-alp/PrimeLogTrace.lea
 3d448b5064c912afc2c0766fac9b5d086bda54d0  formalization/cr-alp/RationalTrace.lean
 fb10b236e1271948f2e7409b0ec045aa0541ba0d  formalization/cr-alp/SignedGridSeries.lean
 b8b092604b260ea0b0e0a36aaded778ecd7aa625  formalization/cr-alp/TrigSeries.lean
-ce72301fe5e04b1fe16fb76f08897f6363199719  formalization/cr-alp/band_digamma_ci.py
+329afab27bff66f026f2813edd7adca4d5aec48c  formalization/cr-alp/band_digamma_ci.py
 fcaefaeb68996a0064b19a88d08eeb9b9efa5b21  formalization/cr-alp/bulk/A001.sha256
 ecfe315105e7f095772171424d3a482b8e22cb7a  formalization/cr-alp/bulk/F001.inputs
 66c8e5c207705c8e559686fcc2fc68165b909421  formalization/cr-alp/bulk/F001.sha256

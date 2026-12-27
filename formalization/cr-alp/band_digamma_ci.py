@@ -117,7 +117,8 @@ def collect(shards,prepared,out):
     accepted=dict(man)
     for n in ("A001","L001","F001","R001","D001"):
         for k,v in manifest(B/(n+".sha256")).items():accepted.setdefault(k,v)
-    for m in AUDITED:accepted.setdefault(m+".lean",T.sha(F/(m+".lean")))
+    for m in AUDITED:
+        if m+".lean" not in accepted:accepted[m+".lean"]=T.sha(F/(m+".lean"))
     shutil.copytree(prepared,out,dirs_exist_ok=True);(out/"logs").mkdir(exist_ok=True)
     mods={};issues=[];info=[]
     for k in range(SHARDS):
