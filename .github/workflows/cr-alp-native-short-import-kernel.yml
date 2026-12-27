@@ -28,6 +28,11 @@ on:
       - formalization/cr-alp/EntryBoxes.lean
       - formalization/cr-alp/EntryPairs.lean
       - formalization/cr-alp/generate_entry_boxes.py
+      - formalization/cr-alp/Congruence049H.lean
+      - formalization/cr-alp/Congruence049.lean
+      - formalization/cr-alp/generate_congruence049.py
+      - formalization/cr-alp/congruence049_V.json
+      - src/audits/cr_alp_046_full_finite.py
   workflow_dispatch:
 permissions:
   contents: read
@@ -271,7 +276,7 @@ jobs:
           r=json.load(open(sys.argv[1]))
           for m in ("NativePivotCoordinate","NativeCoordinateBridge","NativePhysicalPivot","NativePivotBasis","NativeRowAttachment","NativeFormAttachment","ResolventEnclosure","FrequencyBoxes","LogPiActual"):
               print(m, json.dumps(r["modules"].get(m,{}).get("declarations")))
-          for m in ("DigammaBoxes","PrimeBoxes","PoleBoxes","PoleConst","PoleSeries","EntryBoxes","EntryPairs"):
+          for m in ("DigammaBoxes","PrimeBoxes","PoleBoxes","PoleConst","PoleSeries","EntryBoxes","EntryPairs","Congruence049H","Congruence049"):
               d=r["modules"].get(m,{})
               print(m, d.get("status"), len(d.get("declarations") or {}), "declarations", sorted({a for v in (d.get("declarations") or {}).values() for a in v}))
           assert r['status']=='NATIVE_SHORT_IMPORT_PASS',r['status']

@@ -43,7 +43,7 @@ GEN={"ConstAtan5":C2,"ConstAtan239":C2,"ConstPi":C2,"Log2Actual":LP,"LogPiActual
      "PrimeLog3":C3,"PrimeLog5":C3,"PrimeLog7":C3,"PrimeLog9":C3,"PrimeLogs":C3}
 NATIVE={"NativePivotCoordinate":3,"NativeCoordinateBridge":2,"NativePhysicalPivot":1,"NativePivotBasis":6,"NativeRowAttachment":16,"NativeFormAttachment":5,"AnalyticGuards":25,"DirectedInterval":14,"ElementarySeries":15,"TrigSeries":6,"DirectedEvaluation":14,"RationalTrace":7,"GridTrace":14,"ResolventEnclosure":8,"ConstAtan5":4,"ConstAtan239":4,"ConstPi":3,"FrequencyBoxes":6,"Log2Actual":4,"LogPiActual":16,
         "PrimeLogTrace":3,"PrimeLog3":4,"PrimeLog5":4,"PrimeLog7":4,"PrimeLog9":4,"PrimeLogs":21,
-        "DigammaBoxes":262,"PrimeBoxes":203,"PoleBoxes":377,"PoleConst":93,"PoleSeries":195,"EntryBoxes":262,"EntryPairs":1765}
+        "DigammaBoxes":262,"PrimeBoxes":203,"PoleBoxes":377,"PoleConst":93,"PoleSeries":195,"EntryBoxes":262,"EntryPairs":1765,"Congruence049H":16,"Congruence049":16}
 
 wl,out=Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve()
 out.mkdir(parents=True,exist_ok=True);(out/"logs").mkdir(exist_ok=True)
@@ -127,8 +127,23 @@ def entry_boxes():
                 return [m+".lean differs from generate_entry_boxes.py output"]
     return []
 
+def congruence049():
+    """Congruence049H and Congruence049 are generated from 046's bank (rebuilt and hashed by the
+    generator) and 049's V; both chains are staged."""
+    if not (digolean/"TrigJ001N2.olean").exists() or not (digolean/"DigJ001.olean").exists():
+        return ["chains not staged"]
+    with tempfile.TemporaryDirectory() as tmp:
+        r=subprocess.run([sys.executable,"-I",str(F/"generate_congruence049.py"),tmp],capture_output=True,text=True)
+        if r.returncode:return ["generate_congruence049.py failed: "+r.stderr[-400:]]
+        print(r.stderr.strip(),flush=True)
+        for m in ("Congruence049H","Congruence049"):
+            if (Path(tmp)/(m+".lean")).read_text()!=(F/(m+".lean")).read_text():
+                return [m+".lean differs from generate_congruence049.py output"]
+    return []
+
 CHAIN={"DigammaBoxes":digamma_chain,"PrimeBoxes":trig_chain,"PoleBoxes":pole_boxes,
-       "PoleConst":pole_series,"PoleSeries":pole_series,"EntryBoxes":entry_boxes,"EntryPairs":entry_boxes}
+       "PoleConst":pole_series,"PoleSeries":pole_series,"EntryBoxes":entry_boxes,"EntryPairs":entry_boxes,
+       "Congruence049H":congruence049,"Congruence049":congruence049}
 
 pinned=json.loads(Path(T032).read_text())
 assert pinned["status"]=="NATIVE_TAIL_WIRE_PASS"
