@@ -1,5 +1,5 @@
 name: CR-ALP 049 band digamma values (compact custody)
-# D002 (rerun 2: collect fix 35099b3)
+# D002
 on:
   push:
     branches: ['formalization/cr-alp-native-checks-closure']
@@ -22,7 +22,21 @@ jobs:
       - uses: actions/checkout@v4
       - name: Authenticate inputs, generate, replay and check hashes
         run: python3 formalization/cr-alp/band_digamma_ci.py prepare "$RUNNER_TEMP/project" "$RUNNER_TEMP/prepared"
+      # A shard compiled and audited by an earlier run of this workflow on the same pinned inputs and
+      # generated sources is restored with its audit record; collect re-audits every record.
+      - id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/chain
+          key: cr-alp-band-digamma-chain-v1-${{ matrix.shard }}-${{ hashFiles('formalization/cr-alp/bulk/D002.inputs', 'formalization/cr-alp/bulk/D002.sha256') }}
+      - name: Reuse the cached shard record
+        if: steps.cache.outputs.cache-hit == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/evidence"
+          cp -a "$RUNNER_TEMP/chain/evidence/." "$RUNNER_TEMP/evidence/"
       - name: Install pinned Lean and Mathlib
+        if: steps.cache.outputs.cache-hit != 'true'
         run: |
           set -euo pipefail
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
@@ -32,12 +46,14 @@ jobs:
           { lean --version; lake --version; lake exe cache get; } 2>&1 | tee "$RUNNER_TEMP/prepared/setup.log"
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5ed2965256430c3649e86755f9576b54eca72435
       - name: Compile and audit this shard
+        if: steps.cache.outputs.cache-hit != 'true'
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/evidence"
           cp -a "$RUNNER_TEMP/prepared/." "$RUNNER_TEMP/evidence/"
           python3 formalization/cr-alp/band_digamma_ci.py compile "$RUNNER_TEMP/project" "$RUNNER_TEMP/evidence" ${{ matrix.shard }}
       - name: Keep the compiled modules for the native workflow
+        if: steps.cache.outputs.cache-hit != 'true'
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/chain/evidence" "$RUNNER_TEMP/chain/oleans"
@@ -51,6 +67,7 @@ jobs:
           assert not bad
           PY
       - uses: actions/cache/save@v4
+        if: steps.cache.outputs.cache-hit != 'true'
         continue-on-error: true
         with:
           path: ${{ runner.temp }}/chain
