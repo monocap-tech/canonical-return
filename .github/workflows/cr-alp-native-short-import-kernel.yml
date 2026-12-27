@@ -25,6 +25,9 @@ on:
       - formalization/cr-alp/PoleConst.lean
       - formalization/cr-alp/PoleSeries.lean
       - formalization/cr-alp/generate_pole_series.py
+      - formalization/cr-alp/EntryBoxes.lean
+      - formalization/cr-alp/EntryPairs.lean
+      - formalization/cr-alp/generate_entry_boxes.py
   workflow_dispatch:
 permissions:
   contents: read
@@ -179,7 +182,7 @@ jobs:
   short-import:
     needs: [digamma, trig]
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
         with:
@@ -268,7 +271,7 @@ jobs:
           r=json.load(open(sys.argv[1]))
           for m in ("NativePivotCoordinate","NativeCoordinateBridge","NativePhysicalPivot","NativePivotBasis","NativeRowAttachment","NativeFormAttachment","ResolventEnclosure","FrequencyBoxes","LogPiActual"):
               print(m, json.dumps(r["modules"].get(m,{}).get("declarations")))
-          for m in ("DigammaBoxes","PrimeBoxes","PoleBoxes","PoleConst","PoleSeries"):
+          for m in ("DigammaBoxes","PrimeBoxes","PoleBoxes","PoleConst","PoleSeries","EntryBoxes","EntryPairs"):
               d=r["modules"].get(m,{})
               print(m, d.get("status"), len(d.get("declarations") or {}), "declarations", sorted({a for v in (d.get("declarations") or {}).values() for a in v}))
           assert r['status']=='NATIVE_SHORT_IMPORT_PASS',r['status']
