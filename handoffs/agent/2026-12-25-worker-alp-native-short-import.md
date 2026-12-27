@@ -3,7 +3,7 @@
 - item: CR-ALP native checks closure (owner asked for this lane on 2026-12-25 17:51 UTC, in parallel with IV106)
 - branch: formalization/cr-alp-native-checks-closure
 - status: OPEN (next step below)
-- finished_utc: 2026-12-27T01:20:42Z (tenth step; earlier steps 2026-12-25 18:38:22Z, 19:27:27Z, 20:58:40Z, 22:00:08Z, 2026-12-26 04:30:51Z, 13:40:58Z, 20:45:00Z, 2026-12-26 21:19:24Z, 2026-12-26 23:41:40Z)
+- finished_utc: 2026-12-27T13:42:43Z (eleventh step; earlier steps 2026-12-25 18:38:22Z, 19:27:27Z, 20:58:40Z, 22:00:08Z, 2026-12-26 04:30:51Z, 13:40:58Z, 20:45:00Z, 2026-12-26 21:19:24Z, 2026-12-26 23:41:40Z, 2026-12-27 01:20:42Z)
 - claimed_utc: 2026-12-25T17:56:58Z
 - base head: e5ac62ed3552094fd21ee73ab9d0bf6a9cbd7c42 (2026-12-22 18:29 PST)
 
@@ -212,3 +212,19 @@ Unchecked: no box compared with 046's recorded numbers; widths not read in Lean.
 
 next_permitted_operation: the CR-ALP-049 energy congruence from these boxes and
 the H attachment. Checks/PSD HALTED.
+
+## Step 11 (owner asked 2026-12-27 01:24 UTC: "Start the congruence")
+
+Kernel run 52094461872: NATIVE_SHORT_IMPORT_PASS. Job log and named axiom report
+read; no sorryAx. Receipt: formalization/cr-alp/CONGRUENCE_049_KERNEL_RECEIPT_20261227.md.
+
+Exact statements obtained (INDEPENDENT of GRH): Lean entry boxes lie within 1e-70 of
+046's intervals; 046's bank (widened 1e-47) encloses the exact converted H in both
+sectors; congruence_even/odd: every row sum of |Bs(col p, col s) - delta| <= 1e-12 for
+049's V columns on the literal form.
+
+Reproduced inputs: 046 bank rebuilt (hash d877bf95 matches); 049 V rebuilt by its recipe
+(printed congruence errors match). Unchecked: 049's saved V bytes (not available).
+
+next_permitted_operation: the rest of 049 (Y, fit, residual and tail bounds, corrected
+energy margin). Checks/PSD HALTED.
