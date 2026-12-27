@@ -1,0 +1,99 @@
+name: CR-ALP 049 band digamma values (compact custody)
+# D002
+on:
+  push:
+    branches: ['formalization/cr-alp-native-checks-closure']
+    paths: ['.github/workflows/cr-alp-band-digamma.yml']
+permissions:
+  contents: write
+concurrency:
+  group: cr-alp-band-digamma
+  cancel-in-progress: false
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Authenticate inputs, generate, replay and check hashes
+        run: python3 formalization/cr-alp/band_digamma_ci.py prepare "$RUNNER_TEMP/project" "$RUNNER_TEMP/prepared"
+      - name: Install pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$RUNNER_TEMP/project"
+          { lean --version; lake --version; lake exe cache get; } 2>&1 | tee "$RUNNER_TEMP/prepared/setup.log"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5ed2965256430c3649e86755f9576b54eca72435
+      - name: Compile and audit this shard
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/evidence"
+          cp -a "$RUNNER_TEMP/prepared/." "$RUNNER_TEMP/evidence/"
+          python3 formalization/cr-alp/band_digamma_ci.py compile "$RUNNER_TEMP/project" "$RUNNER_TEMP/evidence" ${{ matrix.shard }}
+      - name: Keep the compiled modules for the native workflow
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/chain/evidence" "$RUNNER_TEMP/chain/oleans"
+          cp -a "$RUNNER_TEMP/evidence/." "$RUNNER_TEMP/chain/evidence/"
+          cp "$RUNNER_TEMP/project/.lake/build/lib/lean/"*.olean "$RUNNER_TEMP/chain/oleans/"
+          python3 - "$RUNNER_TEMP/chain/evidence/shard.json" <<'PY'
+          import json,sys
+          m=json.load(open(sys.argv[1]))["modules"]
+          bad=[k for k,v in m.items() if v.get("status")!="PASS"]
+          print(len(m),"modules audited;",len(bad),"not passed",bad[:10])
+          assert not bad
+          PY
+      - uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/chain
+          key: cr-alp-band-digamma-chain-v1-${{ matrix.shard }}-${{ hashFiles('formalization/cr-alp/bulk/D002.inputs', 'formalization/cr-alp/bulk/D002.sha256') }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: band-digamma-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: warn
+  collect:
+    needs: [shard]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: band-digamma-shard-*
+          path: ${{ runner.temp }}/shards
+      - name: Regenerate, audit all shards, preserve compact custody, enforce
+        run: |
+          set -euo pipefail
+          python3 formalization/cr-alp/band_digamma_ci.py prepare "$RUNNER_TEMP/project" "$RUNNER_TEMP/prepared"
+          ROOT="custody/cr-alp-band-digamma/D002-run-$GITHUB_RUN_ID-attempt-$GITHUB_RUN_ATTEMPT"
+          test ! -e "$ROOT"
+          python3 formalization/cr-alp/band_digamma_ci.py collect "$RUNNER_TEMP/shards" "$RUNNER_TEMP/prepared" "$ROOT"
+          printf '%s\n' "$GITHUB_SHA" > "$ROOT/source-head.txt"
+          (cd "$ROOT"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum --quiet -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin "refs/heads/$GITHUB_REF_NAME"
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git add -f "$ROOT"
+          git commit -qm "CR-ALP band digamma D002: preserve compact evidence [skip ci]"
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          git fetch origin "refs/heads/$GITHUB_REF_NAME"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          REMOTE="$(mktemp -d)"
+          git archive FETCH_HEAD "$ROOT" | tar -x -C "$REMOTE"
+          (cd "$REMOTE/$ROOT"; sha256sum --quiet -c SHA256SUMS)
+          echo 'Remote native evidence readback PASS'
+          python3 - "$ROOT/receipts.json" <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1]));assert r['status']=='NATIVE_BAND_DIGAMMA_PASS',(r['status'],r['issues'][:10])
+          PY
