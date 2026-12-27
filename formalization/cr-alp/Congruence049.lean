@@ -15,7 +15,7 @@ order). For column `p`, `colT p` is the literal Short.Frame vector with coeffici
 namespace CRALP.Congruence049
 
 open Finset CRALP.GridTrace CRALP.DirectedInterval CRALP.DirectedEvaluation CRALP.ResolventEnclosure
-  CRALP.Congruence049H CRALP.Short CRALP.Attachment CRALP.Assembly CRALP.NativeRowAttachment
+  CRALP.C49Prims CRALP.Congruence049H CRALP.Short CRALP.Attachment CRALP.Assembly CRALP.NativeRowAttachment
   CRALP.NativeFormAttachment CRALP.NativePhysicalPivot
 
 set_option maxRecDepth 200000
@@ -226,7 +226,53 @@ def wHiT : List (List ℤ) := [
     [523549997917914709845868904036482733916770977895090676562580761476962434086846, -535477608206808610856598991788352184996122534062770698648474062915157202832920, -3441703059594846580722443472504805182752321858262624701075949248311774301438811, -8543342124633500595039611402625242619005601583170692383161574373685716016979815, 4090776025452206865528906560931294761533115335349918950941779107517958547086137, -4532601947280440648793260417078072146755194073457791316967058433197772879016793, 3689092356961520490411042103561080865825485230299982165291847801239599066169341, -2809182884869137346379118973701540790290958717892095150358836260513369619822336, 5707660590595398017911776169817309205042093921572210320400248007959291738002675, -1878930873650026991608775536400269766249450252079532982563009276660953129055445, 1278700466060775334070998132775509554080027206822150161701142921775451130517974, 310647393900354942222816546919285014116938545741937229055760052128664243916505, 794861572392442790814981088374906449959420956020196027231999232602222978363570, 849419910543046292184168170123461803528325132607142687898695678302057017304469, -4070849835149384179922800789877076513424397940943938560897416694172025558554793, -2777267389193477597564547796485003824317940567528072334893443224687897144698759, -2014816377742637787993120230577893143572115316698611069509835771323928936824958, -421502772313472585593387498014830132259538543810423967692187355615348501250152, 1229520617080099026340634455483768381157332303564482574857768323312740767294547, -3663843669912492393977097411200206036268225362338194975575798085226193141080371, -2694649150446065894059177654844081944384269786343126052513987713923394286638972, -853209714002145556351034271605186432712127123817186367550302726866046099760326, -2345055744114646424464192010179967019106696357653775388139612051888428742103634, -327199465467575019261583900464928590840776858491879703356093950472528299863966, 691994436199424293080426996931551099354295424334672575194485064734951526911133, -2502099360196160553471519630386299758130486057759128790708561327208835719720277, -538569981651977092347594153657121232487035425388916163858957119640048277257483, 1971832033862525562806148571567402308966960606905730479669174309557577130669582, -830923682814607090726992182487740944928583981874869207389801264606822204391443, -2035111273705320558175959457969854529238644377435073203077084229563190629403365, 946003568539424853348051137325110020631968564309264009686606232192519196187128, -1131452332326380850825089182068741480052841438403455903964329213141509726039750, -2171747726982430462307612625747958945120420834512005157606567537500918108083022, -1643604612775061329889519415774309154845103410093350609007651772784305128005748, -1654408959298834093105911247065422244232417876787668281929627637936220793233003, -1652686896299231297619941766329579316718563933711237738843377510796597544181880, -1737700296748373551618278240608922456210688274463808412191221978517649630389461, 207485776012976185168185210030892686484358003885220557568635917754227905340863, -740162370623403194349401131111262540833555443328504519693202649378225528144223, -1563565035692300636794266927553086468411728009146646418212230743204724839087020, -1356087419102508356837747985375290095965812890407985002036977341034358575142372, -1187977622497867240123429553574231858064699297550619531011677682726113359471181, 9618025531408637773035156987539319558281733771108713344005150858049620502833677]]
 def WLitT (q s : ℕ) : Grid :=
   ⟨(wLoT.getD q []).getD s 0 * 10 ^ 260, (wHiT.getD q []).getD s 0 * 10 ^ 260⟩
-theorem wT_sub : ∀ q, q < 43 → ∀ s, s < 43 → inBox (WcompT q s) (WLitT q s) := by decide +kernel
+theorem wTS00 : ∀ s, s < 43 → inBox (WcompT 0 s) (WLitT 0 s) := by decide +kernel
+theorem wTS01 : ∀ s, s < 43 → inBox (WcompT 1 s) (WLitT 1 s) := by decide +kernel
+theorem wTS02 : ∀ s, s < 43 → inBox (WcompT 2 s) (WLitT 2 s) := by decide +kernel
+theorem wTS03 : ∀ s, s < 43 → inBox (WcompT 3 s) (WLitT 3 s) := by decide +kernel
+theorem wTS04 : ∀ s, s < 43 → inBox (WcompT 4 s) (WLitT 4 s) := by decide +kernel
+theorem wTS05 : ∀ s, s < 43 → inBox (WcompT 5 s) (WLitT 5 s) := by decide +kernel
+theorem wTS06 : ∀ s, s < 43 → inBox (WcompT 6 s) (WLitT 6 s) := by decide +kernel
+theorem wTS07 : ∀ s, s < 43 → inBox (WcompT 7 s) (WLitT 7 s) := by decide +kernel
+theorem wTS08 : ∀ s, s < 43 → inBox (WcompT 8 s) (WLitT 8 s) := by decide +kernel
+theorem wTS09 : ∀ s, s < 43 → inBox (WcompT 9 s) (WLitT 9 s) := by decide +kernel
+theorem wTS10 : ∀ s, s < 43 → inBox (WcompT 10 s) (WLitT 10 s) := by decide +kernel
+theorem wTS11 : ∀ s, s < 43 → inBox (WcompT 11 s) (WLitT 11 s) := by decide +kernel
+theorem wTS12 : ∀ s, s < 43 → inBox (WcompT 12 s) (WLitT 12 s) := by decide +kernel
+theorem wTS13 : ∀ s, s < 43 → inBox (WcompT 13 s) (WLitT 13 s) := by decide +kernel
+theorem wTS14 : ∀ s, s < 43 → inBox (WcompT 14 s) (WLitT 14 s) := by decide +kernel
+theorem wTS15 : ∀ s, s < 43 → inBox (WcompT 15 s) (WLitT 15 s) := by decide +kernel
+theorem wTS16 : ∀ s, s < 43 → inBox (WcompT 16 s) (WLitT 16 s) := by decide +kernel
+theorem wTS17 : ∀ s, s < 43 → inBox (WcompT 17 s) (WLitT 17 s) := by decide +kernel
+theorem wTS18 : ∀ s, s < 43 → inBox (WcompT 18 s) (WLitT 18 s) := by decide +kernel
+theorem wTS19 : ∀ s, s < 43 → inBox (WcompT 19 s) (WLitT 19 s) := by decide +kernel
+theorem wTS20 : ∀ s, s < 43 → inBox (WcompT 20 s) (WLitT 20 s) := by decide +kernel
+theorem wTS21 : ∀ s, s < 43 → inBox (WcompT 21 s) (WLitT 21 s) := by decide +kernel
+theorem wTS22 : ∀ s, s < 43 → inBox (WcompT 22 s) (WLitT 22 s) := by decide +kernel
+theorem wTS23 : ∀ s, s < 43 → inBox (WcompT 23 s) (WLitT 23 s) := by decide +kernel
+theorem wTS24 : ∀ s, s < 43 → inBox (WcompT 24 s) (WLitT 24 s) := by decide +kernel
+theorem wTS25 : ∀ s, s < 43 → inBox (WcompT 25 s) (WLitT 25 s) := by decide +kernel
+theorem wTS26 : ∀ s, s < 43 → inBox (WcompT 26 s) (WLitT 26 s) := by decide +kernel
+theorem wTS27 : ∀ s, s < 43 → inBox (WcompT 27 s) (WLitT 27 s) := by decide +kernel
+theorem wTS28 : ∀ s, s < 43 → inBox (WcompT 28 s) (WLitT 28 s) := by decide +kernel
+theorem wTS29 : ∀ s, s < 43 → inBox (WcompT 29 s) (WLitT 29 s) := by decide +kernel
+theorem wTS30 : ∀ s, s < 43 → inBox (WcompT 30 s) (WLitT 30 s) := by decide +kernel
+theorem wTS31 : ∀ s, s < 43 → inBox (WcompT 31 s) (WLitT 31 s) := by decide +kernel
+theorem wTS32 : ∀ s, s < 43 → inBox (WcompT 32 s) (WLitT 32 s) := by decide +kernel
+theorem wTS33 : ∀ s, s < 43 → inBox (WcompT 33 s) (WLitT 33 s) := by decide +kernel
+theorem wTS34 : ∀ s, s < 43 → inBox (WcompT 34 s) (WLitT 34 s) := by decide +kernel
+theorem wTS35 : ∀ s, s < 43 → inBox (WcompT 35 s) (WLitT 35 s) := by decide +kernel
+theorem wTS36 : ∀ s, s < 43 → inBox (WcompT 36 s) (WLitT 36 s) := by decide +kernel
+theorem wTS37 : ∀ s, s < 43 → inBox (WcompT 37 s) (WLitT 37 s) := by decide +kernel
+theorem wTS38 : ∀ s, s < 43 → inBox (WcompT 38 s) (WLitT 38 s) := by decide +kernel
+theorem wTS39 : ∀ s, s < 43 → inBox (WcompT 39 s) (WLitT 39 s) := by decide +kernel
+theorem wTS40 : ∀ s, s < 43 → inBox (WcompT 40 s) (WLitT 40 s) := by decide +kernel
+theorem wTS41 : ∀ s, s < 43 → inBox (WcompT 41 s) (WLitT 41 s) := by decide +kernel
+theorem wTS42 : ∀ s, s < 43 → inBox (WcompT 42 s) (WLitT 42 s) := by decide +kernel
+theorem wT_sub (q : ℕ) (hq : q < 43) : ∀ s, s < 43 → inBox (WcompT q s) (WLitT q s) := by
+  interval_cases q
+  exacts [wTS00, wTS01, wTS02, wTS03, wTS04, wTS05, wTS06, wTS07, wTS08, wTS09, wTS10, wTS11, wTS12, wTS13, wTS14, wTS15, wTS16, wTS17, wTS18, wTS19, wTS20, wTS21, wTS22, wTS23, wTS24, wTS25, wTS26, wTS27, wTS28, wTS29, wTS30, wTS31, wTS32, wTS33, wTS34, wTS35, wTS36, wTS37, wTS38, wTS39, wTS40, wTS41, wTS42]
+
 
 def MboxT (p s : ℕ) : Grid := gsum (fun q => gmul (VgT q p) (WLitT q s)) 43
 noncomputable def MRT (p s : ℕ) : ℝ := ∑ q ∈ range 43, VrT q p * WRT q s
@@ -235,7 +281,53 @@ theorem MboxT_encl (p s : ℕ) (hs : s < 43) : Encl (MboxT p s) (MRT p s) :=
     (widen_encl (WcompT_encl q s hq) (wT_sub q hq s hs)))
 
 def rowT (p : ℕ) : Grid := gsum (fun s => absBox (minus (MboxT p s) (deltaBox p s))) 43
-theorem rT : ∀ p, p < 43 → (rowT p).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS00 : (rowT 0).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS01 : (rowT 1).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS02 : (rowT 2).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS03 : (rowT 3).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS04 : (rowT 4).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS05 : (rowT 5).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS06 : (rowT 6).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS07 : (rowT 7).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS08 : (rowT 8).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS09 : (rowT 9).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS10 : (rowT 10).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS11 : (rowT 11).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS12 : (rowT 12).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS13 : (rowT 13).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS14 : (rowT 14).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS15 : (rowT 15).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS16 : (rowT 16).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS17 : (rowT 17).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS18 : (rowT 18).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS19 : (rowT 19).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS20 : (rowT 20).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS21 : (rowT 21).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS22 : (rowT 22).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS23 : (rowT 23).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS24 : (rowT 24).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS25 : (rowT 25).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS26 : (rowT 26).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS27 : (rowT 27).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS28 : (rowT 28).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS29 : (rowT 29).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS30 : (rowT 30).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS31 : (rowT 31).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS32 : (rowT 32).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS33 : (rowT 33).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS34 : (rowT 34).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS35 : (rowT 35).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS36 : (rowT 36).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS37 : (rowT 37).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS38 : (rowT 38).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS39 : (rowT 39).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS40 : (rowT 40).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS41 : (rowT 41).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rTS42 : (rowT 42).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rT (p : ℕ) (hp : p < 43) : (rowT p).hi ≤ 10 ^ 328 := by
+  interval_cases p
+  exacts [rTS00, rTS01, rTS02, rTS03, rTS04, rTS05, rTS06, rTS07, rTS08, rTS09, rTS10, rTS11, rTS12, rTS13, rTS14, rTS15, rTS16, rTS17, rTS18, rTS19, rTS20, rTS21, rTS22, rTS23, rTS24, rTS25, rTS26, rTS27, rTS28, rTS29, rTS30, rTS31, rTS32, rTS33, rTS34, rTS35, rTS36, rTS37, rTS38, rTS39, rTS40, rTS41, rTS42]
+
 
 theorem row_boundT (p : ℕ) (hp : p < 43) :
     ∑ s ∈ range 43, |MRT p s - (if p = s then 1 else 0)| ≤ 1 / 10 ^ 12 := by
@@ -437,7 +529,52 @@ def wHiF : List (List ℤ) := [
     [8157658219210877869963841662395844852891267856124766309092306096792435542312861, 13905793347711256527406021590704415346832473661417365375416134395329652385993168, 10529401493181808728665280814082321536629168675117422331142156946867743555091366, -7911728110968697023024625737138077754712304813254831486288678237513230844191792, -5800540306252093312607449367585392307219145612715331818381887563437578139986108, 4099021807132939925533888151294027284373138545047487341952229618890361705449420, -2532067971962273045083238054269030493725911916592500943970869825203909195310916, -4906069428234241880873076206619587153294179670174000077966478229220069750015654, -3537923803490654591631870590334631962787026200269540129432462273867226316764050, -496993145588510658247872649897959087166824839426177564880638228247640085308514, -2485467538921654821279661110243090065819182442105789550737482526662860896046390, -3032245804636411424257475191476988067815987098275645187079470650736497387711175, 2102437758670903447815351355910956085555501554601330412100329733573293291989631, -4614867865969626966245872004613967209887812885912683413723410501576420800605203, 1818634532851292353665785375731948026197469240787677425690891457966547640939689, 2354373915393808180951974543955139162622347639583325680674073985062187176438381, -998858128124871937590400975499663068954194134347112655567193436278787981477079, -492702097733452356261425807894876083609830993276508063976209101140123093453889, 3143463393007498962843018213297846360383616318313897689259970910871207673223564, -4662251076299923096320413774624543280069268871049687079154183320999386762154702, 746221910162639654479167816723631614416480531938598924441112506238201797974644, 1002704857684317795928289331284922239775381269455670524816240617154501209117772, 2560216921695034412475575333449015189434761919814143819470838593064241714640715, 799046661056596063334947531434331314601903465598776243326587501766248127069811, -1103568461989262151688759182996603547991817525278055761028437788398832335395039, -3537570952548054850168905036885684701540636685219385589107042617525163200984733, 256215806925707885383467995396098793180259860190124975875459378903105676862907, -3486081970078904399844731110429666187154257681366768292616575968007808807557982, 544777773748049538953800907440525268342961953936808225827053070857544445545214, -2830349199001859586573216492412848444549908282040102784793764804574218389334896, -274852431614102906341436365339361567082726799845560509164379168681033080962156, -2004414837952070304266191966165402138428665389287324775797164845258562911533063, -847207517576311735364795839902621786112991958342561790367186319022123194973930, -1400483555154132436222703789507779175632571566052306609093103691069375740815054, -1406183215985929216665815200163620334560984765428040401365541085879156514015130, -1994571755872265000779404014570384032647350463004281427986439906484755428248292, -1119687123753244494599816040387242118441085708363050224354493523262656800330365, -2982183496774122841935032001432639273585659816493959850314663789940296653114488, -1769964391831590390714982264780386687663360412859374335778560189697536166074368, -1275316911120971432216664011852303406598813853668810602766801157761674822029125, -1136722841711597949160719738211916695474850809284543429825649158135240926884438, 12969394159262609585680193946622855760264854268525850781551318972159691846063354]]
 def WLitF (q s : ℕ) : Grid :=
   ⟨(wLoF.getD q []).getD s 0 * 10 ^ 260, (wHiF.getD q []).getD s 0 * 10 ^ 260⟩
-theorem wF_sub : ∀ q, q < 42 → ∀ s, s < 42 → inBox (WcompF q s) (WLitF q s) := by decide +kernel
+theorem wFS00 : ∀ s, s < 42 → inBox (WcompF 0 s) (WLitF 0 s) := by decide +kernel
+theorem wFS01 : ∀ s, s < 42 → inBox (WcompF 1 s) (WLitF 1 s) := by decide +kernel
+theorem wFS02 : ∀ s, s < 42 → inBox (WcompF 2 s) (WLitF 2 s) := by decide +kernel
+theorem wFS03 : ∀ s, s < 42 → inBox (WcompF 3 s) (WLitF 3 s) := by decide +kernel
+theorem wFS04 : ∀ s, s < 42 → inBox (WcompF 4 s) (WLitF 4 s) := by decide +kernel
+theorem wFS05 : ∀ s, s < 42 → inBox (WcompF 5 s) (WLitF 5 s) := by decide +kernel
+theorem wFS06 : ∀ s, s < 42 → inBox (WcompF 6 s) (WLitF 6 s) := by decide +kernel
+theorem wFS07 : ∀ s, s < 42 → inBox (WcompF 7 s) (WLitF 7 s) := by decide +kernel
+theorem wFS08 : ∀ s, s < 42 → inBox (WcompF 8 s) (WLitF 8 s) := by decide +kernel
+theorem wFS09 : ∀ s, s < 42 → inBox (WcompF 9 s) (WLitF 9 s) := by decide +kernel
+theorem wFS10 : ∀ s, s < 42 → inBox (WcompF 10 s) (WLitF 10 s) := by decide +kernel
+theorem wFS11 : ∀ s, s < 42 → inBox (WcompF 11 s) (WLitF 11 s) := by decide +kernel
+theorem wFS12 : ∀ s, s < 42 → inBox (WcompF 12 s) (WLitF 12 s) := by decide +kernel
+theorem wFS13 : ∀ s, s < 42 → inBox (WcompF 13 s) (WLitF 13 s) := by decide +kernel
+theorem wFS14 : ∀ s, s < 42 → inBox (WcompF 14 s) (WLitF 14 s) := by decide +kernel
+theorem wFS15 : ∀ s, s < 42 → inBox (WcompF 15 s) (WLitF 15 s) := by decide +kernel
+theorem wFS16 : ∀ s, s < 42 → inBox (WcompF 16 s) (WLitF 16 s) := by decide +kernel
+theorem wFS17 : ∀ s, s < 42 → inBox (WcompF 17 s) (WLitF 17 s) := by decide +kernel
+theorem wFS18 : ∀ s, s < 42 → inBox (WcompF 18 s) (WLitF 18 s) := by decide +kernel
+theorem wFS19 : ∀ s, s < 42 → inBox (WcompF 19 s) (WLitF 19 s) := by decide +kernel
+theorem wFS20 : ∀ s, s < 42 → inBox (WcompF 20 s) (WLitF 20 s) := by decide +kernel
+theorem wFS21 : ∀ s, s < 42 → inBox (WcompF 21 s) (WLitF 21 s) := by decide +kernel
+theorem wFS22 : ∀ s, s < 42 → inBox (WcompF 22 s) (WLitF 22 s) := by decide +kernel
+theorem wFS23 : ∀ s, s < 42 → inBox (WcompF 23 s) (WLitF 23 s) := by decide +kernel
+theorem wFS24 : ∀ s, s < 42 → inBox (WcompF 24 s) (WLitF 24 s) := by decide +kernel
+theorem wFS25 : ∀ s, s < 42 → inBox (WcompF 25 s) (WLitF 25 s) := by decide +kernel
+theorem wFS26 : ∀ s, s < 42 → inBox (WcompF 26 s) (WLitF 26 s) := by decide +kernel
+theorem wFS27 : ∀ s, s < 42 → inBox (WcompF 27 s) (WLitF 27 s) := by decide +kernel
+theorem wFS28 : ∀ s, s < 42 → inBox (WcompF 28 s) (WLitF 28 s) := by decide +kernel
+theorem wFS29 : ∀ s, s < 42 → inBox (WcompF 29 s) (WLitF 29 s) := by decide +kernel
+theorem wFS30 : ∀ s, s < 42 → inBox (WcompF 30 s) (WLitF 30 s) := by decide +kernel
+theorem wFS31 : ∀ s, s < 42 → inBox (WcompF 31 s) (WLitF 31 s) := by decide +kernel
+theorem wFS32 : ∀ s, s < 42 → inBox (WcompF 32 s) (WLitF 32 s) := by decide +kernel
+theorem wFS33 : ∀ s, s < 42 → inBox (WcompF 33 s) (WLitF 33 s) := by decide +kernel
+theorem wFS34 : ∀ s, s < 42 → inBox (WcompF 34 s) (WLitF 34 s) := by decide +kernel
+theorem wFS35 : ∀ s, s < 42 → inBox (WcompF 35 s) (WLitF 35 s) := by decide +kernel
+theorem wFS36 : ∀ s, s < 42 → inBox (WcompF 36 s) (WLitF 36 s) := by decide +kernel
+theorem wFS37 : ∀ s, s < 42 → inBox (WcompF 37 s) (WLitF 37 s) := by decide +kernel
+theorem wFS38 : ∀ s, s < 42 → inBox (WcompF 38 s) (WLitF 38 s) := by decide +kernel
+theorem wFS39 : ∀ s, s < 42 → inBox (WcompF 39 s) (WLitF 39 s) := by decide +kernel
+theorem wFS40 : ∀ s, s < 42 → inBox (WcompF 40 s) (WLitF 40 s) := by decide +kernel
+theorem wFS41 : ∀ s, s < 42 → inBox (WcompF 41 s) (WLitF 41 s) := by decide +kernel
+theorem wF_sub (q : ℕ) (hq : q < 42) : ∀ s, s < 42 → inBox (WcompF q s) (WLitF q s) := by
+  interval_cases q
+  exacts [wFS00, wFS01, wFS02, wFS03, wFS04, wFS05, wFS06, wFS07, wFS08, wFS09, wFS10, wFS11, wFS12, wFS13, wFS14, wFS15, wFS16, wFS17, wFS18, wFS19, wFS20, wFS21, wFS22, wFS23, wFS24, wFS25, wFS26, wFS27, wFS28, wFS29, wFS30, wFS31, wFS32, wFS33, wFS34, wFS35, wFS36, wFS37, wFS38, wFS39, wFS40, wFS41]
+
 
 def MboxF (p s : ℕ) : Grid := gsum (fun q => gmul (VgF q p) (WLitF q s)) 42
 noncomputable def MRF (p s : ℕ) : ℝ := ∑ q ∈ range 42, VrF q p * WRF q s
@@ -446,7 +583,52 @@ theorem MboxF_encl (p s : ℕ) (hs : s < 42) : Encl (MboxF p s) (MRF p s) :=
     (widen_encl (WcompF_encl q s hq) (wF_sub q hq s hs)))
 
 def rowF (p : ℕ) : Grid := gsum (fun s => absBox (minus (MboxF p s) (deltaBox p s))) 42
-theorem rF : ∀ p, p < 42 → (rowF p).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS00 : (rowF 0).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS01 : (rowF 1).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS02 : (rowF 2).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS03 : (rowF 3).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS04 : (rowF 4).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS05 : (rowF 5).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS06 : (rowF 6).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS07 : (rowF 7).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS08 : (rowF 8).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS09 : (rowF 9).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS10 : (rowF 10).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS11 : (rowF 11).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS12 : (rowF 12).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS13 : (rowF 13).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS14 : (rowF 14).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS15 : (rowF 15).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS16 : (rowF 16).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS17 : (rowF 17).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS18 : (rowF 18).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS19 : (rowF 19).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS20 : (rowF 20).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS21 : (rowF 21).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS22 : (rowF 22).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS23 : (rowF 23).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS24 : (rowF 24).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS25 : (rowF 25).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS26 : (rowF 26).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS27 : (rowF 27).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS28 : (rowF 28).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS29 : (rowF 29).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS30 : (rowF 30).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS31 : (rowF 31).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS32 : (rowF 32).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS33 : (rowF 33).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS34 : (rowF 34).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS35 : (rowF 35).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS36 : (rowF 36).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS37 : (rowF 37).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS38 : (rowF 38).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS39 : (rowF 39).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS40 : (rowF 40).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rFS41 : (rowF 41).hi ≤ 10 ^ 328 := by decide +kernel
+theorem rF (p : ℕ) (hp : p < 42) : (rowF p).hi ≤ 10 ^ 328 := by
+  interval_cases p
+  exacts [rFS00, rFS01, rFS02, rFS03, rFS04, rFS05, rFS06, rFS07, rFS08, rFS09, rFS10, rFS11, rFS12, rFS13, rFS14, rFS15, rFS16, rFS17, rFS18, rFS19, rFS20, rFS21, rFS22, rFS23, rFS24, rFS25, rFS26, rFS27, rFS28, rFS29, rFS30, rFS31, rFS32, rFS33, rFS34, rFS35, rFS36, rFS37, rFS38, rFS39, rFS40, rFS41]
+
 
 theorem row_boundF (p : ℕ) (hp : p < 42) :
     ∑ s ∈ range 42, |MRF p s - (if p = s then 1 else 0)| ≤ 1 / 10 ^ 12 := by

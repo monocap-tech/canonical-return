@@ -13,6 +13,7 @@ Lean checks (kernel, no trust in these numbers): the Lean boxes of the entries l
 046's intervals widened by 1e-70; the Lean boxes of 046's converted H lie in 046's bank
 widened by 1e-47; then V^T H V - I has every row sum of absolute values <= 1e-12.
 
+Writes C49Prims.lean, Congruence049H.lean, Congruence049.lean.
 Usage: generate_congruence049.py OUT_DIR
 """
 import sys,json,hashlib,inspect,io,contextlib
@@ -195,6 +196,25 @@ for nm,kind,stmt,thm in (("ai","ai","Encl (aiL j) ({GE}.AI {E} j)",lambda j:f"ai
                          ("cm","cm","Encl (cmL j) ({GE}.cm {E} j)",lambda j:(f"cmT{j:03d}" if j%2 else f"cmF{j:03d}"))):
     for E,pp,suf in (("true",1,"T"),("false",0,"F")):
         H+=enum(f"{nm}_{suf}",kind,pp,stmt.replace("{E}",E).replace("{GE}",GE).replace("{NF}",NF),thm)
+def rows(nm,A,B,n,sfx=None):
+    T_=A[-1];t=""
+    for q in range(n):t+=f"theorem {nm}{T_}S{q:02d} : ∀ r, r < {n} → inBox ({A} {q} r) ({B} {q} r) := by decide +kernel\n"
+    t+=f"""theorem {nm}{T_}_sub (q : ℕ) (hq : q < {n}) : ∀ r, r < {n} → inBox ({A} q r) ({B} q r) := by
+  interval_cases q
+  exacts [{", ".join(f"{nm}{T_}S{q:02d}" for q in range(n))}]
+
+"""
+    return t
+def subs():
+    t=""
+    for nm,L_,Lit in (("ai","aiL","aiLit"),("dg","dL","dLit"),("hb","hbL","hbLit"),("cm","cmL","cmLit")):
+        for j in JS:t+=f"theorem {nm}S{j:03d} : inBox ({L_} {j}) ({Lit} {j}) := by decide +kernel\n"
+        t+=f"""theorem {nm}_sub (j : ℕ) (h1 : 1 ≤ j) (h2 : j ≤ 85) : inBox ({L_} j) ({Lit} j) := by
+  interval_cases j
+  exacts [{", ".join(f"{nm}S{j:03d}" for j in JS)}]
+
+"""
+    return t
 def litlist(key,side):return L(allp[j][key][side] for j in JS)
 H+=f"""/-! ## Literal boxes of the entries (046's intervals widened by 1e-70) -/
 
@@ -217,11 +237,7 @@ def hbbLit (e : Bool) : Grid :=
 def bmLit (e : Bool) : Grid :=
   if e then ⟨{bmL[1][0]} * 10 ^ 260, {bmL[1][1]} * 10 ^ 260⟩ else ⟨{bmL[2][0]} * 10 ^ 260, {bmL[2][1]} * 10 ^ 260⟩
 
-theorem ai_sub : ∀ j, j < 86 → 1 ≤ j → inBox (aiL j) (aiLit j) := by decide +kernel
-theorem dg_sub : ∀ j, j < 86 → 1 ≤ j → inBox (dL j) (dLit j) := by decide +kernel
-theorem hb_sub : ∀ j, j < 86 → 1 ≤ j → inBox (hbL j) (hbLit j) := by decide +kernel
-theorem cm_sub : ∀ j, j < 86 → 1 ≤ j → inBox (cmL j) (cmLit j) := by decide +kernel
-theorem hbb_subT : inBox (hbbBox true) (hbbLit true) := by decide +kernel
+{subs()}theorem hbb_subT : inBox (hbbBox true) (hbbLit true) := by decide +kernel
 theorem hbb_subF : inBox (hbbBox false) (hbbLit false) := by decide +kernel
 theorem bm_subT : inBox (bmBox true) (bmLit true) := by decide +kernel
 theorem bm_subF : inBox (bmBox false) (bmLit false) := by decide +kernel
@@ -325,21 +341,21 @@ theorem modeF_good (q : ℕ) (hq : q < 42) : goodF (modeF q) := by
   unfold goodF modeF; split_ifs <;> omega
 
 theorem haiT (j : ℕ) (h : goodT j) : Encl (aiLit j) ({GE}.AI true j) :=
-  widen_encl (ai_T j h.1 h.2.1 h.2.2) (ai_sub j (by have := h.2.1; omega) h.1)
+  widen_encl (ai_T j h.1 h.2.1 h.2.2) (ai_sub j h.1 h.2.1)
 theorem haiF (j : ℕ) (h : goodF j) : Encl (aiLit j) ({GE}.AI false j) :=
-  widen_encl (ai_F j h.1 h.2.1 h.2.2) (ai_sub j (by have := h.2.1; omega) h.1)
+  widen_encl (ai_F j h.1 h.2.1 h.2.2) (ai_sub j h.1 h.2.1)
 theorem hdgT (j : ℕ) (h : goodT j) : Encl (dLit j) ({NF}.hss046 true j j) :=
-  widen_encl (dg_T j h.1 h.2.1 h.2.2) (dg_sub j (by have := h.2.1; omega) h.1)
+  widen_encl (dg_T j h.1 h.2.1 h.2.2) (dg_sub j h.1 h.2.1)
 theorem hdgF (j : ℕ) (h : goodF j) : Encl (dLit j) ({NF}.hss046 false j j) :=
-  widen_encl (dg_F j h.1 h.2.1 h.2.2) (dg_sub j (by have := h.2.1; omega) h.1)
+  widen_encl (dg_F j h.1 h.2.1 h.2.2) (dg_sub j h.1 h.2.1)
 theorem hhbT (j : ℕ) (h : goodT j) : Encl (hbLit j) ({NF}.hb046 true j) :=
-  widen_encl (hb_T j h.1 h.2.1 h.2.2) (hb_sub j (by have := h.2.1; omega) h.1)
+  widen_encl (hb_T j h.1 h.2.1 h.2.2) (hb_sub j h.1 h.2.1)
 theorem hhbF (j : ℕ) (h : goodF j) : Encl (hbLit j) ({NF}.hb046 false j) :=
-  widen_encl (hb_F j h.1 h.2.1 h.2.2) (hb_sub j (by have := h.2.1; omega) h.1)
+  widen_encl (hb_F j h.1 h.2.1 h.2.2) (hb_sub j h.1 h.2.1)
 theorem hcmT (j : ℕ) (h : goodT j) : Encl (cmLit j) ({GE}.cm true j) :=
-  widen_encl (cm_T j h.1 h.2.1 h.2.2) (cm_sub j (by have := h.2.1; omega) h.1)
+  widen_encl (cm_T j h.1 h.2.1 h.2.2) (cm_sub j h.1 h.2.1)
 theorem hcmF (j : ℕ) (h : goodF j) : Encl (cmLit j) ({GE}.cm false j) :=
-  widen_encl (cm_F j h.1 h.2.1 h.2.2) (cm_sub j (by have := h.2.1; omega) h.1)
+  widen_encl (cm_F j h.1 h.2.1 h.2.2) (cm_sub j h.1 h.2.1)
 theorem hbbLT : Encl (hbbLit true) ({NF}.hbb046 true) := widen_encl (hbb_box true) hbb_subT
 theorem hbbLF : Encl (hbbLit false) ({NF}.hbb046 false) := widen_encl (hbb_box false) hbb_subF
 theorem hbmLT : Encl (bmLit true) (CRALP.PoleGamma.Bm true) := widen_encl (bm_encl true) bm_subT
@@ -394,9 +410,7 @@ def lit2 (lo hi : List (List ℤ)) (q r : ℕ) : Grid :=
 def HLitT (q r : ℕ) : Grid := lit2 hLoT hHiT q r
 def HLitF (q r : ℕ) : Grid := lit2 hLoF hHiF q r
 
-theorem hsT_sub : ∀ q, q < 43 → ∀ r, r < 43 → inBox (HsT q r) (HLitT q r) := by decide +kernel
-theorem hsF_sub : ∀ q, q < 42 → ∀ r, r < 42 → inBox (HsF q r) (HLitF q r) := by decide +kernel
-
+{rows("hs","HsT","HLitT",43)}{rows("hs","HsF","HLitF",42)}
 theorem HLitT_encl (q r : ℕ) (hq : q < 43) (hr : r < 43) : Encl (HLitT q r) (HsTR q r) :=
   widen_encl (HsT_encl q r hq hr) (hsT_sub q hq r hr)
 theorem HLitF_encl (q r : ℕ) (hq : q < 42) (hr : r < 42) : Encl (HLitF q r) (HsFR q r) :=
@@ -405,9 +419,42 @@ theorem HLitF_encl (q r : ℕ) (hq : q < 42) (hr : r < 42) : Encl (HLitF q r) (H
 end CRALP.Congruence049H
 
 """
-HN=["hss046_symm","ai_sub","dg_sub","hb_sub","cm_sub","dvv_pos","hssL_encl","hp_encl","lam_encl","conv_encl","HsT_encl","HsF_encl","hsT_sub","hsF_sub","HLitT_encl","HLitF_encl"]
-H+="".join(f"#print axioms CRALP.Congruence049H.{n}\n" for n in HN)
-(out/"Congruence049H.lean").write_text(H)
+cut="/-! ## Generic assembly of 046's converted H -/"
+P,H2=H.split(cut)
+P=P.replace("""* `HsT`, `HsF`: boxes for 046's converted matrix in saved order, built from those
+  literals; their real targets `HsTR`, `HsFR` are `convR` of `hproj046`.
+* `HLitT_encl`, `HLitF_encl`: 046's bank intervals, widened by `10^-47`, enclose the
+  exact entries in both sectors.
+""","",1)
+P=P.replace("namespace CRALP.Congruence049H","namespace CRALP.C49Prims",1).replace(
+  "# CR-ALP-049 energy congruence, part 1: 046's converted H on literal boxes","# CR-ALP-049 energy congruence, part 1a: literal boxes of the entries",1)
+PN=["widen_encl","ite_encl","hss046_symm","ai_sub","dg_sub","hb_sub","cm_sub","hbb_subT","hbb_subF","bm_subT","bm_subF","dvv_pos"]
+P+="end CRALP.C49Prims\n\n"+"".join(f"#print axioms CRALP.C49Prims.{n}\n" for n in PN)
+(out/"C49Prims.lean").write_text(P)
+H2=f"""import C49Prims
+
+/-!
+# CR-ALP-049 energy congruence, part 1b: 046's converted H
+
+Generated by `generate_congruence049.py`. Uses the entry literals of `C49Prims`.
+`HsT`, `HsF` box 046's converted matrix in saved order; `HLitT_encl`, `HLitF_encl`:
+046's bank intervals, widened by `10^-47`, enclose the exact entries `HsTR`, `HsFR`
+(`convR` of `hproj046`) in both sectors.
+-/
+
+namespace CRALP.Congruence049H
+
+open Finset CRALP.GridTrace CRALP.DirectedInterval CRALP.DirectedEvaluation CRALP.ResolventEnclosure
+  CRALP.FrequencyBoxes CRALP.PrimeBoxes CRALP.PoleBoxes CRALP.DigammaBoxes CRALP.PoleConst
+  CRALP.PoleSeries CRALP.EntryBoxes CRALP.EntryPairs CRALP.C49Prims
+
+set_option maxRecDepth 200000
+set_option maxHeartbeats 0
+
+"""+cut+H2
+HN=["hssL_encl","hp_encl","lam_encl","conv_encl","HsT_encl","HsF_encl","hsT_sub","hsF_sub","HLitT_encl","HLitF_encl"]
+H2+="".join(f"#print axioms CRALP.Congruence049H.{n}\n" for n in HN)
+(out/"Congruence049H.lean").write_text(H2)
 
 C=f"""import Congruence049H
 
@@ -426,7 +473,7 @@ order). For column `p`, `colT p` is the literal Short.Frame vector with coeffici
 namespace CRALP.Congruence049
 
 open Finset CRALP.GridTrace CRALP.DirectedInterval CRALP.DirectedEvaluation CRALP.ResolventEnclosure
-  CRALP.Congruence049H CRALP.Short CRALP.Attachment CRALP.Assembly CRALP.NativeRowAttachment
+  CRALP.C49Prims CRALP.Congruence049H CRALP.Short CRALP.Attachment CRALP.Assembly CRALP.NativeRowAttachment
   CRALP.NativeFormAttachment CRALP.NativePhysicalPivot
 
 set_option maxRecDepth 200000
@@ -492,6 +539,20 @@ theorem conv046_eq {{n : ℕ}} (X : Fin n → Fin n → ℝ) (lam : Fin n → �
   split_ifs <;> first | ring | (exfalso; tauto)
 
 """
+def wrows(T,n):
+    t="".join(f"theorem w{T}S{q:02d} : ∀ s, s < {n} → inBox (Wcomp{T} {q} s) (WLit{T} {q} s) := by decide +kernel\n" for q in range(n))
+    return t+f"""theorem w{T}_sub (q : ℕ) (hq : q < {n}) : ∀ s, s < {n} → inBox (Wcomp{T} q s) (WLit{T} q s) := by
+  interval_cases q
+  exacts [{", ".join(f"w{T}S{q:02d}" for q in range(n))}]
+
+"""
+def rrows(T,n):
+    t="".join(f"theorem r{T}S{p:02d} : (row{T} {p}).hi ≤ 10 ^ 328 := by decide +kernel\n" for p in range(n))
+    return t+f"""theorem r{T} (p : ℕ) (hp : p < {n}) : (row{T} p).hi ≤ 10 ^ 328 := by
+  interval_cases p
+  exacts [{", ".join(f"r{T}S{p:02d}" for p in range(n))}]
+
+"""
 def sector(T,n,k,frame,p0,ceq,srcidx,e):
     Vt=V[1 if T=="T" else 2]
     return f"""/-! ## Sector {T} ({frame}) -/
@@ -511,8 +572,7 @@ def wLo{T} : List (List ℤ) := {LL([a for a,b in r] for r in WL[1 if T=="T" els
 def wHi{T} : List (List ℤ) := {LL([b for a,b in r] for r in WL[1 if T=="T" else 2])}
 def WLit{T} (q s : ℕ) : Grid :=
   ⟨(wLo{T}.getD q []).getD s 0 * 10 ^ 260, (wHi{T}.getD q []).getD s 0 * 10 ^ 260⟩
-theorem w{T}_sub : ∀ q, q < {n} → ∀ s, s < {n} → inBox (Wcomp{T} q s) (WLit{T} q s) := by decide +kernel
-
+{wrows(T,n)}
 def Mbox{T} (p s : ℕ) : Grid := gsum (fun q => gmul (Vg{T} q p) (WLit{T} q s)) {n}
 noncomputable def MR{T} (p s : ℕ) : ℝ := ∑ q ∈ range {n}, Vr{T} q p * WR{T} q s
 theorem Mbox{T}_encl (p s : ℕ) (hs : s < {n}) : Encl (Mbox{T} p s) (MR{T} p s) :=
@@ -520,8 +580,7 @@ theorem Mbox{T}_encl (p s : ℕ) (hs : s < {n}) : Encl (Mbox{T} p s) (MR{T} p s)
     (widen_encl (Wcomp{T}_encl q s hq) (w{T}_sub q hq s hs)))
 
 def row{T} (p : ℕ) : Grid := gsum (fun s => absBox (minus (Mbox{T} p s) (deltaBox p s))) {n}
-theorem r{T} : ∀ p, p < {n} → (row{T} p).hi ≤ 10 ^ 328 := by decide +kernel
-
+{rrows(T,n)}
 theorem row_bound{T} (p : ℕ) (hp : p < {n}) :
     ∑ s ∈ range {n}, |MR{T} p s - (if p = s then 1 else 0)| ≤ 1 / 10 ^ 12 := by
   have h := gsumSound (fun s => absBox (minus (Mbox{T} p s) (deltaBox p s)))
@@ -586,4 +645,4 @@ C+="end CRALP.Congruence049\n\n"
 CN=["vpt_encl","absBox_encl","delta_encl","conv046_eq","wT_sub","rT","row_boundT","conv_savedT","bs_colT","congruence_even","wF_sub","rF","row_boundF","conv_savedF","bs_colF","congruence_odd"]
 C+="".join(f"#print axioms CRALP.Congruence049.{n}\n" for n in CN)
 (out/"Congruence049.lean").write_text(C)
-print(len(HN),"Congruence049H declarations;",len(CN),"Congruence049 declarations")
+print(len(PN),"C49Prims;",len(HN),"Congruence049H;",len(CN),"Congruence049 declarations")
