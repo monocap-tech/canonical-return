@@ -34,6 +34,18 @@ on:
       - formalization/cr-alp/generate_congruence049.py
       - formalization/cr-alp/congruence049_V.json
       - src/audits/cr_alp_046_full_finite.py
+      - formalization/cr-alp/generate_band_boxes.py
+      - formalization/cr-alp/BandPrimeBoxes.lean
+      - formalization/cr-alp/BandDigammaBoxes.lean
+      - formalization/cr-alp/BandPoleBoxes.lean
+      - formalization/cr-alp/BandPoleSeries.lean
+      - formalization/cr-alp/BandEntryBoxes.lean
+      - formalization/cr-alp/generate_fit049.py
+      - formalization/cr-alp/fit049_core.py
+      - formalization/cr-alp/fit049_data.json
+      - formalization/cr-alp/B49Lit.lean
+      - formalization/cr-alp/B49Data.lean
+      - formalization/cr-alp/B49Proofs.lean
   workflow_dispatch:
 permissions:
   contents: read
@@ -185,8 +197,132 @@ jobs:
           name: trig-${{ matrix.batch }}-oleans-${{ matrix.shard }}
           path: ${{ runner.temp }}/chain/oleans/
           retention-days: 30
+  band-trig:
+    # CR-ALP-049 band modes 86..205, rerun with band_trig_ci.py on this branch; cached by the
+    # batch's pinned input and generated-hash manifests.
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Authenticate inputs, regenerate, replay and check hashes
+        run: python3 formalization/cr-alp/band_trig_ci.py prepare "$RUNNER_TEMP/project" "$RUNNER_TEMP/prepared"
+      - id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/chain
+          key: cr-alp-band-trig-chain-v1-${{ matrix.shard }}-${{ hashFiles('formalization/cr-alp/bulk/B003.inputs', 'formalization/cr-alp/bulk/B003.sha256') }}
+      - name: Install pinned Lean and Mathlib
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$RUNNER_TEMP/project"
+          lean --version; lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5ed2965256430c3649e86755f9576b54eca72435
+      - name: Compile and audit this shard
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/chain/evidence" "$RUNNER_TEMP/chain/oleans"
+          cp -a "$RUNNER_TEMP/prepared/." "$RUNNER_TEMP/chain/evidence/"
+          python3 formalization/cr-alp/band_trig_ci.py compile "$RUNNER_TEMP/project" "$RUNNER_TEMP/chain/evidence" ${{ matrix.shard }}
+          cp "$RUNNER_TEMP/project/.lake/build/lib/lean/"*.olean "$RUNNER_TEMP/chain/oleans/"
+          python3 - "$RUNNER_TEMP/chain/evidence/shard.json" <<'PY'
+          import json,sys
+          m=json.load(open(sys.argv[1]))["modules"]
+          bad=[k for k,v in m.items() if v.get("status")!="PASS"]
+          print(len(m),"modules audited;",len(bad),"not passed",bad[:10])
+          assert not bad
+          PY
+      - uses: actions/cache/save@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/chain
+          key: cr-alp-band-trig-chain-v1-${{ matrix.shard }}-${{ hashFiles('formalization/cr-alp/bulk/B003.inputs', 'formalization/cr-alp/bulk/B003.sha256') }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: band-trig-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/chain/evidence/
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: band-trig-oleans-${{ matrix.shard }}
+          path: ${{ runner.temp }}/chain/oleans/
+          retention-days: 30
+  band-digamma:
+    # CR-ALP-049 band modes 86..205, rerun with band_digamma_ci.py on this branch; cached by the
+    # batch's pinned input and generated-hash manifests.
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Authenticate inputs, regenerate, replay and check hashes
+        run: python3 formalization/cr-alp/band_digamma_ci.py prepare "$RUNNER_TEMP/project" "$RUNNER_TEMP/prepared"
+      - id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/chain
+          key: cr-alp-band-digamma-chain-v1-${{ matrix.shard }}-${{ hashFiles('formalization/cr-alp/bulk/D002.inputs', 'formalization/cr-alp/bulk/D002.sha256') }}
+      - name: Install pinned Lean and Mathlib
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$RUNNER_TEMP/project"
+          lean --version; lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5ed2965256430c3649e86755f9576b54eca72435
+      - name: Compile and audit this shard
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/chain/evidence" "$RUNNER_TEMP/chain/oleans"
+          cp -a "$RUNNER_TEMP/prepared/." "$RUNNER_TEMP/chain/evidence/"
+          python3 formalization/cr-alp/band_digamma_ci.py compile "$RUNNER_TEMP/project" "$RUNNER_TEMP/chain/evidence" ${{ matrix.shard }}
+          cp "$RUNNER_TEMP/project/.lake/build/lib/lean/"*.olean "$RUNNER_TEMP/chain/oleans/"
+          python3 - "$RUNNER_TEMP/chain/evidence/shard.json" <<'PY'
+          import json,sys
+          m=json.load(open(sys.argv[1]))["modules"]
+          bad=[k for k,v in m.items() if v.get("status")!="PASS"]
+          print(len(m),"modules audited;",len(bad),"not passed",bad[:10])
+          assert not bad
+          PY
+      - uses: actions/cache/save@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/chain
+          key: cr-alp-band-digamma-chain-v1-${{ matrix.shard }}-${{ hashFiles('formalization/cr-alp/bulk/D002.inputs', 'formalization/cr-alp/bulk/D002.sha256') }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: band-digamma-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/chain/evidence/
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: band-digamma-oleans-${{ matrix.shard }}
+          path: ${{ runner.temp }}/chain/oleans/
+          retention-days: 30
   short-import:
-    needs: [digamma, trig]
+    needs: [digamma, trig, band-trig, band-digamma]
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
@@ -263,11 +399,27 @@ jobs:
         with:
           pattern: trig-B002-*
           path: ${{ runner.temp }}/chains/trig-B002
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: band-trig-*
+          path: ${{ runner.temp }}/chains/band-trig
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: band-digamma-*
+          path: ${{ runner.temp }}/chains/band-digamma
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/native-cache
+          key: cr-alp-native-modules-v1-${{ github.run_id }}
+          restore-keys: cr-alp-native-modules-v1-
       - name: Compile Short closure and native-checks modules with named axiom audit
         shell: bash
         working-directory: cr
+        env:
+          NATIVE_CACHE: ${{ runner.temp }}/native-cache
         run: |
           set -euo pipefail
+          mkdir -p "$NATIVE_CACHE"
           OUT="$RUNNER_TEMP/native-short-import"
           python3 formalization/cr-alp/native_short_import_ci.py "$GITHUB_WORKSPACE/wl" "$OUT" "$RUNNER_TEMP/chains"
           printf '%s\n' "$GITHUB_SHA" > "$OUT/source-head.txt"
@@ -277,11 +429,17 @@ jobs:
           r=json.load(open(sys.argv[1]))
           for m in ("NativePivotCoordinate","NativeCoordinateBridge","NativePhysicalPivot","NativePivotBasis","NativeRowAttachment","NativeFormAttachment","ResolventEnclosure","FrequencyBoxes","LogPiActual"):
               print(m, json.dumps(r["modules"].get(m,{}).get("declarations")))
-          for m in ("DigammaBoxes","PrimeBoxes","PoleBoxes","PoleConst","PoleSeries","EntryBoxes","EntryPairs","C49Prims","Congruence049H","Congruence049"):
+          for m in ("DigammaBoxes","PrimeBoxes","PoleBoxes","PoleConst","PoleSeries","EntryBoxes","EntryPairs","C49Prims","Congruence049H","Congruence049","BandPrimeBoxes","BandDigammaBoxes","BandPoleBoxes","BandPoleSeries","BandEntryBoxes","B49Lit","B49Data","B49Proofs"):
               d=r["modules"].get(m,{})
               print(m, d.get("status"), len(d.get("declarations") or {}), "declarations", sorted({a for v in (d.get("declarations") or {}).values() for a in v}))
           assert r['status']=='NATIVE_SHORT_IMPORT_PASS',r['status']
           PY
+      - uses: actions/cache/save@v4
+        if: always()
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/native-cache
+          key: cr-alp-native-modules-v1-${{ github.run_id }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

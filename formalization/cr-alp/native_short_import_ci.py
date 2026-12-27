@@ -27,7 +27,7 @@ by bulk_digamma_ci.py collect (status must be NATIVE_DIGAMMA_PASS), and DigammaB
 must equal the output of generate_digamma_boxes.py. Modules of this run take precedence
 over the shard modules on the search path.
 """
-import json,re,shutil,subprocess,sys,time
+import hashlib,json,os,re,shutil,subprocess,sys,time
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import bulk_trig_ci as T
@@ -43,7 +43,9 @@ GEN={"ConstAtan5":C2,"ConstAtan239":C2,"ConstPi":C2,"Log2Actual":LP,"LogPiActual
      "PrimeLog3":C3,"PrimeLog5":C3,"PrimeLog7":C3,"PrimeLog9":C3,"PrimeLogs":C3}
 NATIVE={"NativePivotCoordinate":3,"NativeCoordinateBridge":2,"NativePhysicalPivot":1,"NativePivotBasis":6,"NativeRowAttachment":16,"NativeFormAttachment":5,"AnalyticGuards":25,"DirectedInterval":14,"ElementarySeries":15,"TrigSeries":6,"DirectedEvaluation":14,"RationalTrace":7,"GridTrace":14,"ResolventEnclosure":8,"ConstAtan5":4,"ConstAtan239":4,"ConstPi":3,"FrequencyBoxes":6,"Log2Actual":4,"LogPiActual":16,
         "PrimeLogTrace":3,"PrimeLog3":4,"PrimeLog5":4,"PrimeLog7":4,"PrimeLog9":4,"PrimeLogs":21,
-        "DigammaBoxes":262,"PrimeBoxes":203,"PoleBoxes":377,"PoleConst":93,"PoleSeries":195,"EntryBoxes":262,"EntryPairs":1765,"C49Prims":12,"Congruence049H":10,"Congruence049":16}
+        "DigammaBoxes":262,"PrimeBoxes":203,"PoleBoxes":377,"PoleConst":93,"PoleSeries":195,"EntryBoxes":262,"EntryPairs":1765,"C49Prims":12,"Congruence049H":10,"Congruence049":16,
+        "BandPrimeBoxes":240,"BandDigammaBoxes":240,"BandPoleBoxes":240,"BandPoleSeries":240,"BandEntryBoxes":240,
+        "B49Lit":23,"B49Data":24,"B49Proofs":53}
 
 wl,out=Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve()
 out.mkdir(parents=True,exist_ok=True);(out/"logs").mkdir(exist_ok=True)
@@ -141,13 +143,94 @@ def congruence049():
                 return [m+".lean differs from generate_congruence049.py output"]
     return []
 
-CHAIN={"DigammaBoxes":digamma_chain,"PrimeBoxes":trig_chain,"PoleBoxes":pole_boxes,
+BAND_TRIG="custody/cr-alp-band-trig/B003-run-52126658435-attempt-1/"
+BAND_DIG="custody/cr-alp-band-digamma/D002-run-52162917331-attempt-1/"
+
+def band_trig_chain():
+    """Authenticate and audit band batch B003 (band_trig_ci.py); stage its modules."""
+    import band_trig_ci as BT
+    rec=json.loads(Path(BAND_TRIG+"receipts.json").read_text())
+    if rec["status"]!="NATIVE_BULK_TRIG_BATCH_PASS" or rec["batch"]!=BT.batch():return ["B003 custody receipt: "+rec["status"]]
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp=Path(tmp);sh=chains/"band-trig"
+        BT.prepare(tmp/"p",tmp/"e");BT.collect(sh,tmp/"e",tmp/"c")
+        r=json.loads((tmp/"c"/"receipts.json").read_text())
+        shutil.copy(tmp/"c"/"receipts.json",out/"band-trig-receipts.json")
+        if r["status"]!="NATIVE_BULK_TRIG_BATCH_PASS":return ["band trig: "+r["status"]]+r["issues"][:10]
+    stage(sorted((chains/"band-trig").glob("band-trig-oleans-*")))
+    return []
+
+def band_digamma_chain():
+    """Authenticate and audit band batch D002 (band_digamma_ci.py); stage its modules."""
+    import band_digamma_ci as BD
+    rec=json.loads(Path(BAND_DIG+"receipts.json").read_text())
+    if rec["status"]!="NATIVE_BAND_DIGAMMA_PASS":return ["D002 custody receipt: "+rec["status"]]
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp=Path(tmp);sh=chains/"band-digamma"
+        BD.prepare(tmp/"p",tmp/"e");BD.collect(sh,tmp/"e",tmp/"c")
+        r=json.loads((tmp/"c"/"receipts.json").read_text())
+        shutil.copy(tmp/"c"/"receipts.json",out/"band-digamma-receipts.json")
+        if r["status"]!="NATIVE_BAND_DIGAMMA_PASS":return ["band digamma: "+r["status"]]+r["issues"][:10]
+    stage(sorted((chains/"band-digamma").glob("band-digamma-oleans-*")))
+    return []
+
+BAND=("BandPrimeBoxes","BandDigammaBoxes","BandPoleBoxes","BandPoleSeries","BandEntryBoxes")
+def band_boxes():
+    """The band box modules must equal generate_band_boxes.py output; both band chains are staged."""
+    if not (digolean/"TrigJ086N2.olean").exists() or not (digolean/"DigJ086.olean").exists():
+        return ["band chains not staged"]
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run([sys.executable,str(F/"generate_band_boxes.py"),tmp],check=True)
+        for m in BAND:
+            if (Path(tmp)/(m+".lean")).read_text()!=(F/(m+".lean")).read_text():
+                return [m+".lean differs from generate_band_boxes.py output"]
+    return []
+
+def band_prime():return band_trig_chain() or band_boxes_if_staged()
+def band_dig():return band_digamma_chain() or band_boxes()
+def band_boxes_if_staged():
+    """BandPrimeBoxes needs only the band trig chain; the full check runs at BandDigammaBoxes."""
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run([sys.executable,str(F/"generate_band_boxes.py"),tmp],check=True)
+        if (Path(tmp)/"BandPrimeBoxes.lean").read_text()!=(F/"BandPrimeBoxes.lean").read_text():
+            return ["BandPrimeBoxes.lean differs from generate_band_boxes.py output"]
+    return []
+
+FIT049=("B49Lit","B49Data","B49Proofs")
+_fit049=[]
+def fit049():
+    """B49Lit, B49Data, B49Proofs must equal generate_fit049.py output (which also checks the
+    margin certificate in Python); both band chains are staged."""
+    if not (digolean/"TrigJ086N2.olean").exists() or not (digolean/"DigJ086.olean").exists():
+        return ["band chains not staged"]
+    if _fit049:return _fit049[0]
+    with tempfile.TemporaryDirectory() as tmp:
+        r=subprocess.run([sys.executable,"-I",str(F/"generate_fit049.py"),tmp],capture_output=True,text=True)
+        if r.returncode:_fit049.append(["generate_fit049.py failed: "+r.stderr[-400:]]);return _fit049[0]
+        print(r.stdout.strip(),flush=True)
+        issues=[m+".lean differs from generate_fit049.py output" for m in FIT049
+                if (Path(tmp)/(m+".lean")).read_text()!=(F/(m+".lean")).read_text()]
+    _fit049.append(issues);return issues
+
+CHAIN={"B49Lit":fit049,"B49Data":fit049,"B49Proofs":fit049,"BandPrimeBoxes":band_prime,"BandDigammaBoxes":band_dig,"BandPoleBoxes":band_boxes,"BandPoleSeries":band_boxes,"BandEntryBoxes":band_boxes,
+       "DigammaBoxes":digamma_chain,"PrimeBoxes":trig_chain,"PoleBoxes":pole_boxes,
        "PoleConst":pole_series,"PoleSeries":pole_series,"EntryBoxes":entry_boxes,"EntryPairs":entry_boxes,
        "Congruence049H":congruence049,"Congruence049":congruence049,"C49Prims":congruence049}
 
 pinned=json.loads(Path(T032).read_text())
 assert pinned["status"]=="NATIVE_TAIL_WIRE_PASS"
 assert list(pinned["modules"])==list(CLOSURE),"closure order differs from T032"
+# Module cache (NATIVE_CACHE): a module that passed in an earlier run of this workflow is reused,
+# with its compiled file and its compiler log, when its source and the sources of every module
+# before it (and the toolchain and chain manifests) are unchanged. Its audit is rerun on that log.
+cache=Path(os.environ["NATIVE_CACHE"]) if os.environ.get("NATIVE_CACHE") else None
+key=hashlib.sha256(b"".join([(wl/"lean-toolchain").read_bytes(),(wl/"lake-manifest.json").read_bytes(),
+    subprocess.run(["git","rev-parse","HEAD"],cwd=wl,capture_output=True).stdout]
+    +[p.name.encode()+p.read_bytes() for p in sorted((F/"bulk").glob("*.inputs"))+sorted((F/"bulk").glob("*.sha256"))])).hexdigest()
+used=set()
+# Time budget: a module is started only with at least 5 minutes left, and its compile is cut at
+# the budget, so the job always ends in time to save the module cache for the next run.
+T0=time.time();BUDGET=float(os.environ.get("NATIVE_BUDGET_MIN","330"))*60
 result={};ok=True
 for mod,count in list(CLOSURE.items())+list(NATIVE.items()):
     src=F/(mod+".lean")
@@ -162,15 +245,32 @@ for mod,count in list(CLOSURE.items())+list(NATIVE.items()):
         if issues:
             result[mod]={"status":"FAIL","issues":issues};ok=False;print(mod,"FAIL",issues,flush=True);break
     shutil.copy(src,work);shutil.copy(src,out)
-    start=time.time()
-    extra=f":{digolean}" if mod in CHAIN else ""
-    tmo="150m" if mod.startswith(("C49","Congruence")) else "60m"
-    cmd=f'LEAN_PATH="{work}{extra}:$LEAN_PATH" timeout {tmo} lean -R cralp -o cralp/{mod}.olean cralp/{mod}.lean'
-    r=subprocess.run(["lake","env","bash","-c",cmd],cwd=wl,capture_output=True,text=True)
-    log=r.stdout+r.stderr;(out/"logs"/(mod+".log")).write_text(log)
-    result[mod]=dict(T.audit((work/(mod+".lean")).read_text(),log,r.returncode,count),seconds=round(time.time()-start,1),source_sha256=T.sha(src))
+    key=hashlib.sha256(f"{key} {mod} {T.sha(src)} {count}".encode()).hexdigest()
+    ent=cache/key if cache else None
+    if ent is not None and (ent/"meta.json").exists():
+        meta=json.loads((ent/"meta.json").read_text())
+        shutil.copy(ent/(mod+".olean"),work/(mod+".olean"));log=(ent/"log").read_text()
+        (out/"logs"/(mod+".log")).write_text(log);used.add(key)
+        result[mod]=dict(T.audit((work/(mod+".lean")).read_text(),log,0,count),seconds=meta["seconds"],source_sha256=T.sha(src),
+                         reused_from_run=meta["run"])
+    else:
+        rem=BUDGET-(time.time()-T0)
+        if rem<300:
+            result[mod]={"status":"NOT_RUN","issues":["time budget spent; the next run resumes from the module cache"]}
+            ok=False;print(mod,"NOT_RUN time budget",flush=True);break
+        start=time.time()
+        extra=f":{digolean}" if mod in CHAIN else ""
+        tmo=f"{int(min(150*60 if mod.startswith(('C49','Congruence','Band','B49')) else 60*60,rem))}s"
+        cmd=f'LEAN_PATH="{work}{extra}:$LEAN_PATH" timeout {tmo} lean -R cralp -o cralp/{mod}.olean cralp/{mod}.lean'
+        r=subprocess.run(["lake","env","bash","-c",cmd],cwd=wl,capture_output=True,text=True)
+        log=r.stdout+r.stderr;(out/"logs"/(mod+".log")).write_text(log)
+        result[mod]=dict(T.audit((work/(mod+".lean")).read_text(),log,r.returncode,count),seconds=round(time.time()-start,1),source_sha256=T.sha(src))
+        if ent is not None and result[mod]["status"]=="PASS":
+            ent.mkdir(parents=True,exist_ok=True);shutil.copy(work/(mod+".olean"),ent/(mod+".olean"));(ent/"log").write_text(log)
+            (ent/"meta.json").write_text(json.dumps({"module":mod,"seconds":result[mod]["seconds"],"run":os.environ.get("GITHUB_RUN_ID","local")}))
+            used.add(key)
     print(mod,result[mod]["status"],result[mod]["issues"][:5],flush=True)
-    if mod.startswith(("C49","Congruence")):
+    if mod.startswith(("C49","Congruence","Band","B49")) and "reused_from_run" not in result[mod]:
         print("PROFILE",mod,flush=True)
         for line in log.splitlines():
             if " took " in line or ": error" in line:print("  "+line[:300])
@@ -183,10 +283,13 @@ for mod,count in list(CLOSURE.items())+list(NATIVE.items()):
             if re.match(r"^\S+\.lean:\d+:\d+: ",line):keep=": error" in line
             if keep:print("  "+line)
         sys.stdout.flush();ok=False;break
+if cache is not None:
+    for d in cache.iterdir():
+        if d.name not in used:shutil.rmtree(d)
 for x in ("lean-toolchain","lake-manifest.json"):shutil.copy(wl/x,out)
 shutil.copy(F/"native_short_import_ci.py",out)
 head=subprocess.run(["git","rev-parse","HEAD"],cwd=wl,capture_output=True,text=True).stdout.strip()
 status="NATIVE_SHORT_IMPORT_PASS" if ok and all(result.get(m,{}).get("status")=="PASS" for m in list(CLOSURE)+list(NATIVE)) else "FAILED"
 (out/"receipts.json").write_text(json.dumps({"status":status,"weil_lab_head":head,"pinned_closure_receipt":T032,"modules":result,
-    "scope":"Kernel check of the genuine Short.lean import closure (TailWire, Attachment, ReturnBridge and pinned WeilDefect modules) and of the native-checks modules that import it. Conditional lemmas only: no CR-ALP-049 V entry is equated with a physical pairing, no Checks object is attached, no PSD claim. No admission."},indent=1)+"\n")
+    "scope":"Kernel check of the genuine Short.lean import closure (TailWire, Attachment, ReturnBridge and pinned WeilDefect modules) and of the native-checks modules that import it, among them CR-ALP-049's energy congruence (Congruence049) and its corrected-energy margin on the 60-mode band (B49Proofs), both on the literal form. Not covered: 049's residual and tail bounds beyond the band, any Checks object, any PSD of SectorInput. No admission."},indent=1)+"\n")
 print(status,"weil-lab HEAD",head)
