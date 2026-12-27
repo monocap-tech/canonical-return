@@ -1,6 +1,10 @@
 name: CR-INT W02 R5.7 Lean index bound
-# Manual dispatch only: nothing runs on push.
+# Runs on a push that changes this workflow file on the CR-INT branch (the repo's lane
+# pattern, since a branch-only workflow cannot be dispatched by API), or by manual dispatch.
 on:
+  push:
+    branches: [research/cr-int-w02-r56b-executed-source-range]
+    paths: ['.github/workflows/cr-int-w02-r57-lean.yml']
   workflow_dispatch:
 permissions:
   contents: read
