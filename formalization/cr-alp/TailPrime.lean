@@ -32,13 +32,13 @@ noncomputable def primeB (f g : ℝ → ℝ) : ℝ :=
 def Win (f : ℝ → ℝ) : Prop := MemLp f 2 volume ∧ ∀ x, x ∉ Set.Icc (-a) a → f x = 0
 
 lemma Win.add {f g : ℝ → ℝ} (hf : Win f) (hg : Win g) : Win (fun x => f x + g x) :=
-  ⟨hf.1.add hg.1, fun x hx => by rw [hf.2 x hx, hg.2 x hx, add_zero]⟩
+  ⟨hf.1.add hg.1, fun x hx => by show f x + g x = 0; rw [hf.2 x hx, hg.2 x hx, add_zero]⟩
 
 lemma Win.sub {f g : ℝ → ℝ} (hf : Win f) (hg : Win g) : Win (fun x => f x - g x) :=
-  ⟨hf.1.sub hg.1, fun x hx => by rw [hf.2 x hx, hg.2 x hx, sub_zero]⟩
+  ⟨hf.1.sub hg.1, fun x hx => by show f x - g x = 0; rw [hf.2 x hx, hg.2 x hx, sub_zero]⟩
 
 lemma Win.smul {f : ℝ → ℝ} (hf : Win f) (t : ℝ) : Win (fun x => t * f x) :=
-  ⟨hf.1.const_mul t, fun x hx => by rw [hf.2 x hx, mul_zero]⟩
+  ⟨hf.1.const_mul t, fun x hx => by show t * f x = 0; rw [hf.2 x hx, mul_zero]⟩
 
 /-! ## Integrability -/
 
