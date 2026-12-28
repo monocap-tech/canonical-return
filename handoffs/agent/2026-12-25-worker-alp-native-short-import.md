@@ -293,3 +293,22 @@ One part runner lost its elan download (HTTP 503); b49-final compiles any missin
 next_permitted_operation: only on the owner's word: the analytic tail estimates 049 states in
 comments (|AI_j| < 6 for j > 85; |J_beta b/c| <= 4v^2/[beta(beta^2+v^2)], hence
 |hb_j/c_j| <= 2 log j + 60; the F(21,8)|X col| term). Checks/PSD HALTED.
+
+## Step 13 (owner chose 2026-12-28 21:10 UTC: "Reusable lemmas")
+
+Context: 049's own write-up (research/CR-ALP-049_TRIAL_INVERSE_AND_RESIDUAL_FALSIFIER.md) says its
+all-tail envelope gives residual bounds near 9e22 (odd) and 3e19 (even), and a finite projected
+residual through 410 already makes 049's scalar residual test negative. So 049's envelope is not
+assembled. The owner chose to prove the three estimates as standalone lemmas instead.
+
+TailLemmas.lean (imports FarPole, PoleConst, NativeFormAttachment):
+* abs_AI_lt_six: |AI e j| < 6 for j >= 2 (via abs_AI_le: |AI| <= 4 + pi/4 + 2/v j), reusing
+  FarCoeff.res_le, Es_le and abs_th_le.
+* hb_le: |hb046 e j| <= (2 log j + 60) |cm e j| for j >= 86, via hb_le_Kp with the explicit
+  constant Kp e (Kp_le: Kp e <= 50) and FarPole.gamma_log, g0_le.
+* The prime term's 21/8 bound on the window is PrimeNorm.prime_term_bound (already in the
+  closure); its operator form is the next lemma.
+
+Native run for TailLemmas: pending at the commit after bc114c9.
+next_permitted_operation: record that run; then the operator form of the 21/8 bound.
+Checks/PSD HALTED.

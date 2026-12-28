@@ -44,6 +44,7 @@ on:
       - formalization/cr-alp/fit049_core.py
       - formalization/cr-alp/fit049_data.json
       - formalization/cr-alp/B49*.lean
+      - formalization/cr-alp/TailLemmas.lean
   workflow_dispatch:
 permissions:
   contents: read
@@ -322,6 +323,8 @@ jobs:
   short-import:
     needs: [digamma, trig, band-trig, band-digamma]
     runs-on: ubuntu-latest
+    outputs:
+      deferred: ${{ steps.native.outputs.deferred }}
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
@@ -411,6 +414,7 @@ jobs:
           key: cr-alp-native-modules-v1-${{ github.run_id }}
           restore-keys: cr-alp-native-modules-v1-
       - name: Compile Short closure and native-checks modules with named axiom audit
+        id: native
         shell: bash
         working-directory: cr
         env:
@@ -428,11 +432,12 @@ jobs:
           r=json.load(open(sys.argv[1]))
           for m in ("NativePivotCoordinate","NativeCoordinateBridge","NativePhysicalPivot","NativePivotBasis","NativeRowAttachment","NativeFormAttachment","ResolventEnclosure","FrequencyBoxes","LogPiActual"):
               print(m, json.dumps(r["modules"].get(m,{}).get("declarations")))
-          for m in ("DigammaBoxes","PrimeBoxes","PoleBoxes","PoleConst","PoleSeries","EntryBoxes","EntryPairs","C49Prims","Congruence049H","Congruence049","BandPrimeBoxes","BandDigammaBoxes","BandPoleBoxes","BandPoleSeries","BandEntryBoxes","B49Lit","B49Data","B49ChkRT","B49ChkRF","B49ChkLT","B49ChkLF","B49ChkUT","B49ChkUF","B49ChkXT","B49ChkXF","B49ChkTT0","B49ChkTT1","B49ChkTT2","B49ChkTT3","B49ChkTF0","B49ChkTF1","B49ChkTF2","B49ChkTF3","B49ChkWT0","B49ChkWT1","B49ChkWT2","B49ChkWT3","B49ChkWF0","B49ChkWF1","B49ChkWF2","B49ChkWF3","B49ChkQT0","B49ChkQT1","B49ChkQT2","B49ChkQT3","B49ChkQF0","B49ChkQF1","B49ChkQF2","B49ChkQF3","B49ChkCT0","B49ChkCT1","B49ChkCT2","B49ChkCT3","B49ChkCF0","B49ChkCF1","B49ChkCF2","B49ChkCF3","B49SubTT","B49SubTF","B49SubWT","B49SubWF","B49SubQT","B49SubQF","B49SubCT","B49SubCF","B49Proofs"):
+          for m in ("DigammaBoxes","PrimeBoxes","PoleBoxes","PoleConst","PoleSeries","EntryBoxes","EntryPairs","C49Prims","Congruence049H","Congruence049","BandPrimeBoxes","BandDigammaBoxes","BandPoleBoxes","BandPoleSeries","BandEntryBoxes","B49Lit","B49Data","B49ChkRT","B49ChkRF","B49ChkLT","B49ChkLF","B49ChkUT","B49ChkUF","B49ChkXT","B49ChkXF","B49ChkTT0","B49ChkTT1","B49ChkTT2","B49ChkTT3","B49ChkTF0","B49ChkTF1","B49ChkTF2","B49ChkTF3","B49ChkWT0","B49ChkWT1","B49ChkWT2","B49ChkWT3","B49ChkWF0","B49ChkWF1","B49ChkWF2","B49ChkWF3","B49ChkQT0","B49ChkQT1","B49ChkQT2","B49ChkQT3","B49ChkQF0","B49ChkQF1","B49ChkQF2","B49ChkQF3","B49ChkCT0","B49ChkCT1","B49ChkCT2","B49ChkCT3","B49ChkCF0","B49ChkCF1","B49ChkCF2","B49ChkCF3","B49SubTT","B49SubTF","B49SubWT","B49SubWF","B49SubQT","B49SubQF","B49SubCT","B49SubCF","B49Proofs","TailLemmas"):
               d=r["modules"].get(m,{})
               print(m, d.get("status"), len(d.get("declarations") or {}), "declarations", sorted({a for v in (d.get("declarations") or {}).values() for a in v}))
           assert r['status'] in ('NATIVE_SHORT_IMPORT_PASS','NATIVE_SHORT_IMPORT_DEFERRED'),r['status']
           PY
+          python3 -c "import json,sys;print('deferred='+('true' if json.load(open(sys.argv[1]))['status']=='NATIVE_SHORT_IMPORT_DEFERRED' else 'false'))" "$OUT/receipts.json" >> "$GITHUB_OUTPUT"
       - uses: actions/cache/save@v4
         if: always()
         continue-on-error: true
@@ -450,6 +455,7 @@ jobs:
     # The large B49 check parts, two to a runner. Each job takes the module cache that
     # short-import saved, compiles only its own parts and hands the new cache entries on.
     needs: [short-import]
+    if: ${{ needs.short-import.outputs.deferred == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 360
     strategy:
@@ -609,7 +615,7 @@ jobs:
     # Gathers the parts into the module cache and runs the whole chain, which then compiles
     # only the B49Sub modules and B49Proofs, with the full named audit.
     needs: [short-import, b49-parts]
-    if: ${{ always() && needs.short-import.result == 'success' }}
+    if: ${{ always() && needs.short-import.result == 'success' && needs.short-import.outputs.deferred == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
@@ -721,7 +727,7 @@ jobs:
           r=json.load(open(sys.argv[1]))
           for m in ("NativePivotCoordinate","NativeCoordinateBridge","NativePhysicalPivot","NativePivotBasis","NativeRowAttachment","NativeFormAttachment","ResolventEnclosure","FrequencyBoxes","LogPiActual"):
               print(m, json.dumps(r["modules"].get(m,{}).get("declarations")))
-          for m in ("DigammaBoxes","PrimeBoxes","PoleBoxes","PoleConst","PoleSeries","EntryBoxes","EntryPairs","C49Prims","Congruence049H","Congruence049","BandPrimeBoxes","BandDigammaBoxes","BandPoleBoxes","BandPoleSeries","BandEntryBoxes","B49Lit","B49Data","B49ChkRT","B49ChkRF","B49ChkLT","B49ChkLF","B49ChkUT","B49ChkUF","B49ChkXT","B49ChkXF","B49ChkTT0","B49ChkTT1","B49ChkTT2","B49ChkTT3","B49ChkTF0","B49ChkTF1","B49ChkTF2","B49ChkTF3","B49ChkWT0","B49ChkWT1","B49ChkWT2","B49ChkWT3","B49ChkWF0","B49ChkWF1","B49ChkWF2","B49ChkWF3","B49ChkQT0","B49ChkQT1","B49ChkQT2","B49ChkQT3","B49ChkQF0","B49ChkQF1","B49ChkQF2","B49ChkQF3","B49ChkCT0","B49ChkCT1","B49ChkCT2","B49ChkCT3","B49ChkCF0","B49ChkCF1","B49ChkCF2","B49ChkCF3","B49SubTT","B49SubTF","B49SubWT","B49SubWF","B49SubQT","B49SubQF","B49SubCT","B49SubCF","B49Proofs"):
+          for m in ("DigammaBoxes","PrimeBoxes","PoleBoxes","PoleConst","PoleSeries","EntryBoxes","EntryPairs","C49Prims","Congruence049H","Congruence049","BandPrimeBoxes","BandDigammaBoxes","BandPoleBoxes","BandPoleSeries","BandEntryBoxes","B49Lit","B49Data","B49ChkRT","B49ChkRF","B49ChkLT","B49ChkLF","B49ChkUT","B49ChkUF","B49ChkXT","B49ChkXF","B49ChkTT0","B49ChkTT1","B49ChkTT2","B49ChkTT3","B49ChkTF0","B49ChkTF1","B49ChkTF2","B49ChkTF3","B49ChkWT0","B49ChkWT1","B49ChkWT2","B49ChkWT3","B49ChkWF0","B49ChkWF1","B49ChkWF2","B49ChkWF3","B49ChkQT0","B49ChkQT1","B49ChkQT2","B49ChkQT3","B49ChkQF0","B49ChkQF1","B49ChkQF2","B49ChkQF3","B49ChkCT0","B49ChkCT1","B49ChkCT2","B49ChkCT3","B49ChkCF0","B49ChkCF1","B49ChkCF2","B49ChkCF3","B49SubTT","B49SubTF","B49SubWT","B49SubWF","B49SubQT","B49SubQF","B49SubCT","B49SubCF","B49Proofs","TailLemmas"):
               d=r["modules"].get(m,{})
               print(m, d.get("status"), len(d.get("declarations") or {}), "declarations", sorted({a for v in (d.get("declarations") or {}).values() for a in v}))
           assert r['status']=='NATIVE_SHORT_IMPORT_PASS',r['status']
