@@ -1,0 +1,39 @@
+inputs PASS odd (32768, 503) support 507
+scalars 32768 diagonals 508 0.9 s
+odd rows through m = 2047 7.1 s
+odd rows through m = 4095 13.0 s
+odd rows through m = 6143 20.9 s
+odd rows through m = 8191 28.6 s
+odd rows through m = 10239 33.7 s
+odd rows through m = 12287 38.6 s
+odd rows through m = 14335 43.6 s
+odd rows through m = 16383 48.5 s
+odd rows through m = 18431 53.3 s
+odd rows through m = 20479 58.2 s
+odd rows through m = 22527 63.1 s
+odd rows through m = 24575 67.9 s
+odd rows through m = 26623 72.8 s
+odd rows through m = 28671 77.6 s
+odd rows through m = 30719 82.5 s
+odd rows through m = 32767 87.3 s
+odd rows through m = 34815 93.0 s
+odd rows through m = 36863 98.3 s
+odd rows through m = 38911 103.2 s
+odd rows through m = 40959 108.1 s
+odd rows through m = 43007 112.9 s
+odd rows through m = 45055 117.8 s
+odd rows through m = 47103 122.6 s
+odd rows through m = 49151 127.5 s
+odd rows through m = 51199 132.3 s
+odd rows through m = 53247 137.2 s
+odd rows through m = 55295 142.1 s
+odd rows through m = 57343 147.0 s
+odd rows through m = 59391 152.4 s
+odd rows through m = 61439 160.5 s
+odd rows through m = 63487 166.5 s
+odd rows through m = 65535 171.7 s
+PASS odd 0 32768
+
+real	2m54.836s
+user	2m53.792s
+sys	0m1.346s
