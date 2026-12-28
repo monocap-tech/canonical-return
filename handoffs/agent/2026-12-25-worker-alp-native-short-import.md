@@ -243,7 +243,9 @@ Band data (modes 86..205, 049's band = the frames' first 60 bank modes):
 Fit and margin (generate_fit049.py, fit049_core.py, fit049_rebuild.py, fit049_data.json):
 * B49Lit: band entry literals (046's intervals at N = 205, widened 1e-70) with kernel checks.
 * B49Data: literal tables (049 rows, U = rows V, X = Fmat Y, Lraw, UᵀX, Lraw X, XᵀLraw X), the
-  certificate A ≈ Lc Lcᵀ + 1e-6 I within 1e-9, and the residual boxes, all by kernel evaluation.
+  certificate A ≈ Lc Lcᵀ + 1e-6 I within 1e-9, and the residual boxes.
+* B49Chk{R,L,U,X,T,W,Q,C}{T,F}: the kernel evaluations that each box lies inside its literal,
+  one module per table and sector, compiled side by side (NATIVE_PAR, default 3).
 * B49Proofs: margin_even/odd (for every z, with f = Σ z_p col_p and g = Σ (Xz)_r bank_r:
   B(f,f) - 2 B(f,g) + C(g,g) ≥ (1/4)|z|², C = TailWire.C), residual_even/odd (049's
   rho: every row of resᵀres has absolute sum ≤ 1e-12), xnullT/F (the band trial is pole-null),
@@ -254,8 +256,11 @@ Not covered: 049's tail bounds for modes beyond 205. They rest on analytic estim
 states only in comments (|AI_j| < 6 for j > 85, |hb_j/c_j| ≤ 2 log j + 60, total prime weight
 < 177/50); none of these is proved anywhere in this lane yet.
 
-Native kernel run for Band*Boxes and B49*: pending at this commit (cr-alp-native-short-import-kernel.yml,
-with a module cache and a 330-minute compile budget, so a second run may be needed to finish).
+Native run 52166853143 (at 03a7930): PASS through Congruence049, all five Band*Boxes and B49Lit.
+B49Data, which then held all the kernel checks, hit the 150-minute module timeout (exit 124) and
+B49Proofs did not run. The checks were then moved out of B49Data into the 16 B49Chk modules
+with the profiler on; the passing modules come from the module cache on the next run.
+Native kernel run for the split: pending at the commit after 03a7930.
 
 next_permitted_operation: read the native run's result and record it. Then, only on the owner's
 word: the analytic tail estimates 049 states in comments. Checks/PSD HALTED.

@@ -43,9 +43,7 @@ on:
       - formalization/cr-alp/generate_fit049.py
       - formalization/cr-alp/fit049_core.py
       - formalization/cr-alp/fit049_data.json
-      - formalization/cr-alp/B49Lit.lean
-      - formalization/cr-alp/B49Data.lean
-      - formalization/cr-alp/B49Proofs.lean
+      - formalization/cr-alp/B49*.lean
   workflow_dispatch:
 permissions:
   contents: read
@@ -429,7 +427,7 @@ jobs:
           r=json.load(open(sys.argv[1]))
           for m in ("NativePivotCoordinate","NativeCoordinateBridge","NativePhysicalPivot","NativePivotBasis","NativeRowAttachment","NativeFormAttachment","ResolventEnclosure","FrequencyBoxes","LogPiActual"):
               print(m, json.dumps(r["modules"].get(m,{}).get("declarations")))
-          for m in ("DigammaBoxes","PrimeBoxes","PoleBoxes","PoleConst","PoleSeries","EntryBoxes","EntryPairs","C49Prims","Congruence049H","Congruence049","BandPrimeBoxes","BandDigammaBoxes","BandPoleBoxes","BandPoleSeries","BandEntryBoxes","B49Lit","B49Data","B49Proofs"):
+          for m in ("DigammaBoxes","PrimeBoxes","PoleBoxes","PoleConst","PoleSeries","EntryBoxes","EntryPairs","C49Prims","Congruence049H","Congruence049","BandPrimeBoxes","BandDigammaBoxes","BandPoleBoxes","BandPoleSeries","BandEntryBoxes","B49Lit","B49Data","B49ChkRT","B49ChkRF","B49ChkLT","B49ChkLF","B49ChkUT","B49ChkUF","B49ChkXT","B49ChkXF","B49ChkTT","B49ChkTF","B49ChkWT","B49ChkWF","B49ChkQT","B49ChkQF","B49ChkCT","B49ChkCF","B49Proofs"):
               d=r["modules"].get(m,{})
               print(m, d.get("status"), len(d.get("declarations") or {}), "declarations", sorted({a for v in (d.get("declarations") or {}).values() for a in v}))
           assert r['status']=='NATIVE_SHORT_IMPORT_PASS',r['status']

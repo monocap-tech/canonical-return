@@ -152,10 +152,10 @@ def b49data(out,V,Y,chol):
     t=f"""import B49Lit
 
 /-!
-# CR-ALP-049 band fit, part 2: literal tables and their kernel checks
+# CR-ALP-049 band fit, part 2: literal tables
 
-Every table below is a literal, and every theorem is a kernel evaluation (`decide +kernel`)
-that a Lean box lies inside its literal: 049's rows on the band (`bRrows`), `U = rows V`
+The literal tables and the boxes they are checked against. The kernel checks (`decide +kernel`)
+that each Lean box lies inside its literal are in the `B49Chk` modules: 049's rows on the band (`bRrows`), `U = rows V`
 (`bUcols`), the band trial `X = Fmat Y` (`bXcols`), `Lraw = 72/25 I + pss` (`bLrows`),
 `Uᵀ X` (`bTrows`), `Lraw X` (`bWcols`), `Xᵀ Lraw X` (`bQrows`), and the certificate that
 `A = (3/4 - 10^-12) I - Uᵀ X - Xᵀ U + Xᵀ Lraw X` lies within `10^-9` of `Lc Lcᵀ + 10^-6 I` (`Lc` over `10^30`),
@@ -167,7 +167,9 @@ namespace CRALP.B49Data
 
 {OPEN1}
 
-{SET}
+{SET}set_option profiler true
+set_option profiler.threshold 5000
+
 /-! ## Streaming products -/
 
 def gdotL : List Grid → List Grid → Grid
@@ -208,6 +210,7 @@ def pNBox (i j : ℕ) (ti tj : Grid) : Grid :=
   gdiv (gmul (gdiv (point 2) aBox) (minus (gmul (vBox j) ti) (gmul (vBox i) tj))) (dvv i j)
 
 """
+    chk={c+T:"" for c in "RLUXTWQC" for T in "TF"}
     for T in ("T","F"):
         d=SEC[T];o=out[1 if T=="T" else 2];n=d["n"];k=1 if T=="T" else 2
         s=tok("""/-! ## Sector @T@ (@frame@) -/
@@ -219,15 +222,16 @@ def bRBox@T@ (a r : ℕ) : Grid :=
   else minus (hssB@T@ (@low@ a) (b@T@ r)) (gmul (lamL @e@ @k@ (@low@ a)) (hssB@T@ @k@ (b@T@ r)))
 """,d)
         s+=f"def bRrows{T} : List (List Grid) := {grid_rows(tr(o['RL']),G290)}\n"
-        s+=per(f"rb{T}",60,lambda r:f"∀ a, a < {n} → inBox (bRBox{T} a {r}) (lget bRrows{T} {r} a)")
+        chk["R"+T]+=per(f"rb{T}",60,lambda r:f"∀ a, a < {n} → inBox (bRBox{T} a {r}) (lget bRrows{T} {r} a)")
         s+=f"def bVcols{T} : List (List Grid) := [\n    "+",\n    ".join("["+", ".join(f"gv {P(V[k][a][p])}" for a in range(n))+"]" for p in range(n))+"]\n"
-        s+=tok("""theorem vb@T@ : ∀ p, p < @n@ → ∀ a, a < @n@ → inBox (Vg@T@ a p) (lget bVcols@T@ p a) := by decide +kernel
-theorem rlen@T@ : ∀ r, r < 60 → (bRrows@T@.getD r []).length = @n@ := by decide +kernel
+        chk["R"+T]+=tok("""theorem vb@T@ : ∀ p, p < @n@ → ∀ a, a < @n@ → inBox (Vg@T@ a p) (lget bVcols@T@ p a) := by decide +kernel
+""",d)
+        s+=tok("""theorem rlen@T@ : ∀ r, r < 60 → (bRrows@T@.getD r []).length = @n@ := by decide +kernel
 theorem rows@T@_len : bRrows@T@.length = 60 := by decide +kernel
 theorem vlen@T@ : ∀ p, p < @n@ → (bVcols@T@.getD p []).length = @n@ := by decide +kernel
 """,d)
         s+=f"def bUcols{T} : List (List Grid) := {grid_rows(tr(o['UL']))}\n"
-        s+=per(f"ub{T}",n,lambda p:f"allOK (fun row => gdotL row (bVcols{T}.getD {p} [])) bRrows{T} (bUcols{T}.getD {p} []) = true",sub_arg="p")
+        chk["U"+T]+=per(f"ub{T}",n,lambda p:f"allOK (fun row => gdotL row (bVcols{T}.getD {p} [])) bRrows{T} (bUcols{T}.getD {p} []) = true",sub_arg="p")
         s+=tok("""theorem ulen@T@ : ∀ p, p < @n@ → (bUcols@T@.getD p []).length = 60 := by decide +kernel
 
 def bYtab@T@ : List (List ℤ) := """,d)+LL(Y[k])+"\n"
@@ -238,7 +242,7 @@ def bXcomp@T@ (r p : ℕ) : Grid :=
   if r < 59 then bYg@T@ r p else negative (gsum (fun t => gmul (bK@T@ t) (bYg@T@ t p)) 59)
 """,d)
         s+=f"def bXcols{T} : List (List Grid) := {grid_rows(tr(o['XL']))}\n"
-        s+=per(f"xb{T}",n,lambda p:f"∀ r, r < 60 → inBox (bXcomp{T} r {p}) (lget bXcols{T} {p} r)",sub_arg="p")
+        chk["X"+T]+=per(f"xb{T}",n,lambda p:f"∀ r, r < 60 → inBox (bXcomp{T} r {p}) (lget bXcols{T} {p} r)",sub_arg="p")
         s+=tok("""theorem xlen@T@ : ∀ s, s < @n@ → (bXcols@T@.getD s []).length = 60 := by decide +kernel
 theorem xcols@T@_len : bXcols@T@.length = @n@ := by decide +kernel
 
@@ -248,19 +252,19 @@ def bLBox@T@ (r t : ℕ) : Grid :=
   else negative (pNBox (b@T@ t) (b@T@ r) (thBLit (b@T@ t)) (thBLit (b@T@ r)))
 """,d)
         s+=f"def bLrows{T} : List (List Grid) := {grid_rows(o['LL'])}\n"
-        s+=per(f"lb{T}",60,lambda r:f"∀ t, t < 60 → inBox (bLBox{T} {r} t) (lget bLrows{T} {r} t)")
+        chk["L"+T]+=per(f"lb{T}",60,lambda r:f"∀ t, t < 60 → inBox (bLBox{T} {r} t) (lget bLrows{T} {r} t)")
         s+=tok("""theorem llen@T@ : ∀ r, r < 60 → (bLrows@T@.getD r []).length = 60 := by decide +kernel
 theorem lrows@T@_len : bLrows@T@.length = 60 := by decide +kernel
 """,d)
         s+=f"def bTrows{T} : List (List Grid) := {grid_rows(o['TL'])}\n"
-        s+=per(f"tb{T}",n,lambda p:f"allOK (fun col => gdotL (bUcols{T}.getD {p} []) col) bXcols{T} (bTrows{T}.getD {p} []) = true",sub_arg="p")
+        chk["T"+T]+=per(f"tb{T}",n,lambda p:f"allOK (fun col => gdotL (bUcols{T}.getD {p} []) col) bXcols{T} (bTrows{T}.getD {p} []) = true",sub_arg="p")
         s+=f"def bWcols{T} : List (List Grid) := {grid_rows(tr(o['WL']))}\n"
-        s+=per(f"wb{T}",n,lambda p:f"allOK (fun row => gdotL row (bXcols{T}.getD {p} [])) bLrows{T} (bWcols{T}.getD {p} []) = true",sub_arg="p")
+        chk["W"+T]+=per(f"wb{T}",n,lambda p:f"allOK (fun row => gdotL row (bXcols{T}.getD {p} [])) bLrows{T} (bWcols{T}.getD {p} []) = true",sub_arg="p")
         s+=tok("""theorem wlen@T@ : ∀ s, s < @n@ → (bWcols@T@.getD s []).length = 60 := by decide +kernel
 theorem wcols@T@_len : bWcols@T@.length = @n@ := by decide +kernel
 """,d)
         s+=f"def bQrows{T} : List (List Grid) := {grid_rows(o['QL'])}\n"
-        s+=per(f"qb{T}",n,lambda p:f"allOK (fun wc => gdotL (bXcols{T}.getD {p} []) wc) bWcols{T} (bQrows{T}.getD {p} []) = true",sub_arg="p")
+        chk["Q"+T]+=per(f"qb{T}",n,lambda p:f"allOK (fun wc => gdotL (bXcols{T}.getD {p} []) wc) bWcols{T} (bQrows{T}.getD {p} []) = true",sub_arg="p")
         s+=tok("""def bAcomp@T@ (p s : ℕ) : Grid :=
   plus (minus (minus (if p = s then diagB else point 0) (lget bTrows@T@ p s)) (lget bTrows@T@ s p)) (lget bQrows@T@ p s)
 
@@ -268,7 +272,7 @@ def bLc@T@ : List (List ℤ) := """,d)+LL(chol[k])+"\n"
         s+=tok("""def cen@T@ (i k : ℕ) : ℤ := idot (bLc@T@.getD i []) (bLc@T@.getD k []) * 10 ^ 280 + if i = k then 10 ^ 334 else 0
 theorem lclen@T@ : ∀ i, i < @n@ → (bLc@T@.getD i []).length = @n@ := by decide +kernel
 """,d)
-        s+=per(f"cb{T}",n,lambda i:f"∀ k, k < {n} → inBox (bAcomp{T} {i} k) ⟨cen{T} {i} k - 10 ^ 331, cen{T} {i} k + 10 ^ 331⟩",sub_arg="i")
+        chk["C"+T]+=per(f"cb{T}",n,lambda i:f"∀ k, k < {n} → inBox (bAcomp{T} {i} k) ⟨cen{T} {i} k - 10 ^ 331, cen{T} {i} k + 10 ^ 331⟩",sub_arg="i")
         s+=tok("""
 /-! 049's in-band residual `res = Rraw - c fit`, `Rraw = U - Lraw X`, `fit` the pole projection:
 every entry is checked to lie within `10^-18` of zero (`resOK`, streaming per column). -/
@@ -279,12 +283,36 @@ theorem hFitD@T@ : 0 < (gdotL bCm@T@ bCm@T@).lo := by decide +kernel
 theorem rcol@T@_len : ∀ p, p < @n@ → (rcol (bUcols@T@.getD p []) (bWcols@T@.getD p [])).length = 60 := by
   decide +kernel
 """,d)
-        s+=per(f"res{T}",n,lambda p:f"resOK bCm{T} (rcol (bUcols{T}.getD {p} []) (bWcols{T}.getD {p} [])) = true",sub_arg="p")
+        chk["C"+T]+=per(f"res{T}",n,lambda p:f"resOK bCm{T} (rcol (bUcols{T}.getD {p} []) (bWcols{T}.getD {p} [])) = true",sub_arg="p")
         t+=s
-    names=[]
-    for T in ("T","F"):
-        names+=[f"rb{T}_sub",f"vb{T}",f"ub{T}_sub",f"xb{T}_sub",f"lb{T}_sub",f"tb{T}_sub",f"wb{T}_sub",f"qb{T}_sub",f"cb{T}_sub",f"bCm{T}_get",f"hFitD{T}",f"res{T}_sub"]
-    return t+footer("CRALP.B49Data",names),len(names)
+    mods={"B49Data":(t+footer("CRALP.B49Data",[f"bCm{T}_get" for T in ("T","F")]+[f"hFitD{T}" for T in ("T","F")]),4)}
+    what={"R":"049's rows on the band (`bRrows`) and the V columns","L":"`Lraw = 72/25 I + pss` on the band (`bLrows`)",
+          "U":"`U = rows V` (`bUcols`)","X":"the band trial `X = Fmat Y` (`bXcols`)","T":"`Uᵀ X` (`bTrows`)",
+          "W":"`Lraw X` (`bWcols`)","Q":"`Xᵀ Lraw X` (`bQrows`)","C":"the certificate `A ≈ Lc Lcᵀ + 10^-6 I` and the in-band residual"}
+    subs={"R":["rb","vb"],"L":["lb"],"U":["ub"],"X":["xb"],"T":["tb"],"W":["wb"],"Q":["qb"],"C":["cb","res"]}
+    for c in "RLUXTWQC":
+      for T in "TF":
+        names=[f"{x}{T}" if x=="vb" else f"{x}{T}_sub" for x in subs[c]]
+        txt=f"""import B49Data
+
+/-!
+# CR-ALP-049 band fit: kernel checks of {what[c]}, sector {T}
+
+Each theorem is a kernel evaluation (`decide +kernel`) that the Lean boxes lie inside the
+literal tables of `B49Data`. Split from `B49Data` so the checks compile separately.
+Generated by `generate_fit049.py`.
+-/
+
+namespace CRALP.B49Data
+
+{OPEN1}
+
+{SET}set_option profiler true
+set_option profiler.threshold 5000
+
+"""+chk[c+T]+footer("CRALP.B49Data",names)
+        mods["B49Chk"+c+T]=(txt,len(names))
+    return mods
 
 GENERIC=r"""/-! ## Generic lemmas -/
 
@@ -1111,8 +1139,7 @@ theorem margin_@sec@ (z : ℕ → ℝ) :
 """
 
 def b49proofs():
-    t=f"""import B49Data
-
+    t="".join(f"import B49Chk{c}{T}\n" for c in "RLUXTWQC" for T in "TF")+f"""
 /-!
 # CR-ALP-049 band fit, part 3: the corrected-energy margin on the literal form
 
@@ -1184,7 +1211,7 @@ def main():
     res_check(out,lit)
     mods={}
     mods["B49Lit"]=b49lit(lit)
-    mods["B49Data"]=b49data(out,V,Y,chol)
+    mods.update(b49data(out,V,Y,chol))
     mods["B49Proofs"]=b49proofs()
     for name,(text,count) in mods.items():
         (outdir/f"{name}.lean").write_text(text)

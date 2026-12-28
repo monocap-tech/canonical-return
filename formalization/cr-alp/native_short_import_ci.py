@@ -45,7 +45,8 @@ NATIVE={"NativePivotCoordinate":3,"NativeCoordinateBridge":2,"NativePhysicalPivo
         "PrimeLogTrace":3,"PrimeLog3":4,"PrimeLog5":4,"PrimeLog7":4,"PrimeLog9":4,"PrimeLogs":21,
         "DigammaBoxes":262,"PrimeBoxes":203,"PoleBoxes":377,"PoleConst":93,"PoleSeries":195,"EntryBoxes":262,"EntryPairs":1765,"C49Prims":12,"Congruence049H":10,"Congruence049":16,
         "BandPrimeBoxes":240,"BandDigammaBoxes":240,"BandPoleBoxes":240,"BandPoleSeries":240,"BandEntryBoxes":240,
-        "B49Lit":23,"B49Data":24,"B49Proofs":53}
+        "B49Lit":23,"B49Data":4,"B49ChkRT":2,"B49ChkRF":2,"B49ChkLT":1,"B49ChkLF":1,"B49ChkUT":1,"B49ChkUF":1,"B49ChkXT":1,"B49ChkXF":1,"B49ChkTT":1,"B49ChkTF":1,"B49ChkWT":1,"B49ChkWF":1,"B49ChkQT":1,"B49ChkQF":1,"B49ChkCT":2,"B49ChkCF":2,
+        "B49Proofs":53}
 
 wl,out=Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve()
 out.mkdir(parents=True,exist_ok=True);(out/"logs").mkdir(exist_ok=True)
@@ -196,7 +197,7 @@ def band_boxes_if_staged():
             return ["BandPrimeBoxes.lean differs from generate_band_boxes.py output"]
     return []
 
-FIT049=("B49Lit","B49Data","B49Proofs")
+FIT049=("B49Lit","B49Data")+tuple("B49Chk"+c+T for c in "RLUXTWQC" for T in "TF")+("B49Proofs",)
 _fit049=[]
 def fit049():
     """B49Lit, B49Data, B49Proofs must equal generate_fit049.py output (which also checks the
@@ -212,7 +213,7 @@ def fit049():
                 if (Path(tmp)/(m+".lean")).read_text()!=(F/(m+".lean")).read_text()]
     _fit049.append(issues);return issues
 
-CHAIN={"B49Lit":fit049,"B49Data":fit049,"B49Proofs":fit049,"BandPrimeBoxes":band_prime,"BandDigammaBoxes":band_dig,"BandPoleBoxes":band_boxes,"BandPoleSeries":band_boxes,"BandEntryBoxes":band_boxes,
+CHAIN={**{m:fit049 for m in FIT049},"BandPrimeBoxes":band_prime,"BandDigammaBoxes":band_dig,"BandPoleBoxes":band_boxes,"BandPoleSeries":band_boxes,"BandEntryBoxes":band_boxes,
        "DigammaBoxes":digamma_chain,"PrimeBoxes":trig_chain,"PoleBoxes":pole_boxes,
        "PoleConst":pole_series,"PoleSeries":pole_series,"EntryBoxes":entry_boxes,"EntryPairs":entry_boxes,
        "Congruence049H":congruence049,"Congruence049":congruence049,"C49Prims":congruence049}
@@ -231,11 +232,27 @@ used=set()
 # Time budget: a module is started only with at least 5 minutes left, and its compile is cut at
 # the budget, so the job always ends in time to save the module cache for the next run.
 T0=time.time();BUDGET=float(os.environ.get("NATIVE_BUDGET_MIN","330"))*60
-result={};ok=True
+# The B49Chk modules import only B49Data and not each other: they compile side by side.
+PAR=[m for m in NATIVE if m.startswith("B49Chk")]
+from concurrent.futures import ThreadPoolExecutor
+pool=ThreadPoolExecutor(max_workers=int(os.environ.get("NATIVE_PAR","3")));futures={}
+def source(mod):
+    if mod in GEN:return Path(GEN[mod])/(mod+".lean")
+    return F/(mod+".lean")
+keys={};k0=key
 for mod,count in list(CLOSURE.items())+list(NATIVE.items()):
-    src=F/(mod+".lean")
+    k0=hashlib.sha256(f"{k0} {mod} {T.sha(source(mod))} {count}".encode()).hexdigest();keys[mod]=k0
+def compile_(mod,tmo):
+    start=time.time();extra=f":{digolean}" if mod in CHAIN else ""
+    cmd=f'LEAN_PATH="{work}{extra}:$LEAN_PATH" timeout {tmo} lean -R cralp -o cralp/{mod}.olean cralp/{mod}.lean'
+    r=subprocess.run(["lake","env","bash","-c",cmd],cwd=wl,capture_output=True,text=True)
+    return r.returncode,r.stdout+r.stderr,round(time.time()-start,1)
+def timeout_for(mod,rem):
+    return f"{int(min(150*60 if mod.startswith(('C49','Congruence','Band','B49')) else 60*60,rem))}s"
+result={};ok=True;group_failed=False
+for mod,count in list(CLOSURE.items())+list(NATIVE.items()):
+    src=source(mod)
     if mod in GEN:
-        src=Path(GEN[mod])/(mod+".lean")
         pins=dict((l.split()[1],l.split()[0]) for l in (Path(GEN[mod])/"SHA256SUMS").read_text().splitlines())
         assert T.sha(src)==pins["./"+mod+".lean"],"custody source differs from its SHA256SUMS: "+mod
     if mod in CLOSURE and T.sha(src)!=pinned["modules"][mod]["source_sha256"]:
@@ -245,8 +262,17 @@ for mod,count in list(CLOSURE.items())+list(NATIVE.items()):
         if issues:
             result[mod]={"status":"FAIL","issues":issues};ok=False;print(mod,"FAIL",issues,flush=True);break
     shutil.copy(src,work);shutil.copy(src,out)
-    key=hashlib.sha256(f"{key} {mod} {T.sha(src)} {count}".encode()).hexdigest()
+    key=keys[mod]
     ent=cache/key if cache else None
+    if mod in PAR and not futures and not (ent is not None and (ent/"meta.json").exists()):
+        rem=BUDGET-(time.time()-T0)
+        if rem>=300:
+            for m in PAR:
+                if cache is not None and (cache/keys[m]/"meta.json").exists():continue
+                iss=CHAIN[m]() if m in CHAIN else []
+                if iss:continue
+                shutil.copy(source(m),work);futures[m]=pool.submit(compile_,m,timeout_for(m,rem))
+            print("compiling side by side:",sorted(futures),flush=True)
     if ent is not None and (ent/"meta.json").exists():
         meta=json.loads((ent/"meta.json").read_text())
         shutil.copy(ent/(mod+".olean"),work/(mod+".olean"));log=(ent/"log").read_text()
@@ -255,16 +281,12 @@ for mod,count in list(CLOSURE.items())+list(NATIVE.items()):
                          reused_from_run=meta["run"])
     else:
         rem=BUDGET-(time.time()-T0)
-        if rem<300:
+        if rem<300 and mod not in futures:
             result[mod]={"status":"NOT_RUN","issues":["time budget spent; the next run resumes from the module cache"]}
             ok=False;print(mod,"NOT_RUN time budget",flush=True);break
-        start=time.time()
-        extra=f":{digolean}" if mod in CHAIN else ""
-        tmo=f"{int(min(150*60 if mod.startswith(('C49','Congruence','Band','B49')) else 60*60,rem))}s"
-        cmd=f'LEAN_PATH="{work}{extra}:$LEAN_PATH" timeout {tmo} lean -R cralp -o cralp/{mod}.olean cralp/{mod}.lean'
-        r=subprocess.run(["lake","env","bash","-c",cmd],cwd=wl,capture_output=True,text=True)
-        log=r.stdout+r.stderr;(out/"logs"/(mod+".log")).write_text(log)
-        result[mod]=dict(T.audit((work/(mod+".lean")).read_text(),log,r.returncode,count),seconds=round(time.time()-start,1),source_sha256=T.sha(src))
+        rc,log,secs=futures[mod].result() if mod in futures else compile_(mod,timeout_for(mod,rem))
+        (out/"logs"/(mod+".log")).write_text(log)
+        result[mod]=dict(T.audit((work/(mod+".lean")).read_text(),log,rc,count),seconds=secs,source_sha256=T.sha(src))
         if ent is not None and result[mod]["status"]=="PASS":
             ent.mkdir(parents=True,exist_ok=True);shutil.copy(work/(mod+".olean"),ent/(mod+".olean"));(ent/"log").write_text(log)
             (ent/"meta.json").write_text(json.dumps({"module":mod,"seconds":result[mod]["seconds"],"run":os.environ.get("GITHUB_RUN_ID","local")}))
@@ -282,7 +304,11 @@ for mod,count in list(CLOSURE.items())+list(NATIVE.items()):
         for line in log.splitlines():
             if re.match(r"^\S+\.lean:\d+:\d+: ",line):keep=": error" in line
             if keep:print("  "+line)
-        sys.stdout.flush();ok=False;break
+        sys.stdout.flush();ok=False
+        if mod in PAR and mod!=PAR[-1]:group_failed=True;continue
+        break
+    if mod==PAR[-1] and group_failed:break
+pool.shutdown(wait=True)
 if cache is not None:
     for d in cache.iterdir():
         if d.name not in used:shutil.rmtree(d)
