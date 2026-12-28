@@ -1,0 +1,43 @@
+{
+  "status": "CONTROL_FAILS_AS_REQUIRED",
+  "control": "teeth",
+  "scope": "Weil circle symbol d_j vs AW/AQ/AS source arrays, complete census",
+  "grade": "rigorous ball arithmetic (python-flint 0.9.0, 96 bits)",
+  "promotion": "WITHHELD",
+  "standing_conditional_index": 202,
+  "aw": {
+    "labels": 1024,
+    "failures": 499,
+    "gap_lower": -9.951490365069947,
+    "gap_upper": 19.509300544836798
+  },
+  "even": {
+    "deficits": 4628,
+    "deficit_failures": 125,
+    "deficit_gap": [
+      -2.0733662455086925,
+      15.840843294419347
+    ],
+    "surpluses": 12560,
+    "surplus_failures": 9274,
+    "surplus_gap": [
+      -11.553878371519659,
+      6.895811504830253
+    ]
+  },
+  "odd": {
+    "deficits": 4691,
+    "deficit_failures": 151,
+    "deficit_gap": [
+      -2.174633424749224,
+      14.669967057177455
+    ],
+    "surpluses": 12751,
+    "surplus_failures": 9398,
+    "surplus_gap": [
+      -11.910942282177189,
+      6.308049852396313
+    ]
+  },
+  "listed_failures_total": 19447
+}

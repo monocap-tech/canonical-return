@@ -1,0 +1,14 @@
+{
+  "status": "CONTROL_FAILS_AS_REQUIRED",
+  "parity": "odd",
+  "control": "teeth",
+  "scope": "terminal receiver symbol inputs (deficit and surplus weights, dictionary completeness)",
+  "grade": "rigorous ball arithmetic (python-flint 0.9.0, 96 bits)",
+  "promotion": "WITHHELD",
+  "standing_conditional_index": 202,
+  "deficit_weights": {
+    "labels": 5143,
+    "failures": 344,
+    "min_margin_lower": -19.902980730139895
+  }
+}

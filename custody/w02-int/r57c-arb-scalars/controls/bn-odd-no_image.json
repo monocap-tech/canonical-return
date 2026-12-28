@@ -1,0 +1,20 @@
+{
+  "status": "CONTROL_FAILS_AS_REQUIRED",
+  "parity": "odd",
+  "control": "no_image",
+  "scope": "BN signed Neumann energy intervals vs Arb balls",
+  "grade": "rigorous ball arithmetic (python-flint 0.9.0, 640 bits); closed form on paper (R5.7b derivation), not Lean",
+  "promotion": "WITHHELD",
+  "standing_conditional_index": 202,
+  "comparison": {
+    "lifts": 139,
+    "entries_checked": 9730,
+    "balls_inside_archived_intervals": 0,
+    "min_margin_fraction_lower": null,
+    "max_ball_radius": 0.00018166065979130508,
+    "archived_scale_digits": 110,
+    "image_terms": 0,
+    "image_tail_bound": 0.0001816606594121323,
+    "seconds": 0.2
+  }
+}

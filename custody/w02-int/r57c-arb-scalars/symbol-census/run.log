@@ -1,0 +1,18 @@
+AM PASS: 16384 cells, 48 signed translations, exact upper ||A|| < 399/50 = 7.98
+min h 39499328 max h 100000000 max ratio (diagnostic) 7.9796475323000635
+listed checks 1.1 s {'labels': 1024, 'failures': 0, 'gap_lower': 0.0026670767118730098, 'gap_upper': 0.017862867777902698} {'deficits': 4628, 'deficit_failures': 0, 'deficit_gap': [0.015604048678977656, 0.016552651097432487], 'surpluses': 12560, 'surplus_failures': 0, 'surplus_gap': [0.015601860375604971, 0.0165734955573162]} {'deficits': 4691, 'deficit_failures': 0, 'deficit_gap': [0.01561057734674375, 0.01657887172498196], 'surpluses': 12751, 'surplus_failures': 0, 'surplus_gap': [0.015610348476733947, 0.016572847579584764]}
+census 0 / 280 5.4 s
+census 20 / 280 30.2 s
+census 40 / 280 53.6 s
+census 60 / 280 80.0 s
+census 80 / 280 106.5 s
+census 100 / 280 135.0 s
+census 120 / 280 160.4 s
+census 140 / 280 184.1 s
+census 160 / 280 208.7 s
+census 180 / 280 230.3 s
+census 200 / 280 254.8 s
+census 220 / 280 281.4 s
+census 240 / 280 304.6 s
+census 260 / 280 329.6 s
+PASS_SYMBOL_CENSUS_MATCHES_SOURCE_ARRAYS
