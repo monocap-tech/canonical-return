@@ -307,8 +307,20 @@ TailLemmas.lean (imports FarPole, PoleConst, NativeFormAttachment):
 * hb_le: |hb046 e j| <= (2 log j + 60) |cm e j| for j >= 86, via hb_le_Kp with the explicit
   constant Kp e (Kp_le: Kp e <= 50) and FarPole.gamma_log, g0_le.
 * The prime term's 21/8 bound on the window is PrimeNorm.prime_term_bound (already in the
-  closure); its operator form is the next lemma.
+  closure).
 
-Native run for TailLemmas: pending at the commit after bc114c9.
-next_permitted_operation: record that run; then the operator form of the 21/8 bound.
+TailPrime.lean (imports PrimeNorm):
+* primeB_le: for f, g square-integrable and supported in [-a, a],
+  |sum' Lambda(n)/sqrt n (corr2 f g (log n) + corr2 g f (log n))| <= 21/8 sqrt(normSq f) sqrt(normSq g),
+  by polarization of prime_term_bound (primeB_le_sum, corr_add_sub) and optimizing the scale.
+  This is the bilinear (operator) form of the 21/8 bound; a bound on X columns follows by
+  applying it to the column's window functions.
+
+Native run: 52397924835 at f4d5a38 (attempt 2 after a checkout hang), short-import job
+162083640813: NATIVE_SHORT_IMPORT_PASS, weil-lab HEAD f2e8ec89ae4bf8687a652b299b730d6d1baa43f7.
+TailLemmas PASS 5 declarations, TailPrime PASS 3 declarations, all on propext,
+Classical.choice, Quot.sound only.
+
+Not done: 049's tail envelope and full residual bound (dropped by choice, see Context).
+next_permitted_operation: none queued on this lane; wait for the owner.
 Checks/PSD HALTED.
