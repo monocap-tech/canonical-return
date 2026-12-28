@@ -22,7 +22,7 @@ set_option maxHeartbeats 0
 set_option profiler true
 set_option profiler.threshold 5000
 
-theorem cbT_sub (i : ℕ) (hi : i < 43) : ∀ k, k < 42 → inBox (bAcompT i k) ⟨cenT i k - 10 ^ 331, cenT i k + 10 ^ 331⟩ := by
+theorem cbT_sub (i : ℕ) (hi : i < 43) : ∀ k, k < 43 → inBox (bAcompT i k) ⟨cenT i k - 10 ^ 331, cenT i k + 10 ^ 331⟩ := by
   interval_cases i
   exacts [cbT00, cbT01, cbT02, cbT03, cbT04, cbT05, cbT06, cbT07, cbT08, cbT09, cbT10, cbT11, cbT12, cbT13, cbT14, cbT15, cbT16, cbT17, cbT18, cbT19, cbT20, cbT21, cbT22, cbT23, cbT24, cbT25, cbT26, cbT27, cbT28, cbT29, cbT30, cbT31, cbT32, cbT33, cbT34, cbT35, cbT36, cbT37, cbT38, cbT39, cbT40, cbT41, cbT42]
 

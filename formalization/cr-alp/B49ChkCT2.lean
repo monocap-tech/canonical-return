@@ -19,17 +19,17 @@ set_option maxHeartbeats 0
 set_option profiler true
 set_option profiler.threshold 5000
 
-theorem cbT22 : ∀ k, k < 42 → inBox (bAcompT 22 k) ⟨cenT 22 k - 10 ^ 331, cenT 22 k + 10 ^ 331⟩ := by decide +kernel
-theorem cbT23 : ∀ k, k < 42 → inBox (bAcompT 23 k) ⟨cenT 23 k - 10 ^ 331, cenT 23 k + 10 ^ 331⟩ := by decide +kernel
-theorem cbT24 : ∀ k, k < 42 → inBox (bAcompT 24 k) ⟨cenT 24 k - 10 ^ 331, cenT 24 k + 10 ^ 331⟩ := by decide +kernel
-theorem cbT25 : ∀ k, k < 42 → inBox (bAcompT 25 k) ⟨cenT 25 k - 10 ^ 331, cenT 25 k + 10 ^ 331⟩ := by decide +kernel
-theorem cbT26 : ∀ k, k < 42 → inBox (bAcompT 26 k) ⟨cenT 26 k - 10 ^ 331, cenT 26 k + 10 ^ 331⟩ := by decide +kernel
-theorem cbT27 : ∀ k, k < 42 → inBox (bAcompT 27 k) ⟨cenT 27 k - 10 ^ 331, cenT 27 k + 10 ^ 331⟩ := by decide +kernel
-theorem cbT28 : ∀ k, k < 42 → inBox (bAcompT 28 k) ⟨cenT 28 k - 10 ^ 331, cenT 28 k + 10 ^ 331⟩ := by decide +kernel
-theorem cbT29 : ∀ k, k < 42 → inBox (bAcompT 29 k) ⟨cenT 29 k - 10 ^ 331, cenT 29 k + 10 ^ 331⟩ := by decide +kernel
-theorem cbT30 : ∀ k, k < 42 → inBox (bAcompT 30 k) ⟨cenT 30 k - 10 ^ 331, cenT 30 k + 10 ^ 331⟩ := by decide +kernel
-theorem cbT31 : ∀ k, k < 42 → inBox (bAcompT 31 k) ⟨cenT 31 k - 10 ^ 331, cenT 31 k + 10 ^ 331⟩ := by decide +kernel
-theorem cbT32 : ∀ k, k < 42 → inBox (bAcompT 32 k) ⟨cenT 32 k - 10 ^ 331, cenT 32 k + 10 ^ 331⟩ := by decide +kernel
+theorem cbT22 : ∀ k, k < 43 → inBox (bAcompT 22 k) ⟨cenT 22 k - 10 ^ 331, cenT 22 k + 10 ^ 331⟩ := by decide +kernel
+theorem cbT23 : ∀ k, k < 43 → inBox (bAcompT 23 k) ⟨cenT 23 k - 10 ^ 331, cenT 23 k + 10 ^ 331⟩ := by decide +kernel
+theorem cbT24 : ∀ k, k < 43 → inBox (bAcompT 24 k) ⟨cenT 24 k - 10 ^ 331, cenT 24 k + 10 ^ 331⟩ := by decide +kernel
+theorem cbT25 : ∀ k, k < 43 → inBox (bAcompT 25 k) ⟨cenT 25 k - 10 ^ 331, cenT 25 k + 10 ^ 331⟩ := by decide +kernel
+theorem cbT26 : ∀ k, k < 43 → inBox (bAcompT 26 k) ⟨cenT 26 k - 10 ^ 331, cenT 26 k + 10 ^ 331⟩ := by decide +kernel
+theorem cbT27 : ∀ k, k < 43 → inBox (bAcompT 27 k) ⟨cenT 27 k - 10 ^ 331, cenT 27 k + 10 ^ 331⟩ := by decide +kernel
+theorem cbT28 : ∀ k, k < 43 → inBox (bAcompT 28 k) ⟨cenT 28 k - 10 ^ 331, cenT 28 k + 10 ^ 331⟩ := by decide +kernel
+theorem cbT29 : ∀ k, k < 43 → inBox (bAcompT 29 k) ⟨cenT 29 k - 10 ^ 331, cenT 29 k + 10 ^ 331⟩ := by decide +kernel
+theorem cbT30 : ∀ k, k < 43 → inBox (bAcompT 30 k) ⟨cenT 30 k - 10 ^ 331, cenT 30 k + 10 ^ 331⟩ := by decide +kernel
+theorem cbT31 : ∀ k, k < 43 → inBox (bAcompT 31 k) ⟨cenT 31 k - 10 ^ 331, cenT 31 k + 10 ^ 331⟩ := by decide +kernel
+theorem cbT32 : ∀ k, k < 43 → inBox (bAcompT 32 k) ⟨cenT 32 k - 10 ^ 331, cenT 32 k + 10 ^ 331⟩ := by decide +kernel
 theorem resT22 : resOK bCmT (rcol (bUcolsT.getD 22 []) (bWcolsT.getD 22 [])) = true := by decide +kernel
 theorem resT23 : resOK bCmT (rcol (bUcolsT.getD 23 []) (bWcolsT.getD 23 [])) = true := by decide +kernel
 theorem resT24 : resOK bCmT (rcol (bUcolsT.getD 24 []) (bWcolsT.getD 24 [])) = true := by decide +kernel

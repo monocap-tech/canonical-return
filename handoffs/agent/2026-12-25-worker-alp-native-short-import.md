@@ -272,7 +272,13 @@ the four W parts of sector T each ran past 150 minutes with none of their theore
 and the rest did not start in the time budget. The workflow now runs the remaining parts in a
 matrix job, b49-parts (16 runners, two parts each, 320-minute module limit), and a b49-final
 job gathers their cache entries and compiles B49Sub and B49Proofs with the full audit.
-Native kernel run for the matrix: pending at the commit after cd9bf32.
+Native run 52332116268 (at 050e702, attempt 2): every B49 check part and every B49Sub module
+passed (W parts about 70 minutes each on their own runner, Q about 30, certificate parts under
+a minute). B49Proofs had six errors: three numeric steps that norm_num and ring did not close
+at these powers of ten, an ambiguous `hb046` in an `unfold`, and the sector-T certificate
+parts stated with sector F's bound (a late-bound variable in the generator), so they checked
+k < 42 instead of k < 43. All six are fixed; the corrected certificate parts recompile.
+Native kernel run for the fixes: pending at the commit after 050e702.
 
 next_permitted_operation: read the native run's result and record it. Then, only on the owner's
 word: the analytic tail estimates 049 states in comments. Checks/PSD HALTED.

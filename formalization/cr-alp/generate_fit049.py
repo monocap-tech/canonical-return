@@ -258,14 +258,14 @@ def bLBox@T@ (r t : ℕ) : Grid :=
 theorem lrows@T@_len : bLrows@T@.length = 60 := by decide +kernel
 """,d)
         s+=f"def bTrows{T} : List (List Grid) := {grid_rows(o['TL'])}\n"
-        spec["T"+T].append((f"tb{T}",n,lambda p:f"allOK (fun col => gdotL (bUcols{T}.getD {p} []) col) bXcols{T} (bTrows{T}.getD {p} []) = true","p"))
+        spec["T"+T].append((f"tb{T}",n,lambda p,n=n,T=T:f"allOK (fun col => gdotL (bUcols{T}.getD {p} []) col) bXcols{T} (bTrows{T}.getD {p} []) = true","p"))
         s+=f"def bWcols{T} : List (List Grid) := {grid_rows(tr(o['WL']))}\n"
-        spec["W"+T].append((f"wb{T}",n,lambda p:f"allOK (fun row => gdotL row (bXcols{T}.getD {p} [])) bLrows{T} (bWcols{T}.getD {p} []) = true","p"))
+        spec["W"+T].append((f"wb{T}",n,lambda p,n=n,T=T:f"allOK (fun row => gdotL row (bXcols{T}.getD {p} [])) bLrows{T} (bWcols{T}.getD {p} []) = true","p"))
         s+=tok("""theorem wlen@T@ : ∀ s, s < @n@ → (bWcols@T@.getD s []).length = 60 := by decide +kernel
 theorem wcols@T@_len : bWcols@T@.length = @n@ := by decide +kernel
 """,d)
         s+=f"def bQrows{T} : List (List Grid) := {grid_rows(o['QL'])}\n"
-        spec["Q"+T].append((f"qb{T}",n,lambda p:f"allOK (fun wc => gdotL (bXcols{T}.getD {p} []) wc) bWcols{T} (bQrows{T}.getD {p} []) = true","p"))
+        spec["Q"+T].append((f"qb{T}",n,lambda p,n=n,T=T:f"allOK (fun wc => gdotL (bXcols{T}.getD {p} []) wc) bWcols{T} (bQrows{T}.getD {p} []) = true","p"))
         s+=tok("""def bAcomp@T@ (p s : ℕ) : Grid :=
   plus (minus (minus (if p = s then diagB else point 0) (lget bTrows@T@ p s)) (lget bTrows@T@ s p)) (lget bQrows@T@ p s)
 
@@ -273,7 +273,7 @@ def bLc@T@ : List (List ℤ) := """,d)+LL(chol[k])+"\n"
         s+=tok("""def cen@T@ (i k : ℕ) : ℤ := idot (bLc@T@.getD i []) (bLc@T@.getD k []) * 10 ^ 280 + if i = k then 10 ^ 334 else 0
 theorem lclen@T@ : ∀ i, i < @n@ → (bLc@T@.getD i []).length = @n@ := by decide +kernel
 """,d)
-        spec["C"+T].append((f"cb{T}",n,lambda i:f"∀ k, k < {n} → inBox (bAcomp{T} {i} k) ⟨cen{T} {i} k - 10 ^ 331, cen{T} {i} k + 10 ^ 331⟩","i"))
+        spec["C"+T].append((f"cb{T}",n,lambda i,n=n,T=T:f"∀ k, k < {n} → inBox (bAcomp{T} {i} k) ⟨cen{T} {i} k - 10 ^ 331, cen{T} {i} k + 10 ^ 331⟩","i"))
         s+=tok("""
 /-! 049's in-band residual `res = Rraw - c fit`, `Rraw = U - Lraw X`, `fit` the pole projection:
 every entry is checked to lie within `10^-18` of zero (`resOK`, streaming per column). -/
@@ -284,7 +284,7 @@ theorem hFitD@T@ : 0 < (gdotL bCm@T@ bCm@T@).lo := by decide +kernel
 theorem rcol@T@_len : ∀ p, p < @n@ → (rcol (bUcols@T@.getD p []) (bWcols@T@.getD p [])).length = 60 := by
   decide +kernel
 """,d)
-        spec["C"+T].append((f"res{T}",n,lambda p:f"resOK bCm{T} (rcol (bUcols{T}.getD {p} []) (bWcols{T}.getD {p} [])) = true","p"))
+        spec["C"+T].append((f"res{T}",n,lambda p,n=n,T=T:f"resOK bCm{T} (rcol (bUcols{T}.getD {p} []) (bWcols{T}.getD {p} [])) = true","p"))
         t+=s
     mods={"B49Data":(t+footer("CRALP.B49Data",[f"bCm{T}_get" for T in ("T","F")]+[f"hFitD{T}" for T in ("T","F")]),4)}
     what={"R":"049's rows on the band (`bRrows`) and the V columns","L":"`Lraw = 72/25 I + pss` on the band (`bLrows`)",
@@ -439,7 +439,9 @@ theorem box_near {c : ℤ} {x : ℝ} (h : Encl ⟨c - 10 ^ 331, c + 10 ^ 331⟩ 
   have h2 : x ≤ CRALP.GridTrace.val (c + 10 ^ 331) := h.2
   rw [val_eq] at h1 h2
   push_cast at h1 h2
-  have e : (10 : ℝ) ^ 331 / 10 ^ 340 = 1 / 10 ^ 9 := by norm_num
+  have e : (10 : ℝ) ^ 331 / 10 ^ 340 = 1 / 10 ^ 9 := by
+    rw [show (10 : ℝ) ^ 340 = 10 ^ 331 * 10 ^ 9 by simp only [← pow_add], div_mul_eq_div_div,
+      div_self (pow_ne_zero 331 (by norm_num : (10 : ℝ) ≠ 0))]
   rw [abs_le]
   constructor
   · rw [sub_div, e] at h1
@@ -452,7 +454,9 @@ theorem box_abs {x : ℝ} (h : Encl ⟨-10 ^ 322, 10 ^ 322⟩ x) : |x| ≤ 1 / 1
   have h2 : x ≤ CRALP.GridTrace.val (10 ^ 322) := h.2
   rw [val_eq] at h1 h2
   push_cast at h1 h2
-  have e : (10 : ℝ) ^ 322 / 10 ^ 340 = 1 / 10 ^ 18 := by norm_num
+  have e : (10 : ℝ) ^ 322 / 10 ^ 340 = 1 / 10 ^ 18 := by
+    rw [show (10 : ℝ) ^ 340 = 10 ^ 322 * 10 ^ 18 by simp only [← pow_add], div_mul_eq_div_div,
+      div_self (pow_ne_zero 322 (by norm_num : (10 : ℝ) ≠ 0))]
   rw [abs_le]
   constructor
   · rw [neg_div, e] at h1
@@ -489,14 +493,17 @@ theorem cen_real {n : ℕ} (rows : List (List ℤ)) (i k : Fin n) (hi : (rows.ge
         / 10 ^ 340 := by
     rw [Int.cast_sum, Finset.sum_mul, Finset.sum_div]
     refine Finset.sum_congr rfl fun s _ => ?_
-    rw [Int.cast_mul]
-    ring
+    rw [Int.cast_mul, div_mul_div_comm,
+      show (10 : ℝ) ^ 340 = 10 ^ 30 * 10 ^ 30 * 10 ^ 280 by simp only [← pow_add],
+      mul_div_mul_right _ _ (pow_ne_zero 280 (by norm_num : (10 : ℝ) ≠ 0))]
   rw [hs]
   by_cases h : i = k
   · have h' : (i : ℕ) = k := congrArg Fin.val h
     rw [if_pos h', if_pos h]
-    push_cast
-    ring
+    have e6 : (10 : ℝ) ^ 334 / 10 ^ 340 = 1 / 10 ^ 6 := by
+      rw [show (10 : ℝ) ^ 340 = 10 ^ 334 * 10 ^ 6 by simp only [← pow_add], div_mul_eq_div_div,
+        div_self (pow_ne_zero 334 (by norm_num : (10 : ℝ) ≠ 0))]
+    simp only [Int.cast_add, Int.cast_mul, Int.cast_pow, Int.cast_ofNat, add_div, e6]
   · have h' : ¬ (i : ℕ) = k := fun e => h (Fin.ext e)
     rw [if_neg h', if_neg h]
     push_cast
@@ -783,7 +790,7 @@ theorem proj_bank (i : Fin F.n) (r : Fin F.N) :
   have e3 : Bs F (poleEl F) (bankEl F r) = bMP F.even (F.bank r) :=
     g (Sum.inr ()) (Sum.inl (Sum.inr r))
   rw [e1, e2, e3, hci, hB]
-  unfold hss046 hb046
+  unfold hss046 CRALP.NativeFormAttachment.hb046
   have hb1 : bE F.even (some (F.bank r)) none = bMP F.even (F.bank r) := rfl
   rw [hb1]
   have hα : CRALP.GammaEntries.cm F.even (F.idx i) / CRALP.PoleGamma.Bm F.even
