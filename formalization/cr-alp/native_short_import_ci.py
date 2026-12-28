@@ -45,7 +45,7 @@ NATIVE={"NativePivotCoordinate":3,"NativeCoordinateBridge":2,"NativePhysicalPivo
         "PrimeLogTrace":3,"PrimeLog3":4,"PrimeLog5":4,"PrimeLog7":4,"PrimeLog9":4,"PrimeLogs":21,
         "DigammaBoxes":262,"PrimeBoxes":203,"PoleBoxes":377,"PoleConst":93,"PoleSeries":195,"EntryBoxes":262,"EntryPairs":1765,"C49Prims":12,"Congruence049H":10,"Congruence049":16,
         "BandPrimeBoxes":240,"BandDigammaBoxes":240,"BandPoleBoxes":240,"BandPoleSeries":240,"BandEntryBoxes":240,
-        "B49Lit":23,"B49Data":4,"B49ChkRT":2,"B49ChkRF":2,"B49ChkLT":1,"B49ChkLF":1,"B49ChkUT":1,"B49ChkUF":1,"B49ChkXT":1,"B49ChkXF":1,"B49ChkTT0":11,"B49ChkTT1":11,"B49ChkTT2":11,"B49ChkTT3":10,"B49ChkTF0":11,"B49ChkTF1":11,"B49ChkTF2":11,"B49ChkTF3":9,"B49ChkWT0":11,"B49ChkWT1":11,"B49ChkWT2":11,"B49ChkWT3":10,"B49ChkWF0":11,"B49ChkWF1":11,"B49ChkWF2":11,"B49ChkWF3":9,"B49ChkQT0":11,"B49ChkQT1":11,"B49ChkQT2":11,"B49ChkQT3":10,"B49ChkQF0":11,"B49ChkQF1":11,"B49ChkQF2":11,"B49ChkQF3":9,"B49ChkCT0":22,"B49ChkCT1":22,"B49ChkCT2":22,"B49ChkCT3":20,"B49ChkCF0":22,"B49ChkCF1":22,"B49ChkCF2":22,"B49ChkCF3":18,"B49SubTT":1,"B49SubTF":1,"B49SubWT":1,"B49SubWF":1,"B49SubQT":1,"B49SubQF":1,"B49SubCT":2,"B49SubCF":2,"B49Proofs":53,"TailLemmas":5}
+        "B49Lit":23,"B49Data":4,"B49ChkRT":2,"B49ChkRF":2,"B49ChkLT":1,"B49ChkLF":1,"B49ChkUT":1,"B49ChkUF":1,"B49ChkXT":1,"B49ChkXF":1,"B49ChkTT0":11,"B49ChkTT1":11,"B49ChkTT2":11,"B49ChkTT3":10,"B49ChkTF0":11,"B49ChkTF1":11,"B49ChkTF2":11,"B49ChkTF3":9,"B49ChkWT0":11,"B49ChkWT1":11,"B49ChkWT2":11,"B49ChkWT3":10,"B49ChkWF0":11,"B49ChkWF1":11,"B49ChkWF2":11,"B49ChkWF3":9,"B49ChkQT0":11,"B49ChkQT1":11,"B49ChkQT2":11,"B49ChkQT3":10,"B49ChkQF0":11,"B49ChkQF1":11,"B49ChkQF2":11,"B49ChkQF3":9,"B49ChkCT0":22,"B49ChkCT1":22,"B49ChkCT2":22,"B49ChkCT3":20,"B49ChkCF0":22,"B49ChkCF1":22,"B49ChkCF2":22,"B49ChkCF3":18,"B49SubTT":1,"B49SubTF":1,"B49SubWT":1,"B49SubWF":1,"B49SubQT":1,"B49SubQF":1,"B49SubCT":2,"B49SubCF":2,"B49Proofs":53,"TailLemmas":5,"TailPrime":3}
 
 wl,out=Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve()
 out.mkdir(parents=True,exist_ok=True);(out/"logs").mkdir(exist_ok=True)
@@ -242,7 +242,7 @@ def deferred(m):
     return m not in [x for x in PARTS.split(",") if x]
 created=set();any_deferred=False
 # Hand-written modules that import chain modules (and so need the chain's olean path).
-AFTER_CHAIN=("TailLemmas",)
+AFTER_CHAIN=("TailLemmas","TailPrime")
 from concurrent.futures import ThreadPoolExecutor
 pool=ThreadPoolExecutor(max_workers=int(os.environ.get("NATIVE_PAR","3")));futures={}
 def source(mod):

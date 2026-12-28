@@ -306,10 +306,8 @@ lemma T_le (e : Bool) (u : ℝ) :
     Summable.of_nonneg_of_le (fun n => abs_nonneg _) hle s2
   have t1 : |∑' n, ec e n / (bm (n+1) ^ 2 + u ^ 2)|
       ≤ ∑' n, |ec e n / (bm (n+1) ^ 2 + u ^ 2)| := by
-    have s1' : Summable (fun n => ‖ec e n / (bm (n+1) ^ 2 + u ^ 2)‖) := by
-      simpa [Real.norm_eq_abs] using s1
-    have := norm_tsum_le_tsum_norm s1'
-    simpa [Real.norm_eq_abs] using this
+    have s1' : Summable (fun n => ‖ec e n / (bm (n+1) ^ 2 + u ^ 2)‖) := s1
+    exact norm_tsum_le_tsum_norm s1'
   have t2 := Summable.tsum_le_tsum hle s1 s2
   rw [tsum_div_const] at t2
   linarith
@@ -442,8 +440,7 @@ lemma EsP_part {e : Bool} {j : ℕ} (hj : 86 ≤ j) :
           + ∑' n, |ec e n|) / |b0 e| * |b0 e|
         = |Ib e (1 / 2) - 2 * b0 e| + |b1 e| * (|S1c| + 2) + |b0 e| / 4 * (|S2c| + 2)
           + ∑' n, |ec e n| := div_mul_cancel₀ _ B0.ne'
-  rw [add_mul, this]
-  nlinarith [abs_nonneg L]
+  nlinarith [this, hE, abs_nonneg L]
 
 lemma pMP_part {e : Bool} {j : ℕ} (hj : 86 ≤ j) :
     |pMP e j| ≤ |cm e j|
