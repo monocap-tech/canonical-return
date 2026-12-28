@@ -233,6 +233,14 @@ used=set()
 T0=time.time();BUDGET=float(os.environ.get("NATIVE_BUDGET_MIN","320"))*60
 # The B49Chk modules import only B49Data and not each other: they compile side by side.
 PAR=[m for m in NATIVE if m.startswith("B49Chk")]
+# NATIVE_PARTS splits the large check parts across jobs: "none" defers every part that is not
+# cached yet, a comma list compiles only those parts. A deferred part stops the run before
+# the modules that import it, with status NATIVE_SHORT_IMPORT_DEFERRED.
+PARTS=os.environ.get("NATIVE_PARTS")
+def deferred(m):
+    if PARTS is None or not re.fullmatch(r"B49Chk[TWQC][TF]\d",m):return False
+    return m not in [x for x in PARTS.split(",") if x]
+created=set();any_deferred=False
 from concurrent.futures import ThreadPoolExecutor
 pool=ThreadPoolExecutor(max_workers=int(os.environ.get("NATIVE_PAR","3")));futures={}
 def source(mod):
@@ -261,11 +269,12 @@ def build_side(mod):
             ent=cache/keys[mod];ent.mkdir(parents=True,exist_ok=True)
             shutil.copy(work/(mod+".olean"),ent/(mod+".olean"));(ent/"log").write_text(log)
             (ent/"meta.json").write_text(json.dumps({"module":mod,"seconds":secs,"run":os.environ.get("GITHUB_RUN_ID","local")}))
-            used.add(keys[mod])
+            used.add(keys[mod]);created.add(keys[mod])
         print("side by side:",mod,res["status"],secs,flush=True)
     return rc,log,secs
 def timeout_for(mod,rem):
-    return f"{int(min(150*60 if mod.startswith(('C49','Congruence','Band','B49')) else 60*60,rem))}s"
+    big=float(os.environ.get("NATIVE_MODULE_MIN","150"))*60
+    return f"{int(min(big if mod.startswith(('C49','Congruence','Band','B49')) else 60*60,rem))}s"
 result={};ok=True;group_failed=False
 for mod,count in list(CLOSURE.items())+list(NATIVE.items()):
     src=source(mod)
@@ -286,11 +295,18 @@ for mod,count in list(CLOSURE.items())+list(NATIVE.items()):
         if rem>=300:
             for m in PAR:
                 if cache is not None and (cache/keys[m]/"meta.json").exists():continue
+                if deferred(m):continue
                 iss=CHAIN[m]() if m in CHAIN else []
                 if iss:continue
                 shutil.copy(source(m),work);futures[m]=pool.submit(build_side,m)
             print("compiling side by side:",sorted(futures),flush=True)
-    if ent is not None and (ent/"meta.json").exists():
+    cached=ent is not None and (ent/"meta.json").exists()
+    if not cached and deferred(mod):
+        result[mod]={"status":"DEFERRED","issues":["compiled in another job of this run"]};any_deferred=True
+        print(mod,"DEFERRED",flush=True)
+        if mod==PAR[-1]:break
+        continue
+    if cached:
         meta=json.loads((ent/"meta.json").read_text())
         shutil.copy(ent/(mod+".olean"),work/(mod+".olean"));log=(ent/"log").read_text()
         (out/"logs"/(mod+".log")).write_text(log);used.add(key)
@@ -312,7 +328,7 @@ for mod,count in list(CLOSURE.items())+list(NATIVE.items()):
         if ent is not None and result[mod]["status"]=="PASS":
             ent.mkdir(parents=True,exist_ok=True);shutil.copy(work/(mod+".olean"),ent/(mod+".olean"));(ent/"log").write_text(log)
             (ent/"meta.json").write_text(json.dumps({"module":mod,"seconds":result[mod]["seconds"],"run":os.environ.get("GITHUB_RUN_ID","local")}))
-            used.add(key)
+            used.add(key);created.add(key)
     print(mod,result[mod]["status"],result[mod]["issues"][:5],flush=True)
     if mod.startswith(("C49","Congruence","Band","B49")) and "reused_from_run" not in result[mod]:
         print("PROFILE",mod,flush=True)
@@ -329,7 +345,7 @@ for mod,count in list(CLOSURE.items())+list(NATIVE.items()):
         sys.stdout.flush();ok=False
         if mod in PAR and mod!=PAR[-1]:group_failed=True;continue
         break
-    if mod==PAR[-1] and group_failed:break
+    if mod==PAR[-1] and (group_failed or any_deferred):break
 pool.shutdown(wait=True)
 if cache is not None:
     for d in cache.iterdir():
@@ -337,7 +353,8 @@ if cache is not None:
 for x in ("lean-toolchain","lake-manifest.json"):shutil.copy(wl/x,out)
 shutil.copy(F/"native_short_import_ci.py",out)
 head=subprocess.run(["git","rev-parse","HEAD"],cwd=wl,capture_output=True,text=True).stdout.strip()
-status="NATIVE_SHORT_IMPORT_PASS" if ok and all(result.get(m,{}).get("status")=="PASS" for m in list(CLOSURE)+list(NATIVE)) else "FAILED"
+(out/"new_cache_entries.txt").write_text("".join(k+"\n" for k in sorted(created)))
+status="NATIVE_SHORT_IMPORT_DEFERRED" if ok and any_deferred else "NATIVE_SHORT_IMPORT_PASS" if ok and all(result.get(m,{}).get("status")=="PASS" for m in list(CLOSURE)+list(NATIVE)) else "FAILED"
 (out/"receipts.json").write_text(json.dumps({"status":status,"weil_lab_head":head,"pinned_closure_receipt":T032,"modules":result,
     "scope":"Kernel check of the genuine Short.lean import closure (TailWire, Attachment, ReturnBridge and pinned WeilDefect modules) and of the native-checks modules that import it, among them CR-ALP-049's energy congruence (Congruence049) and its corrected-energy margin on the 60-mode band (B49Proofs), both on the literal form. Not covered: 049's residual and tail bounds beyond the band, any Checks object, any PSD of SectorInput. No admission."},indent=1)+"\n")
 print(status,"weil-lab HEAD",head)

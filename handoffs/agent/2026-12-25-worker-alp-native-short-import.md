@@ -267,7 +267,12 @@ Native run 52220295780 (at ea8b7c2): B49Data passed in 12 minutes, and B49Chk R,
 reached its 6-hour limit before Q and C started, because queued modules kept a timeout taken
 when they were queued. Fixed: the timeout is taken when a module starts, side-by-side modules
 are cached as soon as they pass, and T, W, Q, C are split into four parts per sector.
-Native kernel run for the parts: pending at the commit after ea8b7c2.
+Native run 52271760955 (at cd9bf32, attempt 2): all eight T parts passed (70 to 85 minutes each);
+the four W parts of sector T each ran past 150 minutes with none of their theorems finished,
+and the rest did not start in the time budget. The workflow now runs the remaining parts in a
+matrix job, b49-parts (16 runners, two parts each, 320-minute module limit), and a b49-final
+job gathers their cache entries and compiles B49Sub and B49Proofs with the full audit.
+Native kernel run for the matrix: pending at the commit after cd9bf32.
 
 next_permitted_operation: read the native run's result and record it. Then, only on the owner's
 word: the analytic tail estimates 049 states in comments. Checks/PSD HALTED.
