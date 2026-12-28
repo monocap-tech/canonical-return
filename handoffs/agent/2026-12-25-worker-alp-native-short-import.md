@@ -244,8 +244,10 @@ Fit and margin (generate_fit049.py, fit049_core.py, fit049_rebuild.py, fit049_da
 * B49Lit: band entry literals (046's intervals at N = 205, widened 1e-70) with kernel checks.
 * B49Data: literal tables (049 rows, U = rows V, X = Fmat Y, Lraw, UᵀX, Lraw X, XᵀLraw X), the
   certificate A ≈ Lc Lcᵀ + 1e-6 I within 1e-9, and the residual boxes.
-* B49Chk{R,L,U,X,T,W,Q,C}{T,F}: the kernel evaluations that each box lies inside its literal,
-  one module per table and sector, compiled side by side (NATIVE_PAR, default 3).
+* B49Chk{R,L,U,X}{T,F} and B49Chk{T,W,Q,C}{T,F}{0..3}: the kernel evaluations that each box
+  lies inside its literal, one module per table, sector and (for the large tables) part of
+  about 11 rows; compiled side by side (NATIVE_PAR, default 3), each cached once it passes.
+  B49Sub{T,W,Q,C}{T,F} gather the parts into the `_sub` lemmas that B49Proofs uses.
 * B49Proofs: margin_even/odd (for every z, with f = Σ z_p col_p and g = Σ (Xz)_r bank_r:
   B(f,f) - 2 B(f,g) + C(g,g) ≥ (1/4)|z|², C = TailWire.C), residual_even/odd (049's
   rho: every row of resᵀres has absolute sum ≤ 1e-12), xnullT/F (the band trial is pole-null),
@@ -260,7 +262,12 @@ Native run 52166853143 (at 03a7930): PASS through Congruence049, all five Band*B
 B49Data, which then held all the kernel checks, hit the 150-minute module timeout (exit 124) and
 B49Proofs did not run. The checks were then moved out of B49Data into the 16 B49Chk modules
 with the profiler on; the passing modules come from the module cache on the next run.
-Native kernel run for the split: pending at the commit after 03a7930.
+Native run 52220295780 (at ea8b7c2): B49Data passed in 12 minutes, and B49Chk R, L, U, X passed
+(U took 80 and 115 minutes). T and W each ran past the 150-minute module limit, and the job
+reached its 6-hour limit before Q and C started, because queued modules kept a timeout taken
+when they were queued. Fixed: the timeout is taken when a module starts, side-by-side modules
+are cached as soon as they pass, and T, W, Q, C are split into four parts per sector.
+Native kernel run for the parts: pending at the commit after ea8b7c2.
 
 next_permitted_operation: read the native run's result and record it. Then, only on the owner's
 word: the analytic tail estimates 049 states in comments. Checks/PSD HALTED.

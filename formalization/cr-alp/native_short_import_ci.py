@@ -45,8 +45,7 @@ NATIVE={"NativePivotCoordinate":3,"NativeCoordinateBridge":2,"NativePhysicalPivo
         "PrimeLogTrace":3,"PrimeLog3":4,"PrimeLog5":4,"PrimeLog7":4,"PrimeLog9":4,"PrimeLogs":21,
         "DigammaBoxes":262,"PrimeBoxes":203,"PoleBoxes":377,"PoleConst":93,"PoleSeries":195,"EntryBoxes":262,"EntryPairs":1765,"C49Prims":12,"Congruence049H":10,"Congruence049":16,
         "BandPrimeBoxes":240,"BandDigammaBoxes":240,"BandPoleBoxes":240,"BandPoleSeries":240,"BandEntryBoxes":240,
-        "B49Lit":23,"B49Data":4,"B49ChkRT":2,"B49ChkRF":2,"B49ChkLT":1,"B49ChkLF":1,"B49ChkUT":1,"B49ChkUF":1,"B49ChkXT":1,"B49ChkXF":1,"B49ChkTT":1,"B49ChkTF":1,"B49ChkWT":1,"B49ChkWF":1,"B49ChkQT":1,"B49ChkQF":1,"B49ChkCT":2,"B49ChkCF":2,
-        "B49Proofs":53}
+        "B49Lit":23,"B49Data":4,"B49ChkRT":2,"B49ChkRF":2,"B49ChkLT":1,"B49ChkLF":1,"B49ChkUT":1,"B49ChkUF":1,"B49ChkXT":1,"B49ChkXF":1,"B49ChkTT0":11,"B49ChkTT1":11,"B49ChkTT2":11,"B49ChkTT3":10,"B49ChkTF0":11,"B49ChkTF1":11,"B49ChkTF2":11,"B49ChkTF3":9,"B49ChkWT0":11,"B49ChkWT1":11,"B49ChkWT2":11,"B49ChkWT3":10,"B49ChkWF0":11,"B49ChkWF1":11,"B49ChkWF2":11,"B49ChkWF3":9,"B49ChkQT0":11,"B49ChkQT1":11,"B49ChkQT2":11,"B49ChkQT3":10,"B49ChkQF0":11,"B49ChkQF1":11,"B49ChkQF2":11,"B49ChkQF3":9,"B49ChkCT0":22,"B49ChkCT1":22,"B49ChkCT2":22,"B49ChkCT3":20,"B49ChkCF0":22,"B49ChkCF1":22,"B49ChkCF2":22,"B49ChkCF3":18,"B49SubTT":1,"B49SubTF":1,"B49SubWT":1,"B49SubWF":1,"B49SubQT":1,"B49SubQF":1,"B49SubCT":2,"B49SubCF":2,"B49Proofs":53}
 
 wl,out=Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve()
 out.mkdir(parents=True,exist_ok=True);(out/"logs").mkdir(exist_ok=True)
@@ -197,7 +196,7 @@ def band_boxes_if_staged():
             return ["BandPrimeBoxes.lean differs from generate_band_boxes.py output"]
     return []
 
-FIT049=("B49Lit","B49Data")+tuple("B49Chk"+c+T for c in "RLUXTWQC" for T in "TF")+("B49Proofs",)
+FIT049=("B49Lit","B49Data")+tuple("B49Chk"+c+T for c in "RLUX" for T in "TF")+tuple(f"B49Chk{c}{T}{k}" for c in "TWQC" for T in "TF" for k in range(4))+tuple("B49Sub"+c+T for c in "TWQC" for T in "TF")+("B49Proofs",)
 _fit049=[]
 def fit049():
     """B49Lit, B49Data, B49Proofs must equal generate_fit049.py output (which also checks the
@@ -231,7 +230,7 @@ key=hashlib.sha256(b"".join([(wl/"lean-toolchain").read_bytes(),(wl/"lake-manife
 used=set()
 # Time budget: a module is started only with at least 5 minutes left, and its compile is cut at
 # the budget, so the job always ends in time to save the module cache for the next run.
-T0=time.time();BUDGET=float(os.environ.get("NATIVE_BUDGET_MIN","330"))*60
+T0=time.time();BUDGET=float(os.environ.get("NATIVE_BUDGET_MIN","320"))*60
 # The B49Chk modules import only B49Data and not each other: they compile side by side.
 PAR=[m for m in NATIVE if m.startswith("B49Chk")]
 from concurrent.futures import ThreadPoolExecutor
@@ -242,11 +241,29 @@ def source(mod):
 keys={};k0=key
 for mod,count in list(CLOSURE.items())+list(NATIVE.items()):
     k0=hashlib.sha256(f"{k0} {mod} {T.sha(source(mod))} {count}".encode()).hexdigest();keys[mod]=k0
-def compile_(mod,tmo):
+def compile_(mod,tmo=None):
+    # The timeout is taken when the compile starts, not when it is queued, so a queued module
+    # never runs past the time budget.
+    rem=BUDGET-(time.time()-T0)
+    if rem<300:return None,"time budget spent before this module started",0
+    if tmo is None:tmo=timeout_for(mod,rem)
     start=time.time();extra=f":{digolean}" if mod in CHAIN else ""
     cmd=f'LEAN_PATH="{work}{extra}:$LEAN_PATH" timeout {tmo} lean -R cralp -o cralp/{mod}.olean cralp/{mod}.lean'
     r=subprocess.run(["lake","env","bash","-c",cmd],cwd=wl,capture_output=True,text=True)
     return r.returncode,r.stdout+r.stderr,round(time.time()-start,1)
+def build_side(mod):
+    # A module compiled side by side goes into the module cache as soon as it passes, so a
+    # run that ends early still keeps it.
+    rc,log,secs=compile_(mod)
+    if rc is not None and cache is not None:
+        res=T.audit((work/(mod+".lean")).read_text(),log,rc,NATIVE[mod])
+        if res["status"]=="PASS":
+            ent=cache/keys[mod];ent.mkdir(parents=True,exist_ok=True)
+            shutil.copy(work/(mod+".olean"),ent/(mod+".olean"));(ent/"log").write_text(log)
+            (ent/"meta.json").write_text(json.dumps({"module":mod,"seconds":secs,"run":os.environ.get("GITHUB_RUN_ID","local")}))
+            used.add(keys[mod])
+        print("side by side:",mod,res["status"],secs,flush=True)
+    return rc,log,secs
 def timeout_for(mod,rem):
     return f"{int(min(150*60 if mod.startswith(('C49','Congruence','Band','B49')) else 60*60,rem))}s"
 result={};ok=True;group_failed=False
@@ -271,7 +288,7 @@ for mod,count in list(CLOSURE.items())+list(NATIVE.items()):
                 if cache is not None and (cache/keys[m]/"meta.json").exists():continue
                 iss=CHAIN[m]() if m in CHAIN else []
                 if iss:continue
-                shutil.copy(source(m),work);futures[m]=pool.submit(compile_,m,timeout_for(m,rem))
+                shutil.copy(source(m),work);futures[m]=pool.submit(build_side,m)
             print("compiling side by side:",sorted(futures),flush=True)
     if ent is not None and (ent/"meta.json").exists():
         meta=json.loads((ent/"meta.json").read_text())
@@ -285,6 +302,11 @@ for mod,count in list(CLOSURE.items())+list(NATIVE.items()):
             result[mod]={"status":"NOT_RUN","issues":["time budget spent; the next run resumes from the module cache"]}
             ok=False;print(mod,"NOT_RUN time budget",flush=True);break
         rc,log,secs=futures[mod].result() if mod in futures else compile_(mod,timeout_for(mod,rem))
+        if rc is None:
+            result[mod]={"status":"NOT_RUN","issues":["time budget spent; the next run resumes from the module cache"]}
+            ok=False;print(mod,"NOT_RUN time budget",flush=True)
+            if mod in PAR and mod!=PAR[-1]:group_failed=True;continue
+            break
         (out/"logs"/(mod+".log")).write_text(log)
         result[mod]=dict(T.audit((work/(mod+".lean")).read_text(),log,rc,count),seconds=secs,source_sha256=T.sha(src))
         if ent is not None and result[mod]["status"]=="PASS":

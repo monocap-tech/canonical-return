@@ -6,14 +6,14 @@ import B49ChkUT
 import B49ChkUF
 import B49ChkXT
 import B49ChkXF
-import B49ChkTT
-import B49ChkTF
-import B49ChkWT
-import B49ChkWF
-import B49ChkQT
-import B49ChkQF
-import B49ChkCT
-import B49ChkCF
+import B49SubTT
+import B49SubTF
+import B49SubWT
+import B49SubWF
+import B49SubQT
+import B49SubQF
+import B49SubCT
+import B49SubCF
 
 /-!
 # CR-ALP-049 band fit, part 3: the corrected-energy margin on the literal form
