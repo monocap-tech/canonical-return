@@ -278,7 +278,18 @@ a minute). B49Proofs had six errors: three numeric steps that norm_num and ring 
 at these powers of ten, an ambiguous `hb046` in an `unfold`, and the sector-T certificate
 parts stated with sector F's bound (a late-bound variable in the generator), so they checked
 k < 42 instead of k < 43. All six are fixed; the corrected certificate parts recompile.
-Native kernel run for the fixes: pending at the commit after 050e702.
+Native run 52363030677 (at 0fa51e6, attempt 2; b49-final job 161984968855):
+NATIVE_SHORT_IMPORT_PASS, weil-lab HEAD f2e8ec89ae4bf8687a652b299b730d6d1baa43f7. B49Proofs
+PASS with 53 declarations; margin_even/odd, residual_even/odd, xnullT/F and dcapT/F depend
+only on propext, Classical.choice and Quot.sound. All check parts, B49Sub modules, B49Data
+(propext only), B49Lit and the five Band*Boxes modules PASS. The artifact
+cr-alp-native-short-import of that run holds receipts.json; it was not downloaded here (the
+artifact host is blocked from this container), so no custody copy is committed.
 
-next_permitted_operation: read the native run's result and record it. Then, only on the owner's
-word: the analytic tail estimates 049 states in comments. Checks/PSD HALTED.
+Runner note: checkout of this branch hung on three runs (a setup job stuck in
+actions/checkout for 10+ minutes); cancelling and rerunning failed jobs cleared it each time.
+One part runner lost its elan download (HTTP 503); b49-final compiles any missing part itself.
+
+next_permitted_operation: only on the owner's word: the analytic tail estimates 049 states in
+comments (|AI_j| < 6 for j > 85; |J_beta b/c| <= 4v^2/[beta(beta^2+v^2)], hence
+|hb_j/c_j| <= 2 log j + 60; the F(21,8)|X col| term). Checks/PSD HALTED.
