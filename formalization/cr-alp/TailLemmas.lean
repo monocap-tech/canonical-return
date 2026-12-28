@@ -626,10 +626,10 @@ theorem hb_le (e : Bool) (j : ℕ) (hj : 86 ≤ j) :
     _ ≤ |cm e j| * (2 * Real.log j + 60) := mul_le_mul_of_nonneg_left this c0
     _ = (2 * Real.log j + 60) * |cm e j| := by ring
 
-#print axioms abs_AI_lt_six
-#print axioms abs_AI_le
-#print axioms hb_le
-#print axioms hb_le_Kp
-#print axioms Kp_le
+#print axioms CRALP.TailLemmas.abs_AI_lt_six
+#print axioms CRALP.TailLemmas.abs_AI_le
+#print axioms CRALP.TailLemmas.hb_le
+#print axioms CRALP.TailLemmas.hb_le_Kp
+#print axioms CRALP.TailLemmas.Kp_le
 
 end CRALP.TailLemmas

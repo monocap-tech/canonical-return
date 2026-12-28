@@ -252,8 +252,8 @@ theorem primeB_le {f g : ℝ → ℝ} (hf : Win f) (hg : Win g) :
   have := le_of_forall_scale nf ng key
   linarith
 
-#print axioms primeB_le
-#print axioms primeB_le_sum
-#print axioms corr_add_sub
+#print axioms CRALP.TailPrime.primeB_le
+#print axioms CRALP.TailPrime.primeB_le_sum
+#print axioms CRALP.TailPrime.corr_add_sub
 
 end CRALP.TailPrime
