@@ -1,0 +1,9 @@
+{
+ "grid_pairs": 224,
+ "grid_worst_abs": 2.347988470319251e-11,
+ "grid_worst_pair": [
+  65535,
+  65535
+ ],
+ "opposite_parity_max": 1.6853939941947123e-15
+}

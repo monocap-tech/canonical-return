@@ -1,0 +1,62 @@
+{
+  "status": "PASS_SYMBOL_CENSUS_MATCHES_SOURCE_ARRAYS",
+  "control": null,
+  "scope": "Weil circle symbol d_j vs AW/AQ/AS source arrays, complete census",
+  "grade": "rigorous ball arithmetic (python-flint 0.9.0, 96 bits)",
+  "promotion": "WITHHELD",
+  "standing_conditional_index": 202,
+  "aw": {
+    "labels": 1024,
+    "failures": 0,
+    "gap_lower": 0.0026670767118730098,
+    "gap_upper": 0.017862867777902698
+  },
+  "even": {
+    "deficits": 4628,
+    "deficit_failures": 0,
+    "deficit_gap": [
+      0.015604048678977656,
+      0.016552651097432487
+    ],
+    "surpluses": 12560,
+    "surplus_failures": 0,
+    "surplus_gap": [
+      0.015601860375604971,
+      0.0165734955573162
+    ],
+    "unlisted_checked": 27982300,
+    "unlisted_min_d_lower": 0.5170403594011544,
+    "unlisted_min_at_j": 150212,
+    "unlisted_failures": 0,
+    "unlisted_failure_examples": []
+  },
+  "odd": {
+    "deficits": 4691,
+    "deficit_failures": 0,
+    "deficit_gap": [
+      0.01561057734674375,
+      0.01657887172498196
+    ],
+    "surpluses": 12751,
+    "surplus_failures": 0,
+    "surplus_gap": [
+      0.015610348476733947,
+      0.016572847579584764
+    ],
+    "unlisted_checked": 27982046,
+    "unlisted_min_d_lower": 0.5157882373706351,
+    "unlisted_min_at_j": 70795,
+    "unlisted_failures": 0,
+    "unlisted_failure_examples": []
+  },
+  "beyond_N": {
+    "N": 56000000,
+    "d_lower_bound": 0.5269567923971806,
+    "pass": true
+  },
+  "seconds": 665.8,
+  "remaining": [
+    "the hybrid comparator itself (AP/AQ/AS) stays a named hypothesis",
+    "independent audit pending"
+  ]
+}

@@ -1,0 +1,4 @@
+even n 5 lower 1853597699/5000000000000 symmetric True lean_L_equals_npz True L-lower*I PD True min pivot 3.707e-04
+   2*lower also PD: True
+odd n 33 lower 262800839/50000000000000 symmetric True lean_L_equals_npz True L-lower*I PD True min pivot 5.256e-06
+   2*lower also PD: True

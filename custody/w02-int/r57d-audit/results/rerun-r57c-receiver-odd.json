@@ -1,0 +1,32 @@
+{
+  "status": "PASS_ARB_RECEIVER_SYMBOL_INPUTS",
+  "parity": "odd",
+  "control": null,
+  "scope": "terminal receiver symbol inputs (deficit and surplus weights, dictionary completeness)",
+  "grade": "rigorous ball arithmetic (python-flint 0.9.0, 96 bits)",
+  "promotion": "WITHHELD",
+  "standing_conditional_index": 202,
+  "deficit_weights": {
+    "labels": 5143,
+    "failures": 0,
+    "min_margin_lower": 0.005335306143062528
+  },
+  "surplus_weights": {
+    "labels": 1882,
+    "failures": 0,
+    "min_alpha_margin_lower": 0.00025829807976481147,
+    "min_d_minus_t_lower": 0.01563149113430644
+  },
+  "completeness": {
+    "labels_below_1024_and_AQ_checked": 5203,
+    "not_certified_above_t_but_in_dictionary": 5061,
+    "missing_from_dictionary": 0,
+    "missing_examples": [],
+    "census_unlisted_min_d_lower": 0.5157882373706351,
+    "census_beyond_N_lower": 0.5269567923971806
+  },
+  "remaining": [
+    "receiver coefficient assembly (R5.6w part B, float) not redone",
+    "independent audit pending"
+  ]
+}
