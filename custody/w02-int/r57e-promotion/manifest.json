@@ -1,0 +1,102 @@
+{
+  "scope": "evidence-grade promotion for the conditional fixed-window double-pole-null negative-index bound <=202 only",
+  "parent": "b88b4a9b48baa41c3b61a25da1281b280816bcfe",
+  "owner_decision": "2026-12-29, \"Promote them\" after the R5.7d audit, then \"Commit it\"",
+  "standing": "conditional index <=202 (unchanged)",
+  "lean_run": {
+    "run": 52185819542,
+    "job": 161373749023,
+    "head_sha": "25bfe77c04ababa69e889822f6b8273a860ce450",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "receipts": [
+    {
+      "id": "r57a-lean",
+      "commit": "a1429ac58a524541c04c5a2f02f1f445f7cbb139",
+      "path": "handoffs/agent/2026-12-27-worker-cr-int-r57-lean.md",
+      "blob": "67e4f68a64f68328ac98b1251cbaea773773c852",
+      "status": "SUBMITTED; run 52185819542 job 161373749023 success"
+    },
+    {
+      "id": "r57b-derivation",
+      "commit": "7a7d4fcaf4ff477bfe22bf21ccc0aba27122b550",
+      "path": "custody/w02-int/r57b-arb-row-containment/derivation.md",
+      "blob": "5eb1707d6dc5b384080deb4974f12dc75ae5307a",
+      "status": "DERIVED (paper)"
+    },
+    {
+      "id": "r57b-rows-even",
+      "commit": "7a7d4fcaf4ff477bfe22bf21ccc0aba27122b550",
+      "path": "custody/w02-int/r57b-arb-row-containment/even/result.json",
+      "blob": "5cc22926f7b0006868c3a3fcc30b9cd1404df2f3",
+      "status": "PASS_ARB_ROWS_WITHIN_FROZEN_BUDGETS"
+    },
+    {
+      "id": "r57b-rows-odd",
+      "commit": "7a7d4fcaf4ff477bfe22bf21ccc0aba27122b550",
+      "path": "custody/w02-int/r57b-arb-row-containment/odd/result.json",
+      "blob": "bb618d3a4fc133b869e8a9d13be50497baf2892d",
+      "status": "PASS_ARB_ROWS_WITHIN_FROZEN_BUDGETS"
+    },
+    {
+      "id": "r57c-bn-energy-even",
+      "commit": "dfa05eabb0ee908b4309901405cad9d605e4d53a",
+      "path": "custody/w02-int/r57c-arb-scalars/bn-energy/even/result.json",
+      "blob": "7ad7c40350ad7bdbc27326623d69c424fdb2bc72",
+      "status": "PASS_BN_ENERGY_INTERVALS_CONTAIN_ARB_BALLS"
+    },
+    {
+      "id": "r57c-bn-energy-odd",
+      "commit": "dfa05eabb0ee908b4309901405cad9d605e4d53a",
+      "path": "custody/w02-int/r57c-arb-scalars/bn-energy/odd/result.json",
+      "blob": "483e974a595477ca585546245926533f9f946afa",
+      "status": "PASS_BN_ENERGY_INTERVALS_CONTAIN_ARB_BALLS"
+    },
+    {
+      "id": "r57c-receiver-symbols-even",
+      "commit": "dfa05eabb0ee908b4309901405cad9d605e4d53a",
+      "path": "custody/w02-int/r57c-arb-scalars/receiver-symbols/even/result.json",
+      "blob": "c8c0a78b2f4d12cdd9aec97fd20fe23c43e7bd98",
+      "status": "PASS_ARB_RECEIVER_SYMBOL_INPUTS"
+    },
+    {
+      "id": "r57c-receiver-symbols-odd",
+      "commit": "dfa05eabb0ee908b4309901405cad9d605e4d53a",
+      "path": "custody/w02-int/r57c-arb-scalars/receiver-symbols/odd/result.json",
+      "blob": "8390d878ba1bb677cf14aa27a03f27b96d940004",
+      "status": "PASS_ARB_RECEIVER_SYMBOL_INPUTS"
+    },
+    {
+      "id": "r57c-tail-constants-even",
+      "commit": "dfa05eabb0ee908b4309901405cad9d605e4d53a",
+      "path": "custody/w02-int/r57c-arb-scalars/tail-constants/even/result.json",
+      "blob": "c74ec9436aa8661aa49ea5326073048ad0adf36d",
+      "status": "PASS_ARB_TAIL_CONSTANTS_WITHIN_ARCHIVED"
+    },
+    {
+      "id": "r57c-tail-constants-odd",
+      "commit": "dfa05eabb0ee908b4309901405cad9d605e4d53a",
+      "path": "custody/w02-int/r57c-arb-scalars/tail-constants/odd/result.json",
+      "blob": "45e59f9238d1fe38207dd842e5afccbc32c09251",
+      "status": "PASS_ARB_TAIL_CONSTANTS_WITHIN_ARCHIVED"
+    },
+    {
+      "id": "r57c-symbol-census",
+      "commit": "dfa05eabb0ee908b4309901405cad9d605e4d53a",
+      "path": "custody/w02-int/r57c-arb-scalars/symbol-census/result.json",
+      "blob": "d9e0853defd184d051d1e5cfb3b851af8e40f773",
+      "status": "PASS_SYMBOL_CENSUS_MATCHES_SOURCE_ARRAYS"
+    },
+    {
+      "id": "r57d-audit",
+      "commit": "b88b4a9b48baa41c3b61a25da1281b280816bcfe",
+      "path": "handoffs/agent/2026-12-29-auditor-cr-int-r57.md",
+      "blob": "75c09464ed70698261125a33a365aaddea00038e",
+      "status": "AUDIT-PASS (scoped)"
+    }
+  ]
+}
